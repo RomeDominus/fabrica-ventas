@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+cupo.json
+pruebas/_cupo_test.json
+salida/
+.env
+*.mp4
+pruebas/__pycache__/

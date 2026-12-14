@@ -1,0 +1,104 @@
+name: Fábrica · render paralelo
+
+# El multiplicador: 20 jobs × (4 vCPU / 16 GB) = 80 vCPU gratis.
+# Requisito: repositorio PÚBLICO (los runners estándar son gratis e ilimitados).
+# Nunca poner secretos en el repo: van en Settings → Secrets.
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifiesto:
+        description: "Ruta del manifiesto de entrega"
+        required: false
+        default: "entrega.json"
+  push:
+    paths:
+      - "entrega.json"
+
+concurrency:
+  group: fabrica-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.leer.outputs.ids }}
+      total: ${{ steps.leer.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: leer
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          man = json.load(open(os.environ.get("MANIFIESTO", "entrega.json")))
+          ids = [p["id"] for p in man["piezas"]]
+          print("ids=" + json.dumps(ids))
+          print("total=" + str(len(ids)))
+          PY
+        env:
+          MANIFIESTO: ${{ github.event.inputs.manifiesto || 'entrega.json' }}
+
+  render:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 20            # tope del plan gratuito
+      matrix:
+        id: ${{ fromJSON(needs.preparar.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # ffmpeg ya viene en ubuntu-latest; se comprueba y se instala si falta
+      - name: Asegurar ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Renderizar ${{ matrix.id }}
+        run: python3 workers/render_pieza.py --manifiesto "${{ github.event.inputs.manifiesto || 'entrega.json' }}" --id "${{ matrix.id }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pieza-${{ matrix.id }}
+          path: salida/
+          retention-days: 7
+          if-no-files-found: error
+
+  ensamblar:
+    needs: render
+    runs-on: ubuntu-latest
+    if: always() && needs.render.result != 'cancelled'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: piezas
+          merge-multiple: true
+
+      - name: Concatenar y comprimir
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          ls -la piezas
+          python3 - <<'PY'
+          import glob, os, subprocess
+          orden = [p["id"] for p in __import__("json").load(open("entrega.json"))["piezas"]]
+          lista = [f"file '{os.path.abspath('piezas/'+i+'.mp4')}'" for i in orden
+                   if os.path.exists(f"piezas/{i}.mp4")]
+          open("lista.txt","w").write("\n".join(lista))
+          subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i","lista.txt",
+                          "-c:v","libx264","-crf","23","-preset","medium",
+                          "-c:a","aac","-b:a","160k","-movflags","+faststart",
+                          "entrega_final.mp4"], check=True)
+          print("bytes:", os.path.getsize("entrega_final.mp4"))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entrega-final
+          path: entrega_final.mp4
+          retention-days: 14

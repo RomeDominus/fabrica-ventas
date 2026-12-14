@@ -1,0 +1,9 @@
+id,servicio,unidad,precio_base_usd,precio_por_segundo_usd,dias_entrega,incluye
+spot_publicitario,Spot publicitario,pieza,320,18,10,"guion, storyboard, 1 ronda de cambios, master 1080p, versiones 9:16 y 1:1"
+video_institucional,Video institucional,pieza,680,12,14,"entrevistas, b-roll, musica licenciada, subtitulos quemados, master 1080p"
+reel_vertical,Reel / TikTok vertical,pieza,140,22,4,"edicion vertical, subtitulos animados, hook en 3 s, 1 ronda"
+lip_sync_avatar,Lip-sync sobre material existente,pieza,180,30,5,"sincronizacion de boca, retoque de color, master 1080p"
+podcast_audio,Podcast (solo audio),episodio,95,0.35,3,"mezcla, reduccion de ruido, nivelacion a -16 LUFS"
+foto_producto,Fotografia de producto,sesion,260,0,5,"12 fotos retocadas, fondo blanco + ambiente"
+animacion_stopmotion,Animacion stop-motion / motion graphics,pieza,420,26,12,"storyboard, animacion, diseno sonoro"
+paquete_mensual,Paquete mensual de contenido,mes,900,0,30,"8 piezas, calendario editorial, 2 rondas por pieza"
