@@ -17,7 +17,9 @@ on:
 
 concurrency:
   group: fabrica-${{ github.ref }}
-  cancel-in-progress: false
+  # true: un push nuevo CANCELA el run anterior. Sin esto, un job colgado
+  # bloquea la cola durante horas y los pushes siguientes esperan en silencio.
+  cancel-in-progress: true
 
 jobs:
   preparar:
