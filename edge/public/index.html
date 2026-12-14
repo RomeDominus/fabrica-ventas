@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fábrica de Ventas — producción audiovisual con IA</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0d10;color:#e8eaed;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 64px}
+  header{border-bottom:1px solid #1e242b;padding-bottom:22px;margin-bottom:28px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7c8794}
+  h1{font-size:34px;line-height:1.15;margin:10px 0 8px;font-weight:750}
+  h1 em{color:#f0b429;font-style:normal}
+  .sub{color:#9aa5b1;max-width:62ch}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:26px 0}
+  .card{background:#12161b;border:1px solid #1e242b;border-radius:12px;padding:14px 16px}
+  .card b{display:block;font-size:13px;color:#f0b429;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+  .card span{font-size:14px;color:#c3cad2}
+  form{background:#12161b;border:1px solid #1e242b;border-radius:14px;padding:18px;margin:26px 0}
+  label{display:block;font-size:13px;color:#9aa5b1;margin:0 0 6px}
+  textarea,input{width:100%;background:#0b0d10;border:1px solid #2a323b;border-radius:9px;color:#e8eaed;padding:11px 12px;font:inherit}
+  textarea{min-height:92px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  button{margin-top:14px;background:#f0b429;color:#161a1f;border:0;border-radius:9px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  pre{white-space:pre-wrap;background:#0b0d10;border:1px solid #2a323b;border-radius:10px;padding:14px;margin-top:16px;font-size:13.5px;color:#d7dee6;display:none}
+  .meta{font-size:12.5px;color:#7c8794;margin-top:10px}
+  footer{border-top:1px solid #1e242b;margin-top:36px;padding-top:18px;font-size:13px;color:#7c8794}
+  a{color:#f0b429}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Fábrica de ventas · Costa Rica</div>
+    <h1>Vídeo que vende, <em>producido en la nube</em></h1>
+    <p class="sub">Spots, reels verticales, institucionales, stop-motion y lip-sync. Cotización en segundos con rango real de precio — y una llamada de 15 minutos para cerrarlo con una persona.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><b>1 · Cotiza</b><span>Escribe qué necesitas. El motor calcula base, urgencia, extras y volumen; nunca inventa cifras.</span></div>
+    <div class="card"><b>2 · Recibe rango</b><span>Rango ±12 % y fecha de entrega estimada. Sin precio cerrado automático.</span></div>
+    <div class="card"><b>3 · Llamada</b><span>15 minutos para ver referencias y ajustar alcance.</span></div>
+    <div class="card"><b>4 · Entrega</b><span>Master 1080p, versiones verticales, subtítulos quemados.</span></div>
+  </div>
+
+  <form id="f">
+    <label for="m">¿Qué necesitas producir?</label>
+    <textarea id="m" placeholder="Ej: 5 reels verticales de 30 segundos para TikTok, con subtítulos, para el 20 de diciembre"></textarea>
+    <div class="row">
+      <div><label for="c">Tu contacto (WhatsApp o email)</label><input id="c" placeholder="opcional"></div>
+      <div><label for="canal">Canal</label><input id="canal" value="web" readonly></div>
+    </div>
+    <button id="b" type="submit">Cotizar</button>
+    <pre id="out"></pre>
+    <div class="meta" id="meta"></div>
+  </form>
+
+  <footer>
+    Motor determinista (<code>/api/cotizar</code>) · puerta Telegram (<code>/api/telegram</code>) · estado (<a href="/api/salud">/api/salud</a>)<br>
+    Los precios son estimaciones, no ofertas vinculantes.
+  </footer>
+</div>
+<script>
+const f=document.getElementById('f'),out=document.getElementById('out'),meta=document.getElementById('meta'),b=document.getElementById('b');
+f.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const mensaje=document.getElementById('m').value.trim();
+  if(!mensaje){out.style.display='block';out.textContent='Escribe qué necesitas.';return}
+  b.disabled=true;out.style.display='block';out.textContent='Calculando…';meta.textContent='';
+  try{
+    const r=await fetch('/api/cotizar',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mensaje,contacto:document.getElementById('c').value||null,canal:'web'})});
+    const j=await r.json();
+    if(!r.ok){out.textContent='Error: '+(j.error||r.status);return}
+    out.textContent=(j.respuesta||'(sin respuesta)')+(j.cotizacion?'\n\n— desglose —\n'+JSON.stringify(j.cotizacion.recargos)+' '+JSON.stringify(j.cotizacion.descuentos):'');
+    meta.textContent='Acción: '+j.accion+' · redacción: '+j.fuente_redaccion+' · lead guardado: '+(j.lead_guardado&&j.lead_guardado.ok?'sí':'no ('+(j.lead_guardado&&j.lead_guardado.motivo)+')');
+  }catch(err){out.textContent='No se pudo contactar el motor: '+err}
+  finally{b.disabled=false}
+});
+</script>
+</body>
+</html>

@@ -108,3 +108,50 @@ demo.py                   conversación demostrativa
 ## Licencia
 
 MIT para el código. El catálogo y los precios son tuyos.
+
+---
+
+## Puertas vivas (desplegado el 14-dic-2026)
+
+Servicio desplegado como **Supabase Edge Function** `bot` (Deno), proyecto `kxmmxatmbruutheyuelm`,
+`verify_jwt: false` (el webhook lo llama Telegram, no un usuario).
+
+| Ruta | Qué hace | Probado |
+|---|---|---|
+| `GET  /functions/v1/bot` | Landing HTML autocontenida (formulario → cotiza) | ✅ |
+| `GET  /functions/v1/bot/salud` | Estado, secretos presentes (booleanos), catálogo | ✅ |
+| `POST /functions/v1/bot/cotizar` | `{mensaje, canal?, contacto?, nombre?}` → rango + lead | ✅ 4 cotizaciones reales |
+| `POST /functions/v1/bot/telegram` | Update de Telegram → responde por Bot API | ✅ en seco (falta token) |
+| `GET  /functions/v1/bot/leads` | Últimos 20 leads (cabecera `x-api-secret`) | ✅ |
+
+Base: `https://kxmmxatmbruutheyuelm.supabase.co/functions/v1/bot`
+
+### Secretos (en Supabase → Edge Functions → Secrets; NUNCA en el repo)
+
+| Nombre | Para qué | Estado |
+|---|---|---|
+| `SUPABASE_SERVICE_ROLE_KEY` | insertar leads | puesto (automático) |
+| `CF_ACCOUNT_ID`, `CF_API_TOKEN` | redactar con Workers AI (`llama-3.1-8b`) | puestos |
+| `API_SECRET` | proteger `/leads` | puesto |
+| `TELEGRAM_SECRET` | validar cabecera del webhook | puesto |
+| `TELEGRAM_BOT_TOKEN` | responder de verdad en Telegram | **falta** (BotFather) |
+| `NVIDIA_API_KEY` | redactor alternativo (NIM) | opcional |
+
+### Regla anti-alucinación de precios
+
+El importe SIEMPRE lo calcula el motor determinista (`nucleo/cotizador.py` ↔ `edge/nucleo.js`).
+La IA solo reescribe el texto: si la respuesta del modelo no contiene cifras, se descarta y se
+usa la plantilla. Verificado: spot 45 s + música → subtotal 1.130 + 67,8 → total 1.197,8
+(rango 1.054–1.342) y el texto del modelo repitió exactamente esas cifras.
+
+### Activar la puerta de Telegram (2 minutos, gratis)
+
+1. En Telegram, hablar con **@BotFather** → `/newbot` → nombre y usuario → copiar el token.
+2. Pegar el token como secreto `TELEGRAM_BOT_TOKEN` en Supabase.
+3. Registrar el webhook:
+   ```bash
+   curl "https://api.telegram.org/bot<TOKEN>/setWebhook" \
+     -d "url=https://kxmmxatmbruutheyuelm.supabase.co/functions/v1/bot/telegram" \
+     -d "secret_token=<TELEGRAM_SECRET>"
+   ```
+   No hay que tocar código: la misma función empieza a enviar mensajes al detectar el token.
