@@ -55,9 +55,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      # ffmpeg ya viene en ubuntu-latest; se comprueba y se instala si falta
+      # ffmpeg ya viene en ubuntu-latest. Si faltara, se usa el wheel de
+      # imageio-ffmpeg (segundos, sin apt ni sudo) en vez de apt-get, que puede
+      # quedarse colgado en un mirror lento.
       - name: Asegurar ffmpeg
-        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+        timeout-minutes: 3
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg del sistema: $(ffmpeg -version | head -1)"
+          else
+            python3 -m pip install --quiet imageio-ffmpeg
+            python3 -c "import imageio_ffmpeg as i; print('ffmpeg empaquetado:', i.get_ffmpeg_exe())"
+          fi
 
       - name: Renderizar ${{ matrix.id }}
         run: python3 workers/render_pieza.py --manifiesto "${{ github.event.inputs.manifiesto || 'entrega.json' }}" --id "${{ matrix.id }}"
@@ -81,16 +90,18 @@ jobs:
           merge-multiple: true
 
       - name: Concatenar y comprimir
+        timeout-minutes: 20
         run: |
-          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 -m pip install --quiet imageio-ffmpeg
           ls -la piezas
           python3 - <<'PY'
-          import glob, os, subprocess
+          import glob, os, subprocess, imageio_ffmpeg
+          ffmpeg = subprocess.run(["which", "ffmpeg"], capture_output=True).stdout.strip() or imageio_ffmpeg.get_ffmpeg_exe()
           orden = [p["id"] for p in __import__("json").load(open("entrega.json"))["piezas"]]
           lista = [f"file '{os.path.abspath('piezas/'+i+'.mp4')}'" for i in orden
                    if os.path.exists(f"piezas/{i}.mp4")]
           open("lista.txt","w").write("\n".join(lista))
-          subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i","lista.txt",
+          subprocess.run([ffmpeg,"-y","-f","concat","-safe","0","-i","lista.txt",
                           "-c:v","libx264","-crf","23","-preset","medium",
                           "-c:a","aac","-b:a","160k","-movflags","+faststart",
                           "entrega_final.mp4"], check=True)
