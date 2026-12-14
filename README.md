@@ -155,3 +155,11 @@ usa la plantilla. Verificado: spot 45 s + música → subtotal 1.130 + 67,8 → 
      -d "secret_token=<TELEGRAM_SECRET>"
    ```
    No hay que tocar código: la misma función empieza a enviar mensajes al detectar el token.
+
+## Enjambre de producción (8 especialistas)
+
+Ver **`EQUIPO_ENJAMBRE.md`**. Resumen: `equipo/orquesta.py` coordina guionista, psicólogo,
+dialoguista, director de arte, director de fotografía, editor, supervisor de VFX y QA;
+`workers/material.py` trae material real de Pexels/Pixabay con caché; `workers/voz_subtitulos.py`
+genera voz gratis (edge-tts) y subtítulos exactos; `workers/montar_spot.py` monta con FFmpeg.
+33 pruebas en verde (`python3 -m pytest pruebas/ -q`).
