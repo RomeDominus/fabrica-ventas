@@ -1,62 +1,74 @@
 {
   "cliente": "demo",
   "servicio": "paquete_mensual",
-  "_nota": "Sin imágenes trabaja en modo degradado (fondo animado). Para usar láminas: \"imagen\": \"assets/lamina-01.jpg\"",
+  "_nota": "Las láminas viven en el bucket público de Supabase; el repo solo lleva código.",
   "piezas": [
     {
       "id": "pieza-01",
       "texto": "EL SUJETO VITRUVIO",
-      "duracion_s": 5,
+      "duracion_s": 6,
       "resolucion": [
         1280,
         720
-      ]
+      ],
+      "imagen": "https://kxmmxatmbruutheyuelm.supabase.co/storage/v1/object/public/lipsync/assets/lamina-01.jpg",
+      "credito": "EL SUJETO VITRUVIO · CLARA VANCE"
     },
     {
       "id": "pieza-02",
       "texto": "CLARA VANCE",
+      "duracion_s": 6,
+      "resolucion": [
+        1280,
+        720
+      ],
+      "imagen": "https://kxmmxatmbruutheyuelm.supabase.co/storage/v1/object/public/lipsync/assets/lamina-02.jpg",
+      "credito": "EL SUJETO VITRUVIO · CLARA VANCE"
+    },
+    {
+      "id": "pieza-03",
+      "texto": "EL EVANGELIO",
       "duracion_s": 5,
       "resolucion": [
         1280,
         720
-      ]
-    },
-    {
-      "id": "pieza-03",
-      "texto": "ACTO I",
-      "duracion_s": 4,
-      "resolucion": [
-        1280,
-        720
-      ]
+      ],
+      "imagen": "https://kxmmxatmbruutheyuelm.supabase.co/storage/v1/object/public/lipsync/assets/lamina-03.jpg",
+      "credito": "EL SUJETO VITRUVIO · CLARA VANCE"
     },
     {
       "id": "pieza-04",
-      "texto": "ACTO II",
-      "duracion_s": 4,
+      "texto": "DE LA CARNE VACÍA",
+      "duracion_s": 5,
       "resolucion": [
         1280,
         720
-      ]
+      ],
+      "imagen": "https://kxmmxatmbruutheyuelm.supabase.co/storage/v1/object/public/lipsync/assets/lamina-04.jpg",
+      "credito": "EL SUJETO VITRUVIO · CLARA VANCE"
     },
     {
       "id": "pieza-05",
       "texto": "VERTICAL 9:16",
+      "duracion_s": 7,
+      "resolucion": [
+        720,
+        1280
+      ],
+      "imagen": "https://kxmmxatmbruutheyuelm.supabase.co/storage/v1/object/public/lipsync/assets/lamina-05.jpg",
+      "credito": "EL SUJETO VITRUVIO · CLARA VANCE"
+    },
+    {
+      "id": "pieza-06",
+      "texto": "ACTO V",
       "duracion_s": 6,
       "resolucion": [
         720,
         1280
-      ]
-    },
-    {
-      "id": "pieza-06",
-      "texto": "CIERRE",
-      "duracion_s": 5,
-      "resolucion": [
-        720,
-        1280
-      ]
+      ],
+      "imagen": "https://kxmmxatmbruutheyuelm.supabase.co/storage/v1/object/public/lipsync/assets/lamina-06.jpg",
+      "credito": "EL SUJETO VITRUVIO · CLARA VANCE"
     }
   ],
-  "_run": "2026-12-14T20:00:18+00:00"
+  "_run": "2026-12-14T20:13:08+00:00"
 }
