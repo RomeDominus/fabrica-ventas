@@ -1,0 +1,431 @@
+{
+ "brief": {
+  "producto": "café de finca de Liberia",
+  "publico": "jóvenes de Guanacaste que trabajan en oficina",
+  "tono": "cálido, con orgullo local",
+  "duracion": 30,
+  "formato": "vertical 9:16",
+  "cta": "Visítanos en Liberia centro",
+  "paquete": true,
+  "marca": {
+   "nombre": "Café Liberia",
+   "handle": "@cafeliberia",
+   "url": "cafeliberia.cr",
+   "claim": "Tostado aquí, servido hoy",
+   "acento": "0xFFB43B",
+   "tinta": "0x120D0A",
+   "texto": "0xFFF6E9"
+  }
+ },
+ "turnos": [
+  {
+   "rol": "guionista",
+   "titulo": "Guionista de spots",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 3807,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "titulo": "Café con orgullo Guanacasteco",
+    "lineas": [
+     {
+      "voz": "Siente que el día se te hace largo sin un buen café",
+      "segundos": 3,
+      "plano": "Primer plano de una mano sosteniendo una taza humeante contra un fondo de paisaje verde de Liberia.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Te sientes desconectado de la tierra y la comunidad",
+      "segundos": 4,
+      "plano": "Corte a un joven trabajando en un laptop, con una expresión de tristeza.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestro café de finca es cosechado por manos ticas y tostado con pasión",
+      "segundos": 10,
+      "plano": "Secuencia rápida: granos verdes, un molino girando y el café siendo servido en una taza de cerámica.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Sabor auténtico que sabe a casa aunque estés en la ciudad",
+      "segundos": 5,
+      "plano": "Vista de la ciudad de Liberia al atardecer, con el aroma del café en el aire.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestra tienda en Liberia centro es la mejor opción para disfrutar de un café auténtico",
+      "segundos": 3,
+      "plano": "Plano general de la calle principal de Liberia centro, con gente caminando y un cartel del café al fondo.",
+      "ritmo": "lento"
+     }
+    ],
+    "cta": "Visítanos en Liberia centro",
+    "diagnostico": "El guion no logra conectar con el deseo del cliente de manera clara, y no aborda explícitamente los miedos o objeciones del consumidor.",
+    "voz_sugerida": "Latina, cálida, cercana"
+   }
+  },
+  {
+   "rol": "psicologo",
+   "titulo": "Psicólogo del consumidor",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2404,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "diagnostico": "El guion no logra conectar con el deseo del cliente de manera clara, y no aborda explícitamente los miedos o objeciones del consumidor.",
+    "palancas": {
+     "deseo": "Quiero un café que me conecte con la tierra y tenga un sabor auténtico.",
+     "objecion": "No sé si el café de finca es de buena calidad y si vale la pena pagar más.",
+     "prueba": "¿Cómo sé que este café es auténtico y de buena calidad?",
+     "accion": "Quiero saber cómo puedo obtener este café y visitar la tienda en Liberia centro."
+    },
+    "lineas": [
+     {
+      "voz": "Siente que el día se te hace largo sin un buen café",
+      "segundos": 3,
+      "plano": "Primer plano de una mano sosteniendo una taza humeante contra un fondo de paisaje verde de Liberia.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Te sientes desconectado de la tierra y la comunidad",
+      "segundos": 4,
+      "plano": "Corte a un joven trabajando en un laptop, con una expresión de tristeza.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestro café de finca es cosechado por manos ticas y tostado con pasión",
+      "segundos": 10,
+      "plano": "Secuencia rápida: granos verdes, un molino girando y el café siendo servido en una taza de cerámica.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Sabor auténtico que sabe a casa aunque estés en la ciudad",
+      "segundos": 5,
+      "plano": "Vista de la ciudad de Liberia al atardecer, con el aroma del café en el aire.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestra tienda en Liberia centro es la mejor opción para disfrutar de un café auténtico",
+      "segundos": 3,
+      "plano": "Plano general de la calle principal de Liberia centro, con gente caminando y un cartel del café al fondo.",
+      "ritmo": "lento"
+     }
+    ],
+    "riesgo": "El guion puede no ser lo suficientemente atractivo para captar la atención del cliente y hacer que se sienta motivado para visitar la tienda."
+   }
+  },
+  {
+   "rol": "dialoguista",
+   "titulo": "Dialoguista / voz",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 4839,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "lineas": [
+     {
+      "voz": "Siente que el día se te hace largo sin un buen café",
+      "ritmo": "lento",
+      "segundos": 3
+     },
+     {
+      "voz": "Te sientes desconectado de la tierra y la comunidad",
+      "ritmo": "lento",
+      "segundos": 4
+     },
+     {
+      "voz": "Nuestro café de finca es cosechado por manos ticas y tostado con pasión",
+      "ritmo": "medio",
+      "segundos": 10
+     },
+     {
+      "voz": "Sabor auténtico que sabe a casa aunque estés en la ciudad",
+      "ritmo": "lento",
+      "segundos": 5
+     },
+     {
+      "voz": "Nuestra tienda en Liberia centro es la mejor opción para disfrutar de un café auténtico",
+      "ritmo": "lento",
+      "segundos": 3
+     }
+    ],
+    "voz_sugerida": "Latina, cálida, cercana"
+   }
+  },
+  {
+   "rol": "arte",
+   "titulo": "Director de arte / imagen",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 799,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "concepto": "Café de finca auténtico de Liberia",
+    "queries": [
+     {
+      "texto": "hands holding coffee cup",
+      "plano": "primer plano"
+     },
+     {
+      "texto": "young man working laptop",
+      "plano": "corte"
+     },
+     {
+      "texto": "coffee beans harvesting",
+      "plano": "secuencia"
+     },
+     {
+      "texto": "cityscape at sunset",
+      "plano": "vista"
+     },
+     {
+      "texto": "cafe shop sign",
+      "plano": "plano general"
+     }
+    ],
+    "evitar": [
+     "ciudad moderna",
+     "café instantáneo"
+    ]
+   }
+  },
+  {
+   "rol": "fotografia",
+   "titulo": "Director de fotografía",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1809,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "paleta": [
+     "#F7F7F7",
+     "#8B9467",
+     "#964B00",
+     "#3E8E41",
+     "#F2C464"
+    ],
+    "luz": "Luz natural con hora dorada",
+    "lente": "Lente de 50mm f/1.8 para un enfoque suave",
+    "planos": [
+     {
+      "plano": "Primer plano de una mano sosteniendo una taza humeante",
+      "encuadre": "Encuadre medio, con el fondo de paisaje verde de Liberia",
+      "camara": "Cámara fija"
+     },
+     {
+      "plano": "Corte a un joven trabajando en un laptop",
+      "encuadre": "Encuadre medio, con la expresión de tristeza del joven en el centro",
+      "camara": "Cámara fija"
+     },
+     {
+      "plano": "Secuencia rápida de granos verdes, un molino girando y el café siendo servido",
+      "encuadre": "Encuadre amplio, con movimiento suave y rebote para darle dinamismo",
+      "camara": "Movimiento suave"
+     },
+     {
+      "plano": "Vista de la ciudad de Liberia al atardecer",
+      "encuadre": "Encuadre amplio, con la ciudad en el centro y el aroma del café en el aire",
+      "camara": "Cámara fija"
+     },
+     {
+      "plano": "Plano general de la calle principal de Liberia centro",
+      "encuadre": "Encuadre amplio, con gente caminando y un cartel del café al fondo",
+      "camara": "Cámara fija"
+     }
+    ]
+   }
+  },
+  {
+   "rol": "editor",
+   "titulo": "Editor de vídeo",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1435,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "duracion_total": 29.2,
+    "cortes": [
+     {
+      "orden": 1,
+      "segundos": 3,
+      "funcion": "Primer plano de una mano sosteniendo una taza humeante contra un fondo de paisaje verde de Liberia."
+     },
+     {
+      "orden": 2,
+      "segundos": 4,
+      "funcion": "Corte a un joven trabajando en un laptop, con una expresión de tristeza."
+     },
+     {
+      "orden": 3,
+      "segundos": 5,
+      "funcion": "Secuencia rápida: granos verdes, un molino girando y el café siendo servido en una taza de cerámica."
+     },
+     {
+      "orden": 4,
+      "segundos": 8,
+      "funcion": "Vista de la ciudad de Liberia al atardecer, con el aroma del café en el aire."
+     },
+     {
+      "orden": 5,
+      "segundos": 9,
+      "funcion": "Plano general de la calle principal de Liberia centro, con gente caminando y un cartel del café al fondo."
+     }
+    ],
+    "nota_ritmo": "Para mantener el interés del espectador, se sugiere agregar un corte adicional con un llamado a la acción, como un plano de la tienda de café con un cartel que invite a visitar."
+   }
+  },
+  {
+   "rol": "vfx",
+   "titulo": "Supervisor de VFX",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 515,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "transicion": "fundido",
+    "grano": 4,
+    "vineta": true,
+    "zoom": 1.06,
+    "color": "curves=color=gamma=1.4:contrast=1.2"
+   }
+  },
+  {
+   "rol": "qa",
+   "titulo": "Control de calidad",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 1057,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "veredicto": "APTO",
+    "puntaje": 92,
+    "fallos": [
+     "Duración real (30.4s) supera el límite de 30s pedido en el brief (desviación +0.4s)"
+    ],
+    "arreglos": [
+     "Recortar 0.4 segundos al final del video para ajustar a los 30s exactos del brief"
+    ]
+   }
+  }
+ ],
+ "t0": "2026-12-15T03:02:58Z",
+ "aviso_duracion": {
+  "pedida": 30.0,
+  "entregada": 30.4
+ },
+ "resultado": {
+  "archivo": "/home/user/salidas/spot_caf-de-finca-de-liberia_v1.mp4",
+  "meta": {
+   "archivo": "/home/user/salidas/spot_caf-de-finca-de-liberia_v1.mp4",
+   "bytes": 5216958,
+   "duracion": 30.4,
+   "ancho": 1080,
+   "alto": 1920,
+   "fps": 30.0,
+   "audio": "aac",
+   "db_medio": -21.3,
+   "db_pico": -4.5
+  },
+  "qa": {
+   "veredicto": "APTO",
+   "puntaje": 92,
+   "fallos": [
+    "Duración real (30.4s) supera el límite de 30s pedido en el brief (desviación +0.4s)"
+   ],
+   "arreglos": [
+    "Recortar 0.4 segundos al final del video para ajustar a los 30s exactos del brief"
+   ]
+  },
+  "paquete": {
+   "carpeta": "/home/user/salidas/kit_caf-de-finca-de-liberia",
+   "formatos": [
+    {
+     "formato": "feed_4x5",
+     "archivo": "/home/user/salidas/kit_caf-de-finca-de-liberia/spot_caf-de-finca-de-liberia_v1_feed_4x5.mp4",
+     "ancho": 1080,
+     "alto": 1350,
+     "segundos": 30.4,
+     "bytes": 3097423
+    },
+    {
+     "formato": "cuadrado_1x1",
+     "archivo": "/home/user/salidas/kit_caf-de-finca-de-liberia/spot_caf-de-finca-de-liberia_v1_cuadrado_1x1.mp4",
+     "ancho": 1080,
+     "alto": 1080,
+     "segundos": 30.4,
+     "bytes": 2484890
+    },
+    {
+     "formato": "youtube_16x9",
+     "archivo": "/home/user/salidas/kit_caf-de-finca-de-liberia/spot_caf-de-finca-de-liberia_v1_youtube_16x9.mp4",
+     "ancho": 1920,
+     "alto": 1080,
+     "segundos": 30.4,
+     "bytes": 3198935
+    }
+   ],
+   "youtube": {
+    "titulo": "Café con orgullo Guanacasteco",
+    "descripcion": "Siente que el día se te hace largo sin un buen café Te sientes desconectado de la tierra y la comunidad Nuestro café de finca es cosechado por manos ticas y tostado con pasión Sabor auténtico que sabe a casa aunque estés en la ciudad Nuestra tienda en Liberia centro es la mejor opción para disfrutar de un café auténtico\n\nVisítanos en Liberia centro.\n\nCafé Liberia · @cafeliberia\nWeb: cafeliberia.cr\n\n#CostaRica #Guanacaste #Liberia #finca #liberia",
+    "etiquetas": [
+     "CostaRica",
+     "Guanacaste",
+     "Liberia",
+     "finca",
+     "liberia",
+     "café de finca de Liberia"
+    ],
+    "miniatura": "/home/user/salidas/kit_caf-de-finca-de-liberia/miniatura_youtube.jpg"
+   },
+   "pie_redes": "Café con orgullo Guanacasteco Visítanos en Liberia centro @cafeliberia #CostaRica #Guanacaste #Liberia #finca #liberia"
+  },
+  "veredicto": "APTO",
+  "puntaje": 92,
+  "creditos": "pexels: ArtHouse Studio; pexels: Michael Burrows; pexels: Vlada Karpovich; pixabay: xBriantcx",
+  "clips": [
+   {
+    "fuente": "pixabay",
+    "autor": "xBriantcx",
+    "id": 238823,
+    "query": "hands holding coffee cup",
+    "ruta": "/home/user/build/material/pixabay_238823_6108422d7dc92215.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Vlada Karpovich",
+    "id": 5271694,
+    "query": "young man working laptop",
+    "ruta": "/home/user/build/material/pexels_5271694_3a11d4672c83928c.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "ArtHouse Studio",
+    "id": 8480487,
+    "query": "young man working laptop",
+    "ruta": "/home/user/build/material/pexels_8480487_52b7429bcffb0ac4.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Michael Burrows",
+    "id": 7116755,
+    "query": "coffee beans harvesting",
+    "ruta": "/home/user/build/material/pexels_7116755_24384c669587edb3.mp4"
+   },
+   {
+    "fuente": "pixabay",
+    "autor": "xBriantcx",
+    "id": 238823,
+    "query": "coffee beans harvesting",
+    "ruta": "/home/user/build/material/pixabay_238823_6108422d7dc92215.mp4"
+   }
+  ]
+ }
+}

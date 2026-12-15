@@ -126,12 +126,18 @@ def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=3
            grano=5, vineta=True, zoom=1.05, color="eq=contrast=1.05:saturation=0.98",
            tarjeta_final: str | None = None, creditos: str | None = None,
            objetivo: float | None = None, kinetic: bool = True,
+           marca: dict | None = None, titular: str | None = None,
+           subtitulo: str | None = None, cierre: str | None = None,
            tmp: str = "/home/user/build/spot_tmp") -> dict:
     os.makedirs(tmp, exist_ok=True)
     for f in os.listdir(tmp):
         if f.endswith(".mp4"):
             os.remove(os.path.join(tmp, f))
     piezas = []
+    if marca and titular:
+        import diseno
+        piezas.append(diseno.tarjeta_titulo(
+            marca, titular, subtitulo or marca.get("claim", ""), 2.4, W, H, fps, tmp))
     for i, c in enumerate(cortes):
         if not c.get("clip") or not os.path.exists(c["clip"]):
             continue
@@ -139,7 +145,10 @@ def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=3
                                texto=c.get("texto"), grano=grano, vineta=vineta,
                                zoom=(c.get("zoom") or zoom), color=color, tmp=tmp, idx=i,
                                kinetic=kinetic))
-    if tarjeta_final:
+    if cierre and marca:
+        import diseno
+        piezas.append(diseno.tarjeta_cierre(marca, cierre, 3.0, W, H, fps, tmp, creditos=creditos))
+    elif tarjeta_final:
         piezas.append(tarjeta(tarjeta_final + ("\n\n" + creditos if creditos else ""),
                               2.6, W, H, fps, tmp, 900))
     if not piezas:
@@ -158,8 +167,19 @@ def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=3
         cola += ["-t", f"{objetivo:.3f}"]
     else:
         cola += ["-shortest"]
-    sh([FF, "-y", "-i", mudo, "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+    dur_total = objetivo or medir(mudo).get("duracion") or 0
+    filtros = []
+    if marca:
+        import diseno
+        filtros = diseno.filtros_persistentes(marca, W, H, dur_total, tmp)
+    orden_v = ["-map", "0:v:0", "-map", "1:a:0"]
+    if filtros:
+        orden_v += ["-vf", ",".join(filtros), "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "24", "-pix_fmt", "yuv420p"]
+    else:
+        orden_v += ["-c:v", "copy"]
+    sh([FF, "-y", "-i", mudo, "-i", audio, *orden_v,
+        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
         *cola, "-movflags", "+faststart", salida])
     return medir(salida)
 

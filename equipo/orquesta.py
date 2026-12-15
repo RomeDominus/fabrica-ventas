@@ -32,6 +32,7 @@ sys.path.insert(0, "/home/user/fabrica_ventas/workers")
 import material
 import montar_spot
 import qa_pre
+import diseno
 import proveedores
 import roles
 import voz_subtitulos
@@ -184,11 +185,14 @@ class Enjambre:
         b = self.brief
         print(f"\n=== Enjambre · intento {intento} · {b['producto']}")
         guion = self.guion()
+        marca = b.get("marca")
+        titular = (guion.get("titulo") or b["producto"]).strip()
+        cierre = (guion.get("cta") or b.get("cta") or "Escríbenos hoy").strip()
         visual = self.visual(guion)
         orientacion = "portrait" if b["formato"].startswith("vert") else "landscape"
         clips = self.material(visual, orientacion)
         if clips:
-            Wx, Hx = (720, 1280) if orientacion == "portrait" else (1280, 720)
+            Wx, Hx = (1080, 1920) if orientacion == "portrait" else (1920, 1080)
             buenos, malos = qa_pre.filtrar_por_ratio(clips, Wx, Hx)
             if malos:
                 print(f"  [QA pre-render] {len(malos)} clips descartados por encuadre")
@@ -207,13 +211,24 @@ class Enjambre:
         cortes = self.repartir(voz["cues"], clips, seg_medio)
         # estirar los planos (máx 1,7x) para llegar a la duración pedida sin desincronizar la voz
         objetivo = float(b.get("duracion") or 0) or None
+        extra = (2.4 + 3.0) if (marca and titular) else 0.0
+        if objetivo and voz["duracion_audio"] + extra > objetivo:
+            # El guion se pasó de largo. Se alarga la pieza antes que cortar una frase
+            # a mitad de palabra: una voz cortada se nota y arruina el anuncio.
+            nuevo = round(voz["duracion_audio"] + extra, 1)
+            print(f"  [Duración] el guion necesita {nuevo:.1f} s (pedidos {objetivo:.0f}): "
+                  f"se entrega a {nuevo:.1f} s en vez de cortar la voz")
+            self.registro["aviso_duracion"] = {"pedida": objetivo, "entregada": nuevo}
+            objetivo = nuevo
         if objetivo:
-            f = max(1.0, min(1.7, objetivo / max(voz["duracion_audio"], 0.1)))
+            f = max(1.0, min(1.7, (objetivo - extra) / max(voz["duracion_audio"], 0.1)))
             for c in cortes:
                 c["segundos"] = round(c["segundos"] * f, 3)
             print(f"  [Ritmo] objetivo {objetivo:.0f} s · voz {voz['duracion_audio']:.1f} s → planos ×{f:.2f}")
         vfx = visual["vfx"]
-        W, H = (720, 1280) if orientacion == "portrait" else (1280, 720)
+        # 1080x1920: es el tamaño con el que se publica de verdad. Antes salía a 720 de ancho
+        # y se veía blando al ampliarlo en el móvil.
+        W, H = (1080, 1920) if orientacion == "portrait" else (1920, 1080)
         creditos = "; ".join(sorted({f"{c.get('fuente','propio')}: {c.get('autor','')}".strip()
                                      for c in clips}))[:180]
         cuerpo = " · ".join(l["voz"] for l in lineas)[:110]
@@ -226,7 +241,9 @@ class Enjambre:
             zoom=float(vfx.get("zoom") or 1.05),
             tarjeta_final=(guion.get("cta") or b.get("cta") or "Escríbenos hoy"),
             creditos="Material: " + creditos if creditos else None,
-            objetivo=objetivo)
+            objetivo=objetivo, marca=marca, titular=titular,
+            subtitulo=(marca or {}).get("claim") or b.get("publico"),
+            cierre=cierre if marca else None)
         # ---- QA ----
         ratio = round(meta.get("ancho", 0) / max(meta.get("alto", 1), 1), 4)
         formato_ok = (abs(ratio - 9 / 16) < 0.005) if orientacion == "portrait" else (abs(ratio - 16 / 9) < 0.005)
@@ -248,7 +265,38 @@ class Enjambre:
         puntaje = int(qa.get("puntaje") or 0)
         veredicto = (qa.get("veredicto") or "").upper() or ("APTO" if meta.get("db_medio", -99) > -30 else "REHACER")
         print(f"  [QA] {veredicto} · {puntaje}/100 · fallos: {qa.get('fallos')}")
-        self.registro["resultado"] = {"archivo": salida, "meta": meta, "qa": qa,
+        paquete = None
+        if b.get("paquete") and marca:
+            import empaquetar
+            import diseno
+            carpeta = os.path.join(SALIDAS, f"kit_{_slug(b['producto'])}")
+            print("  [Paquete] exportando formatos de publicación")
+            formatos = empaquetar.exportar_formatos(salida, carpeta)
+            mini = os.path.join(carpeta, "miniatura_youtube.jpg")
+            try:
+                foto = (clips[0]["ruta"] if clips else salida)
+                diseno.miniatura(marca, titular, foto, mini)
+                print(f"    · miniatura YouTube → {mini}")
+            except Exception as e:
+                mini = None
+                print(f"    · miniatura: no se pudo ({str(e)[:60]})")
+            portada = os.path.join(carpeta, "portada_9x16.jpg")
+            try:
+                empaquetar.portada(diseno, marca, titular,
+                                   marca.get("claim") or b.get("publico", ""), portada)
+                print(f"    · portada 9:16 → {portada}")
+            except Exception as e:
+                portada = None
+                print(f"    · portada: no se pudo ({str(e)[:60]})")
+            kit = empaquetar.escribir_kit(
+                carpeta, marca=marca, producto=b["producto"], publico=b.get("publico", ""),
+                titular=titular, lineas=[l["voz"] for l in lineas], cta=cierre,
+                formatos=formatos, tira_qa=tira, creditos=creditos, mini=mini,
+                cues=voz["cues"], portada_9x16=portada, guion_titulo=titular)
+            paquete = {"carpeta": carpeta, "formatos": formatos,
+                       "youtube": kit["youtube"], "pie_redes": kit["tiktok_reels"]["pie"]}
+            print(f"    · kit → {carpeta}")
+        self.registro["resultado"] = {"archivo": salida, "meta": meta, "qa": qa, "paquete": paquete,
                                       "veredicto": veredicto, "puntaje": puntaje,
                                       "creditos": creditos, "clips": [
                                           {k: c.get(k) for k in ("fuente", "autor", "id", "query", "ruta")}
@@ -265,9 +313,19 @@ def main():
     ap.add_argument("--formato", default="vertical 9:16")
     ap.add_argument("--cta", default="Escríbenos y coordinamos la grabación")
     ap.add_argument("--intentos", type=int, default=2)
+    ap.add_argument("--marca", default="", help="nombre del negocio (activa portada y cierre)")
+    ap.add_argument("--handle", default="", help="@usuario en redes")
+    ap.add_argument("--paleta", default="neutro", choices=["cafe", "tech", "salud", "fuego", "neutro"])
+    ap.add_argument("--url", default="")
+    ap.add_argument("--claim", default="")
+    ap.add_argument("--paquete", action="store_true", help="exporta formatos de redes + metadatos")
     a = ap.parse_args()
     brief = {"producto": a.producto, "publico": a.publico, "tono": a.tono,
-             "duracion": a.duracion, "formato": a.formato, "cta": a.cta}
+             "duracion": a.duracion, "formato": a.formato, "cta": a.cta,
+             "paquete": a.paquete}
+    if a.marca:
+        brief["marca"] = diseno.marca(a.marca, a.handle or ("@" + _slug(a.marca).replace("-", "")),
+                                      a.paleta, url=a.url, claim=a.claim or a.publico)
     e = Enjambre(brief)
     r = e.producir(1)
     if r["veredicto"] == "REHACER" and a.intentos > 1:
