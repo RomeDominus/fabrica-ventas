@@ -76,6 +76,10 @@ def segmento(clip: str, entrada: float, dur: float, W: int, H: int, fps: int, *,
         cadena.append(f"noise=alls={grano}:allf=t+u")
     if vineta:
         cadena.append("vignette=PI/4.8")
+    # ancla del subtítulo: nunca en la banda que tapa la interfaz de la app
+    import diseno
+    zs = diseno.zona_segura(W, H)
+    ancla_sub = int(H * (1 - zs["abajo"] - 0.015))
     if texto and kinetic:
         # Tipografía cinética: un trozo cada vez, en dorado, con un pequeño golpe de
         # escala al entrar. Antes la línea entera se quedaba fija durante todo el plano.
@@ -87,7 +91,7 @@ def segmento(clip: str, entrada: float, dur: float, W: int, H: int, fps: int, *,
             cadena.append(
                 f"drawtext=textfile='{capj}':fontfile='{FONT}':fontcolor=0xFFE25C:fontsize={pxc}:"
                 f"borderw=4:bordercolor=black@0.9:line_spacing=4:"
-                f"x=(w-text_w)/2:y=h-text_h-{int(H * 0.13)}:"
+                f"x=(w-text_w)/2:y={ancla_sub}-text_h:"
                 f"enable='between(t,{a:.3f},{b:.3f})'")
     elif texto:
         cap = os.path.join(tmp, f"cap{idx:03d}.txt")
@@ -96,7 +100,7 @@ def segmento(clip: str, entrada: float, dur: float, W: int, H: int, fps: int, *,
         cadena.append(
             f"drawtext=textfile='{cap}':fontfile='{FONT}':fontcolor=white:fontsize={px}:"
             f"borderw=3:bordercolor=black@0.85:line_spacing=6:"
-            f"x=(w-text_w)/2:y=h-text_h-{int(H * 0.10)}")
+            f"x=(w-text_w)/2:y={ancla_sub}-text_h")
     cadena.append("format=yuv420p")
     sh([FF, "-y", "-ss", f"{max(entrada, 0):.3f}", "-t", f"{dur:.3f}", "-i", clip,
         "-an", "-vf", ",".join(cadena), "-r", str(fps), "-t", f"{dur:.3f}",
@@ -126,7 +130,7 @@ def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=3
            grano=5, vineta=True, zoom=1.05, color="eq=contrast=1.05:saturation=0.98",
            tarjeta_final: str | None = None, creditos: str | None = None,
            objetivo: float | None = None, kinetic: bool = True,
-           marca: dict | None = None, titular: str | None = None,
+           marca: dict | None = None, titular: str | None = None, lufs: float | None = -14.0,
            subtitulo: str | None = None, cierre: str | None = None,
            tmp: str = "/home/user/build/spot_tmp") -> dict:
     os.makedirs(tmp, exist_ok=True)
@@ -181,7 +185,18 @@ def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=3
     sh([FF, "-y", "-i", mudo, "-i", audio, *orden_v,
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
         *cola, "-movflags", "+faststart", salida])
-    return medir(salida)
+    datos = medir(salida)
+    if lufs:
+        # sonoridad de entrega: -14 LUFS / -1.5 dBTP (dos pasadas medidas, no a ojo)
+        import audio_master
+        datos["audio_lufs"] = audio_master.normalizar(salida, objetivo=lufs)
+        n = datos["audio_lufs"]
+        if n.get("aplicado"):
+            print(f"  [Audio] {n['antes']['lufs']} → {n['despues']['lufs']} LUFS "
+                  f"({n['ganancia_db']:+.1f} dB) · pico {n['despues']['pico_dbfs']} dBFS")
+        else:
+            print(f"  [Audio] sin cambios: {n.get('motivo')}")
+    return datos
 
 
 def medir(path: str) -> dict:

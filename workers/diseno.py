@@ -21,6 +21,20 @@ FUENTES = {
 
 # Paletas listas para usar. El acento es el color de la marca: el que hace que
 # dos piezas distintas parezcan del mismo negocio.
+# Zona segura medida en 1080x1920 (la intersección de TikTok, Reels y Shorts):
+# arriba 270 px (pestañas y cámara), abajo 540 px (usuario, texto, audio y botones),
+# derecha 205 px (columna de me gusta/compartir), izquierda 60 px.
+# Antes los subtítulos iban a 250 px del borde inferior: los tapaba la interfaz.
+SEGURIDAD = {
+    "vertical": {"arriba": 0.145, "abajo": 0.285, "derecha": 0.19, "izquierda": 0.056},
+    "horizontal": {"arriba": 0.06, "abajo": 0.10, "derecha": 0.05, "izquierda": 0.05},
+}
+
+
+def zona_segura(W: int, H: int) -> dict:
+    return SEGURIDAD["vertical"] if H > W else SEGURIDAD["horizontal"]
+
+
 PALETAS = {
     "cafe": {"acento": "0xFFB43B", "tinta": "0x120D0A", "texto": "0xFFF6E9"},
     "tech": {"acento": "0x4CC9F0", "tinta": "0x0A0E14", "texto": "0xF2F7FF"},
@@ -57,11 +71,13 @@ def filtros_persistentes(m: dict, W: int, H: int, dur: float, tmp: str) -> list[
         cap = _cap(tmp, m["handle"], "marca", 30)
         while_enable = f":enable='lt(t,{max(dur - 3.1, 0.1):.2f})'" if dur > 4 else ""
         px = max(14, int(_fuente_px(W, H) * 0.52))
+        zs = zona_segura(W, H)
+        y_marca = int(H * zs["arriba"]) + int(px * 0.15)
         f.append(f"drawbox=x={int(W * 0.5) - (int(len(m['handle']) * px * 0.31)) - int(px * 0.9)}:"
-                 f"y={int(H * 0.045) + int(px * 0.22)}:w={int(px * 0.42)}:h={int(px * 0.42)}:"
+                 f"y={y_marca + int(px * 0.22)}:w={int(px * 0.42)}:h={int(px * 0.42)}:"
                  f"color={m['acento']}@0.95:t=fill{while_enable}")
         f.append(f"drawtext=textfile='{cap}':fontfile='{FUENTES['bold']}':"
-                 f"fontcolor=white@0.82:fontsize={px}:x=(w-text_w)/2:y={int(H * 0.042)}{while_enable}")
+                 f"fontcolor=white@0.82:fontsize={px}:x=(w-text_w)/2:y={y_marca}{while_enable}")
     # barra de progreso de 3 px: el espectador sabe cuánto queda (retención)
     if dur > 0:
         alto = max(3, int(H * 0.0022))
@@ -133,7 +149,8 @@ def tarjeta_cierre(m: dict, cta: str, dur: float, W: int, H: int, fps: int, tmp:
                   f"fontsize={int(px_h * 0.86)}:x=(w-text_w)/2:y={int(H * 0.665)}")
     if cap_cr:
         vf.append(f"drawtext=textfile='{cap_cr}':fontfile='{FUENTES['reg']}':fontcolor=white@0.42:"
-                  f"fontsize={max(12, int(px_h * 0.62))}:x=(w-text_w)/2:y={int(H * 0.92)}")
+                  f"fontsize={max(12, int(px_h * 0.62))}:x=(w-text_w)/2:"
+                  f"y={H - int(H * zona_segura(W, H)['abajo']) - int(px_h * 0.8)}")
     vf.append(f"fade=t=in:st=0:d=0.4,fade=t=out:st={max(dur - 0.4, 0):.2f}:d=0.4")
     vf.append("format=yuv420p")
     sh([FF, "-y", "-f", "lavfi", "-i", f"color=c={m['tinta']}:s={W}x{H}:r={fps}",

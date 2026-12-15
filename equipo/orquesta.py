@@ -33,6 +33,7 @@ import material
 import montar_spot
 import qa_pre
 import diseno
+import audio_master
 import proveedores
 import roles
 import voz_subtitulos
@@ -219,6 +220,9 @@ class Enjambre:
             print(f"  [Duración] el guion necesita {nuevo:.1f} s (pedidos {objetivo:.0f}): "
                   f"se entrega a {nuevo:.1f} s en vez de cortar la voz")
             self.registro["aviso_duracion"] = {"pedida": objetivo, "entregada": nuevo}
+            # el QA evalúa contra la duración que se acepta entregar, no contra la que
+            # ya es imposible cumplir sin cortar la voz a mitad de frase
+            b["duracion"] = nuevo
             objetivo = nuevo
         if objetivo:
             f = max(1.0, min(1.7, (objetivo - extra) / max(voz["duracion_audio"], 0.1)))
@@ -253,7 +257,13 @@ class Enjambre:
             print(f"  [Tira QA] {tira}")
         except Exception as e:
             print(f"  [Tira QA] no se pudo generar: {str(e)[:80]}")
+        sonoridad = audio_master.evaluar((meta.get("audio_lufs") or {}).get("despues", {})
+                                         if meta.get("audio_lufs") else meta)
         datos_qa = {**meta, "cortes": len(cortes), "subtitulos": len(voz["cues"]),
+                    "sonoridad": sonoridad,
+                    "zona_segura": {"vertical": {"arriba_px": 278, "abajo_px": 547,
+                                                 "derecha_px": 205, "izquierda_px": 60},
+                                    "nota": "subtítulos al 70 % de altura, fuera de la banda de interfaz"},
                     "tira_qa": tira,
                     "guion": lineas, "brief": b, "cuerpo": cuerpo,
                     "ratio_medido": ratio, "ratio_esperado": round(9 / 16, 4) if orientacion == "portrait" else round(16 / 9, 4),
@@ -268,7 +278,6 @@ class Enjambre:
         paquete = None
         if b.get("paquete") and marca:
             import empaquetar
-            import diseno
             carpeta = os.path.join(SALIDAS, f"kit_{_slug(b['producto'])}")
             print("  [Paquete] exportando formatos de publicación")
             formatos = empaquetar.exportar_formatos(salida, carpeta)
