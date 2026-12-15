@@ -255,3 +255,47 @@ El sistema **no compra tiempo de calidad**: si el material de archivo no tiene u
 producto real, el mejor montaje no lo inventa. Lo que sí garantiza es que **no salga una pieza
 rota**: encuadre correcto, subtítulos legibles, audio al nivel de la industria, y una tira de
 fotogramas para que un humano lo mire antes de publicar. Eso es exactamente lo que se cobra.
+
+---
+
+## 10. Actualización 15-dic-2026 · el corto deja de ser «fotos con zoom»
+
+### Qué se rechazó y por qué
+La v1 (`ULTIMA_RONDA_PURGATORIO_16x9.mp4`) eran ocho fotogramas con zoom y voz en off. Se veía
+limpia y no se movía por dentro: **no era cine**. Se conserva como referencia, no como entrega.
+
+### Qué se construyó encima
+1. **Paralaje 2.5D real** (`animar.separar` + `animar.paralaje`): GrabCut separa sujeto y fondo,
+   el hueco se rellena con `inpaint` TELEA, y las dos capas se mueven a velocidades distintas
+   (sujeto ~2,4× el fondo) con deriva de cámara en mano y respiración del pecho cada 4,2 s.
+   Fondo ligeramente desenfocado → falsa profundidad de campo.
+2. **Labios sincronizados sin GPU**: la apertura la manda la envolvente RMS del propio audio de
+   esa réplica. Mandíbula con rampa suave (sin costura), cavidad pintada con la sombra real del
+   sujeto y banda de dientes arriba. Tres planos con diálogo propio: 8,0-10,4 s, 20,8-22,6 s,
+   44,8-46,6 s.
+3. **Parpadeo** cada 3,4 s con desfase por plano, relleno con la piel del párpado.
+4. **Guion con argumento y giro** (`cortometraje/GUION_LITERARIO.md`): 8 réplicas entre MARA y
+   EL HOMBRE; la última línea, «Vos tampoco», reescribe las anteriores.
+5. **Subtítulos quemados** para que el diálogo se pueda seguir sin audio.
+
+### Lo que NO se pudo hacer (sin adornos)
+- **LivePortrait, Wav2Lip, SadTalker, F5-TTS: imposibles aquí.** No hay `torch`, no hay
+  `transformers`, no hay GPU. Cualquier promesa de lipsync neuronal en este entorno es mentira.
+- **Pedirle la boca abierta al generador de imágenes no funciona**: regenera el grano de toda la
+  imagen y a veces ni abre la boca. Se descartó tras medirlo (diferencia 31/36/33 % por tercios).
+- El resultado es **animación procedural 2.5D**, no captura de movimiento facial. Un primer plano
+  de 6 s aguanta; un plano de 20 s hablando se notaría.
+
+### Defectos encontrados y corregidos durante este mismo día
+| Defecto | Causa | Corrección |
+|---|---|---|
+| Banda borrosa sobre los ojos | parpadeo con compresión 0,85 y máscara sin límite | compresión máx. 0,55 + máscara contenida en la caja del ojo |
+| Cicatriz negra en el párpado | línea del párpado negra y dura | línea suave + relleno con piel espejada |
+| El barman hablaba con el delantal | Haar no lo detecta y caía a una caja central | cajas de boca/ojos fijas por placa, medidas con rejilla |
+| El plano general desaparecía en 9:16 | recorte a sangre de un dos-shot | ventana 4:5 sobre fondo desenfocado + barrido de cámara |
+| Máster sin `+faststart` | remux pendiente | reempaquetado, arranque instantáneo en web |
+
+### Entregables
+`salidas/ULTIMA_RONDA_v2_16x9.mp4` (60,0 s, 22,5 MB) · 9:16 en el workspace · 4:5, 1:1 y 1080p en
+Dropbox `/FabricaStopMotion/2026-12-15/ULTIMA_RONDA_v2/`. Ficha: `salidas/KIT_ULTIMA_RONDA_V2/FICHA_ENTREGA.md`.
+Método reproducible: `cortometraje/COMO_SE_RODO_v2.md`.

@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""
+ÚLTIMA RONDA EN EL PURGATORIO — v2, con dirección de verdad.
+
+Cambios frente a la v1 (que era foto con zoom):
+- **Paralaje 2.5D**: cada plano se separa en sujeto y fondo (GrabCut + inpaint) y las capas
+  se mueven a distinta velocidad → efecto *Cinematic Photo*.
+- **Labios**: la boca de los primeros planos se abre con la envolvente del diálogo real.
+- **Parpadeo**: cada 3-4 s, para que los personajes parezcan vivos.
+- **Cámara en mano**: deriva suave, no zoom robótico.
+- Guion reescrito con giro (ver GUION_LITERARIO.md) y diálogo real entre dos personajes.
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+
+import cv2
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import animar  # noqa: E402
+
+FF = None
+BASE = "/home/user/cortometraje"
+BUILD = f"{BASE}/build2"
+SALIDAS = "/home/user/salidas"
+FPS = 24
+W, H = 1280, 720
+
+VOCES = {"mara": "es-CR-MariaNeural", "hombre": "es-CR-JuanNeural"}
+FUENTE_T = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+
+# cada plano: plato, segundos, movimiento, boca (True/False), líneas [(quién, texto, t_relativo, propia)]
+PLANOS = [
+    dict(plato="plates/s1_dialogo.jpg", dur=8.0, mov="der", boca=False, lineas=[]),
+    dict(plato="plates2/mara_medio.jpg", dur=12.0, mov="in", boca=True, lineas=[
+        ("mara", "¿Viste a mi hermano? Se llama Tomás.", 0.9, True),
+        ("hombre", "Anoche acá no entró nadie.", 6.2, False)]),
+    dict(plato="plates/s7_barman.jpg", dur=12.0, mov="in", boca=True, lineas=[
+        ("hombre", "Su camioneta está afuera. Eso ya lo vi.", 0.8, True),
+        ("mara", "Entonces alguien la manejó hasta acá.", 7.0, False)]),
+    dict(plato="plates2/taza.jpg", dur=6.0, mov="in", boca=False, lineas=[
+        ("mara", "¿Y esa mancha de tu delantal?", 0.6, False)]),
+    dict(plato="plates2/mano_gris.jpg", dur=6.0, mov="fijo", boca=False, lineas=[
+        ("hombre", "Café.", 0.8, False)]),
+    dict(plato="plates2/mara_final.jpg", dur=10.0, mov="in", boca=True, lineas=[
+        ("mara", "Tomás no toma café.", 0.8, True),
+        ("hombre", "Vos tampoco.", 6.0, False)]),
+    dict(plato="plates2/mano_gris.jpg", dur=6.0, mov="fijo", boca=False, lineas=[],
+         congelar=True, credito="ULTIMA RONDA EN EL PURGATORIO\n\nDIRECTED BY ANDRÉS ROMERO"),
+]
+
+
+# Cajas medidas sobre cada placa (miradas una por una con rejilla). Haar falla con el
+# barman (maquillaje + grano) y devolvía una caja en el centro del cuadro: la boca se
+# abría EN EL DELANTAL. Aquí van fijas y comprobadas.
+PLACAS = {
+    "plates2/mara_medio.jpg": dict(boca=(654, 270, 74, 58), k=1.15,
+                                   ojos=[(605, 198, 36, 28), (682, 196, 36, 28)], desenfoque=2),
+    "plates/s7_barman.jpg":   dict(boca=(775, 458, 150, 95), k=0.90,
+                                   ojos=[(705, 215, 58, 40), (885, 205, 58, 38)], desenfoque=2),
+    "plates2/mara_final.jpg": dict(boca=(690, 462, 150, 100), k=0.80,
+                                   ojos=[(555, 215, 56, 42), (768, 218, 56, 42)], desenfoque=3),
+}
+
+
+def sh(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"falló {' '.join(cmd)[:140]}\n{r.stderr[-600:]}")
+    return r
+
+
+def ffmpeg_exe() -> str:
+    global FF
+    if FF is None:
+        import imageio_ffmpeg
+        FF = imageio_ffmpeg.get_ffmpeg_exe()
+    return FF
+
+
+def voz_a_wav(texto: str, voz: str, destino: str) -> str:
+    import asyncio
+    import edge_tts
+    mp3 = destino.replace(".wav", ".mp3")
+
+    async def _f():
+        await edge_tts.Communicate(texto, voz).save(mp3)
+    asyncio.run(_f())
+    sh([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", mp3, "-ar", "48000", "-ac", "1", destino])
+    return destino
+
+
+def cara_y_boca(img: np.ndarray):
+    gris = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    cas = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    caras = cas.detectMultiScale(gris, 1.08, 5, minSize=(140, 140))
+    if len(caras) == 0:
+        # respaldo: boca en el centro-bajo del cuadro (los primeros planos están centrados)
+        return None, (int(W * 0.40), int(H * 0.52), int(W * 0.20), int(H * 0.16)), []
+    x, y, w, h = max(caras, key=lambda c: c[2] * c[3])
+    caja = (int(x + w * 0.5 - w * 0.20), int(y + h * 0.72 - h * 0.13), int(w * 0.40), int(h * 0.26))
+    return (x, y, w, h), caja, animar.detectar_ojos(img, (x, y, w, h))
+
+
+def grado_ffmpeg() -> str:
+    """Tratamiento de película, igual que en la v1 pero aplicado al plano ya animado."""
+    return (
+        "eq=saturation=1.20:contrast=1.12:brightness=-0.012,"
+        "noise=alls=13:allf=t+u,vignette=PI/4.6,"
+        "drawbox=x='mod(t*263,iw)':y=0:w=1:h=ih:color=white@0.14:t=fill:enable='lt(mod(t,6.1),0.35)',"
+        "drawbox=x=0:y=0:w=iw:h=ih:color=white@0.03:t=fill:enable='lt(mod(t,0.41),0.025)',"
+        "format=yuv420p"
+    )
+
+
+def _seg_por_texto(texto: str) -> float:
+    return max(1.7, min(4.6, 0.075 * len(texto) + 0.8))
+
+
+def subtitulos(carpeta: str, plano_i: int, lineas, t_ini: float) -> str:
+    """Quema el diálogo en pantalla, como un subtítulo de cine (no karaoke).
+    Sin esto el espectador oye hablar pero no sabe quién dice qué."""
+    cadena = []
+    for j, (quien, texto, t, _propia) in enumerate(lineas):
+        ini = t
+        fin = t + _seg_por_texto(texto)
+        txt = f"{carpeta}/sub_{plano_i}_{j}.txt"
+        import textwrap
+        lineas_txt = textwrap.fill(texto, 46)
+        open(txt, "w", encoding="utf-8").write(lineas_txt)
+        cadena.append(
+            "drawtext=textfile='" + txt + "':fontfile='" + FUENTE_T + "'"
+            ":fontcolor=0xF6EFE2:fontsize=27:line_spacing=8"
+            ":borderw=2:bordercolor=black@0.85"
+            ":box=1:boxcolor=black@0.28:boxborderw=12"
+            ":x=(w-text_w)/2:y=h-118"
+            f":enable='between(t,{ini:.2f},{fin:.2f})'")
+    return ",".join(cadena) + "," if cadena else ""
+
+
+def render_plano(i: int, p: dict, capas_cache: dict) -> str:
+    img = animar.cargar(os.path.join(BASE, p["plato"]), W, H)
+    clave = p["plato"]
+    if clave not in capas_cache:
+        fg, bg = animar.separar(img)
+        d = PLACAS.get(clave, {})
+        bg = animar.desenfocar_fondo(bg, d.get("desenfoque", 0))
+        capas_cache[clave] = (fg, bg)
+        print(f"    · capas separadas: {p['plato']} (GrabCut + inpaint + foco)")
+    fg, bg = capas_cache[clave]
+
+    d = PLACAS.get(clave)
+    if d:
+        bx, by, bw, bh = d["boca"]
+        caja = (bx - bw // 2, by - bh // 2, bw, bh)
+        ojos = [tuple(int(v) for v in o) for o in d["ojos"]]
+        k_boca = float(d["k"])
+    else:
+        _, caja, ojos = cara_y_boca(img)
+        k_boca = 1.0
+
+    env = np.zeros(int(p["dur"] * FPS), np.float32)
+    for (quien, texto, t, propia) in p["lineas"]:
+        if not propia or not p["boca"]:
+            continue
+        wav = f"{BUILD}/linea_{i}_{int(t * 10)}.wav"
+        voz_a_wav(texto, VOCES[quien], wav)
+        env = np.maximum(env, animar.envolvente(wav, FPS, p["dur"], t))
+        print(f"    · lipsync {quien}: «{texto[:38]}…» en {t:.1f}s")
+
+    n = int(p["dur"] * FPS)
+    carpeta = f"{BUILD}/f{i:02d}"
+    os.makedirs(carpeta, exist_ok=True)
+    primero = None
+    for k in range(n):
+        prog = (k / max(n - 1, 1))
+        if p.get("congelar") and primero is not None:
+            cuadro = primero
+        else:
+            cuadro = animar.paralaje(fg, bg, W, H, p["mov"], prog, k).astype(np.uint8)
+            if p["boca"] and env[k] > 0.02:
+                cuadro = animar.abrir_boca(cuadro, caja, float(env[k]) * k_boca)
+            if ojos:
+                fase = (k + i * 7) % int(3.4 * FPS)
+                if fase < 3:
+                    cuadro = animar.parpadear(cuadro, ojos, [0.45, 0.9, 0.45][fase])
+            if k == 0:
+                primero = cuadro.copy()
+        cv2.imwrite(f"{carpeta}/{k:05d}.png", cuadro)
+
+    salida = f"{BUILD}/p{i:02d}.mp4"
+    vf = subtitulos(BUILD, i, p["lineas"], 0.0) + grado_ffmpeg()
+    if p.get("credito"):
+        txt = f"{BUILD}/cred{i}.txt"
+        open(txt, "w", encoding="utf-8").write(p["credito"])
+        vf = ("drawtext=textfile='" + txt + "':fontfile='" + FUENTE_T +
+              f"':fontcolor=0xF2E4C8:fontsize=32:line_spacing=16:x=(w-text_w)/2:y=h-190:"
+              "borderw=2:bordercolor=black@0.8:enable='gt(t,1.2)'," + vf)
+    sh([ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", str(FPS),
+        "-i", f"{carpeta}/%05d.png", "-vf", vf, "-r", str(FPS),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", salida])
+    return salida
+
+
+def musica_y_ambiente(dur_total: float) -> dict:
+    """Jukebox roto (acorde menor con trémolo), zumbido de neón y sala."""
+    juke = f"{BUILD}/m_juke.wav"
+    sh([ffmpeg_exe(), "-y", "-loglevel", "error",
+        "-f", "lavfi", "-i", f"sine=frequency=98:duration={dur_total:.1f}",
+        "-f", "lavfi", "-i", f"sine=frequency=146.83:duration={dur_total:.1f}",
+        "-f", "lavfi", "-i", f"sine=frequency=196:duration={dur_total:.1f}",
+        "-filter_complex",
+        "[0:a][1:a][2:a]amix=inputs=3:duration=first,tremolo=f=5.2:d=0.9,"
+        "lowpass=f=900,aecho=0.8:0.7:220:0.25,volume=0.13,tremolo=f=0.33:d=0.2",
+        "-ar", "48000", juke])
+    sala = f"{BUILD}/m_sala.wav"
+    sh([ffmpeg_exe(), "-y", "-loglevel", "error",
+        "-f", "lavfi", "-i", f"anoisesrc=d={dur_total:.1f}:color=brown:a=0.25",
+        "-af", "lowpass=f=420,volume=0.20", "-ar", "48000", sala])
+    neon = f"{BUILD}/m_neon.wav"
+    sh([ffmpeg_exe(), "-y", "-loglevel", "error",
+        "-f", "lavfi", "-i", f"sine=frequency=120:duration={dur_total:.1f}",
+        "-af", "volume=0.05,tremolo=f=0.7:d=0.6", "-ar", "48000", neon])
+    return {"juke": juke, "sala": sala, "neon": neon}
+
+
+def main():
+    os.makedirs(BUILD, exist_ok=True)
+    ffmpeg_exe()
+    capas_cache: dict = {}
+    clips, t_global = [], 0.0
+    lineas_globales = []
+    print("=== RODAJE v2 · paralaje 2.5D + lipsync + parpadeo")
+    for i, p in enumerate(PLANOS):
+        print(f"  plano {i + 1}/{len(PLANOS)} · {os.path.basename(p['plato'])} · {p['mov']}")
+        clips.append(render_plano(i, p, capas_cache))
+        for (quien, texto, t, _propia) in p["lineas"]:
+            lineas_globales.append((quien, texto, t_global + t))
+        t_global += p["dur"]
+
+    lista = f"{BUILD}/lista.txt"
+    with open(lista, "w") as f:
+        for c in clips:
+            f.write(f"file '{c}'\n")
+    mudo = f"{BUILD}/mudo.mp4"
+    sh([ffmpeg_exe(), "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo])
+    print(f"  montaje: {t_global:.1f} s · {len(lineas_globales)} líneas")
+
+    # ---- audio ----
+    entradas, filtros, etiquetas = [], [], []
+    for j, (quien, texto, t_abs) in enumerate(lineas_globales):
+        wav = f"{BUILD}/mix_{j}.wav"
+        voz_a_wav(texto, VOCES[quien], wav)
+        entradas += ["-i", wav]
+        ms = int(t_abs * 1000)
+        filtros.append(f"[{j}:a]aresample=48000,adelay={ms}|{ms},volume=1.0[v{j}]")
+        etiquetas.append(f"[v{j}]")
+    amb = musica_y_ambiente(t_global)
+    n = len(lineas_globales)
+    entradas += ["-i", amb["juke"], "-i", amb["sala"], "-i", amb["neon"]]
+    filtros.append(f"[{n}:a]volume=1.0[mj]")
+    filtros.append(f"[{n + 1}:a]volume=1.0[ms]")
+    filtros.append(f"[{n + 2}:a]volume=1.0[mn]")
+    filtros.append("".join(etiquetas) + f"[mj][ms][mn]amix=inputs={n + 3}:normalize=0:"
+                                        f"duration=longest[mix]")
+    filtros.append(f"[mix]apad,atrim=0:{t_global:.3f},asetpts=N/SR/TB[out]")
+    pista = f"{BUILD}/mix.wav"
+    sh([ffmpeg_exe(), "-y", *entradas, "-filter_complex", ";".join(filtros),
+        "-map", "[out]", "-ar", "48000", "-ac", "2", pista])
+
+    os.makedirs(SALIDAS, exist_ok=True)
+    final = f"{SALIDAS}/ULTIMA_RONDA_v2_16x9.mp4"
+    sh([ffmpeg_exe(), "-y", "-i", mudo, "-i", pista, "-map", "0:v:0", "-map", "1:a:0",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+        "-movflags", "+faststart", final])
+    sys.path.insert(0, "/home/user/fabrica_ventas/workers")
+    import audio_master
+    r = audio_master.normalizar(final)
+    print(f"  audio: {r['antes']['lufs']} → {r['despues']['lufs']} LUFS · "
+          f"pico {r['despues']['pico_dbfs']}")
+    print(f"  LISTO → {final} · {os.path.getsize(final) / 1048576:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()
