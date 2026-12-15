@@ -1,0 +1,440 @@
+{
+ "brief": {
+  "producto": "panadería artesanal en Liberia",
+  "publico": "familias del barrio",
+  "tono": "cálido, de casa",
+  "duracion": 24.6,
+  "formato": "vertical 9:16",
+  "cta": "Llevá el pan caliente a tu casa",
+  "paquete": true,
+  "marca": {
+   "nombre": "Pan de Casa",
+   "handle": "@pandecasa",
+   "url": "",
+   "claim": "Horneado a las cuatro de la mañana",
+   "acento": "0xFFB43B",
+   "tinta": "0x120D0A",
+   "texto": "0xFFF6E9"
+  }
+ },
+ "turnos": [
+  {
+   "rol": "guionista",
+   "titulo": "Guionista de spots",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2708,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "titulo": "Pan caliente en casa",
+    "lineas": [
+     {
+      "voz": "¿Por qué no compramos pan caliente en casa?",
+      "segundos": 3,
+      "plano": "Persona mirando una panadería desde la calle con expresión de duda.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestro pan artesanal es horneado esta mañana",
+      "segundos": 2,
+      "plano": "Manos abriendo una cesta de mimbre con varios panes y cortando una porción.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Los clientes de nuestra panadería disfrutan de nuestro pan caliente en casa",
+      "segundos": 5,
+      "plano": "Persona caminando por la calle de Liberia con una bolsa de papel con pan y una sonrisa.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Sabores de siempre, entrega rápida",
+      "segundos": 3,
+      "plano": "Primer plano de una rebanada de pan con mantequilla derritiéndose.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Llevá el pan caliente a tu casa",
+      "segundos": 1.5,
+      "plano": "Logo de la panadería y número de contacto en pantalla.",
+      "ritmo": "medio"
+     }
+    ],
+    "cta": "Llevá el pan caliente a tu casa.",
+    "diagnostico": "El guion puede mejorar en la prueba social, ya que no se muestra a la audiencia cómo otros clientes disfrutan del pan caliente en casa.",
+    "voz_sugerida": "Amable y cercana"
+   }
+  },
+  {
+   "rol": "psicologo",
+   "titulo": "Psicólogo del consumidor",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 4812,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "diagnostico": "El guion puede mejorar en la prueba social, ya que no se muestra a la audiencia cómo otros clientes disfrutan del pan caliente en casa.",
+    "palancas": {
+     "deseo": "Quiero disfrutar de un pan caliente recién horneado en casa.",
+     "objecion": "No sé si puedo confiar en la calidad del pan.",
+     "prueba": "¿Cómo otros clientes disfrutan del pan caliente en casa?",
+     "accion": "Llevar el pan caliente a casa en solo minutos."
+    },
+    "lineas": [
+     {
+      "voz": "¿Por qué no compramos pan caliente en casa?",
+      "segundos": 3,
+      "plano": "Persona mirando una panadería desde la calle con expresión de duda.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestro pan artesanal es horneado esta mañana",
+      "segundos": 2,
+      "plano": "Manos abriendo una cesta de mimbre con varios panes y cortando una porción.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Los clientes de nuestra panadería disfrutan de nuestro pan caliente en casa",
+      "segundos": 5,
+      "plano": "Persona caminando por la calle de Liberia con una bolsa de papel con pan y una sonrisa.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Sabores de siempre, entrega rápida",
+      "segundos": 3,
+      "plano": "Primer plano de una rebanada de pan con mantequilla derritiéndose.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Llevá el pan caliente a tu casa",
+      "segundos": 1.5,
+      "plano": "Logo de la panadería y número de contacto en pantalla.",
+      "ritmo": "medio"
+     }
+    ],
+    "riesgo": "El guion puede no ser lo suficientemente atractivo para la audiencia, ya que no se muestra la experiencia de disfrutar del pan caliente en casa."
+   }
+  },
+  {
+   "rol": "dialoguista",
+   "titulo": "Dialoguista / voz",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2035,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "lineas": [
+     {
+      "voz": "¿Por qué no compramos pan caliente en casa?",
+      "ritmo": "lento",
+      "segundos": 3
+     },
+     {
+      "voz": "Nuestro pan artesanal es horneado esta mañana",
+      "ritmo": "medio",
+      "segundos": 2
+     },
+     {
+      "voz": "Los clientes de nuestra panadería disfrutan de nuestro pan caliente en casa",
+      "ritmo": "lento",
+      "segundos": 5
+     },
+     {
+      "voz": "Sabores de siempre, entrega rápida",
+      "ritmo": "rápido",
+      "segundos": 3
+     },
+     {
+      "voz": "Llevá el pan caliente a tu casa",
+      "ritmo": "medio",
+      "segundos": 1.5
+     }
+    ],
+    "voz_sugerida": "Amable y cercana"
+   }
+  },
+  {
+   "rol": "arte",
+   "titulo": "Director de arte / imagen",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1037,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "concepto": "Panadería artesanal en Liberia",
+    "queries": [
+     {
+      "texto": "panadería interior",
+      "plano": "planos del interior de la panadería"
+     },
+     {
+      "texto": "manos cortando pan",
+      "plano": "detalle de manos cortando pan"
+     },
+     {
+      "texto": "persona caminando calle Liberia",
+      "plano": "planos de personas caminando por la calle de Liberia"
+     },
+     {
+      "texto": "pan con mantequilla derritiéndose",
+      "plano": "planos de pan con mantequilla derritiéndose"
+     },
+     {
+      "texto": "logo panadería",
+      "plano": "planos del logo de la panadería"
+     }
+    ],
+    "evitar": [
+     "personas de espaldas",
+     "panadería industrial"
+    ]
+   }
+  },
+  {
+   "rol": "fotografia",
+   "titulo": "Director de fotografía",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2324,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "paleta": [
+     "#F7F7F7",
+     "#FFC107",
+     "#4CAF50",
+     "#2196F3",
+     "#FF9800"
+    ],
+    "luz": "Luz natural con hora dorada",
+    "lente": "Lente estándar de 50mm",
+    "planos": [
+     {
+      "plano": "Persona mirando una panadería desde la calle con expresión de duda.",
+      "encuadre": "Medium shot, con ángulo de 30 grados para dar profundidad.",
+      "camara": "Cámara fija, con movimiento suave para seguir a la persona."
+     },
+     {
+      "plano": "Manos abriendo una cesta de mimbre con varios panes y cortando una porción.",
+      "encuadre": "Primer plano, con foco en las manos y los panes.",
+      "camara": "Cámara fija, con movimiento suave para seguir a las manos."
+     },
+     {
+      "plano": "Persona caminando por la calle de Liberia con una bolsa de papel con pan y una sonrisa.",
+      "encuadre": "Medium shot, con ángulo de 30 grados para dar profundidad.",
+      "camara": "Movimiento suave de cámara, siguiendo a la persona mientras camina."
+     },
+     {
+      "plano": "Primer plano de una rebanada de pan con mantequilla derritiéndose.",
+      "encuadre": "Primer plano, con foco en la rebanada de pan.",
+      "camara": "Cámara fija, con movimiento suave para seguir a la mantequilla."
+     },
+     {
+      "plano": "Logo de la panadería y número de contacto en pantalla.",
+      "encuadre": "Full shot, con foco en la pantalla.",
+      "camara": "Cámara fija, con movimiento suave para seguir a la pantalla."
+     }
+    ]
+   }
+  },
+  {
+   "rol": "editor",
+   "titulo": "Editor de vídeo",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1560,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "duracion_total": 15.5,
+    "cortes": [
+     {
+      "orden": 1,
+      "segundos": 3,
+      "funcion": "Persona mirando una panadería desde la calle con expresión de duda."
+     },
+     {
+      "orden": 2,
+      "segundos": 2,
+      "funcion": "Manos abriendo una cesta de mimbre con varios panes y cortando una porción."
+     },
+     {
+      "orden": 3,
+      "segundos": 5,
+      "funcion": "Persona caminando por la calle de Liberia con una bolsa de papel con pan y una sonrisa."
+     },
+     {
+      "orden": 4,
+      "segundos": 3,
+      "funcion": "Primer plano de una rebanada de pan con mantequilla derritiéndose."
+     },
+     {
+      "orden": 5,
+      "segundos": 2.5,
+      "funcion": "Logo de la panadería y número de contacto en pantalla."
+     }
+    ],
+    "nota_ritmo": "Se ajusta a la regla de duración de cada plano (0.8-4 s) y el primer corte antes de 3 s."
+   }
+  },
+  {
+   "rol": "vfx",
+   "titulo": "Supervisor de VFX",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 865,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "transicion": "fundido",
+    "grano": 4,
+    "vineta": false,
+    "zoom": 1.08,
+    "color": "curves=color_space=bt709:gain=0.9:points='0,0 0.05,-0.2 0.15,0 0.25,0.2 0.35,0 0.45,-0.2 0.55,0 0.65,0.2 0.75,0 0.85,-0.2 0.95,0'"
+   }
+  },
+  {
+   "rol": "qa",
+   "titulo": "Control de calidad",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 1738,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "veredicto": "APTO",
+    "puntaje": 92,
+    "fallos": [
+     "El plano 4 (ritmo rápido) tiene una sola línea de diálogo: 'Sabores de siempre, entrega rápida'. El tiempo de exposición para un ritmo rápido en vertical puede resultar muy breve para leer completamente."
+    ],
+    "arreglos": [
+     "Considerar extender el tiempo del plano 4 o añadir un segundo plano visual que complemente el mensaje rápido sin saturar el cuadro."
+    ]
+   }
+  }
+ ],
+ "t0": "2026-12-15T04:15:41Z",
+ "aviso_duracion": {
+  "pedida": 20.0,
+  "entregada": 24.6
+ },
+ "resultado": {
+  "archivo": "/home/user/salidas/spot_panader-a-artesanal-en-liberia_v1.mp4",
+  "meta": {
+   "archivo": "/home/user/salidas/spot_panader-a-artesanal-en-liberia_v1.mp4",
+   "bytes": 9063463,
+   "duracion": 24.6,
+   "ancho": 1080,
+   "alto": 1920,
+   "fps": 30.0,
+   "audio": "aac",
+   "db_medio": -20.4,
+   "db_pico": -2.9,
+   "audio_lufs": {
+    "antes": {
+     "lufs": -15.3,
+     "pico_dbfs": -4.2
+    },
+    "despues": {
+     "lufs": -14.0,
+     "pico_dbfs": -2.9
+    },
+    "aplicado": true,
+    "objetivo_lufs": -14.0,
+    "tope_dbtp": -1.5,
+    "ganancia_db": 1.3
+   },
+   "db_pico_medido": -2.9,
+   "lufs_medido": -14.0
+  },
+  "qa": {
+   "veredicto": "APTO",
+   "puntaje": 92,
+   "fallos": [
+    "El plano 4 (ritmo rápido) tiene una sola línea de diálogo: 'Sabores de siempre, entrega rápida'. El tiempo de exposición para un ritmo rápido en vertical puede resultar muy breve para leer completamente."
+   ],
+   "arreglos": [
+    "Considerar extender el tiempo del plano 4 o añadir un segundo plano visual que complemente el mensaje rápido sin saturar el cuadro."
+   ]
+  },
+  "paquete": {
+   "carpeta": "/home/user/salidas/kit_panader-a-artesanal-en-liberia",
+   "formatos": [
+    {
+     "formato": "feed_4x5",
+     "archivo": "/home/user/salidas/kit_panader-a-artesanal-en-liberia/spot_panader-a-artesanal-en-liberia_v1_feed_4x5.mp4",
+     "ancho": 1080,
+     "alto": 1350,
+     "segundos": 24.6,
+     "bytes": 5789719
+    },
+    {
+     "formato": "cuadrado_1x1",
+     "archivo": "/home/user/salidas/kit_panader-a-artesanal-en-liberia/spot_panader-a-artesanal-en-liberia_v1_cuadrado_1x1.mp4",
+     "ancho": 1080,
+     "alto": 1080,
+     "segundos": 24.6,
+     "bytes": 4836699
+    },
+    {
+     "formato": "youtube_16x9",
+     "archivo": "/home/user/salidas/kit_panader-a-artesanal-en-liberia/spot_panader-a-artesanal-en-liberia_v1_youtube_16x9.mp4",
+     "ancho": 1920,
+     "alto": 1080,
+     "segundos": 24.6,
+     "bytes": 5034825
+    }
+   ],
+   "youtube": {
+    "titulo": "Pan caliente en casa",
+    "descripcion": "¿Por qué no compramos pan caliente en casa?\nNuestro pan artesanal es horneado esta mañana\nLos clientes de nuestra panadería disfrutan de nuestro pan caliente en casa\nSabores de siempre, entrega rápida\nLlevá el pan caliente a tu casa\n\nLlevá el pan caliente a tu casa..\n\nPan de Casa · @pandecasa\n\n\n#CostaRica #Guanacaste #Liberia #panadería #artesanal",
+    "etiquetas": [
+     "CostaRica",
+     "Guanacaste",
+     "Liberia",
+     "panadería",
+     "artesanal",
+     "panadería artesanal en Liberia"
+    ],
+    "miniatura": "/home/user/salidas/kit_panader-a-artesanal-en-liberia/miniatura_youtube.jpg"
+   },
+   "pie_redes": "Pan caliente en casa Llevá el pan caliente a tu casa. @pandecasa #CostaRica #Guanacaste #Liberia #panadería #artesanal"
+  },
+  "veredicto": "APTO",
+  "puntaje": 92,
+  "creditos": "pexels: Max Griss; pexels: Özgürbirben; pexels: Şeyma  Gül; pixabay: Amina_Salim",
+  "clips": [
+   {
+    "fuente": "pexels",
+    "autor": "Şeyma  Gül",
+    "id": 27577428,
+    "query": "panadería interior",
+    "ruta": "/home/user/build/material/pexels_27577428_03e7f5c5ce3eb88e.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Özgürbirben",
+    "id": 32924255,
+    "query": "panadería interior",
+    "ruta": "/home/user/build/material/pexels_32924255_6e2f3f3eb99e4ec3.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Max Griss",
+    "id": 36971553,
+    "query": "manos cortando pan",
+    "ruta": "/home/user/build/material/pexels_36971553_4d012179523f3bff.mp4"
+   },
+   {
+    "fuente": "pixabay",
+    "autor": "Amina_Salim",
+    "id": 141855,
+    "query": "manos cortando pan",
+    "ruta": "/home/user/build/material/pixabay_141855_7a168f9b94b9564e.mp4"
+   }
+  ]
+ }
+}

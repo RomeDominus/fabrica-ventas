@@ -40,7 +40,10 @@ def _sh(cmd):
 def _filtro(W: int, H: int, w0: int, h0: int) -> str:
     """Si el destino es más ancho que el original, se rellena con el propio vídeo
     desenfocado (nada de bandas negras). Si es igual o más estrecho, recorte centrado."""
-    if (W / H) > (w0 / h0) + 0.01:
+    # Relleno desenfocado solo cuando el destino es MUY distinto (vertical → 16:9, 3,2x).
+    # Para 4:5 y 1:1 se recorta el alto del vertical: sobra imagen y se ve mejor sin bandas.
+    proporcion = (W / H) / (w0 / h0)
+    if proporcion > 2.0:
         return (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                 f"gblur=sigma=32,eq=brightness=-0.08[b];"
                 f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease[f];"

@@ -192,6 +192,10 @@ def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=3
         datos["audio_lufs"] = audio_master.normalizar(salida, objetivo=lufs)
         n = datos["audio_lufs"]
         if n.get("aplicado"):
+            # el QA debe juzgar el archivo FINAL, no el de antes de subir la ganancia
+            datos["db_pico_medido"] = n["despues"].get("pico_dbfs")
+            datos["db_pico"] = n["despues"].get("pico_dbfs")
+            datos["lufs_medido"] = n["despues"].get("lufs")
             print(f"  [Audio] {n['antes']['lufs']} → {n['despues']['lufs']} LUFS "
                   f"({n['ganancia_db']:+.1f} dB) · pico {n['despues']['pico_dbfs']} dBFS")
         else:

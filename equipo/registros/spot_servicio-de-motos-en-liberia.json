@@ -1,0 +1,416 @@
+{
+ "brief": {
+  "producto": "servicio de motos en Liberia",
+  "publico": "motociclistas que trabajan con su moto",
+  "tono": "directo, de barrio, con orgullo",
+  "duracion": 21.7,
+  "formato": "vertical 9:16",
+  "cta": "Pasa por el taller y te la revisamos",
+  "paquete": true,
+  "marca": {
+   "nombre": "Moto Liberia",
+   "handle": "@motoliberia",
+   "url": "motoliberia.cr",
+   "claim": "Tu moto lista el mismo día",
+   "acento": "0xFF5A3C",
+   "tinta": "0x140A08",
+   "texto": "0xFFF3EF"
+  }
+ },
+ "turnos": [
+  {
+   "rol": "guionista",
+   "titulo": "Guionista de spots",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2923,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "titulo": "Moto lista para el trabajo",
+    "lineas": [
+     {
+      "voz": "Saber qué significa tener una moto lista para el trabajo.",
+      "segundos": 2,
+      "plano": "Primer plano del piloto con casco bajo el brazo, mirando a la cámara con determinación.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Viajar con seguridad y confianza, sin preocupaciones por la mecánica.",
+      "segundos": 2.5,
+      "plano": "Plano medio de la moto en movimiento, con el piloto sonriendo y disfrutando del viaje.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Revisión completa, ya.",
+      "segundos": 2,
+      "plano": "Primer plano de manos de mecánico sosteniendo una llave inglesa, girasolando.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Pasa por el taller y te la revisamos.",
+      "segundos": 1.5,
+      "plano": "Secuencia rápida: moto entrando al taller, mecánico asentiendo, piloto subiéndose y saliendo.",
+      "ritmo": "medio"
+     }
+    ],
+    "cta": "Pasa por el taller y te la revisamos.",
+    "diagnostico": "El guion no logra conectar con el deseo del cliente, ya que no muestra cómo la moto lista para el trabajo puede mejorar su vida o satisfacer una necesidad específica.",
+    "voz_sugerida": "Masculina, cálida y profesional"
+   }
+  },
+  {
+   "rol": "psicologo",
+   "titulo": "Psicólogo del consumidor",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1970,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "diagnostico": "El guion no logra conectar con el deseo del cliente, ya que no muestra cómo la moto lista para el trabajo puede mejorar su vida o satisfacer una necesidad específica.",
+    "palancas": {
+     "deseo": "Quiero una moto que me permita viajar con seguridad y confianza.",
+     "objecion": "Pero me preocupa que la revisión sea costosa y demore tiempo.",
+     "prueba": "¿Pero qué dicen los demás sobre llevar la moto al taller?",
+     "accion": "Pasar por el taller para que me la revisen."
+    },
+    "lineas": [
+     {
+      "voz": "Saber qué significa tener una moto lista para el trabajo.",
+      "segundos": 2,
+      "plano": "Primer plano del piloto con casco bajo el brazo, mirando a la cámara con determinación.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Viajar con seguridad y confianza, sin preocupaciones por la mecánica.",
+      "segundos": 2.5,
+      "plano": "Plano medio de la moto en movimiento, con el piloto sonriendo y disfrutando del viaje.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Esa es exactamente la oferta que tenemos en nuestro taller.",
+      "segundos": 2,
+      "plano": "Plano general de la fachada del taller en Liberia, Guanacaste, con la luz del mediodía.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Revisión completa, ya.",
+      "segundos": 2,
+      "plano": "Primer plano de manos de mecánico sosteniendo una llave inglesa, girasolando.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Pasa por el taller y te la revisamos.",
+      "segundos": 1.5,
+      "plano": "Secuencia rápida: moto entrando al taller, mecánico asentiendo, piloto subiéndose y saliendo.",
+      "ritmo": "medio"
+     }
+    ],
+    "riesgo": "El guion puede resultar demasiado aburrido y no capturar la atención del público objetivo."
+   }
+  },
+  {
+   "rol": "dialoguista",
+   "titulo": "Dialoguista / voz",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2206,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "lineas": [
+     {
+      "voz": "Saber qué significa tener una moto lista para el trabajo.",
+      "ritmo": "lento",
+      "segundos": 2
+     },
+     {
+      "voz": "Viajar con seguridad y confianza, sin preocupaciones por la mecánica.",
+      "ritmo": "medio",
+      "segundos": 2.5
+     },
+     {
+      "voz": "Esa es exactamente la oferta que tenemos en nuestro taller.",
+      "ritmo": "lento",
+      "segundos": 2
+     },
+     {
+      "voz": "Revisión completa, ya.",
+      "ritmo": "rápido",
+      "segundos": 2
+     },
+     {
+      "voz": "Pasa por el taller y te la revisamos.",
+      "ritmo": "medio",
+      "segundos": 1.5
+     }
+    ],
+    "voz_sugerida": "Masculina, cálida y profesional"
+   }
+  },
+  {
+   "rol": "arte",
+   "titulo": "Director de arte / imagen",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 883,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "concepto": "Servicio de motos en Liberia",
+    "queries": [
+     {
+      "texto": "mechanic working on motorcycle",
+      "plano": "plano medio del taller"
+     },
+     {
+      "texto": "motorcycle being serviced",
+      "plano": "secuencia rápida del taller"
+     },
+     {
+      "texto": "piloto revisando su moto",
+      "plano": "plano medio del piloto revisando su moto"
+     },
+     {
+      "texto": "taller mecánico",
+      "plano": "plano medio del taller"
+     },
+     {
+      "texto": "piloto y mecánico trabajando juntos",
+      "plano": "plano medio del piloto y mecánico"
+     }
+    ],
+    "evitar": [
+     "construcción",
+     "ciudad"
+    ]
+   }
+  },
+  {
+   "rol": "fotografia",
+   "titulo": "Director de fotografía",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1822,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "paleta": [
+     "#3498db",
+     "#f1c40f",
+     "#2ecc71"
+    ],
+    "luz": "Luz natural con hora dorada",
+    "lente": "Lente estándar (50mm) o zoom",
+    "planos": [
+     {
+      "plano": "Primer plano del piloto con casco bajo el brazo",
+      "encuadre": "Encuadre de cuerpo entero con una pequeña profundidad de campo",
+      "camara": "Cámara fija con un suave zoom para enfocar en el piloto"
+     },
+     {
+      "plano": "Plano medio de la moto en movimiento",
+      "encuadre": "Encuadre de cuerpo entero con una mayor profundidad de campo para mostrar la moto",
+      "camara": "Cámara fija con un movimiento suave para seguir a la moto"
+     },
+     {
+      "plano": "Primer plano de manos de mecánico sosteniendo una llave inglesa",
+      "encuadre": "Encuadre de mano con una gran profundidad de campo para mostrar la llave inglesa",
+      "camara": "Cámara fija con un movimiento suave para enfocar en las manos del mecánico"
+     },
+     {
+      "plano": "Secuencia rápida: moto entrando al taller",
+      "encuadre": "Encuadre de cuerpo entero con una gran profundidad de campo para mostrar la moto y el taller",
+      "camara": "Cámara fija con un movimiento suave para seguir a la moto y el mecánico"
+     }
+    ]
+   }
+  },
+  {
+   "rol": "editor",
+   "titulo": "Editor de vídeo",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1195,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "duracion_total": 20,
+    "cortes": [
+     {
+      "orden": 1,
+      "segundos": 2,
+      "funcion": "Primer plano del piloto con casco bajo el brazo, mirando a la cámara con determinación."
+     },
+     {
+      "orden": 2,
+      "segundos": 4,
+      "funcion": "Plano medio de la moto en movimiento, con el piloto sonriendo y disfrutando del viaje."
+     },
+     {
+      "orden": 3,
+      "segundos": 2,
+      "funcion": "Primer plano de manos de mecánico sosteniendo una llave inglesa, girasolando."
+     },
+     {
+      "orden": 4,
+      "segundos": 12,
+      "funcion": "Secuencia rápida: moto entrando al taller, mecánico asentiendo, piloto subiéndose y saliendo."
+     }
+    ],
+    "nota_ritmo": "Se mantiene un ritmo lento al inicio para captar la atención del espectador, luego se acelera para mostrar la seguridad y confianza del servicio, y finalmente se vuelve a acelerar para resaltar la eficiencia del taller."
+   }
+  },
+  {
+   "rol": "vfx",
+   "titulo": "Supervisor de VFX",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 415,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "transicion": "corte",
+    "grano": 0,
+    "vineta": false,
+    "zoom": 1.0,
+    "color": "none"
+   }
+  },
+  {
+   "rol": "qa",
+   "titulo": "Control de calidad",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 1208,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "veredicto": "APTO",
+    "puntaje": 95,
+    "fallos": [
+     "El audio tiene un pico de -4.4 dB, por encima del tope recomendado de -1.5 dBTP"
+    ],
+    "arreglos": [
+     "Reducir el pico de audio a -1.5 dBTP o inferior para cumplir con los estándares de normalización LUFS"
+    ]
+   }
+  }
+ ],
+ "t0": "2026-12-15T04:12:00Z",
+ "guardarrail": [
+  "Esa es exactamente la oferta que tenemos en nuestro taller."
+ ],
+ "aviso_duracion": {
+  "pedida": 20.0,
+  "entregada": 21.7
+ },
+ "resultado": {
+  "archivo": "/home/user/salidas/spot_servicio-de-motos-en-liberia_v1.mp4",
+  "meta": {
+   "archivo": "/home/user/salidas/spot_servicio-de-motos-en-liberia_v1.mp4",
+   "bytes": 5377172,
+   "duracion": 21.7,
+   "ancho": 1080,
+   "alto": 1920,
+   "fps": 30.0,
+   "audio": "aac",
+   "db_medio": -21.9,
+   "db_pico": -4.4,
+   "audio_lufs": {
+    "antes": {
+     "lufs": -16.5,
+     "pico_dbfs": -4.3
+    },
+    "despues": {
+     "lufs": -14.0,
+     "pico_dbfs": -2.0
+    },
+    "aplicado": true,
+    "objetivo_lufs": -14.0,
+    "tope_dbtp": -1.5,
+    "ganancia_db": 2.5
+   }
+  },
+  "qa": {
+   "veredicto": "APTO",
+   "puntaje": 95,
+   "fallos": [
+    "El audio tiene un pico de -4.4 dB, por encima del tope recomendado de -1.5 dBTP"
+   ],
+   "arreglos": [
+    "Reducir el pico de audio a -1.5 dBTP o inferior para cumplir con los estándares de normalización LUFS"
+   ]
+  },
+  "paquete": {
+   "carpeta": "/home/user/salidas/kit_servicio-de-motos-en-liberia",
+   "formatos": [
+    {
+     "formato": "feed_4x5",
+     "archivo": "/home/user/salidas/kit_servicio-de-motos-en-liberia/spot_servicio-de-motos-en-liberia_v1_feed_4x5.mp4",
+     "ancho": 1080,
+     "alto": 1350,
+     "segundos": 21.7,
+     "bytes": 3573622
+    },
+    {
+     "formato": "cuadrado_1x1",
+     "archivo": "/home/user/salidas/kit_servicio-de-motos-en-liberia/spot_servicio-de-motos-en-liberia_v1_cuadrado_1x1.mp4",
+     "ancho": 1080,
+     "alto": 1080,
+     "segundos": 21.7,
+     "bytes": 3096605
+    },
+    {
+     "formato": "youtube_16x9",
+     "archivo": "/home/user/salidas/kit_servicio-de-motos-en-liberia/spot_servicio-de-motos-en-liberia_v1_youtube_16x9.mp4",
+     "ancho": 1920,
+     "alto": 1080,
+     "segundos": 21.7,
+     "bytes": 3083107
+    }
+   ],
+   "youtube": {
+    "titulo": "Moto lista para el trabajo",
+    "descripcion": "Saber qué significa tener una moto lista para el trabajo.\nViajar con seguridad y confianza, sin preocupaciones por la mecánica.\nRevisión completa, ya.\nPasa por el taller y te la revisamos.\n\nPasa por el taller y te la revisamos..\n\nMoto Liberia · @motoliberia\nWeb: motoliberia.cr\n\n#CostaRica #Guanacaste #Liberia #servicio #motos",
+    "etiquetas": [
+     "CostaRica",
+     "Guanacaste",
+     "Liberia",
+     "servicio",
+     "motos",
+     "servicio de motos en Liberia"
+    ],
+    "miniatura": "/home/user/salidas/kit_servicio-de-motos-en-liberia/miniatura_youtube.jpg"
+   },
+   "pie_redes": "Moto lista para el trabajo Pasa por el taller y te la revisamos. @motoliberia #CostaRica #Guanacaste #Liberia #servicio #motos"
+  },
+  "veredicto": "APTO",
+  "puntaje": 95,
+  "creditos": "pexels: Anastasia  Shuraeva; pexels: Joolsmagools  ®️; pexels: MNRD JON",
+  "clips": [
+   {
+    "fuente": "pexels",
+    "autor": "MNRD JON",
+    "id": 36127778,
+    "query": "mechanic working on motorcycle",
+    "ruta": "/home/user/build/material/pexels_36127778_bcf0e230a306318f.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Anastasia  Shuraeva",
+    "id": 9607092,
+    "query": "motorcycle being serviced",
+    "ruta": "/home/user/build/material/pexels_9607092_6f45af399c3e3c46.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Joolsmagools  ®️",
+    "id": 39848200,
+    "query": "piloto revisando su moto",
+    "ruta": "/home/user/build/material/pexels_39848200_eab82880e4005a76.mp4"
+   }
+  ]
+ }
+}

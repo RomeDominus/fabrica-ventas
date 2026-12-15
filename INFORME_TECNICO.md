@@ -104,6 +104,60 @@ delató un plano de granos repetido y trozos de subtítulo cortando en «DE LA»
 
 ---
 
+## 4.b Entrega en TODOS los formatos (no solo el vertical)
+
+Una pieza que solo sale en 9:16 obliga al cliente a reencuadrar. Ahora el máster vertical se
+deriva a los cuatro formatos que de verdad se publican, y **cada uno se vuelve a medir**:
+
+| Formato | Resolución | Uso | Peso | Sonoridad |
+|---|---|---|---|---|
+| 9:16 (máster) | 1080×1920 | Reels · TikTok · Shorts | 9,0 MB | −14,0 LUFS · −2,2 dBFS |
+| 4:5 | 1080×1350 | Feed Instagram / Facebook | 6,2 MB | −14,0 LUFS · −2,2 dBFS |
+| 1:1 | 1080×1080 | Anuncios y catálogo | 5,2 MB | −14,0 LUFS · −2,2 dBFS |
+| 16:9 | 1920×1080 | YouTube · web | 5,0 MB | −14,0 LUFS · −2,2 dBFS |
+
+**Por qué la sonoridad no cambia:** el audio se **copia** (`-c:a copy` cuando no hay
+normalización pendiente) y solo se reencoda el vídeo. Medido en los cuatro, no deducido.
+
+**Regla de encuadre, corregida hoy.** El primer intento rellenaba 4:5 y 1:1 con el vídeo
+desenfocado, y se veía blando y sucio: de un vertical a 4:5 **sobra alto**, así que lo correcto
+es recortar. El relleno desenfocado se reserva para saltos grandes de proporción (vertical → 16:9,
+3,2×), donde recortar sí destruiría la imagen:
+
+```
+proporcion = (W/H) / (ancho/alto original)
+proporcion > 2.0  → fondo desenfocado + vídeo centrado
+si no             → recorte centrado
+```
+
+Hoja de comprobación visual: `salidas/COMPARATIVA_FORMATOS.jpg` (los cuatro lado a lado, mismo
+fotograma, para ver de un vistazo que en ninguno se corta texto).
+
+---
+
+## 4.c Autopiloto: la fábrica trabaja sola
+
+`fabrica_ventas/autopiloto.py` vigila `/home/user/cola/` y produce cada encargo sin que nadie
+pulse nada. Se arranca una vez y queda en bucle:
+
+- **Presupuesto propio**: si el workspace pasa de **105 MB**, se detiene y lo dice, en vez de
+  llenarlo (es el fallo que reventó la sesión anterior).
+- **Rotación**: deja solo el último paquete en `salidas/auto/`; lo anterior se respalda fuera.
+- **No repite ni se atasca**: cada encargo se mueve a `cola/hechos/` con su registro, y un
+  encargo que falla se marca `.error` y el bucle sigue con el siguiente.
+- **Rastro con hora** en `/home/user/logs/autopiloto.log`.
+
+Para encargar una pieza nueva basta con dejar un JSON en la cola:
+
+```json
+{"producto": "panadería artesanal en Liberia", "publico": "familias del barrio",
+ "tono": "cálido, de casa", "duracion": 20, "cta": "Llevá el pan caliente a tu casa",
+ "marca": "Pan de Casa", "handle": "@pandecasa", "paleta": "cafe",
+ "claim": "Horneado a las cuatro de la mañana"}
+```
+
+---
+
 ## 5. Arquitectura vigente
 
 ```
