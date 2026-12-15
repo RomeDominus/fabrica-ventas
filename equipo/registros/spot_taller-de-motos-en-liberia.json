@@ -1,0 +1,406 @@
+{
+ "brief": {
+  "producto": "taller de motos en Liberia",
+  "publico": "motociclistas de Guanacaste",
+  "tono": "directo, de barrio, con orgullo",
+  "duracion": 24,
+  "formato": "vertical 9:16",
+  "cta": "Pasa por el taller y te lo revisamos"
+ },
+ "turnos": [
+  {
+   "rol": "guionista",
+   "titulo": "Guionista de spots",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 1738,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "titulo": "Revisión Express en Liberia",
+    "lineas": [
+     {
+      "voz": "¿Sabes que la mayoría de los accidentes de moto en Guanacaste se deben a problemas mecánicos?",
+      "segundos": 3,
+      "plano": "Primer plano de un conductor de moto con una expresión preocupada.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Pero no te preocupes, nosotros te ayudamos a evitar eso.",
+      "segundos": 2,
+      "plano": "Secuencia rápida de mecánicos trabajando en motos.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Nuestro taller en Liberia es el lugar ideal para que te revisen la moto y te la entreguen lista para la carretera.",
+      "segundos": 8,
+      "plano": "Plano medio del taller con banderas costarricenses y motos alineadas bajo el sol de Guanacaste.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Y no solo eso, nuestros clientes están satisfechos con nuestro servicio.",
+      "segundos": 5,
+      "plano": "Secuencia rápida de clientes felices con sus motos revisadas.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Llámanos, estamos en Liberia. Tu moto lista para la carretera.",
+      "segundos": 8,
+      "plano": "Plano medio del taller con banderas costarricenses y motos alineadas bajo el sol de Guanacaste.",
+      "ritmo": "rápido"
+     }
+    ],
+    "cta": "Pasa por el taller y te lo revisamos.",
+    "diagnostico": "El guion apela al miedo/objeción y facilidad de acción, pero no explora suficientemente el deseo y la prueba social.",
+    "voz_sugerida": "Masculino, tono cercano y profesional"
+   }
+  },
+  {
+   "rol": "psicologo",
+   "titulo": "Psicólogo del consumidor",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2601,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "diagnostico": "El guion apela al miedo/objeción y facilidad de acción, pero no explora suficientemente el deseo y la prueba social.",
+    "palancas": {
+     "deseo": "El cliente quiere sentir seguridad y confianza en su moto para viajar por la carretera.",
+     "objecion": "El cliente se preocupa por el riesgo de que su moto no esté en buen estado y pueda causar problemas en el viaje.",
+     "prueba": "La prueba social no está explotada en el guion, no se muestra a otros clientes satisfechos con el servicio.",
+     "accion": "El cliente sabe qué hacer (pásate por el taller) y se le da una dirección clara para resolver su problema."
+    },
+    "lineas": [
+     {
+      "voz": "¿Sabes que la mayoría de los accidentes de moto en Guanacaste se deben a problemas mecánicos?",
+      "segundos": 3,
+      "plano": "Primer plano de un conductor de moto con una expresión preocupada.",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Pero no te preocupes, nosotros te ayudamos a evitar eso.",
+      "segundos": 2,
+      "plano": "Secuencia rápida de mecánicos trabajando en motos.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Nuestro taller en Liberia es el lugar ideal para que te revisen la moto y te la entreguen lista para la carretera.",
+      "segundos": 8,
+      "plano": "Plano medio del taller con banderas costarricenses y motos alineadas bajo el sol de Guanacaste.",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Y no solo eso, nuestros clientes están satisfechos con nuestro servicio.",
+      "segundos": 5,
+      "plano": "Secuencia rápida de clientes felices con sus motos revisadas.",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Llámanos, estamos en Liberia. Tu moto lista para la carretera.",
+      "segundos": 8,
+      "plano": "Plano medio del taller con banderas costarricenses y motos alineadas bajo el sol de Guanacaste.",
+      "ritmo": "rápido"
+     }
+    ],
+    "riesgo": "El guion puede resultar demasiado directo y no atraer la atención del espectador."
+   }
+  },
+  {
+   "rol": "dialoguista",
+   "titulo": "Dialoguista / voz",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 1505,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "lineas": [
+     {
+      "voz": "¿Sabes que la mayoría de los accidentes de moto en Guanacaste se deben a problemas mecánicos?",
+      "ritmo": "lento",
+      "segundos": 3
+     },
+     {
+      "voz": "Pero no te preocupes, nosotros te ayudamos a evitar eso.",
+      "ritmo": "rápido",
+      "segundos": 2
+     },
+     {
+      "voz": "Nuestro taller en Liberia es el lugar ideal para que te revisen la moto y te la entreguen lista para la carretera.",
+      "ritmo": "medio",
+      "segundos": 8
+     },
+     {
+      "voz": "Y no solo eso, nuestros clientes están satisfechos con nuestro servicio.",
+      "ritmo": "rápido",
+      "segundos": 5
+     },
+     {
+      "voz": "Llámanos, estamos en Liberia. Tu moto lista para la carretera.",
+      "ritmo": "rápido",
+      "segundos": 8
+     }
+    ],
+    "voz_sugerida": "Masculino, tono cercano y profesional"
+   }
+  },
+  {
+   "rol": "arte",
+   "titulo": "Director de arte / imagen",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1106,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "concepto": "Promoción de un taller de motos en Liberia",
+    "queries": [
+     {
+      "texto": "moto parked on road",
+      "plano": "plano medio"
+     },
+     {
+      "texto": "mechanic working on motorcycle",
+      "plano": "primer plano"
+     },
+     {
+      "texto": "customers happy with motorcycles",
+      "plano": "secuencia rápida"
+     },
+     {
+      "texto": "flag of Costa Rica",
+      "plano": "detalle"
+     },
+     {
+      "texto": "sun in Guanacaste",
+      "plano": "secuencia rápida"
+     },
+     {
+      "texto": "motorcycles lined up",
+      "plano": "plano medio"
+     },
+     {
+      "texto": "mechanics working on motorcycles",
+      "plano": "secuencia rápida"
+     },
+     {
+      "texto": "person riding motorcycle",
+      "plano": "secuencia rápida"
+     },
+     {
+      "texto": "city of Liberia",
+      "plano": "plano medio"
+     }
+    ],
+    "evitar": [
+     "violencia",
+     "accidentes"
+    ]
+   }
+  },
+  {
+   "rol": "fotografia",
+   "titulo": "Director de fotografía",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1803,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "paleta": [
+     "#F7F7F7",
+     "#3F3F3F",
+     "#FFC107",
+     "#8BC34A"
+    ],
+    "luz": "Luz natural",
+    "lente": "Lente estándar de 50mm",
+    "planos": [
+     {
+      "plano": "Primer plano de un conductor de moto con una expresión preocupada.",
+      "encuadre": "Primer plano con fondo neutro",
+      "camara": "Cámara fija"
+     },
+     {
+      "plano": "Secuencia rápida de mecánicos trabajando en motos.",
+      "encuadre": "Encuadre general con movimientos rápidos",
+      "camara": "Movimiento suave con seguimiento de acción"
+     },
+     {
+      "plano": "Plano medio del taller con banderas costarricenses y motos alineadas bajo el sol de Guanacaste.",
+      "encuadre": "Plano medio con composición equilibrada",
+      "camara": "Cámara fija"
+     },
+     {
+      "plano": "Secuencia rápida de clientes felices con sus motos revisadas.",
+      "encuadre": "Encuadre general con movimientos rápidos",
+      "camara": "Movimiento suave con seguimiento de acción"
+     },
+     {
+      "plano": "Plano medio del taller con banderas costarricenses y motos alineadas bajo el sol de Guanacaste.",
+      "encuadre": "Plano medio con composición equilibrada",
+      "camara": "Cámara fija"
+     }
+    ]
+   }
+  },
+  {
+   "rol": "editor",
+   "titulo": "Editor de vídeo",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1025,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "duracion_total": 26.8,
+    "cortes": [
+     {
+      "orden": 1,
+      "segundos": 2,
+      "funcion": "plano"
+     },
+     {
+      "orden": 2,
+      "segundos": 1,
+      "funcion": "cambio de ritmo"
+     },
+     {
+      "orden": 3,
+      "segundos": 8,
+      "funcion": "plano"
+     },
+     {
+      "orden": 4,
+      "segundos": 4,
+      "funcion": "cambio de ritmo"
+     },
+     {
+      "orden": 5,
+      "segundos": 8,
+      "funcion": "plano"
+     },
+     {
+      "orden": 6,
+      "segundos": 3,
+      "funcion": "cierre"
+     }
+    ],
+    "nota_ritmo": "El ritmo es lento al principio, luego se acelera y se vuelve rápido en los últimos planos."
+   }
+  },
+  {
+   "rol": "vfx",
+   "titulo": "Supervisor de VFX",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 472,
+   "json_ok": true,
+   "errores": [
+    "cloudflare: respuesta sin JSON válido (intento 1)",
+    "cloudflare: respuesta sin JSON válido (intento 2)",
+    "groq: sin GROQ_API_KEY",
+    "groq: sin GROQ_API_KEY"
+   ],
+   "salida": {
+    "transicion": "corte",
+    "grano": 0,
+    "vineta": false,
+    "zoom": 1.0,
+    "color": "neutral"
+   }
+  },
+  {
+   "rol": "qa",
+   "titulo": "Control de calidad",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 904,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "veredicto": "APTO",
+    "puntaje": 92,
+    "fallos": [
+     "Audio pico en -4.5 dB, por encima del umbral recomendado de -6 dB para formato vertical"
+    ],
+    "arreglos": [
+     "Reducir ganancia de audio para mantener picos entre -12 dB y -6 dB"
+    ]
+   }
+  }
+ ],
+ "t0": "2026-12-15T02:24:10Z",
+ "resultado": {
+  "archivo": "/home/user/salidas/spot_taller-de-motos-en-liberia_v1.mp4",
+  "meta": {
+   "archivo": "/home/user/salidas/spot_taller-de-motos-en-liberia_v1.mp4",
+   "bytes": 5940300,
+   "duracion": 24.1,
+   "ancho": 720,
+   "alto": 1280,
+   "fps": 30.0,
+   "audio": "aac",
+   "db_medio": -19.8,
+   "db_pico": -4.5
+  },
+  "qa": {
+   "veredicto": "APTO",
+   "puntaje": 92,
+   "fallos": [
+    "Audio pico en -4.5 dB, por encima del umbral recomendado de -6 dB para formato vertical"
+   ],
+   "arreglos": [
+    "Reducir ganancia de audio para mantener picos entre -12 dB y -6 dB"
+   ]
+  },
+  "veredicto": "APTO",
+  "puntaje": 92,
+  "creditos": "pexels: MNRD JON; pexels: Michelle Leman; pexels: Mrinal  Kachhap; pixabay: Vimeo-Free-Videos",
+  "clips": [
+   {
+    "fuente": "pexels",
+    "autor": "Mrinal  Kachhap",
+    "id": 17400039,
+    "query": "moto parked on road",
+    "ruta": "/home/user/build/material/pexels_17400039_6524b415b56d972e.mp4"
+   },
+   {
+    "fuente": "pixabay",
+    "autor": "Vimeo-Free-Videos",
+    "id": 1101,
+    "query": "moto parked on road",
+    "ruta": "/home/user/build/material/pixabay_1101_d34c85e51b0a27e2.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "MNRD JON",
+    "id": 36127778,
+    "query": "mechanic working on motorcycle",
+    "ruta": "/home/user/build/material/pexels_36127778_bcf0e230a306318f.mp4"
+   },
+   {
+    "fuente": "pixabay",
+    "autor": "Vimeo-Free-Videos",
+    "id": 1083,
+    "query": "mechanic working on motorcycle",
+    "ruta": "/home/user/build/material/pixabay_1083_0ce1347b32e7e698.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Michelle Leman",
+    "id": 6801388,
+    "query": "customers happy with motorcycles",
+    "ruta": "/home/user/build/material/pexels_6801388_c75fb6f5e9a7c07d.mp4"
+   },
+   {
+    "fuente": "pixabay",
+    "autor": "Vimeo-Free-Videos",
+    "id": 1083,
+    "query": "customers happy with motorcycles",
+    "ruta": "/home/user/build/material/pixabay_1083_0ce1347b32e7e698.mp4"
+   }
+  ]
+ }
+}

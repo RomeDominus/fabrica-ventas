@@ -43,7 +43,10 @@ def credenciales() -> dict:
             open(TOK_GH).read().strip() if os.path.exists(TOK_GH) else None),
         "CF_ACCOUNT_ID": os.environ.get("CF_ACCOUNT_ID") or _leer_txt_regex(CFG_CF, r"ACCOUNT_ID\s*=\s*(\S+)"),
         "CF_API_TOKEN": os.environ.get("CF_API_TOKEN") or _leer_txt_regex(CFG_CF, r"API_TOKEN\s*=\s*(\S+)"),
-        "NVIDIA_API_KEY": os.environ.get("NVIDIA_API_KEY"),
+        # Clave real de NIM: .privado/llaves_ia.json (empieza por nvapi-). El ID suelto
+        # que se ve en la web de build.nvidia.com NO autoriza chat (401 JWT).
+        "NVIDIA_API_KEY": (os.environ.get("NVIDIA_API_KEY")
+                           or _leer_json(f"{PRIVADO}/llaves_ia.json", "NVIDIA_API_KEY")),
         "GROQ_API_KEY": os.environ.get("GROQ_API_KEY") or _leer_json(f"{PRIVADO}/secretos_edge.json", "GROQ_API_KEY"),
     }
 
@@ -98,11 +101,23 @@ def _chat_nvidia(creds, mensajes, modelo, temperatura, max_tokens):
         # build.nvidia.com muestra un ID (ID43808a10-…) que NO autoriza chat:
         # devuelve 401 «Invalid JWT serialization». La clave real empieza por nvapi-.
         raise RuntimeError("la clave de NVIDIA no empieza por 'nvapi-': es el ID, no la clave")
+    # Los modelos vivos de NIM son de razonamiento: sin apagarlo, se gastan TODO el
+    # presupuesto de tokens pensando y devuelven content vacío (medido: 900 y 2000 tokens
+    # íntegros en reasoning_tokens). `enable_thinking: false` lo resuelve: JSON en 0,6 s.
     j = _post("https://integrate.api.nvidia.com/v1/chat/completions",
-              {"model": modelo or "meta/llama-3.1-8b-instruct", "messages": mensajes,
-               "temperature": temperatura, "max_tokens": max_tokens},
+              {"model": modelo or "nvidia/nemotron-3.5-lightning-30b-a3b", "messages": mensajes,
+               "temperature": temperatura, "max_tokens": max(max_tokens, 320),
+               "chat_template_kwargs": {"enable_thinking": False}},
               {"Authorization": f"Bearer {creds['NVIDIA_API_KEY']}"})
-    return j["choices"][0]["message"]["content"]
+    msg = (j.get("choices") or [{}])[0].get("message") or {}
+    texto = msg.get("content")
+    if not texto:
+        razonamiento = msg.get("reasoning_content") or ""
+        ini = razonamiento.find("{")
+        texto = razonamiento[ini:] if ini >= 0 else ""
+    if not texto:
+        raise RuntimeError(f"nvidia: respuesta sin contenido ({str(j)[:150]})")
+    return texto
 
 
 def _chat_groq(creds, mensajes, modelo, temperatura, max_tokens):
@@ -132,7 +147,8 @@ CADENA = [("cloudflare", _chat_cloudflare), ("groq", _chat_groq),
 
 
 def charla(mensajes: list[dict], *, modelo: str | None = None, temperatura: float = 0.6,
-           max_tokens: int = 900, preferido: str | None = None) -> dict:
+           max_tokens: int = 900, preferido: str | None = None,
+           validador=None) -> dict:
     """Devuelve {texto, proveedor, modelo, ms}. Nunca lanza: si todo falla, texto=''."""
     creds = credenciales()
     orden = CADENA
@@ -146,6 +162,11 @@ def charla(mensajes: list[dict], *, modelo: str | None = None, temperatura: floa
             try:
                 texto = fn(creds, mensajes, modelo_prov, temperatura, max_tokens)
                 if texto and texto.strip():
+                    # Un modelo de razonamiento puede devolver prosa: si no hay JSON
+                    # parseable, esto no es un éxito y se pasa al siguiente proveedor.
+                    if validador is not None and validador(texto) is None:
+                        errores.append(f"{nombre}: respuesta sin JSON válido (intento {intento + 1})")
+                        continue
                     return {"texto": texto.strip(), "proveedor": nombre,
                             "modelo": modelo_prov or "(defecto)",
                             "ms": int((time.time() - t0) * 1000), "errores": errores}

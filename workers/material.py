@@ -135,12 +135,18 @@ def buscar_pixabay(query_general: str, orientacion: str = "portrait",
 
 def buscar(query_general: str, orientacion: str = "portrait", min_dur: float = 6.0,
            preferir: str = "pexels") -> list[dict]:
-    orden = (buscar_pexels, buscar_pixabay) if preferir == "pexels" else (buscar_pixabay, buscar_pexels)
-    for fn in orden:
-        r = fn(query_general, orientacion, min_dur)
-        if r:
-            return r
-    return []
+    """Intercala resultados de Pexels y Pixabay: más variedad y si una fuente falla, la otra tapa."""
+    a = buscar_pexels(query_general, orientacion, min_dur)
+    b = buscar_pixabay(query_general, orientacion, min_dur)
+    primera, segunda = (a, b) if preferir == "pexels" else (b, a)
+    mezcla, i = [], 0
+    while i < max(len(primera), len(segunda)):
+        if i < len(primera):
+            mezcla.append(primera[i])
+        if i < len(segunda):
+            mezcla.append(segunda[i])
+        i += 1
+    return mezcla
 
 
 def descargar(item: dict, max_mb: float = 40.0) -> str | None:

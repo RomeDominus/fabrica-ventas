@@ -81,7 +81,10 @@ class Enjambre:
         mensajes = [{"role": "system", "content": spec["system"]},
                     {"role": "user", "content": mensaje}]
         r = proveedores.charla(mensajes, modelo=spec["modelo"], temperatura=spec["temp"],
-                               max_tokens=max_tokens)
+                               max_tokens=max_tokens,
+                               preferido=(os.environ.get("ENJAMBRE_PROVEEDOR")
+                                          or spec.get("proveedor_preferido") or None),
+                               validador=proveedores.extraer_json)
         datos = proveedores.extraer_json(r["texto"])
         turno = {"rol": rol, "titulo": spec["titulo"], "proveedor": r["proveedor"],
                  "modelo": r["modelo"], "ms": r["ms"], "json_ok": datos is not None,
@@ -141,7 +144,8 @@ class Enjambre:
         encontrados = []
         print("  [Material de archivo]")
         for q in queries[:6]:
-            items = material.buscar(q, orientacion=orientacion, min_dur=5.0)
+            items = material.buscar(q, orientacion=orientacion, min_dur=5.0,
+                                    preferir=os.environ.get("MATERIAL_PREFERIDO", "pexels"))
             print(f"    · «{q}» → {len(items)} resultados")
             for it in items[:2]:
                 if material.descargar(it):

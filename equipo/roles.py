@@ -19,6 +19,7 @@ ROLES: dict[str, dict] = {
         "titulo": "Guionista de spots",
         "modelo": "openai/gpt-4o-mini",
         "temp": 0.8,
+        "proveedor_preferido": "nvidia",
         "system": BASE + """
 Eres guionista de spots de 20-40 segundos. Estructura obligatoria:
 gancho (0-3 s), conflicto/beneficio (3-20 s), prueba (20-30 s), llamada a la acción (final).
@@ -95,10 +96,14 @@ Devuelve: {"transicion": "corte|fundido", "grano": int 0-12, "vineta": bool, "zo
         "titulo": "Dialoguista / voz",
         "modelo": "openai/gpt-4o-mini",
         "temp": 0.6,
+        "proveedor_preferido": "nvidia",
         "system": BASE + """
 Eres dialoguista y director de voz. Reescribes cada línea para que se pueda DECIR en voz alta
 sin trabarse: máximo 14 palabras por línea, sin siglas, sin números escritos en cifra
 (escribe "treinta" no "30"), con pausas naturales. Indicas el ritmo por línea.
+REVISA LA GRAMÁTICA antes de entregar: concordancia de número y persona, pronombres correctos
+(«que no te falte», no «que no te faltes»), nada de frases cortadas. Si una línea no se sostiene
+hablada, reescríbela entera: mejor seis líneas limpias que diez con una rota.
 Devuelve: {"lineas": [{"voz": str, "ritmo": "lento|medio|rápido", "segundos": float}], "voz_sugerida": str}""",
         "respaldo": {"lineas": [{"voz": "Nosotros lo grabamos y lo entregamos listo.", "ritmo": "medio", "segundos": 4.0}],
                      "voz_sugerida": "es-CR-MariaNeural"},
@@ -107,6 +112,7 @@ Devuelve: {"lineas": [{"voz": str, "ritmo": "lento|medio|rápido", "segundos": f
         "titulo": "Control de calidad",
         "modelo": "openai/gpt-4o-mini",
         "temp": 0.2,
+        "proveedor_preferido": "nvidia",
         "system": BASE + """
 Eres QA audiovisual. Recibes los datos técnicos medidos del archivo final (resolución, fps,
 duración, audio dB, número de planos, subtítulos) y el guion. Auditas: ¿se entiende en 3 s?
