@@ -89,3 +89,34 @@ créditos y veredicto del QA) en `equipo/registros/`.
 - Clave de Pexels en `.privado/api_material.json` (fuera del repo, permisos 600).
 - **Pexels y Pixabay exigen acreditar el origen**: el vídeo cierra con «Material: pexels: autor…».
 - Pixabay responde pero no hay clave propia: falta crearla para tener segunda fuente.
+
+---
+
+## Actualización 15-dic-2026: NVIDIA NIM conectado
+
+Clave válida por fin (`nvapi-…`, 70 caracteres). Tres cosas que hubo que descubrir a golpes:
+
+1. **El ID no es la clave.** `ID43808a10-…` devuelve `401 Invalid JWT serialization` en chat
+   (aunque `/v1/models` lo acepte, porque listar es público).
+2. **El modelo `meta/llama-3.1-8b-instruct` está retirado de NIM** (`410 Gone`, 26-ago-2026).
+   Los vivos disponibles para esta clave son los `nvidia/nemotron-3.5-*`.
+3. **Son modelos de razonamiento**: sin más, se gastan TODO el presupuesto de tokens pensando
+   (`reasoning_tokens: 900` de 900, `content` vacío; probado también con 2.000).
+   La solución es `"chat_template_kwargs": {"enable_thinking": false}` → **JSON válido en 0,6 s**.
+
+### Enrutado por rol (lo bueno de tener dos cerebros)
+
+| Rol | Proveedor preferido | Por qué |
+|---|---|---|
+| Guionista, dialoguista, QA, VFX | **NVIDIA** | exigen precisión de lenguaje y criterio |
+| Psicólogo, arte, fotografía, editor | **Cloudflare** | rápidos y creativos; bastan |
+
+Última pasada medida: **4 turnos con NVIDIA + 4 con Cloudflare, 8/8 JSON válido**, spot de 24,1 s,
+QA 92/100. Si un proveedor falla o devuelve algo que no es JSON, el router pasa al siguiente
+solo (validador `extraer_json` dentro de `charla()`).
+
+### Material: ahora las dos fuentes a la vez
+
+`material.buscar()` **intercala** Pexels y Pixabay en vez de quedarse con la primera que responda.
+Medido: 23 resultados para una consulta (15 Pexels + 8 Pixabay), 18 verticales.
+Pixabay además ya filtra de verdad por orientación (antes colaba un 1920×1080 en un reel 9:16).
