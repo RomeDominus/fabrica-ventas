@@ -115,11 +115,15 @@ def buscar_pixabay(query_general: str, orientacion: str = "portrait",
         elegido = None
         for tam in ("medium", "small", "large", "tiny"):
             c = vids.get(tam) or {}
-            if c.get("url"):
-                if tam == "medium" and orientacion == "portrait" and c.get("height", 0) < c.get("width", 0):
-                    continue
-                elegido = c
-                break
+            if not c.get("url"):
+                continue
+            ancho, alto = c.get("width", 0), c.get("height", 0)
+            if orientacion == "portrait" and alto and ancho and alto <= ancho:
+                continue  # un 1920x1080 no sirve para un reel vertical
+            if orientacion == "landscape" and alto and ancho and ancho <= alto:
+                continue
+            elegido = c
+            break
         if not elegido:
             continue
         salida.append({"fuente": "pixabay", "id": v["id"], "dur": float(dur),

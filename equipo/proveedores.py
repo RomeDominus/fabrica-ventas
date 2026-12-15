@@ -91,8 +91,13 @@ def _chat_cloudflare(creds, mensajes, modelo, temperatura, max_tokens):
 
 
 def _chat_nvidia(creds, mensajes, modelo, temperatura, max_tokens):
-    if not creds["NVIDIA_API_KEY"]:
+    clave = creds["NVIDIA_API_KEY"] or ""
+    if not clave:
         raise RuntimeError("sin NVIDIA_API_KEY")
+    if not clave.startswith("nvapi-"):
+        # build.nvidia.com muestra un ID (ID43808a10-…) que NO autoriza chat:
+        # devuelve 401 «Invalid JWT serialization». La clave real empieza por nvapi-.
+        raise RuntimeError("la clave de NVIDIA no empieza por 'nvapi-': es el ID, no la clave")
     j = _post("https://integrate.api.nvidia.com/v1/chat/completions",
               {"model": modelo or "meta/llama-3.1-8b-instruct", "messages": mensajes,
                "temperature": temperatura, "max_tokens": max_tokens},
@@ -114,13 +119,14 @@ def _chat_groq(creds, mensajes, modelo, temperatura, max_tokens):
 MODELOS = {
     "cloudflare": "@cf/meta/llama-3.1-8b-instruct",
     "groq": "llama-3.3-70b-versatile",
-    "nvidia": "meta/llama-3.1-8b-instruct",
+    "nvidia": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "github": None,  # respeta el nombre pedido (familia OpenAI)
 }
 
 # Cloudflare va primero: es el único verificado hoy con este token.
-# GitHub Models se queda al final porque el token actual NO está autorizado para
-# inferencia: models.github.ai responde 200 con `text/plain "OK"` en vez de JSON.
+# GitHub Models se deja al final y sin expectativas: GitHub lo RETIRÓ el 30-jul-2026
+# (changelog oficial «GitHub Models is now retired»), por eso models.github.ai
+# contesta 200 con `text/plain "OK"`. No es un problema de permisos: no hay servicio.
 CADENA = [("cloudflare", _chat_cloudflare), ("groq", _chat_groq),
           ("nvidia", _chat_nvidia), ("github", _chat_github)]
 
@@ -149,7 +155,8 @@ def charla(mensajes: list[dict], *, modelo: str | None = None, temperatura: floa
             except Exception as e:
                 detalle = str(e)[:120]
                 if nombre == "github" and "Expecting value" in detalle:
-                    detalle = "el endpoint devuelve text/plain: token sin autorización para inferencia"
+                    detalle = ("GitHub Models está RETIRADO desde el 30-jul-2026 "
+                               "(models.github.ai responde text/plain, no JSON)")
                 errores.append(f"{nombre}: {detalle}")
             time.sleep(0.4)
     return {"texto": "", "proveedor": "ninguno", "modelo": None, "ms": 0, "errores": errores}
