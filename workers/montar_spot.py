@@ -32,9 +32,37 @@ def _wrap(W: int, px: int) -> int:
     return max(16, int(0.88 * W / (0.58 * px)))
 
 
+def _trozos(texto: str, dur: float, max_palabras: int = 2) -> list[tuple[str, float, float]]:
+    """Parte la línea en trozos de 1-2 palabras y reparte su duración por longitud.
+    Es la base de la tipografía cinética: cada trozo aparece cuando se dice."""
+    palabras = texto.split()
+    grupos = [" ".join(palabras[i:i + max_palabras]) for i in range(0, len(palabras), max_palabras)]
+    if not grupos:
+        return []
+    # Un trozo no puede quedarse colgando de una palabra vacía ("DE LA", "CON", "Y").
+    # Se pega al vecino: en pantalla se lee mejor y no parece un subtítulo roto.
+    vacias = {"de", "del", "la", "el", "los", "las", "un", "una", "y", "o", "a", "en",
+              "con", "por", "para", "que", "al", "se", "su", "más", "tu", "mi"}
+    unidos = []
+    for g in grupos:
+        if unidos and (g.lower().strip("¡!¿?.,") in vacias
+                       or unidos[-1].lower().strip("¡!¿?.,") in vacias):
+            unidos[-1] = unidos[-1] + " " + g
+        else:
+            unidos.append(g)
+    grupos = unidos
+    total = sum(len(g) for g in grupos) or 1
+    fuera, t = [], 0.0
+    for g in grupos:
+        d = dur * len(g) / total
+        fuera.append((g, t, min(t + d, dur)))
+        t += d
+    return fuera
+
+
 def segmento(clip: str, entrada: float, dur: float, W: int, H: int, fps: int, *,
              texto: str | None, grano: int, vineta: bool, zoom: float,
-             color: str, tmp: str, idx: int) -> str:
+             color: str, tmp: str, idx: int, kinetic: bool = True) -> str:
     salida = os.path.join(tmp, f"seg{idx:03d}.mp4")
     px = _fuente_px(W, H)
     cadena = [
@@ -48,7 +76,20 @@ def segmento(clip: str, entrada: float, dur: float, W: int, H: int, fps: int, *,
         cadena.append(f"noise=alls={grano}:allf=t+u")
     if vineta:
         cadena.append("vignette=PI/4.8")
-    if texto:
+    if texto and kinetic:
+        # Tipografía cinética: un trozo cada vez, en dorado, con un pequeño golpe de
+        # escala al entrar. Antes la línea entera se quedaba fija durante todo el plano.
+        pxc = int(px * 1.45)
+        for j, (trozo, a, b) in enumerate(_trozos(texto, dur)):
+            capj = os.path.join(tmp, f"cap{idx:03d}_{j:02d}.txt")
+            with open(capj, "w", encoding="utf-8") as f:
+                f.write(textwrap.fill(trozo.upper(), max(_wrap(W, pxc) - 6, 12)))
+            cadena.append(
+                f"drawtext=textfile='{capj}':fontfile='{FONT}':fontcolor=0xFFE25C:fontsize={pxc}:"
+                f"borderw=4:bordercolor=black@0.9:line_spacing=4:"
+                f"x=(w-text_w)/2:y=h-text_h-{int(H * 0.13)}:"
+                f"enable='between(t,{a:.3f},{b:.3f})'")
+    elif texto:
         cap = os.path.join(tmp, f"cap{idx:03d}.txt")
         with open(cap, "w", encoding="utf-8") as f:
             f.write(textwrap.fill(texto, _wrap(W, px)))
@@ -84,7 +125,7 @@ def tarjeta(texto: str, dur: float, W: int, H: int, fps: int, tmp: str, idx: int
 def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=30,
            grano=5, vineta=True, zoom=1.05, color="eq=contrast=1.05:saturation=0.98",
            tarjeta_final: str | None = None, creditos: str | None = None,
-           objetivo: float | None = None,
+           objetivo: float | None = None, kinetic: bool = True,
            tmp: str = "/home/user/build/spot_tmp") -> dict:
     os.makedirs(tmp, exist_ok=True)
     for f in os.listdir(tmp):
@@ -96,7 +137,8 @@ def montar(cortes: list[dict], audio: str, salida: str, *, W=1080, H=1920, fps=3
             continue
         piezas.append(segmento(c["clip"], c.get("in", 0.0), c["segundos"], W, H, fps,
                                texto=c.get("texto"), grano=grano, vineta=vineta,
-                               zoom=(c.get("zoom") or zoom), color=color, tmp=tmp, idx=i))
+                               zoom=(c.get("zoom") or zoom), color=color, tmp=tmp, idx=i,
+                               kinetic=kinetic))
     if tarjeta_final:
         piezas.append(tarjeta(tarjeta_final + ("\n\n" + creditos if creditos else ""),
                               2.6, W, H, fps, tmp, 900))

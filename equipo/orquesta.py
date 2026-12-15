@@ -31,6 +31,7 @@ sys.path.insert(0, "/home/user/fabrica_ventas/workers")
 
 import material
 import montar_spot
+import qa_pre
 import proveedores
 import roles
 import voz_subtitulos
@@ -169,7 +170,10 @@ class Enjambre:
         for c in cues:
             n = max(1, min(3, round(c["segundos"] / max(seg_medio, 1.2))))
             for j in range(n):
+                # sin plano repetido seguido: si tocara el mismo, se coge el siguiente distinto
                 clip = clips[k % len(clips)]; k += 1
+                if len(clips) > 1 and cortes and clip["ruta"] == cortes[-1]["clip"]:
+                    clip = clips[k % len(clips)]; k += 1
                 dur = c["segundos"] / n
                 cortes.append({"clip": clip["ruta"], "in": 0.4 + j * 1.7, "segundos": round(dur, 3),
                                "texto": c["texto"] if j == 0 else None,
@@ -183,6 +187,14 @@ class Enjambre:
         visual = self.visual(guion)
         orientacion = "portrait" if b["formato"].startswith("vert") else "landscape"
         clips = self.material(visual, orientacion)
+        if clips:
+            Wx, Hx = (720, 1280) if orientacion == "portrait" else (1280, 720)
+            buenos, malos = qa_pre.filtrar_por_ratio(clips, Wx, Hx)
+            if malos:
+                print(f"  [QA pre-render] {len(malos)} clips descartados por encuadre")
+                for m in malos[:3]:
+                    print(f"    × {m['motivo']}")
+            clips = buenos or clips
         lineas = [{"voz": l.get("voz", ""), "ritmo": l.get("ritmo"), "plano": l.get("plano")}
                   for l in guion.get("lineas", [])]
         print("  [Voz]")
@@ -218,7 +230,14 @@ class Enjambre:
         # ---- QA ----
         ratio = round(meta.get("ancho", 0) / max(meta.get("alto", 1), 1), 4)
         formato_ok = (abs(ratio - 9 / 16) < 0.005) if orientacion == "portrait" else (abs(ratio - 16 / 9) < 0.005)
+        tira = None
+        try:
+            tira = qa_pre.tira_qa(salida, salida.replace(".mp4", "_qa.jpg"), n=6)
+            print(f"  [Tira QA] {tira}")
+        except Exception as e:
+            print(f"  [Tira QA] no se pudo generar: {str(e)[:80]}")
         datos_qa = {**meta, "cortes": len(cortes), "subtitulos": len(voz["cues"]),
+                    "tira_qa": tira,
                     "guion": lineas, "brief": b, "cuerpo": cuerpo,
                     "ratio_medido": ratio, "ratio_esperado": round(9 / 16, 4) if orientacion == "portrait" else round(16 / 9, 4),
                     "formato_correcto": formato_ok,
