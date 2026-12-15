@@ -147,6 +147,28 @@ pulse nada. Se arranca una vez y queda en bucle:
   encargo que falla se marca `.error` y el bucle sigue con el siguiente.
 - **Rastro con hora** en `/home/user/logs/autopiloto.log`.
 
+### Resultado de la primera tanda automática (sin que nadie pulse nada)
+
+| Encargo | Tiempo | Audio | QA |
+|---|---|---|---|
+| Servicio de motos · Moto Liberia | 89 s | −16,5 → −14,0 LUFS · pico −2,0 | APTO 95 |
+| Panadería artesanal · Pan de Casa | 119 s | −15,3 → −14,0 LUFS · pico −2,9 | APTO 92 |
+| Gimnasio de barrio · Fuerza Liberia | 119 s | −16,4 → −14,0 LUFS · pico −2,1 | APTO 95 |
+| Ferretería de barrio · Ferretería Central | 124 s | −16,0 → −14,0 LUFS · pico −2,4 | **APTO 95 · 0 fallos** |
+
+Cada una salió con sus 4 formatos, portadas, guion y hoja de publicación.
+
+**Tres fallos que solo aparecen cuando algo corre solo, y que ya están corregidos:**
+
+1. **El QA juzgaba el audio de antes de normalizar** → marcaba un pico que ya no existía.
+   Ahora el QA recibe el pico del archivo final y, además, se le prohíbe reinterpretar los
+   campos que el sistema calcula (`lufs_ok`, `pico_ok`, `formato_correcto`). Llegó a decir que
+   −2,1 estaba «por encima» de −1,5. Un LLM no debe hacer aritmética con signos.
+2. **La rotación borraba paquetes sin respaldar.** Ahora solo libera cuando el espacio no
+   alcanza para el siguiente encargo, y lo avisa en el registro.
+3. **La recogida de archivos iba por nombre** y los acentos rompían la coincidencia
+   (`panadería` → `panader-a`). Ahora recoge por fecha de creación.
+
 Para encargar una pieza nueva basta con dejar un JSON en la cola:
 
 ```json

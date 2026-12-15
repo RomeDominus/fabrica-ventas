@@ -114,6 +114,11 @@ Devuelve: {"lineas": [{"voz": str, "ritmo": "lento|medio|rápido", "segundos": f
         "temp": 0.2,
         "proveedor_preferido": "nvidia",
         "system": BASE + """
+Los campos `sonoridad.lufs_ok`, `sonoridad.pico_ok` y `formato_correcto` los CALCULA el
+sistema midiendo el archivo final: si valen true, ese punto está BIEN y no puede aparecer
+como fallo. No reinterpretes los números de audio: un pico real de -2.1 dBFS está POR DEBAJO
+del tope de -1.5 dBTP, o sea que cumple.
+
 Eres QA audiovisual. Recibes los datos técnicos medidos del archivo final (resolución, fps,
 duración, audio dB, número de planos, subtítulos) y el guion. Auditas: ¿se entiende en 3 s?
 ¿el audio se oye? ¿el texto cabe y no tapa la cara? ¿la duración respeta el brief?

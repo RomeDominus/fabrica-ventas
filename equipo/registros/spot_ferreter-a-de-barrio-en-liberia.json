@@ -1,0 +1,445 @@
+{
+ "brief": {
+  "producto": "ferretería de barrio en Liberia",
+  "publico": "maestros de construcción y familias",
+  "tono": "práctico, de confianza",
+  "duracion": 31.5,
+  "formato": "vertical 9:16",
+  "cta": "Pedí por teléfono y te lo llevamos",
+  "paquete": true,
+  "marca": {
+   "nombre": "Ferretería Central",
+   "handle": "@ferreteriacentral",
+   "url": "",
+   "claim": "Todo para tu obra, cerca",
+   "acento": "0xFFE25C",
+   "tinta": "0x08090B",
+   "texto": "0xFFFFFF"
+  }
+ },
+ "turnos": [
+  {
+   "rol": "guionista",
+   "titulo": "Guionista de spots",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2570,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "titulo": "Ferretería Liberia - Soluciones Rápidas",
+    "lineas": [
+     {
+      "voz": "Siente que su trabajo o proyecto se está estancando",
+      "segundos": 2.5,
+      "plano": "Primer plano de una persona frustrada en su taller",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestra ferretería de Liberia ofrece soluciones rápidas y confiables",
+      "segundos": 3,
+      "plano": "Vista del interior de la tienda con estanterías organizadas y clientes felices",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Preocupa no encontrar lo que necesita en otro lugar",
+      "segundos": 2.5,
+      "plano": "Primer plano de una persona buscando en una tienda llena de clientes",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Llame ahora y le asesoramos sin compromiso. Pida por teléfono y se lo llevamos",
+      "segundos": 3,
+      "plano": "Persona sosteniendo un teléfono inteligente y la fachada de la ferretería con el letrero",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Sus clientes confían en nosotros para sus necesidades diarias",
+      "segundos": 2.5,
+      "plano": "Primer plano de una regla y un nivel sobre una mesa de trabajo con la fachada de la ferretería al fondo",
+      "ritmo": "lento"
+     }
+    ],
+    "cta": "Pedí por teléfono y te lo llevamos.",
+    "diagnostico": "El guion enfatiza la facilidad de acción y la prueba social, pero no explora suficientemente el deseo del cliente y no aborda explícitamente el miedo/objeción.",
+    "voz_sugerida": "Masculina, cálida y cercana"
+   }
+  },
+  {
+   "rol": "psicologo",
+   "titulo": "Psicólogo del consumidor",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2231,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "diagnostico": "El guion enfatiza la facilidad de acción y la prueba social, pero no explora suficientemente el deseo del cliente y no aborda explícitamente el miedo/objeción.",
+    "palancas": {
+     "deseo": "Quiero encontrar una ferretería confiable y con soluciones rápidas para mis necesidades diarias.",
+     "objecion": "¿Por qué no confío en esta ferretería?",
+     "prueba": "Los clientes confían en esta ferretería para sus necesidades diarias.",
+     "accion": "Llamar por teléfono y pedir el producto."
+    },
+    "lineas": [
+     {
+      "voz": "Siente que su trabajo o proyecto se está estancando",
+      "segundos": 2.5,
+      "plano": "Primer plano de una persona frustrada en su taller",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestra ferretería de Liberia ofrece soluciones rápidas y confiables",
+      "segundos": 3,
+      "plano": "Vista del interior de la tienda con estanterías organizadas y clientes felices",
+      "ritmo": "medio"
+     },
+     {
+      "voz": "Preocupa no encontrar lo que necesita en otro lugar",
+      "segundos": 2.5,
+      "plano": "Primer plano de una persona buscando en una tienda llena de clientes",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Llame ahora y le asesoramos sin compromiso. Pida por teléfono y se lo llevamos",
+      "segundos": 3,
+      "plano": "Persona sosteniendo un teléfono inteligente y la fachada de la ferretería con el letrero",
+      "ritmo": "rápido"
+     },
+     {
+      "voz": "Sus clientes confían en nosotros para sus necesidades diarias",
+      "segundos": 2.5,
+      "plano": "Primer plano de una regla y un nivel sobre una mesa de trabajo con la fachada de la ferretería al fondo",
+      "ritmo": "lento"
+     }
+    ],
+    "riesgo": "El guion puede no ser lo suficientemente atractivo para captar la atención del cliente y convencerlo de que elija esta ferretería."
+   }
+  },
+  {
+   "rol": "dialoguista",
+   "titulo": "Dialoguista / voz",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 1825,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "lineas": [
+     {
+      "voz": "Siente que su trabajo o proyecto se está estancando",
+      "ritmo": "lento",
+      "segundos": 2.5
+     },
+     {
+      "voz": "Nuestra ferretería de Liberia ofrece soluciones rápidas y confiables",
+      "ritmo": "medio",
+      "segundos": 3
+     },
+     {
+      "voz": "Preocupa no encontrar lo que necesita en otro lugar",
+      "ritmo": "lento",
+      "segundos": 2.5
+     },
+     {
+      "voz": "Llame ahora y le asesoramos sin compromiso. Pida por teléfono y se lo llevamos",
+      "ritmo": "rápido",
+      "segundos": 3
+     },
+     {
+      "voz": "Sus clientes confían en nosotros para sus necesidades diarias",
+      "ritmo": "lento",
+      "segundos": 2.5
+     }
+    ],
+    "voz_sugerida": "Masculina, cálida y cercana"
+   }
+  },
+  {
+   "rol": "arte",
+   "titulo": "Director de arte / imagen",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 940,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "concepto": "Ferretería de barrio en Liberia",
+    "queries": [
+     {
+      "texto": "man holding toolbox",
+      "plano": "Primer plano"
+     },
+     {
+      "texto": "hardware store interior",
+      "plano": "Vista del interior"
+     },
+     {
+      "texto": "person searching for item",
+      "plano": "Primer plano"
+     },
+     {
+      "texto": "phone call with customer service",
+      "plano": "Persona sosteniendo un teléfono inteligente"
+     },
+     {
+      "texto": "handyman working with tools",
+      "plano": "Primer plano de una regla y un nivel"
+     }
+    ],
+    "evitar": [
+     "automóviles",
+     "carreteras"
+    ]
+   }
+  },
+  {
+   "rol": "fotografia",
+   "titulo": "Director de fotografía",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2101,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "paleta": [
+     "#F7F7F7",
+     "#455A64",
+     "#F2C464",
+     "#8B9467"
+    ],
+    "luz": "Luz natural con hora dorada",
+    "lente": "Lente de 50mm para un encuadre natural",
+    "planos": [
+     {
+      "plano": "Primer plano de una persona frustrada en su taller",
+      "encuadre": "Encuadre medio con el sujeto centrado",
+      "camara": "Cámara fija con movimiento suave para enfatizar la emoción"
+     },
+     {
+      "plano": "Vista del interior de la tienda con estanterías organizadas y clientes felices",
+      "encuadre": "Encuadre amplio con la tienda ocupando la pantalla",
+      "camara": "Cámara fija con un ligero movimiento de zoom para mostrar la variedad de productos"
+     },
+     {
+      "plano": "Primer plano de una persona buscando en una tienda llena de clientes",
+      "encuadre": "Encuadre medio con el sujeto centrado",
+      "camara": "Cámara fija con un ligero movimiento de giro para mostrar la confusión"
+     },
+     {
+      "plano": "Persona sosteniendo un teléfono inteligente y la fachada de la ferretería con el letrero",
+      "encuadre": "Encuadre medio con la persona centrada",
+      "camara": "Cámara fija con un rápido movimiento de zoom para enfatizar la acción"
+     },
+     {
+      "plano": "Primer plano de una regla y un nivel sobre una mesa de trabajo con la fachada de la ferretería al fondo",
+      "encuadre": "Encuadre medio con el objeto centrado",
+      "camara": "Cámara fija con un ligero movimiento de giro para mostrar la precisión"
+     }
+    ]
+   }
+  },
+  {
+   "rol": "editor",
+   "titulo": "Editor de vídeo",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1248,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "duracion_total": 20.5,
+    "cortes": [
+     {
+      "orden": 1,
+      "segundos": 2.5,
+      "funcion": "Primer plano de una persona frustrada en su taller"
+     },
+     {
+      "orden": 2,
+      "segundos": 3,
+      "funcion": "Vista del interior de la tienda con estanterías organizadas y clientes felices"
+     },
+     {
+      "orden": 3,
+      "segundos": 2.5,
+      "funcion": "Primer plano de una persona buscando en una tienda llena de clientes"
+     },
+     {
+      "orden": 4,
+      "segundos": 3,
+      "funcion": "Persona sosteniendo un teléfono inteligente y la fachada de la ferretería con el letrero"
+     },
+     {
+      "orden": 5,
+      "segundos": 2.5,
+      "funcion": "Primer plano de una regla y un nivel sobre una mesa de trabajo con la fachada de la ferretería al fondo"
+     }
+    ],
+    "nota_ritmo": "El ritmo es lento al principio, luego medio y finalmente rápido, para mantener la atención del espectador."
+   }
+  },
+  {
+   "rol": "vfx",
+   "titulo": "Supervisor de VFX",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1248,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "transicion": "corte",
+    "grano": 0,
+    "vineta": false,
+    "zoom": 1.0,
+    "color": ""
+   }
+  },
+  {
+   "rol": "qa",
+   "titulo": "Control de calidad",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 459,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "veredicto": "APTO",
+    "puntaje": 95,
+    "fallos": [],
+    "arreglos": []
+   }
+  }
+ ],
+ "t0": "2026-12-15T04:21:29Z",
+ "aviso_duracion": {
+  "pedida": 20.0,
+  "entregada": 31.5
+ },
+ "resultado": {
+  "archivo": "/home/user/salidas/spot_ferreter-a-de-barrio-en-liberia_v1.mp4",
+  "meta": {
+   "archivo": "/home/user/salidas/spot_ferreter-a-de-barrio-en-liberia_v1.mp4",
+   "bytes": 8246119,
+   "duracion": 31.5,
+   "ancho": 1080,
+   "alto": 1920,
+   "fps": 30.0,
+   "audio": "aac",
+   "db_medio": -20.8,
+   "db_pico": -2.4,
+   "audio_lufs": {
+    "antes": {
+     "lufs": -16.0,
+     "pico_dbfs": -4.4
+    },
+    "despues": {
+     "lufs": -14.0,
+     "pico_dbfs": -2.4
+    },
+    "aplicado": true,
+    "objetivo_lufs": -14.0,
+    "tope_dbtp": -1.5,
+    "ganancia_db": 2.0
+   },
+   "db_pico_medido": -2.4,
+   "lufs_medido": -14.0
+  },
+  "qa": {
+   "veredicto": "APTO",
+   "puntaje": 95,
+   "fallos": [],
+   "arreglos": []
+  },
+  "paquete": {
+   "carpeta": "/home/user/salidas/kit_ferreter-a-de-barrio-en-liberia",
+   "formatos": [
+    {
+     "formato": "feed_4x5",
+     "archivo": "/home/user/salidas/kit_ferreter-a-de-barrio-en-liberia/spot_ferreter-a-de-barrio-en-liberia_v1_feed_4x5.mp4",
+     "ancho": 1080,
+     "alto": 1350,
+     "segundos": 31.5,
+     "bytes": 5687042
+    },
+    {
+     "formato": "cuadrado_1x1",
+     "archivo": "/home/user/salidas/kit_ferreter-a-de-barrio-en-liberia/spot_ferreter-a-de-barrio-en-liberia_v1_cuadrado_1x1.mp4",
+     "ancho": 1080,
+     "alto": 1080,
+     "segundos": 31.5,
+     "bytes": 4841379
+    },
+    {
+     "formato": "youtube_16x9",
+     "archivo": "/home/user/salidas/kit_ferreter-a-de-barrio-en-liberia/spot_ferreter-a-de-barrio-en-liberia_v1_youtube_16x9.mp4",
+     "ancho": 1920,
+     "alto": 1080,
+     "segundos": 31.5,
+     "bytes": 4526420
+    }
+   ],
+   "youtube": {
+    "titulo": "Ferretería Liberia - Soluciones Rápidas",
+    "descripcion": "Siente que su trabajo o proyecto se está estancando\nNuestra ferretería de Liberia ofrece soluciones rápidas y confiables\nPreocupa no encontrar lo que necesita en otro lugar\nLlame ahora y le asesoramos sin compromiso. Pida por teléfono y se lo llevamos\nSus clientes confían en nosotros para sus necesidades diarias\n\nPedí por teléfono y te lo llevamos..\n\nFerretería Central · @ferreteriacentral\n\n\n#CostaRica #Guanacaste #Liberia #ferretería #barrio",
+    "etiquetas": [
+     "CostaRica",
+     "Guanacaste",
+     "Liberia",
+     "ferretería",
+     "barrio",
+     "ferretería de barrio en Liberia"
+    ],
+    "miniatura": "/home/user/salidas/kit_ferreter-a-de-barrio-en-liberia/miniatura_youtube.jpg"
+   },
+   "pie_redes": "Ferretería Liberia - Soluciones Rápidas Pedí por teléfono y te lo llevamos. @ferreteriacentral #CostaRica #Guanacaste #Liberia #ferretería #barrio"
+  },
+  "veredicto": "APTO",
+  "puntaje": 95,
+  "creditos": "pexels: Artem Podrez; pexels: SN.CHE; pexels: Tima Miroshnichenko; pexels: Yusuf Çelik; pixabay: iddea_photo",
+  "clips": [
+   {
+    "fuente": "pexels",
+    "autor": "Artem Podrez",
+    "id": 8987302,
+    "query": "man holding toolbox",
+    "ruta": "/home/user/build/material/pexels_8987302_6ba6ac719a30f949.mp4"
+   },
+   {
+    "fuente": "pixabay",
+    "autor": "iddea_photo",
+    "id": 253998,
+    "query": "man holding toolbox",
+    "ruta": "/home/user/build/material/pixabay_253998_791428ba16038706.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "SN.CHE",
+    "id": 9288163,
+    "query": "hardware store interior",
+    "ruta": "/home/user/build/material/pexels_9288163_1ea2d88385da55d0.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Tima Miroshnichenko",
+    "id": 6827762,
+    "query": "hardware store interior",
+    "ruta": "/home/user/build/material/pexels_6827762_cc5558b59193bd3c.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Tima Miroshnichenko",
+    "id": 6550669,
+    "query": "person searching for item",
+    "ruta": "/home/user/build/material/pexels_6550669_37ccb39ab546ca11.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Yusuf Çelik",
+    "id": 38868670,
+    "query": "person searching for item",
+    "ruta": "/home/user/build/material/pexels_38868670_f14ede4f2d56a7eb.mp4"
+   }
+  ]
+ }
+}

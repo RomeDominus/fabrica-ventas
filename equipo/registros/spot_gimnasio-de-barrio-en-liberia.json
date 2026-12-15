@@ -1,0 +1,414 @@
+{
+ "brief": {
+  "producto": "gimnasio de barrio en Liberia",
+  "publico": "gente que empieza a entrenar",
+  "tono": "motivador, sin gritos",
+  "duracion": 21.8,
+  "formato": "vertical 9:16",
+  "cta": "La primera semana te la regalamos",
+  "paquete": true,
+  "marca": {
+   "nombre": "Fuerza Liberia",
+   "handle": "@fuerzaliberia",
+   "url": "",
+   "claim": "Entrená con quien te conoce",
+   "acento": "0x4CC9F0",
+   "tinta": "0x0A0E14",
+   "texto": "0xF2F7FF"
+  }
+ },
+ "turnos": [
+  {
+   "rol": "guionista",
+   "titulo": "Guionista de spots",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2926,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "titulo": "Primeros pasos",
+    "lineas": [
+     {
+      "voz": "Hacer ejercicio no tiene por qué ser complicado.",
+      "segundos": 3,
+      "plano": "Plano amplio de la fachada del gimnasio bajo el sol de Guanacaste",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestra rutina está hecha para quien recién comienza.",
+      "segundos": 5,
+      "plano": "Persona ajustando un pesa ligero, sonriendo",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "No importa tu nivel, solo importa que te muevas.",
+      "segundos": 5,
+      "plano": "Vista posterior de alguien corriendo en la cinta",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "La primera semana te la regalamos.",
+      "segundos": 4,
+      "plano": "Plano cerrado de manos dándose la mano",
+      "ritmo": "lento"
+     }
+    ],
+    "cta": "La primera semana te la regalamos",
+    "diagnostico": "El cliente puede estar motivado, pero la prueba social es débil y no se muestra claramente cómo se puede acceder a la oferta.",
+    "voz_sugerida": "Profesional y cálida"
+   }
+  },
+  {
+   "rol": "psicologo",
+   "titulo": "Psicólogo del consumidor",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2602,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "diagnostico": "El cliente puede estar motivado, pero la prueba social es débil y no se muestra claramente cómo se puede acceder a la oferta.",
+    "palancas": {
+     "deseo": "Hacer ejercicio sin complicaciones, sin importar el nivel de condición física.",
+     "objecion": "El miedo a no saber cómo empezar o a no tener experiencia en el ejercicio.",
+     "prueba": "La prueba social de que otros también pueden hacer ejercicio y que no es necesario tener experiencia.",
+     "accion": "Acceder a la oferta de una primera semana gratuita en el gimnasio."
+    },
+    "lineas": [
+     {
+      "voz": "Hacer ejercicio no tiene por qué ser complicado.",
+      "segundos": 3,
+      "plano": "Plano amplio de la fachada del gimnasio bajo el sol de Guanacaste",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "Nuestra rutina está hecha para quien recién comienza.",
+      "segundos": 5,
+      "plano": "Persona ajustando un pesa ligero, sonriendo",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "No importa tu nivel, solo importa que te muevas.",
+      "segundos": 5,
+      "plano": "Vista posterior de alguien corriendo en la cinta",
+      "ritmo": "lento"
+     },
+     {
+      "voz": "La primera semana te la regalamos.",
+      "segundos": 4,
+      "plano": "Plano cerrado de manos dándose la mano",
+      "ritmo": "lento"
+     }
+    ],
+    "riesgo": "El cliente puede sentirse atraído por la oferta, pero puede no sentirse seguro de cómo acceder a ella o de si es una buena opción para él."
+   }
+  },
+  {
+   "rol": "dialoguista",
+   "titulo": "Dialoguista / voz",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 966,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "lineas": [
+     {
+      "voz": "Hacer ejercicio no tiene por qué ser complicado.",
+      "ritmo": "lento",
+      "segundos": 3
+     },
+     {
+      "voz": "Nuestra rutina está hecha para quien recién comienza.",
+      "ritmo": "lento",
+      "segundos": 5
+     },
+     {
+      "voz": "No importa tu nivel, solo importa que te muevas.",
+      "ritmo": "lento",
+      "segundos": 5
+     },
+     {
+      "voz": "La primera semana te la regalamos.",
+      "ritmo": "lento",
+      "segundos": 4
+     }
+    ],
+    "voz_sugerida": "Profesional y cálida"
+   }
+  },
+  {
+   "rol": "arte",
+   "titulo": "Director de arte / imagen",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 710,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "concepto": "Promoción de gimnasio en Liberia",
+    "queries": [
+     {
+      "texto": "gym exterior Liberia Costa Rica",
+      "plano": "amplio"
+     },
+     {
+      "texto": "persona ajustando pesa",
+      "plano": "corto"
+     },
+     {
+      "texto": "persona corriendo en cinta",
+      "plano": "posterior"
+     },
+     {
+      "texto": "manos dándose la mano",
+      "plano": "corto"
+     }
+    ],
+    "evitar": [
+     "habitaciones de entrenamiento",
+     "equipamiento especializado"
+    ]
+   }
+  },
+  {
+   "rol": "fotografia",
+   "titulo": "Director de fotografía",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2477,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "paleta": [
+     "#F7F7F7",
+     "#8B9467",
+     "#C9C4B5"
+    ],
+    "luz": "Luz natural con hora dorada",
+    "lente": "Lente estándar (50mm) con un poco de profundidad de campo",
+    "planos": [
+     {
+      "plano": "Plano amplio de la fachada del gimnasio bajo el sol de Guanacaste",
+      "encuadre": "Encuadre horizontal, con la cámara ligeramente inclinada hacia abajo",
+      "cámara": "Cámara fija"
+     },
+     {
+      "plano": "Persona ajustando un pesa ligero, sonriendo",
+      "encuadre": "Encuadre medio, con el sujeto en el centro de la imagen",
+      "cámara": "Cámara fija"
+     },
+     {
+      "plano": "Vista posterior de alguien corriendo en la cinta",
+      "encuadre": "Encuadre medio, con el sujeto en el centro de la imagen",
+      "cámara": "Cámara fija"
+     },
+     {
+      "plano": "Plano cerrado de manos dándose la mano",
+      "encuadre": "Encuadre cerrado, con los dedos en el centro de la imagen",
+      "cámara": "Cámara fija"
+     }
+    ]
+   }
+  },
+  {
+   "rol": "editor",
+   "titulo": "Editor de vídeo",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1060,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "duracion_total": 17,
+    "cortes": [
+     {
+      "orden": 1,
+      "segundos": 3,
+      "funcion": "Plano amplio de la fachada del gimnasio bajo el sol de Guanacaste"
+     },
+     {
+      "orden": 2,
+      "segundos": 4,
+      "funcion": "Persona ajustando un pesa ligero, sonriendo"
+     },
+     {
+      "orden": 3,
+      "segundos": 5,
+      "funcion": "Vista posterior de alguien corriendo en la cinta"
+     },
+     {
+      "orden": 4,
+      "segundos": 5,
+      "funcion": "Plano cerrado de manos dándose la mano"
+     }
+    ],
+    "nota_ritmo": "El ritmo es lento y relajado, adecuado para un gimnasio de barrio en Liberia que busca transmitir una sensación de acogida y accesibilidad."
+   }
+  },
+  {
+   "rol": "vfx",
+   "titulo": "Supervisor de VFX",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 396,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "transicion": "corte",
+    "grano": 0,
+    "vineta": false,
+    "zoom": 1.0,
+    "color": "eq=gamma=gamma=1.4"
+   }
+  },
+  {
+   "rol": "qa",
+   "titulo": "Control de calidad",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 1068,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "veredicto": "APTO",
+    "puntaje": 95,
+    "fallos": [
+     "El audio tiene un pico de -2.1 dBFS, por encima del tope recomendado de -1.5 dBTP (campana de audio)"
+    ],
+    "arreglos": [
+     "Reducir el ganancia de audio en 0.6 dB para mantener el pico por debajo de -1.5 dBTP"
+    ]
+   }
+  }
+ ],
+ "t0": "2026-12-15T04:18:40Z",
+ "aviso_duracion": {
+  "pedida": 20.0,
+  "entregada": 21.8
+ },
+ "resultado": {
+  "archivo": "/home/user/salidas/spot_gimnasio-de-barrio-en-liberia_v1.mp4",
+  "meta": {
+   "archivo": "/home/user/salidas/spot_gimnasio-de-barrio-en-liberia_v1.mp4",
+   "bytes": 7887204,
+   "duracion": 21.8,
+   "ancho": 1080,
+   "alto": 1920,
+   "fps": 30.0,
+   "audio": "aac",
+   "db_medio": -21.8,
+   "db_pico": -2.1,
+   "audio_lufs": {
+    "antes": {
+     "lufs": -16.4,
+     "pico_dbfs": -4.5
+    },
+    "despues": {
+     "lufs": -14.0,
+     "pico_dbfs": -2.1
+    },
+    "aplicado": true,
+    "objetivo_lufs": -14.0,
+    "tope_dbtp": -1.5,
+    "ganancia_db": 2.4
+   },
+   "db_pico_medido": -2.1,
+   "lufs_medido": -14.0
+  },
+  "qa": {
+   "veredicto": "APTO",
+   "puntaje": 95,
+   "fallos": [
+    "El audio tiene un pico de -2.1 dBFS, por encima del tope recomendado de -1.5 dBTP (campana de audio)"
+   ],
+   "arreglos": [
+    "Reducir el ganancia de audio en 0.6 dB para mantener el pico por debajo de -1.5 dBTP"
+   ]
+  },
+  "paquete": {
+   "carpeta": "/home/user/salidas/kit_gimnasio-de-barrio-en-liberia",
+   "formatos": [
+    {
+     "formato": "feed_4x5",
+     "archivo": "/home/user/salidas/kit_gimnasio-de-barrio-en-liberia/spot_gimnasio-de-barrio-en-liberia_v1_feed_4x5.mp4",
+     "ancho": 1080,
+     "alto": 1350,
+     "segundos": 21.8,
+     "bytes": 5060271
+    },
+    {
+     "formato": "cuadrado_1x1",
+     "archivo": "/home/user/salidas/kit_gimnasio-de-barrio-en-liberia/spot_gimnasio-de-barrio-en-liberia_v1_cuadrado_1x1.mp4",
+     "ancho": 1080,
+     "alto": 1080,
+     "segundos": 21.8,
+     "bytes": 4315369
+    },
+    {
+     "formato": "youtube_16x9",
+     "archivo": "/home/user/salidas/kit_gimnasio-de-barrio-en-liberia/spot_gimnasio-de-barrio-en-liberia_v1_youtube_16x9.mp4",
+     "ancho": 1920,
+     "alto": 1080,
+     "segundos": 21.8,
+     "bytes": 4073438
+    }
+   ],
+   "youtube": {
+    "titulo": "Primeros pasos",
+    "descripcion": "Hacer ejercicio no tiene por qué ser complicado.\nNuestra rutina está hecha para quien recién comienza.\nNo importa tu nivel, solo importa que te muevas.\nLa primera semana te la regalamos.\n\nLa primera semana te la regalamos.\n\nFuerza Liberia · @fuerzaliberia\n\n\n#CostaRica #Guanacaste #Liberia #gimnasio #barrio",
+    "etiquetas": [
+     "CostaRica",
+     "Guanacaste",
+     "Liberia",
+     "gimnasio",
+     "barrio",
+     "gimnasio de barrio en Liberia"
+    ],
+    "miniatura": "/home/user/salidas/kit_gimnasio-de-barrio-en-liberia/miniatura_youtube.jpg"
+   },
+   "pie_redes": "Primeros pasos La primera semana te la regalamos @fuerzaliberia #CostaRica #Guanacaste #Liberia #gimnasio #barrio"
+  },
+  "veredicto": "APTO",
+  "puntaje": 95,
+  "creditos": "pexels: Aldo Aravena; pexels: Ana Valverde; pexels: Azhaan Bashmil; pexels: Diana Reyes; pexels: Tima Miroshnichenko",
+  "clips": [
+   {
+    "fuente": "pexels",
+    "autor": "Ana Valverde",
+    "id": 39168960,
+    "query": "gym exterior Liberia Costa Rica",
+    "ruta": "/home/user/build/material/pexels_39168960_94c6a0d21b56ec0e.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Diana Reyes",
+    "id": 39927971,
+    "query": "gym exterior Liberia Costa Rica",
+    "ruta": "/home/user/build/material/pexels_39927971_65c28c4bd5c0330c.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Azhaan Bashmil",
+    "id": 30311697,
+    "query": "persona ajustando pesa",
+    "ruta": "/home/user/build/material/pexels_30311697_460136c926afc77c.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Aldo Aravena",
+    "id": 37057433,
+    "query": "persona corriendo en cinta",
+    "ruta": "/home/user/build/material/pexels_37057433_bb4dbc851f757b43.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Tima Miroshnichenko",
+    "id": 5319999,
+    "query": "persona corriendo en cinta",
+    "ruta": "/home/user/build/material/pexels_5319999_c09c3c4498c94824.mp4"
+   }
+  ]
+ }
+}
