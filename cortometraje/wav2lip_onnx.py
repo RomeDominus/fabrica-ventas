@@ -193,7 +193,11 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
                              "video_frames": entrada.astype(np.float32)})[0][0]
         pred = np.clip(pred.transpose(1, 2, 0) * 255.0, 0, 255).astype(np.uint8)
         pred = cv.resize(pred, (w, h), interpolation=cv.INTER_LANCZOS4).astype(np.float32)
-        pred = np.clip(pred + detalle_escalado(detalle, w, h), 0, 255)
+        pred = np.clip(pred + 1.10 * detalle_escalado(detalle, w, h), 0, 255)
+        # unsharp contenido dentro del parche: devuelve filo sin inventar halos
+        pred = np.clip(cv.addWeighted(pred.astype(np.float32), 1.10,
+                                      cv.GaussianBlur(pred.astype(np.float32), (0, 0), 1.0),
+                                      -0.10, 0), 0, 255)
         mm_local = __import__("cv2").resize(mm, (w, h), interpolation=__import__("cv2").INTER_LINEAR)[..., None]
         cuadro = img.copy()
         zona = cuadro[y:y + h, x:x + w].astype(np.float32)
