@@ -57,11 +57,11 @@ PLANOS = [
 # barman (maquillaje + grano) y devolvía una caja en el centro del cuadro: la boca se
 # abría EN EL DELANTAL. Aquí van fijas y comprobadas.
 PLACAS = {
-    "plates2/mara_medio.jpg": dict(boca=(654, 270, 74, 58), k=1.15,
+    "plates2/mara_medio.jpg": dict(boca=(654, 270, 74, 58), k=1.15, cara=(571, 147, 168, 168),
                                    ojos=[(605, 198, 36, 28), (682, 196, 36, 28)], desenfoque=2),
-    "plates/s7_barman.jpg":   dict(boca=(775, 458, 150, 95), k=0.90,
+    "plates/s7_barman.jpg":   dict(boca=(775, 458, 150, 95), k=0.90, cara=(640, 30, 380, 530),
                                    ojos=[(705, 215, 58, 40), (885, 205, 58, 38)], desenfoque=2),
-    "plates2/mara_final.jpg": dict(boca=(690, 462, 150, 100), k=0.80,
+    "plates2/mara_final.jpg": dict(boca=(690, 462, 150, 100), k=0.80, cara=(432, 38, 523, 523),
                                    ojos=[(555, 215, 56, 42), (768, 218, 56, 42)], desenfoque=3),
 }
 
@@ -91,6 +91,12 @@ def voz_a_wav(texto: str, voz: str, destino: str) -> str:
     asyncio.run(_f())
     sh([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", mp3, "-ar", "48000", "-ac", "1", destino])
     return destino
+
+
+def duracion_wav(path: str) -> float:
+    import wave
+    with wave.open(path, "rb") as f:
+        return f.getnframes() / float(f.getframerate())
 
 
 def cara_y_boca(img: np.ndarray):
@@ -162,14 +168,40 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
         _, caja, ojos = cara_y_boca(img)
         k_boca = 1.0
 
+    alpha = fg[..., 3:4]
+
+    # --- audio de cada réplica (se usa para la envolvente y para Wav2Lip) ---
     env = np.zeros(int(p["dur"] * FPS), np.float32)
+    wavs = {}
     for (quien, texto, t, propia) in p["lineas"]:
-        if not propia or not p["boca"]:
-            continue
         wav = f"{BUILD}/linea_{i}_{int(t * 10)}.wav"
         voz_a_wav(texto, VOCES[quien], wav)
-        env = np.maximum(env, animar.envolvente(wav, FPS, p["dur"], t))
-        print(f"    · lipsync {quien}: «{texto[:38]}…» en {t:.1f}s")
+        wavs[(quien, texto, t)] = wav
+        if propia and p["boca"]:
+            env = np.maximum(env, animar.envolvente(wav, FPS, p["dur"], t))
+
+    # --- Wav2Lip de verdad (ONNX en CPU). Si no está, cae al método procedural ---
+    boca_w2l: dict[int, np.ndarray] = {}
+    usa_w2l = False
+    if p["boca"] and d and d.get("cara"):
+        try:
+            import wav2lip_onnx as W2L
+            W2L.sesion()
+            usa_w2l = True
+            for (quien, texto, t, propia) in p["lineas"]:
+                if not propia:
+                    continue
+                wav = wavs[(quien, texto, t)]
+                n_lip = int(round(duracion_wav(wav) * FPS))
+                trozos = W2L.hablar(img, tuple(d["cara"]), wav, fps=FPS,
+                                    n_frames=n_lip, progreso=None)
+                k0 = int(round(t * FPS))
+                for j, fr in enumerate(trozos):
+                    if k0 + j < int(p["dur"] * FPS):
+                        boca_w2l[k0 + j] = fr
+                print(f"    · wav2lip {quien}: {len(trozos)} fotogramas · «{texto[:32]}…»")
+        except Exception as e:
+            print(f"    · wav2lip no disponible ({type(e).__name__}: {str(e)[:70]}) → procedural")
 
     n = int(p["dur"] * FPS)
     carpeta = f"{BUILD}/f{i:02d}"
@@ -180,8 +212,11 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
         if p.get("congelar") and primero is not None:
             cuadro = primero
         else:
-            cuadro = animar.paralaje(fg, bg, W, H, p["mov"], prog, k).astype(np.uint8)
-            if p["boca"] and env[k] > 0.02:
+            capa_fg = fg
+            if k in boca_w2l:
+                capa_fg = np.concatenate([boca_w2l[k].astype(np.float32), alpha], axis=2)
+            cuadro = animar.paralaje(capa_fg, bg, W, H, p["mov"], prog, k).astype(np.uint8)
+            if p["boca"] and not usa_w2l and env[k] > 0.02:
                 cuadro = animar.abrir_boca(cuadro, caja, float(env[k]) * k_boca)
             if ojos:
                 fase = (k + i * 7) % int(3.4 * FPS)

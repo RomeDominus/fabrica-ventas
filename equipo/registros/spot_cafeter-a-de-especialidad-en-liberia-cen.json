@@ -1,0 +1,510 @@
+{
+ "brief": {
+  "producto": "cafetería de especialidad en Liberia centro",
+  "publico": "oficinistas y estudiantes que salen a media mañana",
+  "tono": "cálido, de barrio, sin promesas raras",
+  "duracion": 22,
+  "formato": "vertical 9:16",
+  "cta": "Pasá a probar el café de esta semana",
+  "paquete": true,
+  "marca": {
+   "nombre": "Café La Esquina",
+   "handle": "@cafelaesquina",
+   "url": "",
+   "claim": "El café que se toma con tiempo",
+   "acento": "0xFFB43B",
+   "tinta": "0x120D0A",
+   "texto": "0xFFF6E9"
+  }
+ },
+ "turnos": [
+  {
+   "rol": "guionista",
+   "titulo": "Guionista de spots",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2471,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "titulo": "Café de esta semana",
+    "lineas": [
+     {
+      "voz": "OFICINISTA 1",
+      "segundos": 0.8,
+      "plano": "Primer plano: manos sosteniendo una taza de café humeante. Fondo: Liberia centro, calles empedradas.",
+      "ritmo": "lento",
+      "texto": "Mañana. Un café humeante en manos."
+     },
+     {
+      "voz": "OFICINISTA 2",
+      "segundos": 1.2,
+      "plano": "Corte rápido: tomándolo un sorbo, cierra los ojos y sonríe.",
+      "ritmo": "medio",
+      "texto": "Cierro los ojos y sonrío al tomarlo."
+     },
+     {
+      "voz": "ESTUDIANTE",
+      "segundos": 1.5,
+      "plano": "Plano medio: la estudiante camina por la calle, toma el café y mira el horizonte de Guanacaste.",
+      "ritmo": "medio",
+      "texto": "Camino por la calle con mi café. Mira el horizonte de Guanacaste."
+     },
+     {
+      "voz": "OFICINISTA 1",
+      "segundos": 1.0,
+      "plano": "Vista exterior de la cafetería con letrero visible. La barista entrega un vaso con el mensaje del día.",
+      "ritmo": "lento",
+      "texto": "Exterior de la cafetería. Letrero visible. La barista entrega un vaso con el mensaje del día."
+     },
+     {
+      "voz": "OFICINISTA 2",
+      "segundos": 1.3,
+      "plano": "Primer plano: granos de café tostado siendo molidos. Sonido suave de molino.",
+      "ritmo": "lento",
+      "texto": "Granos de café tostado siendo molidos. Suave sonido de molino."
+     },
+     {
+      "voz": "NARRADOR",
+      "segundos": 1.5,
+      "plano": "Corte a la cara del OFICINISTA 1, que habla directo a cámara.",
+      "ritmo": "lento",
+      "texto": "Cara del OFICINISTA 1, habla directo a cámara."
+     },
+     {
+      "voz": "NARRADOR",
+      "segundos": 1.8,
+      "plano": "Corte a la cafetería, mostrando el lugar donde se puede probar el café de esta semana.",
+      "ritmo": "lento",
+      "texto": "Corte a la cafetería. Lugar donde se puede probar el café de esta semana."
+     }
+    ],
+    "cta": "Pasá a probar el café de esta semana",
+    "diagnostico": "El guion no explora suficientemente el deseo del cliente y la facilidad de acción.",
+    "voz_sugerida": "Masculina, cálida y cercana"
+   }
+  },
+  {
+   "rol": "psicologo",
+   "titulo": "Psicólogo del consumidor",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 2475,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "diagnostico": "El guion no explora suficientemente el deseo del cliente y la facilidad de acción.",
+    "palancas": {
+     "deseo": "El cliente quiere sentir la experiencia del café de esta semana como algo especial y conectarse con la cultura de Guanacaste.",
+     "objecion": "El cliente puede objetar que el café no es lo suficientemente bueno o que no sabe qué esperar.",
+     "prueba": "La prueba social es la experiencia compartida de los oficinistas y la estudiante en la calle.",
+     "accion": "El cliente necesita saber cómo y dónde puede probar el café de esta semana."
+    },
+    "lineas": [
+     {
+      "voz": "OFICINISTA 1",
+      "segundos": 0.8,
+      "plano": "Primer plano: manos sosteniendo una taza de café humeante. Fondo: Liberia centro, calles empedradas.",
+      "ritmo": "lento",
+      "texto": "Mañana. Un café humeante en manos."
+     },
+     {
+      "voz": "OFICINISTA 2",
+      "segundos": 1.2,
+      "plano": "Corte rápido: tomándolo un sorbo, cierra los ojos y sonríe.",
+      "ritmo": "medio",
+      "texto": "Cierro los ojos y sonrío al tomarlo."
+     },
+     {
+      "voz": "ESTUDIANTE",
+      "segundos": 1.5,
+      "plano": "Plano medio: la estudiante camina por la calle, toma el café y mira el horizonte de Guanacaste.",
+      "ritmo": "medio",
+      "texto": "Camino por la calle con mi café. Mira el horizonte de Guanacaste."
+     },
+     {
+      "voz": "OFICINISTA 1",
+      "segundos": 1.0,
+      "plano": "Vista exterior de la cafetería con letrero visible. La barista entrega un vaso con el mensaje del día.",
+      "ritmo": "lento",
+      "texto": "Exterior de la cafetería. Letrero visible. La barista entrega un vaso con el mensaje del día."
+     },
+     {
+      "voz": "OFICINISTA 2",
+      "segundos": 1.3,
+      "plano": "Primer plano: granos de café tostado siendo molidos. Sonido suave de molino.",
+      "ritmo": "lento",
+      "texto": "Granos de café tostado siendo molidos. Suave sonido de molino."
+     },
+     {
+      "voz": "NARRADOR",
+      "segundos": 1.5,
+      "plano": "Corte a la cara del OFICINISTA 1, que habla directo a cámara.",
+      "ritmo": "lento",
+      "texto": "Cara del OFICINISTA 1, habla directo a cámara."
+     },
+     {
+      "voz": "NARRADOR",
+      "segundos": 1.8,
+      "plano": "Corte a la cafetería, mostrando el lugar donde se puede probar el café de esta semana.",
+      "ritmo": "lento",
+      "texto": "Corte a la cafetería. Lugar donde se puede probar el café de esta semana."
+     }
+    ],
+    "riesgo": "El cliente puede no sentirse motivado a probar el café de esta semana si no se le muestra claramente cómo y dónde puede hacerlo."
+   }
+  },
+  {
+   "rol": "dialoguista",
+   "titulo": "Dialoguista / voz",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 2658,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "lineas": [
+     {
+      "voz": "OFICINISTA 1",
+      "ritmo": "lento",
+      "segundos": 0.8,
+      "texto": "Mañana. Un café humeante en manos."
+     },
+     {
+      "voz": "OFICINISTA 2",
+      "ritmo": "medio",
+      "segundos": 1.2,
+      "texto": "Cierro los ojos y sonrío al tomarlo."
+     },
+     {
+      "voz": "ESTUDIANTE",
+      "ritmo": "medio",
+      "segundos": 1.5,
+      "texto": "Camino por la calle con mi café. Mira el horizonte de Guanacaste."
+     },
+     {
+      "voz": "OFICINISTA 1",
+      "ritmo": "lento",
+      "segundos": 1.0,
+      "texto": "Exterior de la cafetería. Letrero visible. La barista entrega un vaso con el mensaje del día."
+     },
+     {
+      "voz": "OFICINISTA 2",
+      "ritmo": "lento",
+      "segundos": 1.3,
+      "texto": "Granos de café tostado siendo molidos. Suave sonido de molino."
+     },
+     {
+      "voz": "NARRADOR",
+      "ritmo": "lento",
+      "segundos": 1.5,
+      "texto": "Cara del OFICINISTA 1, habla directo a cámara."
+     },
+     {
+      "voz": "NARRADOR",
+      "ritmo": "lento",
+      "segundos": 1.8,
+      "texto": "Corte a la cafetería. Lugar donde se puede probar el café de esta semana."
+     }
+    ],
+    "voz_sugerida": "Masculina, cálida y cercana"
+   }
+  },
+  {
+   "rol": "arte",
+   "titulo": "Director de arte / imagen",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1198,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "concepto": "Cafetería de especialidad en Liberia centro",
+    "queries": [
+     {
+      "texto": "café humeante",
+      "plano": "principales"
+     },
+     {
+      "texto": "letrero visible",
+      "plano": "exteriores"
+     },
+     {
+      "texto": "barista preparando café",
+      "plano": "primeros planos"
+     },
+     {
+      "texto": "granos de café tostado",
+      "plano": "primeros planos"
+     },
+     {
+      "texto": "cafetería interior",
+      "plano": "exteriores"
+     },
+     {
+      "texto": "estudiante mirando horizonte de Guanacaste",
+      "plano": "plano medio"
+     },
+     {
+      "texto": "calles empedradas de Liberia centro",
+      "plano": "exteriores"
+     }
+    ],
+    "evitar": [
+     "personas corriendo",
+     "tráfico intenso"
+    ]
+   }
+  },
+  {
+   "rol": "fotografia",
+   "titulo": "Director de fotografía",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 3042,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "paleta": [
+     "#456778",
+     "#8B9467",
+     "#F7F7F7",
+     "#C9C4B5"
+    ],
+    "luz": "Luz natural con hora dorada",
+    "lente": "Lente de 35mm f/2.8",
+    "planos": [
+     {
+      "plano": "Primer plano: manos sosteniendo una taza de café humeante. Fondo: Liberia centro, calles empedradas.",
+      "encuadre": "Encuadre suave, con un poco de profundidad de campo para enfatizar el café",
+      "camara": "Cámara fija con movimiento suave hacia arriba"
+     },
+     {
+      "plano": "Corte rápido: tomándolo un sorbo, cierra los ojos y sonríe.",
+      "encuadre": "Encuadre ajustado, con un enfoque rápido en la cara del oficinista",
+      "camara": "Cámara fija con movimiento suave hacia abajo"
+     },
+     {
+      "plano": "Plano medio: la estudiante camina por la calle, toma el café y mira el horizonte de Guanacaste.",
+      "encuadre": "Encuadre amplio, con un poco de profundidad de campo para enfatizar la escena",
+      "camara": "Cámara fija con movimiento suave hacia la derecha"
+     },
+     {
+      "plano": "Vista exterior de la cafetería con letrero visible. La barista entrega un vaso con el mensaje del día.",
+      "encuadre": "Encuadre amplio, con un enfoque en la cafetería y la barista",
+      "camara": "Cámara fija con movimiento suave hacia la izquierda"
+     },
+     {
+      "plano": "Primer plano: granos de café tostado siendo molidos. Sonido suave de molino.",
+      "encuadre": "Encuadre ajustado, con un enfoque en los granos de café",
+      "camara": "Cámara fija con movimiento suave hacia abajo"
+     },
+     {
+      "plano": "Corte a la cara del OFICINISTA 1, que habla directo a cámara.",
+      "encuadre": "Encuadre ajustado, con un enfoque en la cara del oficinista",
+      "camara": "Cámara fija con movimiento suave hacia arriba"
+     },
+     {
+      "plano": "Corte a la cafetería, mostrando el lugar donde se puede probar el café de esta semana.",
+      "encuadre": "Encuadre amplio, con un enfoque en la cafetería y el lugar de prueba",
+      "camara": "Cámara fija con movimiento suave hacia la derecha"
+     }
+    ]
+   }
+  },
+  {
+   "rol": "editor",
+   "titulo": "Editor de vídeo",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 1190,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "duracion_total": 24.5,
+    "cortes": [
+     {
+      "orden": 1,
+      "segundos": 0.8,
+      "funcion": "plano"
+     },
+     {
+      "orden": 2,
+      "segundos": 1.2,
+      "funcion": "corte rápido"
+     },
+     {
+      "orden": 3,
+      "segundos": 1.5,
+      "funcion": "plano"
+     },
+     {
+      "orden": 4,
+      "segundos": 1.0,
+      "funcion": "plano"
+     },
+     {
+      "orden": 5,
+      "segundos": 1.3,
+      "funcion": "plano"
+     },
+     {
+      "orden": 6,
+      "segundos": 1.5,
+      "funcion": "corte a la cara"
+     },
+     {
+      "orden": 7,
+      "segundos": 1.8,
+      "funcion": "corte a la cafetería"
+     }
+    ],
+    "nota_ritmo": "El ritmo es lento y medio, con un primer corte antes de 3 segundos para mantener la atención del espectador."
+   }
+  },
+  {
+   "rol": "vfx",
+   "titulo": "Supervisor de VFX",
+   "proveedor": "cloudflare",
+   "modelo": "@cf/meta/llama-3.1-8b-instruct",
+   "ms": 800,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "transicion": "corte",
+    "grano": 0,
+    "vineta": false,
+    "zoom": 1.0,
+    "color": "eq=gamma=1.2:curves='setpt1=1.2;setpt2=1.2;setpt3=1.2;setpt4=1.2;setpt5=1.2;setpt6=1.2;setpt7=1.2;setpt8=1.2;setpt9=1.2'"
+   }
+  },
+  {
+   "rol": "qa",
+   "titulo": "Control de calidad",
+   "proveedor": "nvidia",
+   "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ms": 446,
+   "json_ok": true,
+   "errores": [],
+   "salida": {
+    "veredicto": "APTO",
+    "puntaje": 95,
+    "fallos": [],
+    "arreglos": []
+   }
+  }
+ ],
+ "t0": "2026-12-15T21:12:27Z",
+ "resultado": {
+  "archivo": "/home/user/salidas/spot_cafeter-a-de-especialidad-en-liberia-cen_v1.mp4",
+  "meta": {
+   "archivo": "/home/user/salidas/spot_cafeter-a-de-especialidad-en-liberia-cen_v1.mp4",
+   "bytes": 3410919,
+   "duracion": 22.0,
+   "ancho": 1080,
+   "alto": 1920,
+   "fps": 30.0,
+   "audio": "aac",
+   "db_medio": -23.3,
+   "db_pico": -2.0,
+   "audio_lufs": {
+    "antes": {
+     "lufs": -16.5,
+     "pico_dbfs": -4.5
+    },
+    "despues": {
+     "lufs": -14.0,
+     "pico_dbfs": -2.0
+    },
+    "aplicado": true,
+    "objetivo_lufs": -14.0,
+    "tope_dbtp": -1.5,
+    "ganancia_db": 2.5
+   },
+   "db_pico_medido": -2.0,
+   "lufs_medido": -14.0
+  },
+  "qa": {
+   "veredicto": "APTO",
+   "puntaje": 95,
+   "fallos": [],
+   "arreglos": []
+  },
+  "paquete": {
+   "carpeta": "/home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen",
+   "formatos": [
+    {
+     "formato": "feed_4x5",
+     "archivo": "/home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen/spot_cafeter-a-de-especialidad-en-liberia-cen_v1_feed_4x5.mp4",
+     "ancho": 1080,
+     "alto": 1350,
+     "segundos": 22.0,
+     "bytes": 2190588
+    },
+    {
+     "formato": "cuadrado_1x1",
+     "archivo": "/home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen/spot_cafeter-a-de-especialidad-en-liberia-cen_v1_cuadrado_1x1.mp4",
+     "ancho": 1080,
+     "alto": 1080,
+     "segundos": 22.0,
+     "bytes": 1713860
+    },
+    {
+     "formato": "youtube_16x9",
+     "archivo": "/home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen/spot_cafeter-a-de-especialidad-en-liberia-cen_v1_youtube_16x9.mp4",
+     "ancho": 1920,
+     "alto": 1080,
+     "segundos": 22.0,
+     "bytes": 1876728
+    }
+   ],
+   "youtube": {
+    "titulo": "Café de esta semana",
+    "descripcion": "OFICINISTA 1\nOFICINISTA 2\nESTUDIANTE\nOFICINISTA 1\nOFICINISTA 2\nNARRADOR\nNARRADOR\n\nPasá a probar el café de esta semana.\n\nCafé La Esquina · @cafelaesquina\n\n\n#CostaRica #Guanacaste #Liberia #cafetería #especialidad",
+    "etiquetas": [
+     "CostaRica",
+     "Guanacaste",
+     "Liberia",
+     "cafetería",
+     "especialidad",
+     "cafetería de especialidad en Liberia centro"
+    ],
+    "miniatura": "/home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen/miniatura_youtube.jpg"
+   },
+   "pie_redes": "Café de esta semana Pasá a probar el café de esta semana @cafelaesquina #CostaRica #Guanacaste #Liberia #cafetería #especialidad"
+  },
+  "veredicto": "APTO",
+  "puntaje": 95,
+  "creditos": "pexels: Alan Morales; pexels: Meghna Ramakrishnan; pexels: Saif allah Dawoud; pixabay: ArtFlores99",
+  "clips": [
+   {
+    "fuente": "pexels",
+    "autor": "Saif allah Dawoud",
+    "id": 36259344,
+    "query": "café humeante",
+    "ruta": "/home/user/build/material/pexels_36259344_6df78c669f86e63b.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Meghna Ramakrishnan",
+    "id": 30358980,
+    "query": "letrero visible",
+    "ruta": "/home/user/build/material/pexels_30358980_5b0c11ad4b4a4482.mp4"
+   },
+   {
+    "fuente": "pexels",
+    "autor": "Alan Morales",
+    "id": 31958773,
+    "query": "barista preparando café",
+    "ruta": "/home/user/build/material/pexels_31958773_e126712bbffff785.mp4"
+   },
+   {
+    "fuente": "pixabay",
+    "autor": "ArtFlores99",
+    "id": 177164,
+    "query": "barista preparando café",
+    "ruta": "/home/user/build/material/pixabay_177164_d055000c099ca10a.mp4"
+   }
+  ]
+ }
+}
