@@ -106,5 +106,50 @@
   "delta": 1,
   "unidad": "tanda completa rodada sin morir",
   "nota": "3 fugas: (1) wav2lip devolvía cuadros completos (790 MB) → devuelve sólo el parche; (2) guardaba todos los fotogramas en float32 → ventana de 3; (3) el QA guardaba recortes como VISTAS del cuadro completo (833 MB). Montaje separado en cortometraje/montar.py"
+ },
+ {
+  "nombre": "autopsia: 15 defectos → 2 en el máster",
+  "fecha": "2026-12-16",
+  "antes": 15,
+  "despues": 2,
+  "delta": -13,
+  "unidad": "defectos con nombre (qa/autopsia.py)",
+  "nota": "v8 15 → v9 11 → v10 5 → v11 2. Cada reparación medida y con su mando en parametros.json"
+ },
+ {
+  "nombre": "movimiento de cámara",
+  "fecha": "2026-12-16",
+  "antes": 0.014,
+  "despues": 0.046,
+  "delta": 0.032,
+  "unidad": "recorrido del plano (% del ancho del cuadro)",
+  "nota": "el plano medio recorría 1,4 % del cuadro (0,06-0,17 px/fotograma): foto con zoom. Ahora 4-7 % con curva de suavizado; temblor 0,008 px (norma <0,3)"
+ },
+ {
+  "nombre": "nitidez del máster",
+  "fecha": "2026-12-16",
+  "antes": 148,
+  "despues": 401,
+  "delta": 253,
+  "unidad": "nitidez normalizada (qa_cine)",
+  "nota": "el desenfoque por profundidad tenía banda 0,22 y sigma 3,0: el 80 % del cuadro difuminado. Banda 0,32, sigma 1,4 (1,05 en planos sin cara, foco en el centro) y unsharp 0,70. nitidez_vs_placa 0,16-0,56 → 0,85-1,02"
+ },
+ {
+  "nombre": "parpadeo de luz",
+  "fecha": "2026-12-16",
+  "antes": 0.03,
+  "despues": 0.006,
+  "delta": -0.024,
+  "unidad": "modulación de luma del fogonazo de película",
+  "nota": "drawbox blanco 0,03→0,012 y arañazo 0,14→0,09: el fogonazo se leía como mal encode"
+ },
+ {
+  "nombre": "foco inestable",
+  "fecha": "2026-12-16",
+  "antes": 0.218,
+  "despues": 0.104,
+  "delta": -0.114,
+  "unidad": "oscilación de nitidez por plano (detrendada)",
+  "nota": "menos desenfoque + movimiento con suavizado → el foco deja de respirar"
  }
 ]

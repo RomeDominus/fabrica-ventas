@@ -86,6 +86,12 @@ except Exception:
     PARAMS = {}
 PROFUNDO = PARAMS.get("paralaje", {}).get("metodo") == "profundidad"
 GRANO = float(PARAMS.get("grano", {}).get("valor", 0.0))
+# Mandos que el reparador (qa/reparar.py) puede mover tras medir. Si no existen, los
+# valores históricos: el rodaje nunca depende de que el cerebro haya corrido.
+K_CAMARA = float(PARAMS.get("camara", {}).get("amplitud", 1.0))
+K_SIGMA = float(PARAMS.get("foco", {}).get("sigma", 1.4))
+K_PARPADEO = float(PARAMS.get("grado", {}).get("parpadeo", 0.012))
+K_ARANIAZO = float(PARAMS.get("grado", {}).get("araniazo", 0.09))
 
 
 def sh(cmd):
@@ -142,8 +148,12 @@ def grado_ffmpeg() -> str:
         # conserva el aire nocturno (23,8 → 38,5).
         "eq=saturation=1.18:contrast=1.08:brightness=0.02:gamma=1.10,"
         "noise=alls=11:allf=t+u,vignette=PI/5.6,"
-        "drawbox=x='mod(t*263,iw)':y=0:w=1:h=ih:color=white@0.14:t=fill:enable='lt(mod(t,6.1),0.35)',"
-        "drawbox=x=0:y=0:w=iw:h=ih:color=white@0.03:t=fill:enable='lt(mod(t,0.41),0.025)',"
+        # arañazo de película: bajado de 0,14 a 0,09 (la autopsia medía parpadeo de luz
+        # 0,022-0,030 en 4 planos: más que textura, se leía como mal encode)
+        f"drawbox=x='mod(t*263,iw)':y=0:w=1:h=ih:color=white@{K_ARANIAZO}:t=fill:"
+        "enable='lt(mod(t,6.1),0.35)',"
+        f"drawbox=x=0:y=0:w=iw:h=ih:color=white@{K_PARPADEO}:t=fill:"
+        "enable='lt(mod(t,0.41),0.025)',"
         "format=yuv420p"
     )
 
@@ -263,9 +273,13 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
                     base[py:py + ph, px:px + pw] = boca_w2l[k]
                 else:
                     base = img
-                capa = profundidad_mod.cuadro(base, D, p["mov"], k, n)
+                capa = profundidad_mod.cuadro(base, D, p["mov"], k, n, intensidad=K_CAMARA)
+                # con cara calibrada la elipse protege el rostro y el fondo puede
+                # desenfocarse más; en un plano de detalle (sin cara) el desenfoque tiene
+                # que ser más suave o el sujeto se va con el fondo (medido: 0,38 → 0,74)
+                _sig = K_SIGMA if (d and d.get("cara")) else min(K_SIGMA, 1.05)
                 cuadro = profundidad_mod.desenfocar_por_profundidad(
-                    capa, D, 3.0, cara=(d["cara"] if d else None))
+                    capa, D, _sig, cara=(d["cara"] if d else None))
             else:
                 capa_fg = fg
                 if k in boca_w2l:
@@ -283,7 +297,10 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
         cv2.imwrite(f"{carpeta}/{k:05d}.png", cuadro)
 
     salida = f"{BUILD}/p{i:02d}.mp4"
-    vf = subtitulos(BUILD, i, p["lineas"], 0.0) + grado_ffmpeg()
+    # unsharp suave: recupera el filo que se pierde al remuestrear y al codificar
+    # (la autopsia medía planos a 0,16 de la nitidez de su placa)
+    vf = ("unsharp=5:5:0.70:3:3:0.30," + subtitulos(BUILD, i, p["lineas"], 0.0)
+          + grado_ffmpeg())
     if p.get("credito"):
         txt = f"{BUILD}/cred{i}.txt"
         open(txt, "w", encoding="utf-8").write(p["credito"])

@@ -97,23 +97,26 @@ def _campo(W: int, H: int, D: np.ndarray, zoom: float, pan_x: float, pan_y: floa
 
 def movimiento_suave(i: int, n: int, amplitud_px: float = 9.0, deriva_px: float = 1.0,
                      respirar: bool = True) -> dict:
-    """Movimiento de cámara CONTINUO y de baja frecuencia.
+    """Movimiento de cámara REAL: un travelling con recorrido, no un latido.
 
-    El anterior usaba sin(i*0.37) + sin(i*1.13): periodos de 17 y 5,5 fotogramas, o sea
-    un temblor de 4 Hz que ningún operador de cámara produce. Aquí la deriva es de ~2,5 s
-    y la respiración de ~4 s, con la componente rápida por debajo de 0,25 px.
+    Lo que había no era un movimiento de cámara, era una respiración: el zoom apenas
+    cambiaba un 4-6 % y el desplazamiento lateral quedaba en 2 px porque además se
+    multiplicaba por 0,25 al aplicarlo. La autopsia lo midió: los planos 1 y 3 se movían
+    **0,064 y 0,170 px por fotograma** — indistinguible de una foto con un zoom lento.
+    Un operador no mueve la cámara así: hace un recorrido con arranque y frenada.
+
+    Aquí el recorrido es explícito y se reparte con una curva de suavizado (arranca
+    despacio, acelera, frena): el desplazamiento total se ve, y la aceleración sigue siendo
+    baja (nada de temblor). `amplitud_px` es el recorrido lateral TOTAL en píxeles.
     """
-    t = i / 24.0
-    dur = max(n / 24.0, 1e-3)
     prog = i / max(n - 1, 1)
-    pan = amplitud_px * float(np.sin(np.pi * prog))            # entra y sale suave
-    dx = pan + deriva_px * float(np.sin(2 * np.pi * t / 2.5)) + 0.25 * deriva_px * float(
-        np.sin(2 * np.pi * t / 1.1))
-    dy = 0.35 * pan + deriva_px * float(np.cos(2 * np.pi * t / 3.1))
-    if respirar:
-        dy -= 1.1 * float(np.sin(2 * np.pi * t / 4.2))
-    return dict(zoom=1.0 + 0.045 * float(np.sin(np.pi * prog)) + 0.012 * prog,
-                pan_x=dx, pan_y=dy, prog=prog, duracion=dur)
+    e = prog * prog * (3 - 2 * prog)            # smoothstep: arranque y frenada suaves
+    t = i / 24.0
+    # recorrido lateral: de -A/2 a +A/2, más una deriva lenta (respiración del operador)
+    dx = amplitud_px * (e - 0.5) + deriva_px * float(np.sin(2 * np.pi * t / 3.7))
+    dy = 0.30 * amplitud_px * (e - 0.5) + (1.1 * float(np.sin(2 * np.pi * t / 4.2))
+                                           if respirar else 0.0)
+    return dict(zoom=1.0 + 0.115 * e, pan_x=dx, pan_y=dy, prog=prog, ease=e)
 
 
 # compatibilidad con los nombres del rodaje anterior
@@ -122,25 +125,35 @@ MOVIMIENTOS = {"in": 1.0, "out": -1.0, "der": 1.0, "izq": -1.0, "sube": 1.0, "fi
 
 def cuadro(placa: np.ndarray, D: np.ndarray, mov: str, i: int, n: int,
            intensidad: float = 1.0) -> np.ndarray:
-    m = movimiento_suave(i, n, amplitud_px=9.0 * intensidad, deriva_px=1.0 * intensidad,
-                         respirar=True)
-    signo = MOVIMIENTOS.get(mov, 1.0)
-    zoom = 1.0 + (m["zoom"] - 1.0) * intensidad
-    if mov in ("in", "fijo"):
-        pan_x = m["pan_x"] * 0.25 * signo
-    elif mov == "out":
-        pan_x = -m["pan_x"] * 0.25
-        zoom = 1.0 + (1.05 - m["zoom"]) * intensidad
-    else:
-        pan_x = m["pan_x"] * signo
-    mx, my = _campo(placa.shape[1], placa.shape[0], D, zoom, pan_x, m["pan_y"] * 0.6,
-                    foco=0.55, fuerza=1.0)
+    """Travelling 2.5D: recorrido real + parallax por profundidad.
+
+    `mov` decide el gesto: «in» empuja hacia el sujeto, «der/izq» desplaza la cámara de
+    lado (el fondo se mueve menos que el sujeto: eso es lo que se lee como profundidad),
+    «out» abre el plano y «fijo» se queda en una deriva de operador.
+    """
+    # Recorridos subidos tras medir: con 6/26 px el máster se movía 0,06-0,22 px por
+    # fotograma (la autopsia lo marcaba «plano casi muerto»). Un travelling que se ve
+    # ronda 0,4-0,8 px/fotograma en el borde del cuadro.
+    RECORRIDO = {"in": 14.0, "out": 14.0, "der": 44.0, "izq": 44.0, "sube": 20.0, "fijo": 7.0}
+    amp = RECORRIDO.get(mov, 8.0) * intensidad
+    m = movimiento_suave(i, n, amplitud_px=amp, deriva_px=1.2 * intensidad, respirar=True)
+    if mov == "out":
+        # abrir: el recorrido va al revés y el zoom decrece
+        m["pan_x"] = -m["pan_x"]
+        m["zoom"] = 2.0 - m["zoom"]
+    if mov == "izq":
+        m["pan_x"] = -m["pan_x"]
+    if mov in ("in", "fijo", "out"):
+        # el empuje no necesita tanto lateral: parte del recorrido se va en el zoom
+        m["pan_x"] *= 0.35
+    mx, my = _campo(placa.shape[1], placa.shape[0], D, m["zoom"], m["pan_x"], m["pan_y"],
+                    foco=0.52, fuerza=1.0)
     salida = cv2.remap(placa, mx, my, interpolation=cv2.INTER_LANCZOS4,
                        borderMode=cv2.BORDER_REFLECT)
     return salida
 
 
-def desenfocar_por_profundidad(img: np.ndarray, D: np.ndarray, sigma_fondo: float = 3.0,
+def desenfocar_por_profundidad(img: np.ndarray, D: np.ndarray, sigma_fondo: float = 1.4,
                                cara: tuple | None = None) -> np.ndarray:
     """Foco graduado por profundidad, con la cara protegida.
 
@@ -158,8 +171,16 @@ def desenfocar_por_profundidad(img: np.ndarray, D: np.ndarray, sigma_fondo: floa
         zona = D[y0:y1, x0:x1]
         prof = float(np.median(zona)) if zona.size else 0.62
     else:
-        prof = float(np.percentile(D, 85))
-    a = np.clip((D - (prof - 0.10)) / 0.22, 0, 1)[..., None]   # 1 = a foco o por delante
+        # sin cara calibrada, el plano de foco es el CENTRO del cuadro (donde el director
+        # pone el sujeto: la taza, la mano), no el percentil 85 de todo el fotograma —
+        # con eso el 80 % de un plano de detalle quedaba desenfocado.
+        h, w = D.shape
+        centro = D[int(h * 0.28):int(h * 0.78), int(w * 0.30):int(w * 0.70)]
+        prof = float(np.median(centro)) if centro.size else float(np.percentile(D, 85))
+    # Banda de foco ancha: con 0,22 el 80 % del cuadro quedaba desenfocado y la autopsia
+    # midió el plano a 0,13-0,22 de la nitidez de su placa (imagen blanda). Las placas ya
+    # traen bokeh: el desenfoque extra sólo tiene que separar el fondo lejano.
+    a = np.clip((D - (prof - 0.16)) / 0.32, 0, 1)[..., None]   # 1 = a foco o por delante
     if cara is not None:
         # la cara, nítida sí o sí: elíptica con borde suave para no recortar el pelo
         m = np.zeros(D.shape, np.float32)

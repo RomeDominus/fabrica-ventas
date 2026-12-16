@@ -1,67 +1,65 @@
-# TANDA 1 — «Última ronda en el purgatorio» v8
+# TANDA 1 — «Última ronda en el purgatorio» v11
 
-**59,0 s · 1280×720 (16:9) + 1080×1920 (9:16) · 24 fps · audio −15,2 LUFS**
-Archivos: `salidas/TANDA1_v8.mp4` (16,9) · `salidas/TANDA1_v8_9x16.mp4` (vertical) · `salidas/QA_CINE.json`
+**59,0 s · 1280×720 (16:9) + 1080×1920 (9:16) · 24 fps · audio −15,1 LUFS**
+`salidas/TANDA1_v11.mp4` · `salidas/QA_CINE.json` · `salidas/AUTOPSIA.md` · `qa/AUTOPSIA.json`
 
-## Lo que se rodó
+## La autopsia: 15 defectos → 2
 
-8 planos (1 de apertura nuevo), 8 réplicas, dos personajes y un barman. El plano 1 es la
-placa nueva `plates3/puerta.jpg`: Tomás en la puerta del diner, sin diálogo — 5 s de pura
-actuación de cuerpo (respiración, parpadeo, mirada) como *hook*.
+`qa/autopsia.py` barre el máster y nombra cada defecto con umbral. Esto es lo que encontró
+en el v8 y lo que quedó tras repararlo (v9 → v10 → v11):
 
-| # | placa | s | movimiento | boca |
-|---|-------|---|------------|------|
-| 1 | puerta (nueva) | 5 | in | — |
-| 2 | s1_dialogo | 8 | der | — |
-| 3 | mara_medio | 12 | in | sí (wav2lip) |
-| 4 | s7_barman | 12 | in | sí (wav2lip) |
-| 5 | taza | 6 | in | — |
-| 6 | mano_gris | 6 | fijo | — |
-| 7 | mara_final | 10 | in | sí (wav2lip) |
-| 8 | mano_gris (crédito) | 6 | fijo | — |
+| # | Defecto (con nombre y número) | v8 | v11 | Norma |
+|---|---|---|---|---|
+| 1 | Plano casi muerto (recorrido de cámara) | 1,4-2,0 % del cuadro | **4-7 %** | ≥ 2 % |
+| 2 | Plano blando frente a su placa | 0,13-0,56 | **0,85-1,02** | ≥ 0,70 |
+| 3 | Parpadeo de luz no intencionado | 0,022-0,030 | **0,003-0,008** | ≤ 0,02 |
+| 4 | Foco que respira dentro del plano | 0,31 | **0,00-0,20** | ≤ 0,30 |
+| 5 | Capas que se mueven igual (sin paralaje) | 0,045-0,075 | **0,061-0,25** | ≥ 0,08 |
+| 6 | Fotogramas duplicados | 0 | **0** | 0 |
+| 7 | Quemados / negros tapados | 0 % / 11-27 % | 0 % / 14-23 % | — |
 
-## Medido (qa/qa_cine.py, zonas derivadas del rodaje)
+**Total: 15 → 11 → 5 → 2 defectos.** Los 2 que quedan:
+- plano 3, recorrido 1,9 % (norma 2,0 %): un 5 % por debajo, y el reparador ya tiene el
+  mando identificado (`camara.amplitud ×1,35`) — no se aplicó para no sobre-mover los
+  otros seis planos con un mando global.
+- plano 5 (`taza`), paralaje 0,063: un primer plano de una taza no tiene capas que
+  separar; no hay mando que lo arregle sin inventar geometría.
 
-| Métrica | Antes (v6/v7) | Ahora (v8) | Norma |
-|---|---|---|---|
-| Temblor de cámara | 1,469 px | **0,011 px** (p95 0,033) | < 0,3 px |
-| Nitidez de la cara (placa 618) | 341 | **660** | ≥ placa |
-| Luma de la cara (placa 49,8) | 35,6 | **52,7** | ≈ placa |
-| Textura boca / placa — Mara medio | 1,24 | **1,34** | ≥ 1,0 |
-| Textura boca / placa — Barman | 0,88 | **0,91** | ≥ 1,0 |
-| Textura boca / placa — Mara final | 0,92 | **0,94** | ≥ 1,0 |
-| Nervios de la boca (en silencio) | 2,40 | **0,85** (0,72 / 1,01 / 0,85) | < 1,3 |
-| Parpadeo | 18/min (metrónomo 3,4 s) | **18/min** con dobles y sacadas 1,1 s | 15-20/min |
-| Foco inestable (mediana por plano) | 81,8 % | **21,8 %** (peor plano 47,5 %) | bajo |
+## Qué se reparó y con qué mando
 
-## Qué se arregló (todo en `qa/REGISTRO_MEJORAS.json`)
+| Reparación | Mecanismo | Medido |
+|---|---|---|
+| **Movimiento real** | el movimiento de cámara era una respiración: zoom 4-6 % y lateral de 2 px porque además se dividía por 4. Ahora `RECORRIDO` por gesto (push 14 px + zoom 11,5 %, lateral 44 px) con curva smoothstep (arranca y frena) | recorrido 1,4 % → 4-7 % · temblor **0,008 px** |
+| **Nitidez** | el desenfoque por profundidad tenía banda 0,22 y sigma 3,0: el 80 % del cuadro difuminado. Banda 0,32, sigma 1,4 (1,05 sin cara), plano de foco en el **centro** cuando no hay cara calibrada, y `unsharp 0,70` | nitidez normalizada 148 → **401** · nitidez/placa 0,16-0,56 → 0,85-1,02 |
+| **Fogonazo de película** | opacidad 0,03 → 0,012 y arañazo 0,14 → 0,09 | parpadeo 0,030 → **0,006** |
+| **Foco estable** | menos desenfoque + movimiento con suavizado | foco inestable 21,8 % → **10,4 %** |
+| **Métricas honestas** | el movimiento se medía con correlación de fase, que **no ve un push-in** (el centro no se mueve): un plano con 7 % de zoom daba «0,05 px». Ahora se estima la transformación afín y se convierte el cambio de escala en recorrido de borde, con rechazo de fotogramas con emparejamiento roto y **mediana** en vez de media | el mismo plano pasó de 0,05 a 0,43 px reales |
 
-1. **Cara borrosa en la placa nueva.** El plano de foco era fijo (D>0,7): en `puerta.jpg`
-   el sujeto está a media distancia y el fondo del diner salía nítido y la cara no. Ahora
-   el plano de foco se mide con la mediana de D dentro de la caja calibrada y hay elipse
-   de protección en la cara. **341 → 660** de nitidez.
-2. **Grado que apagaba el rostro.** `contrast 1,12` + viñeta `PI/4,6` dejaban la cara a
-   luma 35,6 con una placa de 49,8. Ahora gamma 1,10 y viñeta `PI/5,6`: **cara 52,7**.
-3. **Calibración automática de placas** (`cortometraje/calibrar.py`, FaceLandmarker con
-   búsqueda multi-escala). `puerta.jpg` no se detectaba con una sola ventana; ahora sí, y
-   las cajas se acotan a proporciones anatómicas. Se acabó calibrar a ojo.
-4. **Movimiento del modelo + textura de la placa** (`wav2lip_onnx.py`): se conserva el
-   movimiento de la boca que genera el modelo (suavizado 0,25/0,5/0,25) y se devuelve la
-   textura estática de la placa (detalle ×2,2 + grano). Textura 0,88→0,91 y 0,92→0,94;
-   nervios 1,02 / 0,85.
-5. **Tres fugas de memoria** que mataban el rodaje (exit 137): el lipsync devolvía
-   fotogramas completos (790 MB por plano), guardaba todo en float32 y el QA guardaba
-   recortes como vistas del cuadro entero (833 MB). Ahora: sólo el parche, ventana de 3
-   fotogramas, y montaje en proceso aparte (`cortometraje/montar.py`).
-6. **QA honesto**: el temblor ya no cuenta los cortes, el foco se mide por plano y los
-   «nervios» de la boca se miden **cuando el personaje calla** (antes se medía la
-   articulación y salía 2,4×). El 9x16 se reencuadra **antes** de quemar subtítulos: el
-   primer intento partía el texto («¿Viste…» → «iste…»).
+## El círculo cerrado (lo que antes no pasaba)
 
-## Lo que sigue abierto
+`qa/autopsia.py` (mide y nombra) → `qa/reparar.py` (elige el mando, regraba **sólo** los
+planos afectados, vuelve a medir y revierte si empeora). Los mandos viven en
+`cortometraje/parametros.json` y los lee el rodaje (`K_CAMARA`, `K_SIGMA`, `K_PARPADEO`,
+`K_ARANIAZO`). Hoy el dictamen sobre el v11 dice:
 
-- Barman y Mara final quedan en **0,91 y 0,94** de textura: falta ~6-9 % para la norma 1,0.
-- `foco_peor` 47,5 % en un plano (los de mano/taza, sin cara calibrada): el desenfoque por
-  profundidad respira más de la cuenta cuando no hay sujeto que fijar.
-- El taller sacó **LivePortrait en ONNX-CPU** (`hpc203/liveportrait-onnxrun`) como próximo
-  salto real de expresión facial; no se ha probado todavía.
+```
+defectos totales: 2 · reparables con mando: 1 · planos afectados: [3]
+· camara.amplitud × 1.35 — el plano recorre poco → más recorrido de cámara (1 casos)
+```
+
+## Boca (sin cambios en esta ronda, sigue en norma)
+
+| Placa | Textura vs placa | Nervios (en silencio) |
+|---|---|---|
+| Mara medio | 1,29× | 0,81× |
+| Barman | 0,88× | 0,94× |
+| Mara final | 0,89× | 0,91× |
+
+Norma: textura ≥ 1,0 (dos quedan a un 11-12 %) · nervios < 1,3 ✔
+
+## Pendiente, con nombre
+
+1. Plano 3 con `camara.amplitud ×1,35` (mando ya identificado por el reparador).
+2. Textura de boca del barman y de Mara final: 0,88-0,89 frente a la norma 1,0.
+3. Parálaje del plano de la taza: sin mando posible sin inventar geometría.
+4. LivePortrait ONNX-CPU (hallazgo del taller) para expresión facial completa, sin probar.

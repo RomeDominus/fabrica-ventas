@@ -1,40 +1,40 @@
 {
- "video": "TANDA1_v8.mp4",
+ "video": "TANDA1_v11.mp4",
  "paralaje": {
-  "temblor_px": 0.011152690626568738,
-  "temblor_p95": 0.03283748782648243,
-  "deriva_bordes": 0.008477907698160892,
-  "foco_inestable": 0.21839858064740014,
-  "foco_peor": 0.4753485650716786,
-  "nitidez_mediana": 0.14822492748498917,
-  "mov_medio_px": 0.47107128334854353
+  "temblor_px": 0.008355124850315641,
+  "temblor_p95": 0.02322670272273004,
+  "deriva_bordes": 0.013724729000452459,
+  "foco_inestable": 0.10425870067999853,
+  "foco_peor": 0.2600851289353963,
+  "nitidez_mediana": 0.4014188200235367,
+  "mov_medio_px": 0.3903078009336455
  },
  "boca": {
   "mara_medio": {
    "medible": true,
-   "textura_vs_placa": 1.3369510630506576,
-   "textura_boca": 1.0083942214489299,
-   "contraste_boca": 1.4113126587880296,
-   "costura": 7.803395754761166,
-   "nervios": 0.724497319335096,
+   "textura_vs_placa": 1.292458369479342,
+   "textura_boca": 0.9748356445241793,
+   "contraste_boca": 1.2863579279270645,
+   "costura": 8.823612812492582,
+   "nervios": 0.8096452446975645,
    "fotogramas_silencio": 106
   },
   "s7_barman": {
    "medible": true,
-   "textura_vs_placa": 0.9056196894562286,
-   "textura_boca": 1.3120861370815613,
-   "contraste_boca": 1.247794455724203,
-   "costura": 13.77089723944664,
-   "nervios": 1.0070050415842717,
+   "textura_vs_placa": 0.8773070497669565,
+   "textura_boca": 1.2710660240330203,
+   "contraste_boca": 1.2185556459714342,
+   "costura": 18.445502695110108,
+   "nervios": 0.9437559932138379,
    "fotogramas_silencio": 88
   },
   "mara_final": {
    "medible": true,
-   "textura_vs_placa": 0.9396084141737819,
-   "textura_boca": 0.9290177871196533,
-   "contraste_boca": 1.603229114425449,
-   "costura": 4.741366066535314,
-   "nervios": 0.8478608594062691,
+   "textura_vs_placa": 0.887229862427628,
+   "textura_boca": 0.8772296107882052,
+   "contraste_boca": 1.5537936840107662,
+   "costura": 5.652446959416071,
+   "nervios": 0.9096416422758739,
    "fotogramas_silencio": 120
   }
  }
