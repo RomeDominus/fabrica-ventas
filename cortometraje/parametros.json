@@ -1,0 +1,14 @@
+{
+ "paralaje": {
+  "metodo": "profundidad",
+  "antes": 0.288,
+  "despues": 0.059,
+  "unidad": "px de aceleración de cámara"
+ },
+ "grano": {
+  "valor": 2.0,
+  "antes": 0.34,
+  "despues": 0.61,
+  "unidad": "textura boca/piel"
+ }
+}

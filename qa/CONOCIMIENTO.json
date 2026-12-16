@@ -1,0 +1,249 @@
+{
+ "buscado": {
+  "boca_plastica": "2026-12-16",
+  "camara_tiembla": "2026-12-16",
+  "foco_baila": "2026-12-16",
+  "boca_baja": "2026-12-16",
+  "sin_malla": "2026-12-16"
+ },
+ "probado": [],
+ "hallazgos": [
+  {
+   "fecha": "2026-12-16",
+   "regla": "boca_plastica",
+   "clave": "face detail transfer high frequency",
+   "items": [
+    {
+     "fuente": "GitHub",
+     "nombre": "Ivan-Ayub97/Warlock-Studio",
+     "url": "https://github.com/Ivan-Ayub97/Warlock-Studio",
+     "nota": "259★",
+     "desc": "Suite for Windows with Real-ESRGAN, RealESRNet, RealESRAnime, BSRGAN , IRCNN, GFPGAN & RIFE. Upscaling, face r"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "ssube/onnx-web",
+     "url": "https://github.com/ssube/onnx-web",
+     "nota": "232★",
+     "desc": "web UI for GPU-accelerated ONNX pipelines like Stable Diffusion, even on Windows and AMD"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "xuanandsix/GFPGAN-onnxruntime-demo",
+     "url": "https://github.com/xuanandsix/GFPGAN-onnxruntime-demo",
+     "nota": "155★",
+     "desc": "This is the onnxruntime inference code for  GFP-GAN: Towards Real-World Blind Face Restoration with Generative"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "harisreedhar/Face-Upscalers-ONNX",
+     "url": "https://github.com/harisreedhar/Face-Upscalers-ONNX",
+     "nota": "113★",
+     "desc": "ONNX-Powered Inference for State-of-the-Art Face Upscalers"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "On temporal correlations in high-resolution frequency counting",
+     "url": "http://arxiv.org/abs/1604.05076v1",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "'Getting out of the closet': Scientific authorship of literary fiction and knowledge transfer",
+     "url": "http://arxiv.org/abs/1802.05012v2",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "ID-Booth: Identity-consistent Face Generation with Diffusion Models",
+     "url": "http://arxiv.org/abs/2504.07392v6",
+     "nota": "paper"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-16",
+   "regla": "camara_tiembla",
+   "clave": "depth based 2.5d parallax",
+   "items": [
+    {
+     "fuente": "GitHub",
+     "nombre": "thir-max/-khon.github.io",
+     "url": "https://github.com/thir-max/-khon.github.io",
+     "nota": "1★",
+     "desc": "<!DOCTYPE html> <html lang=\"th\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-wid"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "narytsai/video-stabilization",
+     "url": "https://github.com/narytsai/video-stabilization",
+     "nota": "0★",
+     "desc": "Implementation of a subspace-based video stabilization pipeline, including feature tracking, motion factorizat"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "vijayprasad-m/Line-Follower-Bot---ROS_2",
+     "url": "https://github.com/vijayprasad-m/Line-Follower-Bot---ROS_2",
+     "nota": "0★",
+     "desc": "Camera-driven line-following robot built on ROS 2 and tested in a custom simulated world. Leverages computer v"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "De-codin/Lukas-Kanade-optical-flow-from-scratch",
+     "url": "https://github.com/De-codin/Lukas-Kanade-optical-flow-from-scratch",
+     "nota": "0★",
+     "desc": "I implemented sparse and dense pyramidal Lukas-Kanade optical flow from scratch (including the Gaussian pyrami"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "Gaze-Contingent Ocular Parallax Rendering for Virtual Reality",
+     "url": "http://arxiv.org/abs/1906.09740v2",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "MFIT: Multi-Fidelity Thermal Modeling for 2.5D and 3D Multi-Chiplet Architectures",
+     "url": "http://arxiv.org/abs/2410.09188v4",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "ObjCtrl-2.5D: Training-free Object Control with Camera Poses",
+     "url": "http://arxiv.org/abs/2412.07721v2",
+     "nota": "paper"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-16",
+   "regla": "foco_baila",
+   "clave": "depth of field bokeh rendering",
+   "items": [
+    {
+     "fuente": "GitHub",
+     "nombre": "klonnet23/helloy-word",
+     "url": "https://github.com/klonnet23/helloy-word",
+     "nota": "97★",
+     "desc": "    {   \"releases\": {     \"2.0.4\": [       \"[Fixed] Refresh for Enterprise repositories did not handle API err"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "Cashcoin123/Cashcoin123",
+     "url": "https://github.com/Cashcoin123/Cashcoin123",
+     "nota": "8★",
+     "desc": "# Application card: GitHub Copilot Chat  Learn how to use GitHub Copilot Chat responsibly by understanding its"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "Dhinu29/Pulletigurthi_Dinesh_RISC-V_VSDBabySoC_Design_RTL_TO_GDSII_Flow_Tapeout_Program",
+     "url": "https://github.com/Dhinu29/Pulletigurthi_Dinesh_RISC-V_VSDBabySoC_Design_RTL_TO_GDSII_Flow_Tapeout_Program",
+     "nota": "1★",
+     "desc": "VSD–Intelligent Assessment Technology (VSD-IAT) is a specialized training platform offering lab-based RTL2GDS "
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "GonzaloQu3dena/pull-focus",
+     "url": "https://github.com/GonzaloQu3dena/pull-focus",
+     "nota": "0★",
+     "desc": "Build a GitHub-themed Pomodoro timer in Angular to help developers stay focused and ship consistently. Include"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "BokehFlow: Depth-Free Controllable Bokeh Rendering via Flow Matching",
+     "url": "http://arxiv.org/abs/2511.15066v1",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "Bokeh Rendering Based on Adaptive Depth Calibration Network",
+     "url": "http://arxiv.org/abs/2302.10808v1",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "Boosting Monocular Metric Depth Estimation via Bokeh Rendering",
+     "url": "http://arxiv.org/abs/2512.12425v2",
+     "nota": "paper"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-16",
+   "regla": "boca_baja",
+   "clave": "lip sync amplitude",
+   "items": [
+    {
+     "fuente": "GitHub",
+     "nombre": "leventt/surat",
+     "url": "https://github.com/leventt/surat",
+     "nota": "164★",
+     "desc": "implementation based on \"Audio-Driven Facial Animation by Joint End-to-End Learning of Pose and Emotion\""
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "antonibigata/keyface_cvpr",
+     "url": "https://github.com/antonibigata/keyface_cvpr",
+     "nota": "75★",
+     "desc": "[CVPR2025] KeyFace: Expressive Audio-Driven Facial Animation for Long Sequences via KeyFrame Interpolation"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "TencentQQGYLab/LinguaLinker",
+     "url": "https://github.com/TencentQQGYLab/LinguaLinker",
+     "nota": "73★",
+     "desc": "LinguaLinker: Audio-Driven Portraits Animation with Implicit Facial Control Enhancement"
+    },
+    {
+     "fuente": "GitHub",
+     "nombre": "zju3dv/StreamingTalker",
+     "url": "https://github.com/zju3dv/StreamingTalker",
+     "nota": "63★",
+     "desc": "Code for \"StreamingTalker: Audio-driven 3D Facial Animation with Autoregressive Diffusion Model\", AAAI2026 Ora"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "LADDER: Landmark-Only Lip-Sync Deepfake Detection Across Generators and Languages",
+     "url": "http://arxiv.org/abs/2604.16808v6",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "Data standardization for robust lip sync",
+     "url": "http://arxiv.org/abs/2202.06198v3",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "Style-Preserving Lip Sync via Audio-Aware Style Reference",
+     "url": "http://arxiv.org/abs/2408.05412v2",
+     "nota": "paper"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-16",
+   "regla": "sin_malla",
+   "clave": "face landmark low light robust",
+   "items": [
+    {
+     "fuente": "arXiv",
+     "nombre": "QLOT: Queried Learned Optimization for Face Landmark Tracking",
+     "url": "http://arxiv.org/abs/2612.04692v1",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "Topological Control of Chirality and Spin with Structured Light",
+     "url": "http://arxiv.org/abs/2508.08733v3",
+     "nota": "paper"
+    },
+    {
+     "fuente": "arXiv",
+     "nombre": "Robust Image Segmentation in Low Depth Of Field Images",
+     "url": "http://arxiv.org/abs/1302.3900v1",
+     "nota": "paper"
+    }
+   ]
+  }
+ ]
+}

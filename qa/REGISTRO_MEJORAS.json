@@ -25,5 +25,23 @@
   "delta": 83.0,
   "unidad": "ms de desfase boca-audio",
   "nota": "mara_medio +2 f, barman -2 f, mara_final -2 f"
+ },
+ {
+  "nombre": "cerebro: paralaje",
+  "fecha": "2026-12-16",
+  "antes": 0.288,
+  "despues": 0.059,
+  "delta": -0.229,
+  "unidad": "px de aceleración de cámara",
+  "nota": "adoptado por el cerebro tras A/B medido"
+ },
+ {
+  "nombre": "cerebro: grano",
+  "fecha": "2026-12-16",
+  "antes": 0.34,
+  "despues": 0.61,
+  "delta": 0.27,
+  "unidad": "textura boca/piel",
+  "nota": "adoptado por el cerebro tras A/B medido"
  }
 ]

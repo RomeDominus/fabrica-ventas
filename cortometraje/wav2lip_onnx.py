@@ -184,7 +184,7 @@ def mascara_desde_boca(caja_boca, caja_cara, forma) -> dict:
 
 def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
            n_frames: int | None = None, inicio: float = 0.0, tam: int | None = None,
-           progreso=print, ganancia: float = 1.0, m_cy: float = 0.70,
+           progreso=print, ganancia: float = 1.0, grano: float = 0.0, m_cy: float = 0.70,
            m_rx: float = 0.40, m_ry: float = 0.30, m_blur: int = 41,
            retardo_frames: int = 0) -> list[np.ndarray]:
     """Devuelve la lista de fotogramas completos (mismo tamaño que `img`) con la boca
@@ -219,6 +219,9 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
     cv.ellipse(mm, (tam // 2, int(tam * m_cy)), (int(tam * m_rx), int(tam * m_ry)), 0, 0, 360, 1.0, -1)
     mm = cv.GaussianBlur(mm, (m_blur, m_blur), 0)[..., None]
     detalle = cara256 - cv.GaussianBlur(cara256, (0, 0), 3)
+    # segunda banda: el grano fino de la placa (σ 1,2). Sin esto el parche queda un 55 %
+    # más liso que la piel y el ojo lo lee como plástico (medido en qa/qa_cine.py).
+    grano_placa = cara256 - cv.GaussianBlur(cara256, (0, 0), 1.2)
 
     salida = []
     img_masked = cara256.copy()
@@ -230,6 +233,10 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
                              ent_img: entrada.astype(np.float32)})[0][0]
         pred = np.clip(pred.transpose(1, 2, 0) * 255.0, 0, 255).astype(np.uint8)
         pred = cv.resize(pred, (w, h), interpolation=cv.INTER_LANCZOS4).astype(np.float32)
+        if grano > 0:
+            # el grano viene de la PLACA (estático), no del modelo: añade textura sin
+            # añadir parpadeo temporal
+            pred = np.clip(pred + grano * detalle_escalado(grano_placa, w, h), 0, 255)
         pred = np.clip(pred + 1.10 * detalle_escalado(detalle, w, h), 0, 255)
         # unsharp contenido dentro del parche: devuelve filo sin inventar halos
         pred = np.clip(cv.addWeighted(pred.astype(np.float32), 1.10,

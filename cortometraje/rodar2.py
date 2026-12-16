@@ -68,6 +68,19 @@ PLACAS = {
 }
 
 
+# Parámetros que decide el cerebro (qa/cerebro.py) tras medir. Si no existen, se usan
+# los valores históricos: el rodaje nunca depende de que el cerebro haya corrido.
+import json as _json
+PARAMS = {}
+try:
+    with open(os.path.join(BASE, "parametros.json")) as _f:
+        PARAMS = _json.load(_f)
+except Exception:
+    PARAMS = {}
+PROFUNDO = PARAMS.get("paralaje", {}).get("metodo") == "profundidad"
+GRANO = float(PARAMS.get("grano", {}).get("valor", 0.0))
+
+
 def sh(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
@@ -152,7 +165,16 @@ def subtitulos(carpeta: str, plano_i: int, lineas, t_ini: float) -> str:
 def render_plano(i: int, p: dict, capas_cache: dict) -> str:
     img = animar.cargar(os.path.join(BASE, p["plato"]), W, H)
     clave = p["plato"]
-    if clave not in capas_cache:
+    global profundidad_mod
+    if PROFUNDO:
+        import profundidad as PROF
+        profundidad_mod = PROF
+        if clave not in capas_cache:
+            D = PROF.profundidad(img, clave.replace("/", "_"))
+            capas_cache[clave] = ("profundidad", D)
+            print(f"    · profundidad {p['plato']} (Depth Anything V2, cpu)")
+        _, D = capas_cache[clave]
+    elif clave not in capas_cache:
         fg, bg = animar.separar(img)
         d = PLACAS.get(clave, {})
         bg = animar.desenfocar_fondo(bg, d.get("desenfoque", 0))
@@ -170,7 +192,7 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
         _, caja, ojos = cara_y_boca(img)
         k_boca = 1.0
 
-    alpha = fg[..., 3:4]
+    alpha = fg[..., 3:4] if not PROFUNDO else None
 
     # --- audio de cada réplica (se usa para la envolvente y para Wav2Lip) ---
     env = np.zeros(int(p["dur"] * FPS), np.float32)
@@ -201,7 +223,7 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
                 mp = W2L.mascara_desde_boca(tuple(d["boca"]), tuple(d["cara"]), img.shape)
                 trozos = W2L.hablar(img, tuple(d["cara"]), wav, fps=FPS,
                                     n_frames=n_lip, progreso=None,
-                                    ganancia=1.30,
+                                    ganancia=1.30, grano=GRANO,
                                     retardo_frames=int(d.get("retardo", 2)), **mp)
                 k0 = int(round(t * FPS))
                 for j, fr in enumerate(trozos):
@@ -221,10 +243,15 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
         if p.get("congelar") and primero is not None:
             cuadro = primero
         else:
-            capa_fg = fg
-            if k in boca_w2l:
-                capa_fg = np.concatenate([boca_w2l[k].astype(np.float32), alpha], axis=2)
-            cuadro = animar.paralaje(capa_fg, bg, W, H, p["mov"], prog, k).astype(np.uint8)
+            if PROFUNDO:
+                base = img if k not in boca_w2l else boca_w2l[k]
+                capa = profundidad_mod.cuadro(base, D, p["mov"], k, n)
+                cuadro = profundidad_mod.desenfocar_por_profundidad(capa, D, 3.0)
+            else:
+                capa_fg = fg
+                if k in boca_w2l:
+                    capa_fg = np.concatenate([boca_w2l[k].astype(np.float32), alpha], axis=2)
+                cuadro = animar.paralaje(capa_fg, bg, W, H, p["mov"], prog, k).astype(np.uint8)
             if p["boca"] and not usa_w2l and env[k] > 0.02:
                 cuadro = animar.abrir_boca(cuadro, caja, float(env[k]) * k_boca)
             if ojos:
