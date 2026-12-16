@@ -31,7 +31,15 @@ PREEMPHASIS, REF_DB, MIN_DB, MAX_ABS = 0.97, 20.0, -100.0, 4.0
 MEL_STEP = 16
 
 _SESION = None
-MODELO = os.environ.get("WAV2LIP_ONNX", "/tmp/w2l256.onnx")
+# Modelo por defecto: wav2lip_gan 96×96 (bluefoxcreation, ONNX ya exportado).
+# El de 256 (`instant-high/wav2lip-onnx-256`) se midió el 16-dic y resultó casi mudo:
+# desviación media 2,8/255 respecto a la placa y apertura de boca MAR 0,012 (la placa
+# quieta da 0,029). El GAN96 da MAR 0,082 con p90 0,22 → 6× más movimiento real.
+MODELO = os.environ.get("WAV2LIP_ONNX", "/tmp/wav2lip_gan96.onnx")
+URL_MODELO = os.environ.get(
+    "WAV2LIP_URL",
+    "https://huggingface.co/bluefoxcreation/Wav2lip-Onnx/resolve/main/wav2lip_gan.onnx")
+TAM_MODELO = 96
 
 
 # ------------------------------------------------------------------ modelo
@@ -39,11 +47,12 @@ def sesion(modelo: str | None = None) -> ort.InferenceSession:
     global _SESION
     if _SESION is None:
         ruta = modelo or MODELO
-        if not os.path.exists(ruta):
-            raise FileNotFoundError(
-                f"falta el modelo ONNX en {ruta}. Bajarlo con:\n"
-                "  curl -sL -o /tmp/w2l256.onnx https://github.com/instant-high/"
-                "wav2lip-onnx-256/releases/download/v1.0.0/wav2lip_256.onnx")
+        if not os.path.exists(ruta):   # el .onnx pesa 145 MB: vive en /tmp, no en el repo
+            import urllib.request
+            print(f"    · bajando modelo {os.path.basename(ruta)} (145 MB)…")
+            os.makedirs(os.path.dirname(ruta) or ".", exist_ok=True)
+            with urllib.request.urlopen(URL_MODELO, timeout=900) as r, open(ruta, "wb") as f:
+                f.write(r.read())
         so = ort.SessionOptions()
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         so.intra_op_num_threads = max(1, (os.cpu_count() or 2))
@@ -154,23 +163,51 @@ def _cuadro_cara(img: np.ndarray, caja_cara) -> tuple[int, int, int, int]:
     # cuadrada, que es como entrenó el modelo
     lado = max(x2 - x1, y2 - y1)
     cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-    x1, y1 = cx - lado // 2, cy - lado // 2
-    x1, y1 = max(0, min(x1, W - lado)), max(0, min(y1, H - lado))
+    # el cuadrado se ancla ARRIBA del recorte y crece hacia abajo (barbilla incluida).
+    # Centrarlo dejaba fuera la barbilla en caras anchas (barman) y Wav2Lip necesita verla.
+    x1, y1 = cx - lado // 2, max(0, min(int(y - 0.12 * h), H - lado))
+    x1 = max(0, min(x1, W - lado))
     return x1, y1, min(lado, W - x1), min(lado, H - y1)
 
 
+def mascara_desde_boca(caja_boca, caja_cara, forma) -> dict:
+    """Coloca la elipse del parche donde está la boca de ESTA placa, en coordenadas
+    normalizadas del recorte cuadrado. Así el fundido nunca se come el labio."""
+    H, W = forma[:2]
+    x, y, w, h = _cuadro_cara(np.zeros((H, W, 3), np.uint8), caja_cara)
+    bx, by, bw, bh = caja_boca
+    cy = (by - y) / max(w, 1)
+    return dict(m_cy=float(np.clip(cy, 0.2, 0.95)),
+                m_rx=float(np.clip(0.80 * bw / max(w, 1), 0.12, 0.45)),
+                m_ry=float(np.clip(0.80 * bh / max(w, 1), 0.08, 0.40)))
+
+
 def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
-           n_frames: int | None = None, inicio: float = 0.0, tam: int = 256,
-           progreso=print) -> list[np.ndarray]:
+           n_frames: int | None = None, inicio: float = 0.0, tam: int | None = None,
+           progreso=print, ganancia: float = 1.0, m_cy: float = 0.70,
+           m_rx: float = 0.40, m_ry: float = 0.30, m_blur: int = 41,
+           retardo_frames: int = 0) -> list[np.ndarray]:
     """Devuelve la lista de fotogramas completos (mismo tamaño que `img`) con la boca
     movida por el audio. No toca nada fuera de la caja de la cara salvo el fundido
     del borde, y devuelve la textura original encima (transferencia de alta frecuencia)
     para que el grano de la película no desaparezca dentro de la cara."""
     ss = sesion()
+    nombres = [i.name for i in ss.get_inputs()]
+    ent_mel = "mel_spectrogram" if "mel_spectrogram" in nombres else "mel"
+    ent_img = "video_frames" if "video_frames" in nombres else "vid"
+    if tam is None:
+        tam = ss.get_inputs()[1].shape[2] or TAM_MODELO
     mel = mel_espectrograma(path_wav)
     if n_frames is None:
         n_frames = max(1, int((mel.shape[1]) / (80.0 / fps)))
     trozos = trozos_mel(mel, fps, n_frames)
+    if retardo_frames < 0:     # adelantar la boca: se descartan los primeros trozos
+        trozos = trozos[-retardo_frames:] or trozos[-1:]
+    if retardo_frames > 0:
+        # El modelo mira una ventana de mel de 200 ms hacia DELANTE, así que con el audio
+        # alineado la boca se adelanta ~2 fotogramas (83 ms a 24 fps). Retrasar la boca N
+        # fotogramas = repetir el primer trozo N veces al principio.
+        trozos = [trozos[0]] * retardo_frames + trozos
     x, y, w, h = _cuadro_cara(img, caja_cara)
     cara0 = img[y:y + h, x:x + w]
     cara256 = np.asarray(__import__("cv2").resize(cara0, (tam, tam)), dtype=np.float32)
@@ -179,8 +216,8 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
     # La máscara NO cubre toda la cara: solo boca y barbilla. Si se pega la cara entera,
     # el generador se come el grano y la textura de la placa y el plano parece de plástico.
     mm = np.zeros((tam, tam), np.float32)
-    cv.ellipse(mm, (tam // 2, int(tam * 0.70)), (int(tam * 0.40), int(tam * 0.30)), 0, 0, 360, 1.0, -1)
-    mm = cv.GaussianBlur(mm, (41, 41), 0)[..., None]
+    cv.ellipse(mm, (tam // 2, int(tam * m_cy)), (int(tam * m_rx), int(tam * m_ry)), 0, 0, 360, 1.0, -1)
+    mm = cv.GaussianBlur(mm, (m_blur, m_blur), 0)[..., None]
     detalle = cara256 - cv.GaussianBlur(cara256, (0, 0), 3)
 
     salida = []
@@ -189,8 +226,8 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
     entrada = np.concatenate([img_masked, cara256], axis=2).transpose(2, 0, 1)[None] / 255.0
     for k in range(n_frames):
         m = trozos[min(k, len(trozos) - 1)].reshape(1, 1, N_MELS, MEL_STEP).astype(np.float32)
-        pred = ss.run(None, {"mel_spectrogram": m,
-                             "video_frames": entrada.astype(np.float32)})[0][0]
+        pred = ss.run(None, {ent_mel: m,
+                             ent_img: entrada.astype(np.float32)})[0][0]
         pred = np.clip(pred.transpose(1, 2, 0) * 255.0, 0, 255).astype(np.uint8)
         pred = cv.resize(pred, (w, h), interpolation=cv.INTER_LANCZOS4).astype(np.float32)
         pred = np.clip(pred + 1.10 * detalle_escalado(detalle, w, h), 0, 255)
@@ -201,6 +238,10 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
         mm_local = __import__("cv2").resize(mm, (w, h), interpolation=__import__("cv2").INTER_LINEAR)[..., None]
         cuadro = img.copy()
         zona = cuadro[y:y + h, x:x + w].astype(np.float32)
+        if ganancia != 1.0:
+            # amplifica SOLO el movimiento (diferencia con la placa), no el brillo ni el grano:
+            # así la boca abre más sin tocar el tono de piel
+            pred = np.clip(zona + ganancia * (pred - zona), 0, 255)
         cuadro[y:y + h, x:x + w] = (pred * mm_local + zona * (1 - mm_local)).astype(np.uint8)
         salida.append(cuadro)
         if progreso and (k % 20 == 0 or k == n_frames - 1):

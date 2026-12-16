@@ -57,11 +57,13 @@ PLANOS = [
 # barman (maquillaje + grano) y devolvía una caja en el centro del cuadro: la boca se
 # abría EN EL DELANTAL. Aquí van fijas y comprobadas.
 PLACAS = {
-    "plates2/mara_medio.jpg": dict(boca=(654, 270, 74, 58), k=1.15, cara=(571, 147, 168, 168),
+    # `retardo`: fotogramas que se atrasa (o adelanta, si es negativo) la boca para
+    # cuadrar con el audio. Medido plano por plano con qa/qa_perfecto.py (ver QA v6).
+    "plates2/mara_medio.jpg": dict(boca=(654, 270, 74, 58), k=1.15, cara=(571, 147, 168, 168), retardo=2,
                                    ojos=[(605, 198, 36, 28), (682, 196, 36, 28)], desenfoque=2),
-    "plates/s7_barman.jpg":   dict(boca=(775, 458, 150, 95), k=0.90, cara=(610, 55, 430, 430),
+    "plates/s7_barman.jpg":   dict(boca=(775, 458, 150, 95), k=0.90, cara=(610, 55, 430, 430), retardo=-2,
                                    ojos=[(705, 215, 58, 40), (885, 205, 58, 38)], desenfoque=2),
-    "plates2/mara_final.jpg": dict(boca=(690, 462, 150, 100), k=0.80, cara=(432, 38, 523, 523),
+    "plates2/mara_final.jpg": dict(boca=(690, 462, 150, 100), k=0.80, cara=(432, 38, 523, 523), retardo=-2,
                                    ojos=[(555, 215, 56, 42), (768, 218, 56, 42)], desenfoque=3),
 }
 
@@ -193,13 +195,20 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
                     continue
                 wav = wavs[(quien, texto, t)]
                 n_lip = int(round(duracion_wav(wav) * FPS))
+                # máscara + ganancia + retardo medidos con landmarks (qa/qa_perfecto.py):
+                # el modelo mira una ventana de mel de 200 ms hacia delante → la boca
+                # adelantaba el sonido 83 ms (2 fotogramas) y abría poco (MAR 0,076).
+                mp = W2L.mascara_desde_boca(tuple(d["boca"]), tuple(d["cara"]), img.shape)
                 trozos = W2L.hablar(img, tuple(d["cara"]), wav, fps=FPS,
-                                    n_frames=n_lip, progreso=None)
+                                    n_frames=n_lip, progreso=None,
+                                    ganancia=1.30,
+                                    retardo_frames=int(d.get("retardo", 2)), **mp)
                 k0 = int(round(t * FPS))
                 for j, fr in enumerate(trozos):
                     if k0 + j < int(p["dur"] * FPS):
                         boca_w2l[k0 + j] = fr
-                print(f"    · wav2lip {quien}: {len(trozos)} fotogramas · «{texto[:32]}…»")
+                print(f"    · wav2lip {quien}: {len(trozos)} fotogramas · retardo "
+                      f"{d.get('retardo', 2):+d} f · mascara cy {mp['m_cy']:.2f} · «{texto[:32]}…»")
         except Exception as e:
             print(f"    · wav2lip no disponible ({type(e).__name__}: {str(e)[:70]}) → procedural")
 
