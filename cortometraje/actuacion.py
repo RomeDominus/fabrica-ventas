@@ -144,15 +144,30 @@ def cejas(n: int, acent: np.ndarray | None = None, fps: float = FPS) -> np.ndarr
 
 
 # ─────────────────────────────────────────────────── aplicación a un cuadro
-def _desplazar_region(img, cx, cy, rx, ry, dx, dy, fuerza):
-    """Desplaza (con caída suave) una región concreta de la imagen."""
+def _mover_ojo(img, caja, dx: int, dy: int):
+    """Sacada: desplaza SOLO el parche del ojo, en píxeles enteros.
+
+    Antes esto se hacía deformando la imagen completa con un remap y BORDER_REFLECT, y el
+    reflejo del neón entraba en la cuenca del ojo: salían manchas rojas. Con un desplazamiento
+    entero del parche y un fundido corto no se inventa ni un píxel.
+    """
+    x, y, w, h = caja
+    dx, dy = int(round(dx)), int(round(dy))
+    if dx == 0 and dy == 0:
+        return img
     H, W = img.shape[:2]
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    m = np.exp(-(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) * 2.0) * fuerza
-    map_x = (xx - dx * m).astype(np.float32)
-    map_y = (yy - dy * m).astype(np.float32)
-    return cv2.remap(img, map_x, map_y, interpolation=cv2.INTER_LANCZOS4,
-                     borderMode=cv2.BORDER_REFLECT)
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    parche = img[y0:y1, x0:x1]
+    if parche.size == 0:
+        return img
+    movido = np.roll(parche, (dy, dx), axis=(0, 1))
+    hh, ww = parche.shape[:2]
+    yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+    m = np.clip(1.0 - (((xx - ww / 2) / (ww * 0.55)) ** 2 +
+                       ((yy - hh / 2) / (hh * 0.55)) ** 2), 0, 1)[..., None]
+    out = img.copy()
+    out[y0:y1, x0:x1] = (movido * m + parche * (1 - m)).astype(np.uint8)
+    return out
 
 
 def actuar(cuadro: np.ndarray, i: int, n: int, D: np.ndarray | None = None,
@@ -179,9 +194,7 @@ def actuar(cuadro: np.ndarray, i: int, n: int, D: np.ndarray | None = None,
                                       interpolation=cv2.INTER_LINEAR)
                 apretado = cv2.resize(apretado, (w, h), interpolation=cv2.INTER_LINEAR)
                 out[y:y + h, x:x + w] = apretado
-            if abs(sx[i]) > 0.15 or abs(sy[i]) > 0.15:
-                out = _desplazar_region(out, x + w / 2, y + h / 2, w * 0.9, h * 0.9,
-                                        sx[i], sy[i], 0.85)
+            out = _mover_ojo(out, (x, y, w, h), sx[i], sy[i])
     return out
 
 
