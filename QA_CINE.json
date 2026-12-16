@@ -1,0 +1,41 @@
+{
+ "video": "TANDA1_v8.mp4",
+ "paralaje": {
+  "temblor_px": 0.011152690626568738,
+  "temblor_p95": 0.03283748782648243,
+  "deriva_bordes": 0.008477907698160892,
+  "foco_inestable": 0.21839858064740014,
+  "foco_peor": 0.4753485650716786,
+  "nitidez_mediana": 0.14822492748498917,
+  "mov_medio_px": 0.47107128334854353
+ },
+ "boca": {
+  "mara_medio": {
+   "medible": true,
+   "textura_vs_placa": 1.3369510630506576,
+   "textura_boca": 1.0083942214489299,
+   "contraste_boca": 1.4113126587880296,
+   "costura": 7.803395754761166,
+   "nervios": 0.724497319335096,
+   "fotogramas_silencio": 106
+  },
+  "s7_barman": {
+   "medible": true,
+   "textura_vs_placa": 0.9056196894562286,
+   "textura_boca": 1.3120861370815613,
+   "contraste_boca": 1.247794455724203,
+   "costura": 13.77089723944664,
+   "nervios": 1.0070050415842717,
+   "fotogramas_silencio": 88
+  },
+  "mara_final": {
+   "medible": true,
+   "textura_vs_placa": 0.9396084141737819,
+   "textura_boca": 0.9290177871196533,
+   "contraste_boca": 1.603229114425449,
+   "costura": 4.741366066535314,
+   "nervios": 0.8478608594062691,
+   "fotogramas_silencio": 120
+  }
+ }
+}

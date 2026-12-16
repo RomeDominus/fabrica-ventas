@@ -152,6 +152,11 @@ def trozos_mel(mel: np.ndarray, fps: float, n_frames: int) -> list[np.ndarray]:
 
 
 # ------------------------------------------------------------------ cara → cara hablando
+def caja_parche(img: np.ndarray, caja_cara) -> tuple[int, int, int, int]:
+    """Caja (x, y, w, h) del parche que devuelve `hablar(devolver_parche=True)`."""
+    return _cuadro_cara(img, caja_cara)
+
+
 def _cuadro_cara(img: np.ndarray, caja_cara) -> tuple[int, int, int, int]:
     """Wav2Lip necesita ver la barbilla: se estira la caja de la cara hacia abajo."""
     x, y, w, h = caja_cara
@@ -186,7 +191,8 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
            n_frames: int | None = None, inicio: float = 0.0, tam: int | None = None,
            progreso=print, ganancia: float = 1.0, grano: float = 0.0, m_cy: float = 0.70,
            m_rx: float = 0.40, m_ry: float = 0.30, m_blur: int = 41,
-           retardo_frames: int = 0) -> list[np.ndarray]:
+           retardo_frames: int = 0, devolver_parche: bool = False,
+           textura_estable: bool = True) -> list:
     """Devuelve la lista de fotogramas completos (mismo tamaño que `img`) con la boca
     movida por el audio. No toca nada fuera de la caja de la cara salvo el fundido
     del borde, y devuelve la textura original encima (transferencia de alta frecuencia)
@@ -227,32 +233,61 @@ def hablar(img: np.ndarray, caja_cara, path_wav: str, fps: float = 24.0,
     img_masked = cara256.copy()
     img_masked[tam // 2:] = 0
     entrada = np.concatenate([img_masked, cara256], axis=2).transpose(2, 0, 1)[None] / 255.0
-    for k in range(n_frames):
+    # ── MOVIMIENTO SÍ, TEXTURA NO (en flujo, sin guardar el plano) ───────────────
+    # El generador devuelve una cara nueva en cada fotograma: el movimiento de la boca es
+    # correcto, pero su TEXTURA tiembla (medido: nervios 1,7-2,4× la piel) y sale más lisa
+    # que la placa (textura vs placa 0,61-0,70×). Se separan las dos cosas: se conserva el
+    # MOVIMIENTO del modelo (pred - placa) suavizado en el tiempo y se devuelve la TEXTURA
+    # estática de la placa (detalle + grano).
+    # Se hace con una ventana de 3 fotogramas en memoria: guardar los 108/288 fotogramas de
+    # un plano en float32 agotaba los 2 GB de la máquina (exit 137 a mitad de rodaje).
+    zona_ref = img[y:y + h, x:x + w].astype(np.float32)   # parche de placa, tamaño real
+
+    def _crudo(k: int) -> np.ndarray:
         m = trozos[min(k, len(trozos) - 1)].reshape(1, 1, N_MELS, MEL_STEP).astype(np.float32)
-        pred = ss.run(None, {ent_mel: m,
-                             ent_img: entrada.astype(np.float32)})[0][0]
+        pred = ss.run(None, {ent_mel: m, ent_img: entrada.astype(np.float32)})[0][0]
         pred = np.clip(pred.transpose(1, 2, 0) * 255.0, 0, 255).astype(np.uint8)
-        pred = cv.resize(pred, (w, h), interpolation=cv.INTER_LANCZOS4).astype(np.float32)
+        return cv.resize(pred, (w, h), interpolation=cv.INTER_LANCZOS4).astype(np.float32)
+
+    def _acabado(pred: np.ndarray) -> np.ndarray:
+        pred = np.clip(pred, 0, 255)
         if grano > 0:
             # el grano viene de la PLACA (estático), no del modelo: añade textura sin
             # añadir parpadeo temporal
             pred = np.clip(pred + grano * detalle_escalado(grano_placa, w, h), 0, 255)
-        pred = np.clip(pred + 1.10 * detalle_escalado(detalle, w, h), 0, 255)
-        # unsharp contenido dentro del parche: devuelve filo sin inventar halos
+        pred = np.clip(pred + (2.2 if textura_estable else 1.10) *
+                       detalle_escalado(detalle, w, h), 0, 255)
         pred = np.clip(cv.addWeighted(pred.astype(np.float32), 1.10,
                                       cv.GaussianBlur(pred.astype(np.float32), (0, 0), 1.0),
                                       -0.10, 0), 0, 255)
-        mm_local = __import__("cv2").resize(mm, (w, h), interpolation=__import__("cv2").INTER_LINEAR)[..., None]
-        cuadro = img.copy()
-        zona = cuadro[y:y + h, x:x + w].astype(np.float32)
+        mm_local = cv.resize(mm, (w, h), interpolation=cv.INTER_LINEAR)[..., None]
         if ganancia != 1.0:
-            # amplifica SOLO el movimiento (diferencia con la placa), no el brillo ni el grano:
-            # así la boca abre más sin tocar el tono de piel
-            pred = np.clip(zona + ganancia * (pred - zona), 0, 255)
-        cuadro[y:y + h, x:x + w] = (pred * mm_local + zona * (1 - mm_local)).astype(np.uint8)
-        salida.append(cuadro)
+            # amplifica SOLO el movimiento (diferencia con la placa), no el brillo ni el grano
+            pred = np.clip(zona_ref + ganancia * (pred - zona_ref), 0, 255)
+        return (pred * mm_local + zona_ref * (1 - mm_local)).astype(np.uint8)
+
+    salida = []
+    prev, cur = None, _crudo(0)          # cada fotograma se calcula UNA vez
+    for k in range(n_frames):
+        nxt = _crudo(k + 1) if k + 1 < n_frames else cur
+        p0 = prev if prev is not None else cur
+        if textura_estable and n_frames > 2:
+            mov = 0.25 * (p0 - zona_ref) + 0.5 * (cur - zona_ref) + 0.25 * (nxt - zona_ref)
+            pred = zona_ref + 1.25 * mov
+        else:
+            pred = cur
+        parche = _acabado(pred)
+        if devolver_parche:
+            # 168×168 en vez de 720×1280: 12 s de diálogo pasaban de 790 MB en RAM y el
+            # rodaje entero moría por OOM (exit 137) en una máquina de 2 GB.
+            salida.append(parche)
+        else:
+            cuadro = img.copy()
+            cuadro[y:y + h, x:x + w] = parche
+            salida.append(cuadro)
         if progreso and (k % 20 == 0 or k == n_frames - 1):
             progreso(f"      · wav2lip {k + 1}/{n_frames}")
+        prev, cur = cur, nxt
     return salida
 
 

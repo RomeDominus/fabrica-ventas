@@ -140,8 +140,31 @@ def cuadro(placa: np.ndarray, D: np.ndarray, mov: str, i: int, n: int,
     return salida
 
 
-def desenfocar_por_profundidad(img: np.ndarray, D: np.ndarray, sigma_fondo: float = 3.0) -> np.ndarray:
-    """Foco graduado por profundidad: el fondo se difumina de forma continua, no en bloque."""
+def desenfocar_por_profundidad(img: np.ndarray, D: np.ndarray, sigma_fondo: float = 3.0,
+                               cara: tuple | None = None) -> np.ndarray:
+    """Foco graduado por profundidad, con la cara protegida.
+
+    Antes el plano de foco era fijo (D > 0.7 nítido) y en `puerta.jpg` el sujeto está a
+    media distancia: **la cara salía borrosa** mientras el fondo del diner quedaba nítido
+    (el peor error posible: el ojo va al fondo). Ahora el plano de foco se mide en la cara
+    (mediana de D dentro de la caja calibrada) y se deja nítido todo lo que esté a esa
+    distancia o más cerca, con una banda de transición de 0,22 de profundidad.
+    """
     suave = cv2.GaussianBlur(img, (0, 0), sigma_fondo)
-    a = np.clip((D - 0.28) / 0.42, 0, 1)[..., None]     # 0 = muy fondo, 1 = sujeto
+    if cara is not None:
+        x, y, w, h = [int(v) for v in cara]
+        x0, y0 = max(0, x), max(0, y)
+        x1, y1 = min(D.shape[1], x + w), min(D.shape[0], y + h)
+        zona = D[y0:y1, x0:x1]
+        prof = float(np.median(zona)) if zona.size else 0.62
+    else:
+        prof = float(np.percentile(D, 85))
+    a = np.clip((D - (prof - 0.10)) / 0.22, 0, 1)[..., None]   # 1 = a foco o por delante
+    if cara is not None:
+        # la cara, nítida sí o sí: elíptica con borde suave para no recortar el pelo
+        m = np.zeros(D.shape, np.float32)
+        cx, cy = int(cara[0] + cara[2] / 2), int(cara[1] + cara[3] / 2)
+        cv2.ellipse(m, (cx, cy), (int(cara[2] * 0.85), int(cara[3] * 1.05)), 0, 0, 360, 1, -1)
+        m = cv2.GaussianBlur(m, (0, 0), max(cara[2] * 0.12, 3))[..., None]
+        a = np.maximum(a, m)
     return (img * a + suave * (1 - a)).astype(np.uint8)

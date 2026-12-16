@@ -50,11 +50,21 @@ class Resorte:
         self.v = 0.0
 
     def paso(self, objetivo: float, dt: float) -> float:
-        k = self.omega ** 2
-        c = 2 * self.omega
-        a = -k * (self.x - objetivo) - c * self.v
-        self.v += a * dt
-        self.x += self.v * dt
+        """Solución exacta del resorte crítico, en un paso, sin importar dt.
+
+        La integración de Euler explícita con ω=26 y dt=1/24 se iba de rango: la posición
+        llegaba a valores enormes y reventaba el cast a entero («overflow encountered in
+        cast»), con sacadas de miles de píxeles. La forma cerrada
+        x = obj + (A + B·t)·e^(-ωt) es estable para cualquier dt.
+        """
+        w = self.omega
+        A = self.x - objetivo
+        B = self.v + w * A
+        e = math.exp(-w * dt) if w * dt < 60 else 0.0
+        self.x = objetivo + (A + B * dt) * e
+        self.v = (B - w * (A + B * dt)) * e
+        if not math.isfinite(self.x):
+            self.x, self.v = objetivo, 0.0
         return self.x
 
 

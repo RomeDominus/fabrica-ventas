@@ -43,5 +43,68 @@
   "delta": 0.27,
   "unidad": "textura boca/piel",
   "nota": "adoptado por el cerebro tras A/B medido"
+ },
+ {
+  "nombre": "foco: cara protegida en el desenfoque por profundidad",
+  "fecha": "2026-12-16",
+  "antes": 341,
+  "despues": 660,
+  "delta": 319,
+  "unidad": "nitidez (varianza de Laplaciano) en la caja de cara",
+  "nota": "el plano de foco era fijo (D>0,7): en puerta.jpg el sujeto está a media distancia y la CARA salía borrosa mientras el fondo del diner quedaba nítido. Ahora el plano de foco se mide con la mediana de D dentro de la caja calibrada + elipse de protección en la cara"
+ },
+ {
+  "nombre": "grado: luz del rostro",
+  "fecha": "2026-12-16",
+  "antes": 35.6,
+  "despues": 52.7,
+  "delta": 17.1,
+  "unidad": "luma media de la cara (placa: 49,8)",
+  "nota": "contrast 1,12 + vignette PI/4,6 se comían la luz del rostro; gamma 1,10 + viñeta PI/5,6 → cara a 52,7 (+6 % sobre placa) y cuadro 23,8→38,5"
+ },
+ {
+  "nombre": "calibración automática de placas (FaceLandmarker)",
+  "fecha": "2026-12-16",
+  "antes": 0,
+  "despues": 3,
+  "delta": 3,
+  "unidad": "placas calibradas sin mano",
+  "nota": "cortometraje/calibrar.py: búsqueda multi-escala (ventanas 100/62/42/30 % × ampliación 1/1,6/2,4) porque el detector falla con caras pequeñas en plano general; puerta.jpg no se detectaba con la ventana única. Cajas acotadas a proporciones anatómicas (boca ≤22 % alto de cara)"
+ },
+ {
+  "nombre": "wav2lip: movimiento del modelo + textura de la placa",
+  "fecha": "2026-12-16",
+  "antes": 0.61,
+  "despues": 0.94,
+  "delta": 0.33,
+  "unidad": "textura boca/placa (barman→mara_final)",
+  "nota": "se separa MOVIMIENTO (pred - placa, suavizado temporal 0,25/0,5/0,25) de TEXTURA (detalle estático de la placa ×2,2). textura vs placa 0,88→0,91 y 0,92→0,94; nervios en silencio 1,02 y 0,85 (norma <1,3)"
+ },
+ {
+  "nombre": "QA: nervios medidos sólo en silencio",
+  "fecha": "2026-12-16",
+  "antes": 2.4,
+  "despues": 0.85,
+  "delta": -1.55,
+  "unidad": "nervios boca/piel",
+  "nota": "la segunda diferencia temporal de la boca AL HABLAR es articulación, no defecto: el QA medía movimiento correcto como temblor. Ahora se descuentan los tramos de voz leídos de los wav del build"
+ },
+ {
+  "nombre": "QA: temblor sin cortes + foco por plano",
+  "fecha": "2026-12-16",
+  "antes": 1.469,
+  "despues": 0.011,
+  "delta": -1.458,
+  "unidad": "px de aceleración de cámara",
+  "nota": "el QA medía el vídeo entero: los 7 cortes entraban como aceleración de miles de píxeles. Ahora se excluyen ±2 f por corte y el foco se mide por plano (22 % con parpadeo de lámpara excluido)"
+ },
+ {
+  "nombre": "OOM del rodaje (exit 137)",
+  "fecha": "2026-12-16",
+  "antes": 0,
+  "despues": 1,
+  "delta": 1,
+  "unidad": "tanda completa rodada sin morir",
+  "nota": "3 fugas: (1) wav2lip devolvía cuadros completos (790 MB) → devuelve sólo el parche; (2) guardaba todos los fotogramas en float32 → ventana de 3; (3) el QA guardaba recortes como VISTAS del cuadro completo (833 MB). Montaje separado en cortometraje/montar.py"
  }
 ]

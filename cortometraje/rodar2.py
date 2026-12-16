@@ -35,6 +35,9 @@ FUENTE_T = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
 
 # cada plano: plato, segundos, movimiento, boca (True/False), líneas [(quién, texto, t_relativo, propia)]
 PLANOS = [
+    # Apertura: Tomás en la puerta del diner. Sin diálogo; toda la actuación es cuerpo
+    # (respiración, parpadeo, mirada) — el hook de los primeros 3 s (GRAMATICA_2026.md).
+    dict(plato="plates3/puerta.jpg", dur=5.0, mov="in", boca=False, lineas=[]),
     dict(plato="plates/s1_dialogo.jpg", dur=8.0, mov="der", boca=False, lineas=[]),
     dict(plato="plates2/mara_medio.jpg", dur=12.0, mov="in", boca=True, lineas=[
         ("mara", "¿Viste a mi hermano? Se llama Tomás.", 0.9, True),
@@ -58,6 +61,9 @@ PLANOS = [
 # barman (maquillaje + grano) y devolvía una caja en el centro del cuadro: la boca se
 # abría EN EL DELANTAL. Aquí van fijas y comprobadas.
 PLACAS = {
+    # `puerta.jpg` calibrada con FaceLandmarker (cortometraje/calibrar.py), no a ojo.
+    "plates3/puerta.jpg":     dict(boca=(653, 234, 39, 40), k=1.0, cara=(592, 142, 120, 120), retardo=0,
+                                   ojos=[(622, 181, 19, 7), (659, 174, 21, 9)], desenfoque=3),
     # `retardo`: fotogramas que se atrasa (o adelanta, si es negativo) la boca para
     # cuadrar con el audio. Medido plano por plano con qa/qa_perfecto.py (ver QA v6).
     "plates2/mara_medio.jpg": dict(boca=(654, 270, 74, 58), k=1.15, cara=(571, 147, 168, 168), retardo=2,
@@ -130,8 +136,12 @@ def cara_y_boca(img: np.ndarray):
 def grado_ffmpeg() -> str:
     """Tratamiento de película, igual que en la v1 pero aplicado al plano ya animado."""
     return (
-        "eq=saturation=1.20:contrast=1.12:brightness=-0.012,"
-        "noise=alls=13:allf=t+u,vignette=PI/4.6,"
+        # Medido en `puerta.jpg`: el grado anterior dejaba la cara en luma 35,6 sobre una
+        # placa de 49,8 (el vignette y el contraste se comían la luz del rostro). Con
+        # gamma 1,10 y viñeta PI/5.6 la cara queda en 52,7 (+6 % sobre placa) y el cuadro
+        # conserva el aire nocturno (23,8 → 38,5).
+        "eq=saturation=1.18:contrast=1.08:brightness=0.02:gamma=1.10,"
+        "noise=alls=11:allf=t+u,vignette=PI/5.6,"
         "drawbox=x='mod(t*263,iw)':y=0:w=1:h=ih:color=white@0.14:t=fill:enable='lt(mod(t,6.1),0.35)',"
         "drawbox=x=0:y=0:w=iw:h=ih:color=white@0.03:t=fill:enable='lt(mod(t,0.41),0.025)',"
         "format=yuv420p"
@@ -206,7 +216,7 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
             env = np.maximum(env, animar.envolvente(wav, FPS, p["dur"], t))
 
     # --- Wav2Lip de verdad (ONNX en CPU). Si no está, cae al método procedural ---
-    boca_w2l: dict[int, np.ndarray] = {}
+    boca_w2l: dict[int, np.ndarray] = {}      # solo el parche de boca, no el cuadro entero
     usa_w2l = False
     if p["boca"] and d and d.get("cara"):
         try:
@@ -222,10 +232,12 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
                 # el modelo mira una ventana de mel de 200 ms hacia delante → la boca
                 # adelantaba el sonido 83 ms (2 fotogramas) y abría poco (MAR 0,076).
                 mp = W2L.mascara_desde_boca(tuple(d["boca"]), tuple(d["cara"]), img.shape)
+                caja_parche = W2L.caja_parche(img, tuple(d["cara"]))
                 trozos = W2L.hablar(img, tuple(d["cara"]), wav, fps=FPS,
                                     n_frames=n_lip, progreso=None,
                                     ganancia=1.30, grano=GRANO,
-                                    retardo_frames=int(d.get("retardo", 2)), **mp)
+                                    retardo_frames=int(d.get("retardo", 2)),
+                                    devolver_parche=True, **mp)
                 k0 = int(round(t * FPS))
                 for j, fr in enumerate(trozos):
                     if k0 + j < int(p["dur"] * FPS):
@@ -245,9 +257,15 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
             cuadro = primero
         else:
             if PROFUNDO:
-                base = img if k not in boca_w2l else boca_w2l[k]
+                if k in boca_w2l:
+                    base = img.copy()
+                    px, py, pw, ph = caja_parche
+                    base[py:py + ph, px:px + pw] = boca_w2l[k]
+                else:
+                    base = img
                 capa = profundidad_mod.cuadro(base, D, p["mov"], k, n)
-                cuadro = profundidad_mod.desenfocar_por_profundidad(capa, D, 3.0)
+                cuadro = profundidad_mod.desenfocar_por_profundidad(
+                    capa, D, 3.0, cara=(d["cara"] if d else None))
             else:
                 capa_fg = fg
                 if k in boca_w2l:
@@ -300,29 +318,19 @@ def musica_y_ambiente(dur_total: float) -> dict:
     return {"juke": juke, "sala": sala, "neon": neon}
 
 
-def main():
-    os.makedirs(BUILD, exist_ok=True)
-    ffmpeg_exe()
-    capas_cache: dict = {}
-    clips, t_global = [], 0.0
-    lineas_globales = []
-    print("=== RODAJE v2 · paralaje 2.5D + lipsync + parpadeo")
-    for i, p in enumerate(PLANOS):
-        print(f"  plano {i + 1}/{len(PLANOS)} · {os.path.basename(p['plato'])} · {p['mov']}")
-        clips.append(render_plano(i, p, capas_cache))
-        for (quien, texto, t, _propia) in p["lineas"]:
-            lineas_globales.append((quien, texto, t_global + t))
-        t_global += p["dur"]
-
+def montaje(clips: list[str], t_global: float, lineas_globales, nombre: str) -> str:
+    """Une los planos y mezcla voz + jukebox + sala + neón.
+    Va aparte de `main` porque en esta máquina (2 GB) hacer el montaje en el MISMO proceso
+    que el render revienta por memoria (exit 137): el render deja los p*.mp4 y aquí se
+    monta en un proceso limpio."""
     lista = f"{BUILD}/lista.txt"
     with open(lista, "w") as f:
         for c in clips:
             f.write(f"file '{c}'\n")
     mudo = f"{BUILD}/mudo.mp4"
-    sh([ffmpeg_exe(), "-y", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo])
+    sh([ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+        "-i", lista, "-c", "copy", mudo])
     print(f"  montaje: {t_global:.1f} s · {len(lineas_globales)} líneas")
-
-    # ---- audio ----
     entradas, filtros, etiquetas = [], [], []
     for j, (quien, texto, t_abs) in enumerate(lineas_globales):
         wav = f"{BUILD}/mix_{j}.wav"
@@ -343,9 +351,8 @@ def main():
     pista = f"{BUILD}/mix.wav"
     sh([ffmpeg_exe(), "-y", *entradas, "-filter_complex", ";".join(filtros),
         "-map", "[out]", "-ar", "48000", "-ac", "2", pista])
-
     os.makedirs(SALIDAS, exist_ok=True)
-    final = f"{SALIDAS}/ULTIMA_RONDA_v2_16x9.mp4"
+    final = f"{SALIDAS}/{nombre}.mp4"
     sh([ffmpeg_exe(), "-y", "-i", mudo, "-i", pista, "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
         "-movflags", "+faststart", final])
@@ -355,7 +362,45 @@ def main():
     print(f"  audio: {r['antes']['lufs']} → {r['despues']['lufs']} LUFS · "
           f"pico {r['despues']['pico_dbfs']}")
     print(f"  LISTO → {final} · {os.path.getsize(final) / 1048576:.1f} MB")
+    return final
+
+
+def main(solo: list[int] | None = None, nombre: str = "ULTIMA_RONDA_v2_16x9",
+         build_dir: str | None = None):
+    global BUILD
+    idx = solo if solo else list(range(1, len(PLANOS) + 1))
+    if build_dir:
+        BUILD = build_dir
+    elif solo:
+        BUILD = f"{BASE}/build2_t{idx[0]}_{idx[-1]}"
+    os.makedirs(BUILD, exist_ok=True)
+    ffmpeg_exe()
+    capas_cache: dict = {}
+    clips, t_global = [], 0.0
+    lineas_globales = []
+    for i in idx:
+        p = PLANOS[i - 1]
+        print(f"  plano {i}/{len(PLANOS)} · {os.path.basename(p['plato'])} · {p['mov']}")
+        clips.append(render_plano(i - 1, p, capas_cache))
+        for (quien, texto, t, _propia) in p["lineas"]:
+            lineas_globales.append((quien, texto, t_global + t))
+        t_global += p["dur"]
+    montaje(clips, t_global, lineas_globales, nombre)
 
 
 if __name__ == "__main__":
-    main()
+    # uso: python3 rodar2.py --planos 1-7 --nombre TANDA1
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--planos", default="", help="rango 1-7 o lista 1,2,5")
+    ap.add_argument("--nombre", default="ULTIMA_RONDA_v2_16x9")
+    ap.add_argument("--build", default="", help="carpeta de build (para regrabar planos sueltos)")
+    a = ap.parse_args()
+    sel = None
+    if a.planos:
+        if "-" in a.planos:
+            x, y = a.planos.split("-")
+            sel = list(range(int(x), int(y) + 1))
+        else:
+            sel = [int(v) for v in a.planos.split(",") if v]
+    main(sel, a.nombre, a.build or None)
