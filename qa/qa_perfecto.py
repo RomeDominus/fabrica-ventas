@@ -101,7 +101,8 @@ def medir_cuadros(ruta: str) -> dict:
         cv2.imwrite(f"{SAL}/QA_peores_cuadros.jpg", np.vstack([np.hstack(tiras[i:i + 4]) for i in range(0, len(tiras), 4)]),
                     [cv2.IMWRITE_JPEG_QUALITY, 90])
     return dict(fotogramas=n, nitidez_mediana=float(np.median(nit)), nitidez_p5=float(np.percentile(nit, 5)),
-                bloqueo=float(np.mean(bloques)), duplicados=int((difs < 1.0).sum()),
+                bloqueo=float(np.mean(bloques)), duplicados=int((difs < 0.05).sum()),
+                movimiento_minimo=float(np.percentile(difs, 5)) if len(difs) else 0.0,
                 saltos_luma=int((np.abs(np.diff(np.array(luma))) > 12).sum()),
                 negros=float(np.mean(negros) * 100), blancos=float(np.mean(blancos) * 100),
                 saturacion=float(np.mean(sat)), peores=peores,
@@ -389,7 +390,8 @@ def main() -> None:
           f"| nitidez mediana (var. laplaciano) | {q['nitidez_mediana']:.1f} | > 80 |",
           f"| nitidez p5 | {q['nitidez_p5']:.1f} | > 40 |",
           f"| bloqueo de compresión 8×8 | {q['bloqueo']:.3f} | < 1,10 |",
-          f"| cuadros duplicados | {q['duplicados']} | < 5 |",
+          f"| cuadros duplicados (diferencia < 0,05 niveles) | {q['duplicados']} | 0 |",
+          f"| movimiento mínimo (p5 de la diferencia entre cuadros) | {q['movimiento_minimo']:.2f} niveles | > 0,3 |",
           f"| saltos de luma > 12 | {q['saltos_luma']} | 0 (fuera de transiciones) |",
           f"| píxeles negros < 8 | {q['negros']:.1f}% | estética, no defecto |",
           f"| píxeles quemados > 247 | {q['blancos']:.2f}% | < 0,5% |", ""]
