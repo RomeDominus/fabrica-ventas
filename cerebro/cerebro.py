@@ -60,6 +60,13 @@ LECCIONES = [
      "no por audio: necesitaría un vídeo conductor propio."),
     ("generar boca con modelo de imagen (variantes 'abre')", "FALLA",
      "Rehace el grano de toda la imagen y a veces no abre la boca. Descartado."),
+    ("Real-ESRGAN ONNX (x4v3 2,4 MB y x4plus 32 MB)", "MEDIDO Y RECHAZADO para el look final",
+     "0,65 s y 9,0 s por cara en CPU. Sube nitidez pero BORRA EL GRANO: la placa parece de "
+     "plástico y se pierde la textura de película. Sirve para material de baja resolución, "
+     "no para este corto. Si algún día hace falta, va a la GPU (placa completa, no cara a cara)."),
+    ("GPU de Kaggle (T4, 30 GB RAM)", "DISPONIBLE Y EN USO",
+     "Regla: todo lo pesado va a la GPU. SadTalker / LivePortrait / LatentSync / Real-ESRGAN "
+     "a placa completa se lanzan desde kaggle/fabrica_gpu.py. Falta solo el token kaggle.json."),
     ("librosa / torch / transformers", "NO INSTALADOS de serie",
      "librosa y onnxruntime sí se instalan con pip. torch no está y no hace falta para ONNX."),
 ]

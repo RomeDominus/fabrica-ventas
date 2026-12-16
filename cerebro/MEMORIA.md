@@ -13,7 +13,8 @@ para no repetir errores ni descartes. **La regla es una: nada se da por bueno si
 | Wav2Lip 256 ONNX | ✅ **funcionando** | 0,28 s/fotograma en CPU · mel propio en numpy, corr 0,9975 con librosa |
 | LivePortrait | 🟡 pendiente | pesos base en `.pth` → necesitaría torch CPU (~900 MB). Puertos ONNX de la comunidad sin auditar |
 | LatentSync / LiveTalking / MuseTalk | 🔴 fuera de alcance | difusión o streaming: piden GPU |
-| Superresolución ONNX (ESPCN/EDSR) | 🟡 candidata | subiría las placas de 720p antes de animarlas |
+| Real-ESRGAN ONNX (x4v3 / x4plus) | 🔴 medido y **rechazado** para el look final | 0,65 s / 9 s por cara en CPU, pero borra el grano: cara de plástico |
+| GPU Kaggle T4 (30 GB RAM) | ✅ disponible | todo lo pesado va ahí: SadTalker, LivePortrait, LatentSync, SR a placa completa |
 
 ## Corrección de un error mío (importante)
 
@@ -69,3 +70,25 @@ Lo que ya se probó, lo que funcionó y lo que no. Cada iteración lee esto ante
 - nuevo: **lipku/LiveTalking** (github, p=19.5, Apache-2.0)
 - nuevo: **modstart-lib/aigcpanel** (github, p=19.5, Apache-2.0)
 - recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 5 · 2026-12-16 02:47
+
+- Explorados 133 candidatos · informe: `informe_20261216_0247.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 6 · 2026-12-16 03:00 · aplicar lo pensado (con medición)
+
+**Probado de verdad, no leído:** Real-ESRGAN ONNX sobre la cara de Mara.
+- `realesr-general-x4v3` (2,4 MB): **0,65 s** por cara de 219² → 876².
+- `RealESRGAN_x4plus` (32 MB): **9,04 s** por cara.
+- Veredicto visual: sube la nitidez **pero se come el grano**. La placa deja de parecer
+  película y parece render. En un corto de terror con textura de 16 mm eso es peor, no mejor.
+- **Decisión:** no se aplica al look final. Queda como herramienta para material de baja
+  resolución y, si se usa, se hace en la GPU sobre la placa completa y se re-injerta grano después.
+
+**Decisión de arquitectura nueva:** separar por coste.
+- CPU: Wav2Lip 256 (0,28 s/fotograma), paralaje, GrabCut, blinks, montaje, audio.
+- GPU (Kaggle T4): SadTalker (audio → cabeza con movimiento), LivePortrait, LatentSync,
+  Real-ESRGAN a placa completa.
+- El kernel `kaggle/fabrica_gpu.py` ya lleva dentro las placas y los audios (1,2 MB en base64):
+  no hay que preparar datasets ni nada a mano.
