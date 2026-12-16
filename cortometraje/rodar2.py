@@ -59,7 +59,7 @@ PLANOS = [
 PLACAS = {
     "plates2/mara_medio.jpg": dict(boca=(654, 270, 74, 58), k=1.15, cara=(571, 147, 168, 168),
                                    ojos=[(605, 198, 36, 28), (682, 196, 36, 28)], desenfoque=2),
-    "plates/s7_barman.jpg":   dict(boca=(775, 458, 150, 95), k=0.90, cara=(640, 30, 380, 530),
+    "plates/s7_barman.jpg":   dict(boca=(775, 458, 150, 95), k=0.90, cara=(610, 55, 430, 430),
                                    ojos=[(705, 215, 58, 40), (885, 205, 58, 38)], desenfoque=2),
     "plates2/mara_final.jpg": dict(boca=(690, 462, 150, 100), k=0.80, cara=(432, 38, 523, 523),
                                    ojos=[(555, 215, 56, 42), (768, 218, 56, 42)], desenfoque=3),
