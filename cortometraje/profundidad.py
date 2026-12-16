@@ -21,7 +21,10 @@ import cv2
 import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELO = os.environ.get("PROFUNDIDAD_ONNX", f"{RAIZ}/modelos/depth_v2_small.onnx")
+# 27 MB: vive en /tmp y se re-descarga solo, para no gastar el presupuesto del workspace
+MODELO = os.environ.get("PROFUNDIDAD_ONNX", "/tmp/modelos/depth_v2_small.onnx")
+URL_MODELO = ("https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/"
+              "onnx/model_quantized.onnx")
 _CACHE: dict[str, np.ndarray] = {}
 _SESION = None
 
@@ -30,6 +33,12 @@ def _sesion():
     global _SESION
     if _SESION is None:
         import onnxruntime as ort
+        if not os.path.exists(MODELO):
+            import urllib.request
+            print("    · bajando Depth Anything V2 Small (27 MB)…")
+            os.makedirs(os.path.dirname(MODELO), exist_ok=True)
+            with urllib.request.urlopen(URL_MODELO, timeout=600) as r, open(MODELO, "wb") as f:
+                f.write(r.read())
         so = ort.SessionOptions()
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         _SESION = ort.InferenceSession(MODELO, sess_options=so, providers=["CPUExecutionProvider"])

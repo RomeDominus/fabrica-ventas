@@ -20,7 +20,8 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import animar  # noqa: E402
+import animar
+import actuacion  # noqa: E402
 
 FF = None
 BASE = "/home/user/cortometraje"
@@ -254,10 +255,11 @@ def render_plano(i: int, p: dict, capas_cache: dict) -> str:
                 cuadro = animar.paralaje(capa_fg, bg, W, H, p["mov"], prog, k).astype(np.uint8)
             if p["boca"] and not usa_w2l and env[k] > 0.02:
                 cuadro = animar.abrir_boca(cuadro, caja, float(env[k]) * k_boca)
-            if ojos:
-                fase = (k + i * 7) % int(3.4 * FPS)
-                if fase < 3:
-                    cuadro = animar.parpadear(cuadro, ojos, [0.45, 0.9, 0.45][fase])
+            # ACTUACIÓN: respiración, parpadeo humano, sacadas, cabeceo con inercia y
+            # acentos en la sílaba fuerte (ver cortometraje/actuacion.py). Sustituye al
+            # metrónomo fijo de parpadeo cada 3,4 s.
+            if ojos or p["boca"]:
+                cuadro = actuacion.actuar(cuadro, k, n, None, env, ojos=ojos)
             if k == 0:
                 primero = cuadro.copy()
         cv2.imwrite(f"{carpeta}/{k:05d}.png", cuadro)

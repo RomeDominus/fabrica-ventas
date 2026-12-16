@@ -133,6 +133,8 @@ def medir_boca(video: str) -> dict:
 
 
 def main() -> None:
+    if not os.path.exists(VIDEO):
+        raise SystemExit(f"no existe {VIDEO}")
     print(f"QA de cine sobre {os.path.basename(VIDEO)}")
     par = medir_paralaje(VIDEO)
     print(f"  paralaje: temblor {par['temblor_px']:.3f} px (p95 {par['temblor_p95']:.3f}) · "
