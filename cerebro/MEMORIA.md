@@ -92,3 +92,43 @@ Lo que ya se probó, lo que funcionó y lo que no. Cada iteración lee esto ante
   Real-ESRGAN a placa completa.
 - El kernel `kaggle/fabrica_gpu.py` ya lleva dentro las placas y los audios (1,2 MB en base64):
   no hay que preparar datasets ni nada a mano.
+
+## Iteración 7 · 2026-12-16 04:00
+
+- Explorados 133 candidatos · informe: `informe_20261216_0400.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 8 · 2026-12-16 05:01
+
+- Explorados 133 candidatos · informe: `informe_20261216_0501.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 9 · 2026-12-16 06:06
+
+- Explorados 133 candidatos · informe: `informe_20261216_0606.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 10 · 2026-12-16 14:29
+
+- Explorados 133 candidatos · informe: `informe_20261216_1429.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 11 · 2026-12-16 18:02
+
+- Explorados 133 candidatos · informe: `informe_20261216_1802.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 12 · 2026-12-17 02:32
+
+- Explorados 133 candidatos · informe: `informe_20261217_0232.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 13 · 2026-12-17 03:51
+
+- Explorados 133 candidatos · informe: `informe_20261217_0351.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.
+
+## Iteración 14 · 2026-12-17 04:54
+
+- Explorados 133 candidatos · informe: `informe_20261217_0454.md`
+- recordatorio: nada se da por bueno sin medirlo en el plano de prueba.

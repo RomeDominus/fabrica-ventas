@@ -1,0 +1,63 @@
+
+=== Enjambre · intento 1 · ferretería de barrio en Liberia
+  [Guionista de spots        ] (nvidia, 2570 ms)
+  [Psicólogo del consumidor  ] (cloudflare, 2231 ms)
+  [Dialoguista / voz         ] (nvidia, 1825 ms)
+  [Director de arte / imagen ] (cloudflare, 940 ms)
+  [Director de fotografía    ] (cloudflare, 2101 ms)
+  [Editor de vídeo           ] (cloudflare, 1248 ms)
+  [Supervisor de VFX         ] (cloudflare, 1248 ms)
+  [Material de archivo]
+    · «man holding toolbox» → 17 resultados
+    · «hardware store interior» → 15 resultados
+    · «person searching for item» → 15 resultados
+  [Voz]
+    5 líneas · 26.09 s de audio · es-CR-JuanNeural
+  [Duración] el guion necesita 31.5 s (pedidos 20): se entrega a 31.5 s en vez de cortar la voz
+  [Ritmo] objetivo 32 s · voz 26.1 s → planos ×1.00
+  [Montaje] 10 cortes → /home/user/salidas/spot_ferreter-a-de-barrio-en-liberia_v1.mp4
+  [Audio] -16.0 → -14.0 LUFS (+2.0 dB) · pico -2.4 dBFS
+  [Tira QA] /home/user/salidas/spot_ferreter-a-de-barrio-en-liberia_v1_qa.jpg
+  [Control de calidad        ] (nvidia, 459 ms)
+  [QA] APTO · 95/100 · fallos: []
+  [Paquete] exportando formatos de publicación
+    · feed_4x5        1080x1350 · 5.4 MB
+    · cuadrado_1x1    1080x1080 · 4.6 MB
+    · youtube_16x9    1920x1080 · 4.3 MB
+    · miniatura YouTube → /home/user/salidas/kit_ferreter-a-de-barrio-en-liberia/miniatura_youtube.jpg
+    · portada 9:16 → /home/user/salidas/kit_ferreter-a-de-barrio-en-liberia/portada_9x16.jpg
+    · kit → /home/user/salidas/kit_ferreter-a-de-barrio-en-liberia
+
+Registro completo: /home/user/fabrica_ventas/equipo/registros/spot_ferreter-a-de-barrio-en-liberia.json
+{
+ "archivo": "/home/user/salidas/spot_ferreter-a-de-barrio-en-liberia_v1.mp4",
+ "veredicto": "APTO",
+ "puntaje": 95
+}
+{
+ "archivo": "/home/user/salidas/spot_ferreter-a-de-barrio-en-liberia_v1.mp4",
+ "bytes": 8246119,
+ "duracion": 31.5,
+ "ancho": 1080,
+ "alto": 1920,
+ "fps": 30.0,
+ "audio": "aac",
+ "db_medio": -20.8,
+ "db_pico": -2.4,
+ "audio_lufs": {
+  "antes": {
+   "lufs": -16.0,
+   "pico_dbfs": -4.4
+  },
+  "despues": {
+   "lufs": -14.0,
+   "pico_dbfs": -2.4
+  },
+  "aplicado": true,
+  "objetivo_lufs": -14.0,
+  "tope_dbtp": -1.5,
+  "ganancia_db": 2.0
+ },
+ "db_pico_medido": -2.4,
+ "lufs_medido": -14.0
+}

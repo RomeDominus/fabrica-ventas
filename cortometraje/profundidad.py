@@ -49,7 +49,9 @@ def profundidad(placa: np.ndarray, clave: str = "", guardar: bool = True) -> np.
     """Devuelve un mapa (H, W) float32 con 0 = fondo, 1 = lo más cercano a cámara."""
     if clave and clave in _CACHE:
         return _CACHE[clave]
-    npy = f"{RAIZ}/cortometraje/profundidad/{os.path.basename(clave)}.npy" if clave else ""
+    # la caché de mapas va a /tmp, NO al taller: 3,7 MB por placa y el presupuesto son
+    # 128 MB. Esta carpeta llegó a 25 MB sin que nadie la viera (lección 11).
+    npy = (f"/tmp/fresas_profundidad/{os.path.basename(clave)}.npy" if clave else "")
     if clave and os.path.exists(npy):
         D = np.load(npy)
         if D.shape == placa.shape[:2]:

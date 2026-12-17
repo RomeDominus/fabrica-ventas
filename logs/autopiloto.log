@@ -1,0 +1,147 @@
+[2026-12-15 04:11:59] AUTOPILOTO ARRANCADO · cola en /home/user/cola · presupuesto 92 MB
+[2026-12-15 04:11:59] EMPIEZA «servicio de motos en Liberia» (Moto Liberia)
+[2026-12-15 04:13:29] LISTO en 89s → /home/user/salidas/auto/20261215-041329_servicio-de-motos-en-liberia · [Audio] -16.5 → -14.0 LUFS (+2.5 dB) · pico -2.0 dBFS | [QA] APTO · 95/100 · fallos: ['El audio tiene un pico de -4.4 dB, por encima del tope recomendado de -1.5 dBTP'] | 
+[2026-12-15 04:13:29] PAUSA: workspace en 107 MB (límite 105). «panadería artesanal en Liberia» espera a que se libere espacio.
+[2026-12-15 04:13:55] PAUSA: workspace en 107 MB (límite 105). «panadería artesanal en Liberia» espera a que se libere espacio.
+[2026-12-15 04:14:20] PAUSA: workspace en 107 MB (límite 105). «panadería artesanal en Liberia» espera a que se libere espacio.
+[2026-12-15 04:14:46] PAUSA: workspace en 113 MB (límite 105). «panadería artesanal en Liberia» espera a que se libere espacio.
+[2026-12-15 04:15:11] PAUSA: workspace en 119 MB (límite 105). «panadería artesanal en Liberia» espera a que se libere espacio.
+[2026-12-15 04:15:36] EMPIEZA «panadería artesanal en Liberia» (Pan de Casa)
+[2026-12-15 04:15:40] AUTOPILOTO ARRANCADO · cola en /home/user/cola · presupuesto 76 MB
+[2026-12-15 04:15:41] rotación: se libera 20261215-041329_servicio-de-motos-en-liberia
+[2026-12-15 04:15:41] EMPIEZA «panadería artesanal en Liberia» (Pan de Casa)
+[2026-12-15 04:17:39] LISTO en 119s → sin archivos · [Audio] -15.3 → -14.0 LUFS (+1.3 dB) · pico -2.9 dBFS | [QA] APTO · 92/100 · fallos: ["El plano 4 (ritmo rápido) tiene una sola línea de diálogo: 'Sabores de siempre, entrega rápida'. El tiempo de exposición para un ritmo rápido en vertical puede resultar muy breve para leer completamente."] | 
+[2026-12-15 04:18:39] AUTOPILOTO ARRANCADO · cola en /home/user/cola · presupuesto 109 MB
+[2026-12-15 04:18:40] rotación por espacio: se libera 20261215-041739_panaderia-artesanal-en-liberia (respaldar cuanto antes desde salidas/auto)
+[2026-12-15 04:18:40] EMPIEZA «gimnasio de barrio en Liberia» (Fuerza Liberia)
+[2026-12-15 04:20:39] LISTO en 119s → /home/user/salidas/auto/20261215-042039_gimnasio-de-barrio-en-liberia · [Audio] -16.4 → -14.0 LUFS (+2.4 dB) · pico -2.1 dBFS | [QA] APTO · 95/100 · fallos: ['El audio tiene un pico de -2.1 dBFS, por encima del tope recomendado de -1.5 dBTP (campana de audio)'] | 
+[2026-12-15 04:21:29] paquetes en salidas/auto pendientes de respaldo: 1
+[2026-12-15 04:21:29] EMPIEZA «ferretería de barrio en Liberia» (Ferretería Central)
+[2026-12-15 04:23:33] LISTO en 124s → /home/user/salidas/auto/20261215-042333_ferreteria-de-barrio-en-liberia · [Audio] -16.0 → -14.0 LUFS (+2.0 dB) · pico -2.4 dBFS | [QA] APTO · 95/100 · fallos: [] | 
+[2026-12-15 04:36:45] en espera · 85 MB usados · sin encargos en cola
+[2026-12-15 20:22:46] en espera · 99 MB usados · sin encargos en cola
+[2026-12-15 20:27:47] en espera · 100 MB usados · sin encargos en cola
+[2026-12-15 20:32:47] en espera · 100 MB usados · sin encargos en cola
+[2026-12-15 20:37:47] en espera · 123 MB usados · sin encargos en cola
+[2026-12-15 20:42:48] en espera · 123 MB usados · sin encargos en cola
+[2026-12-15 20:47:48] en espera · 123 MB usados · sin encargos en cola
+[2026-12-15 20:52:48] en espera · 122 MB usados · sin encargos en cola
+[2026-12-15 20:57:49] en espera · 123 MB usados · sin encargos en cola
+[2026-12-15 21:02:49] en espera · 133 MB usados · sin encargos en cola
+[2026-12-15 21:07:49] en espera · 160 MB usados · sin encargos en cola
+[2026-12-15 21:11:10] EMPIEZA «cafetería de especialidad en Liberia centro» (Café La Esquina)
+[2026-12-15 21:11:12] FALLO tras 2s · cafetería de especialidad en Liberia centro
+[2026-12-15 21:12:27] EMPIEZA «cafetería de especialidad en Liberia centro» (Café La Esquina)
+[2026-12-15 21:14:06] LISTO en 98s → /home/user/salidas/auto/20261215-211405_cafeteria-de-especialidad-en-liberia-cen · [Audio] -16.5 → -14.0 LUFS (+2.5 dB) · pico -2.0 dBFS | [QA] APTO · 95/100 · fallos: [] | 
+[2026-12-15 21:15:21] en espera · 89 MB usados · sin encargos en cola
+[2026-12-16 02:31:50] en espera · 89 MB usados · sin encargos en cola
+[2026-12-16 02:36:51] en espera · 89 MB usados · sin encargos en cola
+[2026-12-16 02:41:51] en espera · 89 MB usados · sin encargos en cola
+[2026-12-16 02:46:51] en espera · 89 MB usados · sin encargos en cola
+[2026-12-16 02:59:15] en espera · 91 MB usados · sin encargos en cola
+[2026-12-16 03:04:15] en espera · 91 MB usados · sin encargos en cola
+[2026-12-16 03:09:16] en espera · 105 MB usados · sin encargos en cola
+[2026-12-16 03:17:27] en espera · 115 MB usados · sin encargos en cola
+[2026-12-16 03:22:28] en espera · 117 MB usados · sin encargos en cola
+[2026-12-16 03:27:37] en espera · 128 MB usados · sin encargos en cola
+[2026-12-16 03:32:38] en espera · 128 MB usados · sin encargos en cola
+[2026-12-16 03:37:38] en espera · 114 MB usados · sin encargos en cola
+[2026-12-16 03:44:38] en espera · 106 MB usados · sin encargos en cola
+[2026-12-16 03:49:43] en espera · 235 MB usados · sin encargos en cola
+[2026-12-16 03:57:10] en espera · 235 MB usados · sin encargos en cola
+[2026-12-16 04:02:11] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:07:11] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:12:11] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:17:12] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:22:12] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:27:13] en espera · 222 MB usados · sin encargos en cola
+[2026-12-16 04:32:13] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:37:13] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:42:14] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:47:14] en espera · 244 MB usados · sin encargos en cola
+[2026-12-16 04:52:15] en espera · 269 MB usados · sin encargos en cola
+[2026-12-16 04:57:15] en espera · 245 MB usados · sin encargos en cola
+[2026-12-16 05:02:15] en espera · 79 MB usados · sin encargos en cola
+[2026-12-16 05:10:25] en espera · 109 MB usados · sin encargos en cola
+[2026-12-16 05:16:32] en espera · 109 MB usados · sin encargos en cola
+[2026-12-16 05:21:53] en espera · 109 MB usados · sin encargos en cola
+[2026-12-16 05:26:53] en espera · 109 MB usados · sin encargos en cola
+[2026-12-16 05:32:58] en espera · 22 MB usados · sin encargos en cola
+[2026-12-16 05:38:58] en espera · 22 MB usados · sin encargos en cola
+[2026-12-16 05:44:27] en espera · 38 MB usados · sin encargos en cola
+[2026-12-16 05:49:27] en espera · 42 MB usados · sin encargos en cola
+[2026-12-16 05:54:29] en espera · 52 MB usados · sin encargos en cola
+[2026-12-16 05:59:29] en espera · 67 MB usados · sin encargos en cola
+[2026-12-16 06:06:10] en espera · 70 MB usados · sin encargos en cola
+[2026-12-16 06:13:29] en espera · 70 MB usados · sin encargos en cola
+[2026-12-16 06:21:09] en espera · 70 MB usados · sin encargos en cola
+[2026-12-16 06:26:19] en espera · 73 MB usados · sin encargos en cola
+[2026-12-16 06:31:43] en espera · 82 MB usados · sin encargos en cola
+[2026-12-16 06:38:30] en espera · 82 MB usados · sin encargos en cola
+[2026-12-16 06:43:55] en espera · 82 MB usados · sin encargos en cola
+[2026-12-16 06:48:55] en espera · 82 MB usados · sin encargos en cola
+[2026-12-16 06:53:55] en espera · 37 MB usados · sin encargos en cola
+[2026-12-16 14:22:03] en espera · 42 MB usados · sin encargos en cola
+[2026-12-16 14:27:03] en espera · 55 MB usados · sin encargos en cola
+[2026-12-16 14:32:50] en espera · 59 MB usados · sin encargos en cola
+[2026-12-16 14:38:53] en espera · 68 MB usados · sin encargos en cola
+[2026-12-16 14:43:53] en espera · 82 MB usados · sin encargos en cola
+[2026-12-16 14:48:53] en espera · 92 MB usados · sin encargos en cola
+[2026-12-16 14:53:54] en espera · 95 MB usados · sin encargos en cola
+[2026-12-16 14:58:54] en espera · 100 MB usados · sin encargos en cola
+[2026-12-16 15:03:55] en espera · 113 MB usados · sin encargos en cola
+[2026-12-16 15:08:55] en espera · 113 MB usados · sin encargos en cola
+[2026-12-16 15:13:55] en espera · 65 MB usados · sin encargos en cola
+[2026-12-16 17:50:43] en espera · 67 MB usados · sin encargos en cola
+[2026-12-16 17:56:03] en espera · 71 MB usados · sin encargos en cola
+[2026-12-16 18:01:03] en espera · 99 MB usados · sin encargos en cola
+[2026-12-16 18:06:07] en espera · 109 MB usados · sin encargos en cola
+[2026-12-16 18:11:07] en espera · 115 MB usados · sin encargos en cola
+[2026-12-16 18:16:07] en espera · 115 MB usados · sin encargos en cola
+[2026-12-16 18:26:50] en espera · 121 MB usados · sin encargos en cola
+[2026-12-16 18:33:15] en espera · 121 MB usados · sin encargos en cola
+[2026-12-16 18:38:15] en espera · 126 MB usados · sin encargos en cola
+[2026-12-16 18:43:15] en espera · 126 MB usados · sin encargos en cola
+[2026-12-16 18:48:16] en espera · 126 MB usados · sin encargos en cola
+[2026-12-16 18:53:16] en espera · 126 MB usados · sin encargos en cola
+[2026-12-16 18:58:16] en espera · 126 MB usados · sin encargos en cola
+[2026-12-17 02:32:09] en espera · 81 MB usados · sin encargos en cola
+[2026-12-17 02:37:09] en espera · 79 MB usados · sin encargos en cola
+[2026-12-17 02:42:10] en espera · 737 MB usados · sin encargos en cola
+[2026-12-17 02:47:10] en espera · 748 MB usados · sin encargos en cola
+[2026-12-17 02:52:11] en espera · 744 MB usados · sin encargos en cola
+[2026-12-17 03:16:10] en espera · 751 MB usados · sin encargos en cola
+[2026-12-17 03:21:11] en espera · 781 MB usados · sin encargos en cola
+[2026-12-17 03:26:11] en espera · 795 MB usados · sin encargos en cola
+[2026-12-17 03:31:11] en espera · 798 MB usados · sin encargos en cola
+[2026-12-17 03:36:12] en espera · 798 MB usados · sin encargos en cola
+[2026-12-17 03:41:12] en espera · 799 MB usados · sin encargos en cola
+[2026-12-17 03:46:13] en espera · 802 MB usados · sin encargos en cola
+[2026-12-17 03:51:13] en espera · 819 MB usados · sin encargos en cola
+[2026-12-17 03:56:13] en espera · 809 MB usados · sin encargos en cola
+[2026-12-17 04:01:14] en espera · 823 MB usados · sin encargos en cola
+[2026-12-17 04:08:51] en espera · 774 MB usados · sin encargos en cola
+[2026-12-17 04:13:53] en espera · 800 MB usados · sin encargos en cola
+[2026-12-17 04:18:53] en espera · 812 MB usados · sin encargos en cola
+[2026-12-17 04:23:54] en espera · 830 MB usados · sin encargos en cola
+[2026-12-17 04:28:54] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 04:33:55] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 04:38:55] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 04:43:56] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 04:48:56] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 04:53:57] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 04:58:57] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 05:03:58] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 05:08:58] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 05:14:23] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 05:19:24] en espera · 838 MB usados · sin encargos en cola
+[2026-12-17 05:24:24] en espera · 839 MB usados · sin encargos en cola
+[2026-12-17 05:29:25] en espera · 842 MB usados · sin encargos en cola
+[2026-12-17 05:37:31] en espera · 740 MB usados · sin encargos en cola
+[2026-12-17 05:52:58] en espera · 744 MB usados · sin encargos en cola
+[2026-12-17 05:57:59] en espera · 756 MB usados · sin encargos en cola
+[2026-12-17 06:02:59] en espera · 759 MB usados · sin encargos en cola
+[2026-12-17 06:07:59] en espera · 759 MB usados · sin encargos en cola
+[2026-12-17 06:23:26] en espera · 731 MB usados · sin encargos en cola
+[2026-12-17 06:28:26] en espera · 755 MB usados · sin encargos en cola
+[2026-12-17 06:33:26] en espera · 776 MB usados · sin encargos en cola

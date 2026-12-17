@@ -287,3 +287,40 @@ Dos cosas que salieron de ahí:
    El texto acababa en y≈1240, dentro. *Regla:* el rectángulo se calcula con el tamaño real
    de la fuente, no a ojo; y el pie de contacto no está sujeto al suelo de legibilidad del
    4,5 % (ese suelo es para rótulos y datos).
+
+
+---
+
+## Lección 21 · El pico que mide el auditor no es el pico que limita el limitador
+Las dos piezas de 15 s del bloque D salieron **−0,86 y −0,81 dBTP**, por encima del techo de
+plataforma (−1,0) que marca `auditar.py`, aunque `ajustar_mp4()` las daba por buenas. La
+causa no era el mezclador: `alimiter=limit` limita el **pico de muestra**, y el AAC genera
+picos **inter-muestra** que suben hasta 1,5 dB por encima. El margen que había (1,0 dB)
+más el redondeo del codificador dejaba el archivo final por encima del techo.
+
+**Arreglo:** margen de **2,0 dB** entre el techo y el limitador (`lim = 10**((tp_max-2)/20)`)
+y **5 vueltas** de lazo en vez de 3. Las dos piezas quedaron en −1,81 dBTP (medido en el MP4,
+no en el wav) sin perder loudness: −14,17 y −14,15 LUFS.
+
+**Regla que queda:** si el número que mide el auditor y el que controla el proceso no son el
+mismo número, la pieza puede pasar el proceso y fallar la puerta. El lazo se cierra siempre
+sobre el archivo codificado.
+
+## Lección 22 · El rótulo se escribe para el hueco (y el 4,5 % va sobre la tinta)
+El rótulo «TRES INGREDIENTES» forzaba al rotulador a bajar a **83 px = 4,3 %** del alto y el
+auditor lo marcaba en las dos primeras vueltas. No era un fallo del rotulador: en 9:16 con
+zona segura de 760 px, a cuerpo completo solo caben **~7 letras por línea** («INGREDIENTES»
+son 8,3 em y no entra de ninguna manera).
+
+1. **Se cambia la copia, no el suelo.** Ahora dice `FRESA / LECHE / HIELO`: tres palabras
+   cortas, más concretas que la palabra larga, y entra a 99 px (5,2 %).
+2. **El suelo de 4,5 % se mide sobre la tinta**, no sobre el cuerpo de fuente: «Ág» mide
+   ~1,16 em, las mayúsculas ~0,72 em. Poniendo el cuerpo a 0,045·H la tinta salía a 4,3 % y
+   la puerta —con razón— pitaba. El cuerpo mínimo del subtítulo pasa a **0,052·H** (99 px en
+   1080×1920) y el rótulo se escribe sabiendo cuántas letras caben.
+3. **Corte de línea a mano:** `rotular.partir()` ahora respeta el `\n` además del `·`, para
+   poder partir «CUCHARADAS / POR VASO» sin que el envoltorio deje un «3» huérfano solo.
+
+**Herramienta nueva:** `fresas/hoja_qa.py` saca la hoja de contacto de la tanda tomando los
+fotogramas de **la mitad de cada rótulo declarado** (no al azar): es la imagen donde se juzga
+el contraste real sobre la foto, y es lo que se mira antes de subir nada.

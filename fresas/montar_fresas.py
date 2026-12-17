@@ -116,7 +116,68 @@ PIEZAS["cuenta"] = dict(formato="9x16", nombre="FRESAS_cuenta_21s_9x16", lineas=
 PIEZAS["spot_v"] = dict(formato="9x16", nombre="FRESAS_spot_30s_9x16",
                         lineas=PIEZAS["spot"]["lineas"])
 
-DUR_TARJETA = {"9x16": 4.0, "16x9": 3.6, "historia": 6.5}
+# ── «POV: hay fresa en enero» (2026) ─────────────────────────────────────────
+# El formato que manda este año, según la investigación de `fresas/TENDENCIAS_2026.md`:
+#   · sin caras (faceless) y en POV: los datos de Revid dan 114K de mediana a lo faceless
+#     contra 67K con una persona en cuadro;
+#   · menos de 40 caracteres hablados: mediana 123K contra 68K de los que hablan todo el rato;
+#   · gancho en el primer segundo, texto en pantalla desde el fotograma 1 (más del 30 % mira
+#     en silencio);
+#   · 15-20 s, que es la mediana real de TikTok (16-20 s) y donde está el reparto por vista;
+#   · final construido para que se GUARDE, porque guardar y compartir pesan más que el «me gusta».
+POV_LINEAS = [
+    ("macro", 0.0, 2.2, "POV: HAY FRESA EN ENERO", "Hay fresa en enero."),
+    ("congelada", 0.3, 2.6, "SE CONGELÓ EL MISMO DÍA", ""),
+    ("manos", 0.2, 2.4, "DEL CAMPO, TEMPRANO", ""),
+    ("pulpa", 0.2, 2.6, "3 CUCHARADAS", ""),
+    ("batido", 0.3, 2.8, "LECHE Y HIELO. NADA MÁS", ""),
+    ("heladeria", 0.3, 2.6, "≈₡414 EL VASO", "Guardá este video."),
+]
+PIEZAS["pov"] = dict(formato="9x16", nombre="FRESAS_pov_congelador_18s_9x16",
+                     lineas=POV_LINEAS, estilo="sub")
+PIEZAS["pov_16"] = dict(formato="16x9", nombre="FRESAS_pov_congelador_18s_16x9",
+                        lineas=POV_LINEAS, estilo="sub")
+PIEZAS["pov_11"] = dict(formato="1x1", nombre="FRESAS_pov_congelador_18s_1x1",
+                        lineas=POV_LINEAS, estilo="sub")
+PIEZAS["pov_45"] = dict(formato="4x5", nombre="FRESAS_pov_congelador_18s_4x5",
+                        lineas=POV_LINEAS, estilo="sub")
+
+# versión larga del mismo corto: para donde se puede ver entero (web, WhatsApp, YouTube).
+# Añade dos remates —para quién es y cómo llega— y cierra igual, pidiendo guardar.
+POV_LARGO = POV_LINEAS[:6] + [
+    ("barra", 0.3, 2.8, "PARA SODAS, CAFETERÍAS, HELADERÍAS", ""),
+    ("entrega", 0.3, 2.8, "TARIFA PLANA POR ZONA · MÍNIMO 5 KG", "Pedidos por WhatsApp."),
+    ("macro", 0.8, 2.4, "5 KG = ≈35 VASOS DE 14 OZ", "Rinde treinta y cinco vasos."),
+]
+PIEZAS["pov26"] = dict(formato="9x16", nombre="FRESAS_pov_congelador_26s_9x16",
+                       lineas=POV_LARGO, estilo="sub")
+PIEZAS["pov26_16"] = dict(formato="16x9", nombre="FRESAS_pov_congelador_26s_16x9",
+                          lineas=POV_LARGO, estilo="sub")
+
+# ── bloque D «cómo se usa»: montajes de 15 s ────────────────────────────────────
+# El formato corto con voz completa: 3 frases, tres planos y el precio una vez. Es la pieza
+# que se ve entera (watch time > shares) y la que se manda por WhatsApp.
+# las frases se midieron contra su hueco ANTES de elegirlas: con 40 caracteres en 3,2 s la
+# voz se aceleraba un 20 % (audible, y la casa no acelera). Ahora cada frase cabe sin forzar.
+D47 = [
+    # El rótulo se escribe PARA EL HUECO: en 9:16 con zona de 760 px el suelo de 4,5 %
+    # admite ~7 letras por línea a cuerpo completo. «INGREDIENTES» (8,3 em) obligaba a
+    # bajar a 83 px y el auditor lo marcaba. Tres palabras cortas dicen más que una larga.
+    ("pulpa", 0.0, 3.0, "FRESA\nLECHE\nHIELO", "Fresa, leche y hielo."),
+    ("batido", 0.3, 3.0, "CUCHARADAS\nPOR VASO", "Tres cucharadas por vaso."),
+    ("macro", 0.2, 3.6, "TODO EL AÑO", "El mismo sabor todo el año."),
+    ("batido", 1.4, 2.6, "≈₡414 EL VASO", ""),
+]
+D50 = [
+    ("macro", 0.0, 3.4, "POSTRE EN CINCO MINUTOS", "Pulpa congelada y mermelada."),
+    ("pulpa", 0.3, 3.0, "Y LO QUE HAYA EN LA REFRI", "Y lo que haya en la refri."),
+    ("mermelada", 0.3, 3.2, "CINCO MINUTOS", "Cinco minutos y hay postre."),
+    ("mermelada", 1.6, 2.6, "2 KG · ₡7.800 BASE", ""),
+]
+PIEZAS["d47"] = dict(formato="9x16", nombre="FRESAS_d47_15s_9x16", lineas=D47, estilo="sub")
+PIEZAS["d50"] = dict(formato="9x16", nombre="FRESAS_d50_15s_9x16", lineas=D50, estilo="sub")
+
+DUR_TARJETA = {"9x16": 3.2, "16x9": 3.0, "1x1": 3.2, "4x5": 3.2, "historia": 6.5}
 LEGAL = "Precios base; se agrega el IVA según factura electrónica."
 
 
@@ -130,12 +191,13 @@ def seg(texto: str, voz: str = VOZ) -> float:
     return max(1.4, 0.083 * len(texto) + 0.55)
 
 
-def voz_a_wav(texto: str, destino: str) -> str:
+def voz_a_wav(texto: str, destino: str, voz: str | None = None) -> str:
+    """Locución a WAV. `voz` permite un segundo hablante (los carteles son un diálogo)."""
     import asyncio
     import edge_tts
     mp3 = destino.replace(".wav", ".mp3")
 
-    async def _f(_t=texto, _v=VOZ, _m=mp3):
+    async def _f(_t=texto, _v=voz or VOZ, _m=mp3):
         await edge_tts.Communicate(_t, _v, rate=RITMO).save(_m)
     asyncio.run(_f())
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", mp3,
@@ -309,14 +371,47 @@ def tarjeta(formato: str, tipo: str = "precios") -> str:
     return out
 
 
+def tarjeta_feed(W: int, H: int, dur: float = 4.0) -> str:
+    """Tarjeta de cierre para feed (1:1 y 4:5): misma paleta, misma jerarquía.
+
+    El pie de la tarjeta repite lo que la pieza no dice: cómo se pide. Nada más.
+    """
+    from PIL import Image, ImageDraw, ImageFont
+    VERDE, CREMA, MIEL = (23, 63, 48), (255, 250, 243), (244, 215, 134)
+    im = Image.new("RGB", (W, H), VERDE)
+    d = ImageDraw.Draw(im)
+    ft = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    # todo por fracción del alto: la primera versión dejaba el 40 % inferior vacío y la
+    # tarjeta parecía un banner sin terminar
+    esc = W / 1080.0
+    x = int(88 * esc)
+    def T(txt, px, col, yfrac):
+        d.text((x, int(H * yfrac)), txt, font=ImageFont.truetype(ft, int(px * esc)), fill=col)
+    T("FRESAS DE COSTA RICA · POÁS", 26, MIEL, 0.115)
+    T("GUARDÁ", 116, CREMA, 0.175)
+    T("ESTE VIDEO", 116, CREMA, 0.175 + 0.112)
+    yr = 0.505
+    d.line([x, int(H * yr), W - x, int(H * yr)], fill=MIEL, width=max(3, int(4 * esc)))
+    T("PEDIDOS POR WHATSAPP · SIN CHECKOUT", 24, CREMA, yr + 0.035)
+    T("6065 1612", 92, MIEL, yr + 0.085)
+    T("fresas-costa-rica.vercel.app", 26, (207, 224, 216), yr + 0.235)
+    T("precios base + IVA · factura electrónica · atención humana", 21,
+      (175, 196, 186), yr + 0.285)
+    out = f"{BUILD}/tarjeta_feed_{W}x{H}.png"
+    im.save(out)
+    return out
+
+
 def clip_tarjeta(formato: str, dur: float, tipo: str = "precios") -> str:
-    png = tarjeta(formato, tipo)
-    W, H = (1080, 1920) if formato == "9x16" else (1280, 720)
+    TAM = {"9x16": (1080, 1920), "16x9": (1280, 720),
+           "1x1": (1080, 1080), "4x5": (1080, 1350)}
+    W, H = TAM[formato]
+    png = (tarjeta_feed(W, H) if formato in ("1x1", "4x5") else tarjeta(formato, tipo))
     out = f"{BUILD}/tarjeta_{tipo}_{formato}.mp4"
     # push-in lentísimo sobre la tarjeta: una foto fija es lo más falso que hay
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-loop", "1", "-t", str(dur),
                     "-i", png, "-vf",
-                    f"scale={W}:{H},zoompan=z='1+0.02*on/{int(dur * 24)}':d=1:"
+                    f"scale={W}:{H},setsar=1,zoompan=z='1+0.02*on/{int(dur * 24)}':d=1:"
                     f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps=24,"
                     "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", out], check=True)
@@ -342,6 +437,13 @@ def _corte(plano: str, entrada: float, dur: float, formato: str, idx: int) -> st
         x = recortes.get(os.path.basename(src).replace("shot_", "").replace(".mp4", ""),
                          recortes.get(plano, 437))
         vf = (f"crop=405:720:{x}:0,scale=1080:1920:flags=lanczos,setsar=1,"
+              "fps=24,format=yuv420p")
+    elif formato == "1x1":
+        # del máster 1280x720 se recorta el centro a cuadrado y se reescala a 1080
+        vf = ("crop=720:720:280:0,scale=1080:1080:flags=lanczos,setsar=1,"
+              "fps=24,format=yuv420p")
+    elif formato == "4x5":
+        vf = ("crop=576:720:352:0,scale=1080:1350:flags=lanczos,setsar=1,"
               "fps=24,format=yuv420p")
     else:
         vf = "scale=1280:720,setsar=1,fps=24,format=yuv420p"
@@ -371,6 +473,62 @@ def partir_rotulo(texto: str, ancho: int) -> str:
         lineas.append(act)
     # un segmento solo demasiado largo: se deja tal cual (mejor ancho que cortado)
     return "\n".join(lineas)
+
+
+def ajustar_mp4(path: str, objetivo: float = -14.0, tp_max: float = -1.4,
+                vueltas: int = 5) -> dict:
+    """Lazo cerrado sobre el ARCHIVO FINAL: loudness y pico reales, no los del wav.
+
+    El limitador del wav deja el pico de muestra a −1,5 dBFS, pero el AAC y los picos
+    inter-muestra lo suben: tres piezas quedaron con true peak +0,2 / +0,7 dBTP, o sea
+    clip en el teléfono. Aquí se mide el MP4 ya codificado y se corrige solo el audio,
+    con `-c:v copy` (no se vuelve a tocar la imagen).
+    """
+    import json as _json
+    import re
+    for n in range(vueltas):
+        r = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", path, "-af",
+                            "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        m = re.search(r"\{[^{}]*input_i[^{}]*\}", r.stderr, re.S)
+        if not m:
+            return dict(ok=False, nota="no se pudo medir")
+        d = _json.loads(m.group(0))
+        i, tp = float(d["input_i"]), float(d["input_tp"])
+        falta = objetivo - i
+        if abs(falta) <= 0.3 and tp <= tp_max:
+            return dict(ok=True, i=round(i, 2), tp=round(tp, 2), vueltas=n)
+        g = max(-3.0, min(falta, 3.0))
+        # el limitador trabaja por debajo del techo porque el pico INTER-MUESTRA que crea el
+        # AAC sube hasta 1,5 dB por encima del pico de muestra. Con 1,0 dB de margen las
+        # piezas de 15 s salieron a −0,86 y −0,81 dBTP (por encima del techo de −1,0): clip
+        # en el teléfono. Margen de 2,0 dB y una vuelta más de lazo.
+        lim = 10 ** ((tp_max - 2.0) / 20)
+        tmp = path.replace(".mp4", "_a.mp4")
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", path, "-c:v", "copy",
+                        "-af", f"volume={g:.2f}dB,alimiter=limit={lim:.4f}:"
+                               f"attack=3:release=40:level=false,aresample=48000",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                        "-movflags", "+faststart", tmp], check=True)
+        os.replace(tmp, path)
+    r = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", path, "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*input_i[^{}]*\}", r.stderr, re.S)
+    d = _json.loads(m.group(0)) if m else {}
+    return dict(ok=False, i=float(d.get("input_i", 0)), tp=float(d.get("input_tp", 0)),
+                vueltas=vueltas)
+
+
+def _duracion(path: str) -> float:
+    """Duración en segundos leída de la cabecera (sin ffprobe: no está en esta máquina)."""
+    import re
+    r = subprocess.run([ffmpeg(), "-hide_banner", "-i", path],
+                       capture_output=True, text=True).stderr
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r)
+    if not m:
+        return 0.0
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
 def _medir(path: str) -> dict:
@@ -412,17 +570,21 @@ def normalizar(origen: str, destino: str, dur: float, objetivo: float = -14.0) -
     # segunda pasada: se vuelve a medir el resultado y se aplica la ganancia que quedó
     # pendiente, sin pasarse del techo de pico. Sin esto las piezas cortas se quedaban
     # 1,5 dB abajo y el juego completo no sonaba parejo.
-    for _ in range(2):
+    for _ in range(3):
         d2 = _medir(destino)
         falta = objetivo - d2["i"]
-        margen = -1.5 - d2["tp"]
-        g = min(falta, margen - 0.1)
-        if g < 0.3:
+        if abs(falta) < 0.35:
             break
+        # si el pico ya está pegado al techo, NO se renuncia a la ganancia: se limita.
+        # Antes se hacía `g = min(falta, margen)` y con la música continua el margen salía
+        # negativo, así que la pieza se quedaba 1,5 dB abajo (−15,5 LUFS) sin avisar.
+        g = max(-3.0, min(falta, 6.0))
         tmp = destino.replace(".wav", "_tmp.wav")
         subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", destino,
-                        "-af", f"volume={g:.2f}dB,alimiter=limit=0.841:"
-                               f"attack=5:release=50,aresample=48000",
+                        "-af", f"volume={g:.2f}dB,"
+                               f"acompressor=threshold=0.25:ratio=3:attack=5:release=120,"
+                               f"alimiter=limit=0.841:attack=3:release=40:level=false,"
+                               f"aresample=48000",
                         "-ar", "48000", "-ac", "2", tmp], check=True)
         os.replace(tmp, destino)
     return dict(objetivo=objetivo, medido_antes=float(d["input_i"]),
@@ -508,7 +670,10 @@ def montar(clave: str) -> dict:
     n = len(wavs)
     pista_mus = (f"{BUILD}/musica_historia.wav" if pieza.get("musica") == "historia"
                  else f"{BUILD}/musica.wav")
-    if not os.path.exists(pista_mus):
+    # la música tiene que cubrir TODA la pieza. `musica.wav` se generó para 8,4 s (12,5 s de
+    # pista) y las piezas de 18 y 26 s se quedaban con 4 s de silencio al final: lo cazó la
+    # puerta de dead-air de `fresas/auditar.py`, no el oído.
+    if not os.path.exists(pista_mus) or _duracion(pista_mus) < dur_total + 1.0:
         import musica_fresas as _mf
         if pieza.get("musica") == "historia":
             _mf.generar_historia(max(66.0, dur_total + 4), pista_mus)
@@ -538,7 +703,8 @@ def montar(clave: str) -> dict:
     final = f"{SALIDAS}/{pieza['nombre']}.mp4"
     rotular.quemar(mudo, final, info, formato, marca_fin=dur_total_cuerpo, audio=pista,
                    geo_out=f"{BUILD}/{clave}_rotulos.json")
-    d = dict(pieza=clave, archivo=final, formato=formato,
+    cierre = ajustar_mp4(final)
+    d = dict(pieza=clave, archivo=final, formato=formato, audio=cierre,
              duracion=round(dur_total, 2), info=info, voz=ajustes,
              mb=round(os.path.getsize(final) / 1048576, 2))
     print(f"  ✓ {pieza['nombre']}: {dur_total:.1f} s · {formato} · {d['mb']} MB · "

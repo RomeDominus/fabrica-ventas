@@ -1,0 +1,12 @@
+{
+  "name": "stopmotion-ticker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ticker diario + keep-alive de Supabase para la fábrica stop-motion (Vercel Hobby, $0)",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

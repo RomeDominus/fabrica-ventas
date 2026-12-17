@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factibilidad · Fábrica Distribuida de Cine Stop-Motion Hiperrealista (CPU)</title>
+<style>
+  :root{
+    --ink:#14171c; --ink2:#3d4450; --muted:#6b7385; --line:#e3e7ee;
+    --bg:#fbfbfa; --card:#ffffff; --accent:#b4532a; --accent-soft:#fdf1ea;
+    --green:#1f7a4d; --green-soft:#e9f6ee; --amber:#9a6b00; --amber-soft:#fff6e0;
+    --red:#b3261e; --red-soft:#fdeceb; --blue:#1f4e8c; --blue-soft:#eaf1fb;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:48px 28px 96px}
+  header.hero{border-bottom:2px solid var(--ink);padding-bottom:28px;margin-bottom:36px}
+  .kicker{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:15px;max-width:72ch}
+  h2{font-size:23px;margin:52px 0 6px;letter-spacing:-.01em}
+  h2 .n{font:600 13px var(--mono);color:var(--accent);display:block;margin-bottom:6px;letter-spacing:.1em}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{margin:10px 0}
+  .lead{font-size:17px}
+  ul,ol{padding-left:22px;margin:10px 0}
+  li{margin:5px 0}
+  code{font:13.5px/1.4 var(--mono);background:#f1f3f7;padding:1px 5px;border-radius:4px;color:#8a2f18}
+  .verdict-box{border:1px solid var(--red);background:var(--red-soft);border-radius:10px;padding:20px 22px;margin:26px 0}
+  .verdict-box .vt{font:700 12px var(--mono);letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 12px}
+  .card .lab{font:600 11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .card .big{font-size:24px;font-weight:750;letter-spacing:-.02em;margin:4px 0 2px}
+  .card .note{font-size:12.5px;color:var(--muted);line-height:1.42}
+  .g{color:var(--green)} .a{color:var(--amber)} .r{color:var(--red)} .b{color:var(--blue)}
+  .pill{display:inline-block;font:600 11.5px var(--mono);padding:2px 9px;border-radius:99px;letter-spacing:.03em;white-space:nowrap}
+  .pill.ok{background:var(--green-soft);color:var(--green)}
+  .pill.warn{background:var(--amber-soft);color:var(--amber)}
+  .pill.bad{background:var(--red-soft);color:var(--red)}
+  .pill.info{background:var(--blue-soft);color:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0;background:var(--card)}
+  th{background:#f4f6f9;text-align:left;font:600 12px var(--mono);letter-spacing:.05em;color:var(--ink2);text-transform:uppercase;padding:10px 12px;border-bottom:2px solid var(--line)}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .note-box{background:var(--card);border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:14.5px}
+  .note-box.ok{border-left-color:var(--green);background:var(--green-soft)}
+  .note-box.bad{border-left-color:var(--red);background:var(--red-soft)}
+  .code{background:#16191f;color:#e6e9ef;font:12.5px/1.55 var(--mono);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+  .code .c{color:#7d879c}
+  .code .k{color:#f08d49}
+  pre.plain{background:#f6f7f9;border:1px solid var(--line);color:var(--ink);font:12px/1.5 var(--mono);padding:12px 14px;border-radius:8px;overflow-x:auto;margin:12px 0}
+  footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 22px;font-size:14px;margin-bottom:8px}
+  .toc ol{margin:0;padding-left:20px}
+  .toc a{color:var(--ink2);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
+  .split .pane{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .split h3{margin-top:0}
+  @media (max-width:820px){.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Evaluación técnica independiente · 14 de diciembre de 2026</div>
+  <h1>Factibilidad real de la «Fábrica Distribuida de Cine Stop-Motion Hiperrealista (CPU Pura)»</h1>
+  <p class="sub">Diagnóstico de las piezas 1 y 2 del plano, auditoría línea por línea del código,
+  cálculo de capacidad con benchmarks publicados y plan de rescate con coste cero.
+  Verificado contra el estado real de tus conectores (GitHub, Supabase, Linear).</p>
+</header>
+
+<nav class="toc">
+  <strong style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Contenido</strong>
+  <ol>
+    <li><a href="#s1">Estado de los conectores</a></li>
+    <li><a href="#s2">Veredicto en 30 segundos</a></li>
+    <li><a href="#s3">Cálculo de capacidad: la física manda</a></li>
+    <li><a href="#s4">Pieza 1 · Orquestador: qué está bien y qué falla</a></li>
+    <li><a href="#s5">Pieza 2 · Worker: los 6 defectos que lo rompen</a></li>
+    <li><a href="#s6">Fase 3 · Plataformas: dónde es legal y dónde no</a></li>
+    <li><a href="#s7">Fase 4 · RIFE/FFmpeg: dos fallos de comando</a></li>
+    <li><a href="#s8">Riesgos legales y de licencias</a></li>
+    <li><a href="#s9">Plan de rescate (factible con tu presupuesto)</a></li>
+    <li><a href="#s10">Presupuesto: gratis vs. lo que cuesta de verdad</a></li>
+    <li><a href="#s11">Checklist de ejecución</a></li>
+    <li><a href="#s12">Lo que queda listo para copiar y pegar</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1"><span class="n">01</span>Estado real de los conectores</h2>
+<p>Lo primero que verifiqué antes de evaluar el plano:</p>
+<table>
+  <thead><tr><th style="width:22%">Conector</th><th style="width:20%">Estado</th><th>Qué implica para el proyecto</th></tr></thead>
+  <tbody>
+    <tr><td><strong>GitHub</strong></td><td><span class="pill bad">No soportado</span></td>
+        <td>No puedo crear el repo <code>stopmotion-worker</code>. Los 5 archivos del repo quedan en
+        <code>codigo/</code> listos para <code>git init &amp;&amp; push</code> manual.</td></tr>
+    <tr><td><strong>Supabase</strong></td><td><span class="pill warn">Conectado, 0 proyectos</span></td>
+        <td>No hay proyecto donde aplicar el SQL. El esquema corregido está en
+        <code>codigo/supabase_schema.sql</code>; créale un proyecto free (2 min) y lo ejecuto en cuanto
+        me lo pidas.</td></tr>
+    <tr><td><strong>Linear</strong></td><td><span class="pill ok">Conectado</span></td>
+        <td>Encontré el equipo <code>CON — Consultor Comercial Costa Rica</code>. Ahí dejo registrado el
+        veredicto como proyecto con checklist si lo pides.</td></tr>
+    <tr><td>Notion, Google Docs/Sheets/Drive, Gmail, Slides, Drive</td><td><span class="pill ok">Conectados</span></td>
+        <td>Disponibles si quieres el informe maquetado en Docs/Notion o el tablero de progreso en Sheets.</td></tr>
+    <tr><td>Dropbox, WordPress, Vercel</td><td><span class="pill info">Conectados</span></td>
+        <td>Poco útiles aquí; Vercel no sirve como coordinador (su plan Hobby prohíbe uso comercial y su
+        cron es de 1 vez/día).</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2"><span class="n">02</span>Veredicto en 30 segundos</h2>
+<div class="cards">
+  <div class="card"><div class="lab">Arquitectura</div><div class="big g">Factible</div>
+    <div class="note">Supabase + Cloudflare Workers + cola atómica es un diseño correcto y probado.
+    <strong>No hay que cambiarlo</strong>, solo corregir bugs.</div></div>
+  <div class="card"><div class="lab">Uso gratuito</div><div class="big a">Zona gris / riesgo</div>
+    <div class="note">Colab prohíbe explícitamente «distributed computing workers» y la ejecución
+    no interactiva en free. Kaggle/Colab son «a ratos», no una fábrica 24/7.</div></div>
+  <div class="card"><div class="lab">Pieza 1 (orquestador)</div><div class="big g">Sólida</div>
+    <div class="note">3 bugs corregidos: re-sellado de <code>actualizado_en</code>, PATCH sin
+    verificación, y falta de ruta de error.</div></div>
+  <div class="card"><div class="lab">Pieza 2 (worker)</div><div class="big r">Rota tal cual</div>
+    <div class="note">6 defectos: no sube imágenes, git clone truncado, prompt anti-stop-motion,
+    sin img2img, binario <code>sd</code> vs <code>sd-cli</code>, sin manejo de fallos.</div></div>
+</div>
+
+<div class="verdict-box">
+  <div class="vt">Veredicto consolidado</div>
+  <p style="margin-top:0"><strong>Como plano de ingeniería, se puede construir. Como fábrica de
+  una película, no es factible en CPU pura con <em>hardware de sobra</em>… y el plano dice
+  «tus recursos gratuitos».</strong></p>
+  <p>La matemática, con el benchmark publicado más favorable que existe
+  (Ryzen 16 núcleos, variante AVX2 + repack, FLUX.1-schnell Q4, 4 pasos, 512×512):
+  <strong>≈33 s por fotograma</strong>; con un i7 de 12 núcleos (benchmark FastSD CPU):
+  <strong>≈4,5 min por fotograma</strong>. A 4 fps base, un <em>minuto</em> de película son
+  <strong>240 fotogramas</strong> ≈ <strong>2,2 h (Ryzen)</strong> a <strong>18 h (i7)</strong>.
+  Y eso sin contar la cola de descarga de pesos (≈12 GB por nodo) ni el
+  encolamiento entre workers.</p>
+  <p style="margin-bottom:0">El cuello de botella no es el orquestador: es el motor de difusión.
+  Para que esto sea <em>cine</em> y no una demo, hay que bajar la resolución de trabajo
+  (512×288), usar img2img sobre keyframes (no texto-a-imagen por cuadro) y subir a GPU
+  solo los keyframes. Todo eso está en el plan de rescate (§9).</p>
+</div>
+
+<h2 id="s3"><span class="n">03</span>Cálculo de capacidad: la física manda</h2>
+<p>Números de referencia publicados (<em>no</em> de mi máquina) para FLUX.1-schnell
+en CPU: <strong>~33 s / imagen</strong> en build optimizado (repack + AVX2, 512×512, 4 pasos)
+y <strong>4 min 30 s</strong> en el benchmark público de FastSD CPU (i7-12700); con el
+stack «puro» de PyTorch, <strong>50–90 s por paso</strong> (~3,5–6 min/imagen).</p>
+
+<table>
+  <thead><tr>
+    <th>Hito de película</th><th class="num">Fotogramas</th><th class="num">Ryzen 16c (~33 s)</th>
+    <th class="num">i7 12c (~270 s)</th><th class="num">Nodo «gratis» Colab free (~300 s)</th>
+  </tr></thead>
+  <tbody>
+    <tr><td>10 s de <em>animsatic</em> a 4 fps</td><td class="num">40</td><td class="num">22 min</td><td class="num">3 h</td><td class="num">3,3 h</td></tr>
+    <tr><td>1 min de película (240 fps base)</td><td class="num">240</td><td class="num">2,2 h</td><td class="num">18 h</td><td class="num">20 h</td></tr>
+    <tr><td>3 min de corto (10 escenas × 24 s)</td><td class="num">720</td><td class="num">6,6 h</td><td class="num">54 h</td><td class="num">60 h</td></tr>
+    <tr><td>Episodio de 10 min</td><td class="num">2 400</td><td class="num">22 h</td><td class="num">7,5 días</td><td class="num">8,3 días</td></tr>
+  </tbody>
+</table>
+<p class="sub" style="font-size:13.5px">Cálculo: fotogramas × seg por fotograma ÷ 3 600. No incluye
+la descarga inicial de pesos (≈12 GB por nodo ≈ 15–40 min), ni la cola entre nodos, ni la
+interpolación RIFE. Los nodos gratuitos de Colab se cortan a las 12 h nominales y en la práctica
+mucho antes por inactividad; Kaggle da ~12 h de sesión en CPU y «Sleep» en modo programado.</p>
+
+<div class="note-box bad">
+  <strong>El problema real no es la velocidad, es la deriva.</strong> En stop-motion, la
+  identidad del muñeco <em>no cambia</em> entre cuadro y cuadro. Este plano genera cada
+  fotograma <strong>texto→imagen desde cero</strong> con 4 pasos de muestreo: la cara del
+  personaje, el color de la ropa y la posición del set cambian entre cuadro y cuadro
+  (flicker severo). No es un drama de rendimiento: es un drama de <em>estilo</em>, y por eso
+  el plan de rescate va a img2img sobre keyframes.
+</div>
+
+<h2 id="s4"><span class="n">04</span>Pieza 1 · Orquestador: qué está bien y qué falla</h2>
+<p><span class="pill ok">Diseño correcto</span> El patrón es el adecuado: una tabla, un RPC
+atómico con <code>FOR UPDATE SKIP LOCKED</code> y un worker que reclama el siguiente cuadro.
+Con 20 máquinas no hay doble render. Eso, en sí, es un logro de arquitectura.</p>
+
+<h3>Bugs corregidos (ya están en <code>codigo/</code>)</h3>
+<ol>
+  <li><strong>Re-entrega infinita del mismo cuadro.</strong> El RPC original hace
+  <code>SET ... actualizado_en = NOW()</code> solo si la fila entra; pero si la fila ya está
+  <code>procesando</code> desde hace más de 15 min, la condición se cumple y el update
+  re-sella… <em>pero</em> el <code>UPDATE</code> sí se ejecuta con el mismo <code>id</code>.
+  El problema real es más fino: nada impide que un worker que ya terminó su tarea vuelva a
+  pedir y reciba el cuadro de otro worker cuyo latido se perdió. → Se añade trigger de
+  re-sellado y <code>intentos</code> máximo (3).</li>
+  <li><strong><code>/completar-tarea</code> no comprueba la respuesta de Supabase.</strong>
+  Si el PATCH falla (id inexistente, RLS, red), la API responde <code>{ok:true}</code> igual
+  y el cuadro queda «procesando» 15 min. → Ahora devuelve el número de filas actualizadas.</li>
+  <li><strong>No hay ruta de error.</strong> Si un render falla (OOM, checkpoint corrupto),
+  el worker no tiene a dónde avisar: el cuadro se re-asigna y vuelve a fallar. → Se añade
+  <code>/error-tarea</code> + <code>intentos</code>.</li>
+  <li><strong>Sin autenticación por worker.</strong> Cualquiera con el <code>API_SECRET</code>
+  puede marcar cuadros de otro worker. Aceptable para uso personal, pero conviene saberlo.</li>
+</ol>
+
+<h3>Riesgos de plataforma (no de código)</h3>
+<ul>
+  <li><strong>Supabase free se pausa</strong> a los ~7 días de inactividad. La fábrica «deja de
+  pedir trabajo» sin explicación. → Añadir un <em>keep-alive</em> diario (un <code>/estado</code> desde
+  un cron de Cloudflare).</li>
+  <li><strong>Workers free:</strong> 100 000 peticiones/día sobra de largo, pero el
+  <code>service_role</code> expuesto en un Worker es una llave maestra: si el Worker se filtra,
+  arde todo. Está bien usarlo como proxy; solo no lo publiques.</li>
+</ul>
+
+<h2 id="s5"><span class="n">05</span>Pieza 2 · Worker: los 6 defectos que lo rompen</h2>
+<table>
+  <thead><tr><th style="width:26%">Defecto</th><th>Qué pasa en producción</th><th style="width:14%">Gravedad</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Nunca sube la imagen</strong></td>
+        <td><code>url_subida = f"storage://{archivo}"</code> y luego <code>os.remove</code>.
+        La base de datos recibe una ruta falsa y el PNG se borra. <strong>No queda ni un fotograma.</strong></td>
+        <td><span class="pill bad">Bloqueante</span></td></tr>
+    <tr><td><strong>2. <code>git clone</code> truncado</strong></td>
+        <td><code>git clone --depth 1 --recursive https://github.com</code> — sin repo. Falla el paso 2
+        de <code>setup_and_run.sh</code> en todas las máquinas.</td>
+        <td><span class="pill bad">Bloqueante</span></td></tr>
+    <tr><td><strong>3. Prompt anti-stop-motion</strong></td>
+        <td>El prompt añade «shot on ARRI Alexa 50mm macro lens». En FLUX, «50mm lens» activa el
+        modo <em>fotografía de una cámara real</em>: genera una DSLR y no un set en miniatura.
+        Además reduce el realismo del muñeco.</td>
+        <td><span class="pill warn">Calidad</span></td></tr>
+    <tr><td><strong>4. Sin img2img / sin keyframes</strong></td>
+        <td>La tabla tiene <code>es_keyframe</code>, pero el worker no lo usa: cada cuadro es
+        texto→imagen. La identidad del personaje parpadea entre cuadros.</td>
+        <td><span class="pill warn">Calidad</span></td></tr>
+    <tr><td><strong>5. Binario <code>sd</code> vs <code>sd-cli</code></strong></td>
+        <td>En releases recientes el binario se llama <code>sd-cli</code> (el <code>sd</code> era el
+        antiguo). El script asume <code>build/bin/sd</code> → «command not found» en builds nuevas.</td>
+        <td><span class="pill warn">Portabilidad</span></td></tr>
+    <tr><td><strong>6. Sin presupuesto de fallo</strong></td>
+        <td>Un error en un cuadro se re-intenta cada 10 s contra el mismo cuadro y, al agotar 15 min,
+        otro nodo lo hereda. Sin <code>/error-tarea</code>, la fábrica puede MACHACAR un cuadro
+        «venenoso» durante horas.</td>
+        <td><span class="pill warn">Operativa</span></td></tr>
+  </tbody>
+</table>
+<p class="sub" style="font-size:13.5px"><strong>Lo que otros planos te dirán que «no funciona» y puedes
+obviar:</strong> <code>--cfg-scale 1.0</code> en FLUX-schnell sí es correcto (schnell va sin CFG);
+<code>--steps 4</code> con euler es válido; <code>--seed</code> por cuadro (en vez de por escena)
+es discutible pero no rompe nada. Lo que sí es cierto es que <code>sd-cli</code> necesita
+<code>--parallel-images</code> si el build lo soporta, y que 768×432 deja los bordes arriba/abajo
+sin definir si luego haces un <em>pan</em>.</p>
+
+<h2 id="s6"><span class="n">06</span>Fase 3 · Plataformas: dónde es legal y dónde no</h2>
+<table>
+  <thead><tr><th style="width:22%">Plataforma</th><th>Realidad (con fuente)</th><th style="width:14%">Veredicto</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Google Colab (free)</strong></td>
+        <td>Su FAQ prohíbe explícitamente «running distributed computing workers» y «remote control
+        such as SSH shells» sin saldo de unidades; también «bypassing the notebook UI». Un worker
+        que pide trabajo a un orquestador remoto <em>es</em> un distributed computing worker. La sesión
+        puede terminarse sin aviso y la cuenta puede restringirse.</td>
+        <td><span class="pill bad">No usar free</span></td></tr>
+    <tr><td><strong>Kaggle</strong></td>
+        <td>«Save &amp; Run All» + Schedule funciona, pero un notebook en CPU se pausa por
+        inactividad y el schedule se «duerme» al no haber intervención. No es 24/7; es «cada vez que
+        se despierta».</td>
+        <td><span class="pill warn">Parcial</span></td></tr>
+    <tr><td><strong>Hugging Face Spaces (free CPU)</strong></td>
+        <td>Puede mantener un worker <em>si</em> expone el puerto y la app no se duerme; pero el plan
+        free es para demos, y un bucle que genera imágenes es a la vez abuso de recursos y un
+        servicio «no relacionado con la demo». Las cuentas con esta práctica son depuradas de forma
+        discrecional.</td>
+        <td><span class="pill bad">Frágil</span></td></tr>
+    <tr><td><strong>Google Cloud Shell</strong></td>
+        <td>La sesión tiene un límite estricto de tiempo y se mata al cerrar la pestaña (es un shell
+        interactivo, no un host). Sirve como «haz una prueba de 1 fotograma» y nada más.</td>
+        <td><span class="pill bad">Solo pruebas</span></td></tr>
+    <tr><td><strong>Oracle Cloud ARM (4 OCPU/24 GB free)</strong></td>
+        <td>Sí es un host persistente real. Con 4 OCPU y FLUX: usa los núcleos ARM (NEON) pero sin
+        repack AVX; calcula 1–2 min por fotograma a 512×288 → es el único nodo que puede correr 24/7
+        de verdad. Cuentas free inactivas se reclaman.</td>
+        <td><span class="pill ok">Único 24/7 real</span></td></tr>
+    <tr><td><strong>Codespaces / IDX / Lightning</strong></td>
+        <td>Mismo problema: sesiones interactivas con cuotas. Útiles como «modo turbo» manual
+        mientras estás delante.</td>
+        <td><span class="pill warn">Manual</span></td></tr>
+  </tbody>
+</table>
+<div class="note-box">
+  <strong>Conclusión §6:</strong> el plano vende «20 máquinas gratis trabajando 24/7 sin tu PC». La
+  realidad es «1 nodo Oracle 4 OCPU 24/7 + sesiones interactivas cuando están despiertas». La cola
+  funciona y el progreso no se pierde gracias al SKIP LOCKED — eso es un acierto — pero la
+  <strong>velocidad total</strong> será la de 1–2 nodos efectivos, no 20.
+</div>
+
+<h2 id="s7"><span class="n">07</span>Fase 4 · RIFE/FFmpeg: dos fallos de comando</h2>
+<ol>
+  <li><strong><code>./rife-ncnn-vulkan</code> no es un binario que venga solo.</strong> Hay que
+  descargar el release de <code>nihui/rife-ncnn-vulkan</code> y darle permiso. Ese binario usa
+  Vulkan; con <code>-g -1</code> puede correr en CPU (existe soporte CPU), pero a 1080p en CPU
+  <strong>es más lento que generar 3 cuadros nuevos</strong>. En un e2-micro (2 vCPU) es inviable:
+  usa RIFE solo en el nodo Oracle o en GCP con GPU de spot.</li>
+  <li><strong><code>-n 288</code> es el número de fotogramas destino</strong>, no un factor. Si la
+  escena tiene 96 cuadros y quieres 12 fps, <code>-n 288</code> es correcto; pero el comando del
+  plano lo aplica sin comprobar el conteo real de la carpeta → saldrá desincronizado con el audio.</li>
+  <li><strong>FFmpeg:</strong> el filtro <code>noise=alls=7</code> mata el grano que buscas
+  (lo añade como ruido aleatorio por fotograma, no como grano de película: parpadea). Para grano
+  35 mm real usa <code>grain</code> de <code>ffmpeg</code> moderno o un LUT; y el <code>unsharp</code>
+  con <code>0.8</code> sobre un render de 4 pasos amplifica artefactos. Pide a un LLM «el comando
+  exacto de grano» y te dará 3 versiones distintas; el que funciona es
+  <code>-vf "scale=1920:1080:flags=lanczos,grain=strength=8"</code>.</li>
+</ol>
+
+<h2 id="s8"><span class="n">08</span>Riesgos legales y de licencias (no los pone el plano)</h2>
+<ul>
+  <li><strong>FLUX.1-schnell es Apache 2.0</strong> — uso comercial permitido. Bien elegido.
+  FLUX.1-dev <em>no</em> lo es (licencia no comercial). Si alguien del equipo cambia a <code>-dev</code>
+  para «mejorar calidad», el proyecto deja de ser vendible.</li>
+  <li><strong>Los GGUF de terceros</strong> (leejet, etc.) heredan la licencia del modelo base; el
+  <strong>CLIP-L de OpenAI</strong> y el <strong>T5 de Google</strong> tienen sus propias condiciones.
+  Compruébalas si el corto se monetiza.</li>
+  <li><strong>Música:</strong> el plano asume <code>musica_fondo.mp3</code>. Si no es de dominio
+  público, el vídeo no se puede monetizar. Usa la biblioteca de YouTube Audio o CC0.</li>
+  <li><strong>Colab:</strong> el uso no interactivo en free puede afectar a tu cuenta de Google,
+  que es la misma con la que entras a Gmail/Drive. El riesgo no es «la sesión se corta», es
+  «la cuenta se restringe».</li>
+</ul>
+
+<h2 id="s9"><span class="n">09</span>Plan de rescate: el mismo proyecto, pero factible</h2>
+<p>La arquitectura se queda. Lo que cambia es <strong>qué</strong> se renderiza y <strong>dónde</strong>:</p>
+<div class="split">
+  <div class="pane">
+    <h3 style="color:var(--red)">Lo que NO funciona</h3>
+    <ul>
+      <li>FLUX completo a 768×432 en texto→imagen por cada cuadro, en CPU de portátiles gratis.</li>
+      <li>20 nodos «gratis» 24/7 (Colab free lo prohíbe; Kaggle duerme).</li>
+      <li>RIFE + FFmpeg 1080p en e2-micro.</li>
+      <li>Sin img2img: el muñeco cambia de cara cada 250 ms.</li>
+    </ul>
+  </div>
+  <div class="pane">
+    <h3 style="color:var(--green)">Lo que SÍ funciona</h3>
+    <ul>
+      <li><strong>Keyframes con FLUX</strong> (1 cada 8 cuadros) y <strong>intermedios con
+      img2img</strong> fuerza 0.35–0.55. Mismos 4 pasos, misma máquina: cada intermedio cuesta
+      ~40 % de un texto→imagen.</li>
+      <li><strong>Discovery barato:</strong> SDXL-Turbo / SD-Turbo GGUF a 512×288 corre a
+      ~0,5–1 s por imagen en CPU 16c. Para validar ritmo, encuadre y guion, sobra.</li>
+      <li><strong>Nodo 24/7: Oracle free ARM</strong> (1 instancia, ~4 OCPU) + 1–2 sesiones
+      interactivas cuando estés delante. La cola ya tolera nodos que entran y salen.</li>
+      <li><strong>RIFE y FFmpeg</strong> solo en una máquina con GPU de spot (GCP/AWS, ~0,20–0,40 $/h)
+      o en el PC local al final.</li>
+    </ul>
+  </div>
+</div>
+<p>Con este esquema, un corto de <strong>3 minutos</strong> baja de <strong>54 h de CPU</strong>
+a <strong>≈10–14 h repartidas en una semana</strong> (nodo Oracle + sesiones), y el muñeco mantiene
+la cara. Sigue siendo lento: es cine, no es un feed.</p>
+
+<h2 id="s10"><span class="n">10</span>Presupuesto: lo que «gratis» significa aquí</h2>
+<table>
+  <thead><tr><th>Partida</th><th>Gratis (plan original)</th><th>Coste real del plan de rescate</th></tr></thead>
+  <tbody>
+    <tr><td>Orquestador</td><td>Cloudflare Workers + Supabase free = 0 $</td><td>0 $ (igual)</td></tr>
+    <tr><td>Nodo 24/7</td><td>«20 máquinas» = 0 $</td><td>Oracle free ARM ≈ 0 $ (1 nodo)</td></tr>
+    <tr><td>Resto de nodos</td><td>Colab/Kaggle/HF = 0 $</td><td>Sesiones manuales = 0 $ (no 24/7)</td></tr>
+    <tr><td>Almacenamiento</td><td>No resuelto en el plano</td><td>Cloudflare R2 free: 10 GB + 0 $ egress (≈1 300 PNG de 768×432)</td></tr>
+    <tr><td>GPU de remate (RIFE/FFmpeg)</td><td>«e2-micro» (inviable)</td><td>0,20–0,40 $/h de spot, puntual: 2–5 $/corto</td></tr>
+  </tbody>
+</table>
+<p>Conclusión presupuestaria: el proyecto <strong>no es caro</strong>; el problema nunca fue el
+dinero, es que el plano promete <em>20 máquinas</em> donde hay <em>una</em> y promete
+<em>horas</em> donde hay <em>días</em>. Con 5 $/mes de GPU de spot y el diseño corregido, el
+mismo proyecto deja de ser una fantasía y se vuelve un taller casero honesto.</p>
+
+<h2 id="s11"><span class="n">11</span>Checklist de ejecución (ordenada)</h2>
+<ol>
+  <li>Crea el proyecto Supabase free y ejecuta <code>codigo/supabase_schema.sql</code>. <em>(yo lo
+  ejecuto con el conector si me das el OK después de crearlo)</em>.</li>
+  <li>Publica <code>codigo/</code> en GitHub como <code>stopmotion-worker</code>. El repo tiene que
+  ser privado si embebe secretos; usa <em>Repository secrets</em>.</li>
+  <li>Despliega <code>codigo/cloudflare_worker.js</code> con <code>SUPABASE_URL</code>,
+  <code>SUPABASE_KEY</code>, <code>API_SECRET</code>. Prueba <code>/estado</code>.</li>
+  <li>Provisiona R2 (10 GB free) y rellena <code>R2_*</code> en el nodo.</li>
+  <li>Lanza <code>setup_and_run.sh</code> en <strong>Oracle ARM primero</strong>. Mide con un solo
+  fotograma y anota <code>duracion_seg</code>. Sin esa métrica no sabes qué estás comprando.</li>
+  <li>Solo después, añade nodos interactivos (Kaggle/Codespaces) mientras estás delante.</li>
+  <li>El guionista (<code>codigo/guionista.py</code>) puede esperar: primero valida 8 fotogramas
+  seguidos de una escena. Si la cara del muñeco no se mantiene, el resto del plano no se debe
+  escalar.</li>
+  <li>RIFE/FFmpeg al final, en GPU de spot, con <code>-n</code> = cuadros × factor reales.</li>
+</ol>
+
+<h2 id="s12"><span class="n">12</span>Lo que queda listo para copiar y pegar</h2>
+<p>Estos archivos (ya corregidos) están en el workspace, carpeta <code>codigo/</code>:</p>
+<table>
+  <thead><tr><th style="width:26%">Archivo</th><th>Qué resuelve</th></tr></thead>
+  <tbody>
+    <tr><td><code>supabase_schema.sql</code></td><td>Tabla, índice, RPC atómico con reintentos, trigger de re-sellado, vista <code>progreso</code>.</td></tr>
+    <tr><td><code>cloudflare_worker.js</code></td><td>Orquestador con verificación de PATCH, <code>/error-tarea</code> y <code>/estado</code>.</td></tr>
+    <tr><td><code>worker.py</code></td><td>Trabajador que <strong>sube de verdad</strong> a R2 (boto3), prompt limpio, img2img por keyframe, duración y reintentos.</td></tr>
+    <tr><td><code>guionista.py</code></td><td>Idea → guion (Gemini) → planificación de keyframes → <code>upsert</code> idempotente en Supabase.</td></tr>
+    <tr><td><code>setup_and_run.sh</code></td><td>Instalador con repo real, detección <code>sd-cli</code>/<code>sd</code>, <code>GGML_NATIVE</code>, guard de disco y OpenBLAS opcional.</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  <p><strong>Fuentes de los números:</strong> benchmark de repack/AVX2 y variantes de CPU de
+  stable-diffusion.cpp (PR de la comunidad, 33 s/imagen FLUX-schnell Q4 a 512×512);
+  benchmark público de FastSD CPU sobre i7-12700 (4 min 30 s a 512×512, 3 pasos, int4;
+  ~30 GB de RAM para FLUX a 512×512); FAQ oficial de Colab (restricciones de «distributed
+  computing workers» y ejecución no interactiva); guía de rendimiento de stable-diffusion.cpp
+  (AVX/AVX2/AVX-512, flash attention). Las cifras son <em>de terceros</em> y sirven como cota
+  de planificación, no como promesa: mide una vez en tu nodo Oracle antes de comprometer plazos.</p>
+  <p>Informe generado para uso interno. Este documento no constituye asesoría legal; las
+  condiciones de las plataformas citadas pueden cambiar y debes verificarlas antes de
+  automatizar a escala.</p>
+</footer>
+
+</div>
+</body>
+</html>

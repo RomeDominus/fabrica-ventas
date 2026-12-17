@@ -1,0 +1,34 @@
+plataforma,categoria,estado_dic2026,hardware_o_cuota,veredicto,uso_asignado,fuente
+Oracle Cloud A1,VPS always-free,ACTIVO PERO RECORTADO,2 OCPU+12 GB ARM (total) + 2 micro AMD; recuperan si <20% uso 7 días,USAR (con carga),daemon del bot + n8n + reverse proxy,infoq.com jul-2026
+GitHub Actions (repo público),CI/lote,ACTIVO Y CLAVE,4 vCPU/16 GB/90 GB por job; 20 concurrentes; 6 h/job; ilimitado y gratis,USAR AL 300%,render FFmpeg en matriz de 20 jobs,docs.github.com/actions/reference/limits
+GitHub Actions (repo privado),CI/lote,ACTIVO LIMITADO,~$12 de consumo incluido/mes (≈2 000 min Linux),USAR POCO,tareas privadas puntuales,misma fuente
+Kaggle GPU T4 x2,GPU,ACTIVO CON COLA,~30 h/semana; 12 h/sesión; 2 sesiones batch; 20 GB working,USAR CON BATCHING,lip-sync / inferencia pesada,fastero.com dic-2026
+Kaggle CPU,CPU,ACTIVO SIN CUOTA,4 núcleos/30 GB; 12 h/sesión; no consume cuota GPU,USAR MUCHO,ensamblado FFmpeg / pre y post,fastero.com dic-2026
+Kaggle Scheduled runs,cron,ACTIVO,diario/semanal/mensual,USAR,cron gratuito,fastero.com dic-2026
+Cloudflare Workers AI,inferencia,ACTIVO,10 000 neuronas/día; flux ~231 img/día; Whisper ~243 min/día,USAR,imagen + STT + TTS + chat de bajo volumen,developers.cloudflare.com 12-nov-2026
+Cloudflare Workers (compute),edge,ACTIVO,100 000 req/día; 10 ms CPU/req,USAR,webhooks y edge API,cloudflare docs
+NVIDIA NIM,LLM,ACTIVO SOLO PROTOTIPO,~40 rpm; sin créditos; términos no comerciales,USAR EN I+D,razonamiento y pruebas,build.nvidia.com FAQ nov-2026
+OpenRouter :free,LLM,ACTIVO,20 rpm; 50 req/día (1 000 si compras 10 $),USAR COMO RESPALDO,último recurso,openrouter.ai/pricing dic-2026
+Groq,LLM/STT,RECORTADO HOY,desde 14-dic-2026: 10 rpm / 100 rpd por modelo; Whisper 2 h/día,DEGRADAR,tareas programadas,klymentiev.com 1-dic-2026
+Hugging Face Spaces (cpu-basic),hosting,GRADADO,crear Gradio/Docker exige PRO; ZeroGPU 2 Spaces/5 min día,NO USAR COMO BACKEND,demos estáticos,huggingface.co/docs nov-2026
+Supabase,datos,ACTIVO,2 proyectos; 500 MB DB; 1 GB storage; 500 k edge invocations,CEREBRO,estado del bot + storage de entrega,supabase docs
+Vercel Hobby,hosting,ACTIVO,funciones 1 GB; 100 GB banda; uso no comercial,PUBLICAR,landing de campaña,vercel docs
+WordPress,contenido,ACTIVO (conector),posts/páginas/medios/categorías,SEO,1 artículo diario,conector verificado
+Google Sheets,datos,ACTIVO (conector),query_table tipo SQL + formato,CRM,leads y panel,conector verificado
+Gmail,mensajería,ACTIVO (conector),adjuntos ≤18 MB; hilos y etiquetas,PROSPECCIÓN,secuencia y cierre,conector verificado
+Google Calendar,agenda,ACTIVO (conector),eventos y disponibilidad,DEMOS,agendar tras el primer sí,conector verificado
+Google Drive,archivo,ACTIVO (conector),≤100 MB por envío,ARCHIVO,maestros de obra,uso previo
+Google Docs / Slides,docs,ACTIVO (conector),documentos y decks,VENTA,propuestas y storyboard,conector verificado
+Dropbox,archivo,ACTIVO (conector),enlaces con caducidad y contraseña; versiones,ENTREGA,material pesado al cliente,conector verificado
+Notion,wiki,ACTIVO (conector),páginas y bases,CONOCIMIENTO,objeciones y respuestas,conector verificado
+Linear,tareas,ACTIVO (conector),issues,COLA,tickets comerciales,conector verificado
+Figma,diseño,DESCONECTADO,-,CONECTAR SI SE QUIERE,creatividades,list_connector_tools
+Telegram Bot API,canal,ACTIVO,0 $; ~30 msg/s,CANAL PRIMARIO,bot de ventas,docs telegram
+WhatsApp Cloud API,canal,DE PAGO PARCIAL,1 000 mensajes servicio/mes gratis; luego ~0,0077 $,SECUNDARIO,leads calientes,reflektlab 7-dic-2026
+Koyeb,hosting,VETADO,tarjeta con retención de 29 $,-,-,snapdeploy dic-2026
+Fly.io,hosting,VETADO,tarjeta para el plan de 5 $/mes,-,-,snapdeploy dic-2026
+Railway,hosting,VETADO,5 $/mes y duerme a los 5-10 min,-,-,snapdeploy dic-2026
+Render,hosting,LIMITADO,750 h; 0,1 vCPU/512 MB; duerme 15 min; pierde disco,-,webhooks,gregale.dev nov-2026
+Glitch,hosting,CERRADO,jul-2025,-,-,snapdeploy dic-2026
+Google Cloud Run / GCP,VPS,REQUIERE TARJETA,gratis con cuenta de facturación,-,-,cloud.google.com
+AWS Lambda,serverless,REQUIERE TARJETA,1 M ejecuciones/mes con cuenta,-,-,aws.amazon.com

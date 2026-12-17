@@ -76,6 +76,11 @@ def grado_fresas() -> str:
 LARGOS = ["mesa_vacia", "campo", "manos", "congelada", "entrega",
           "mesa_familia", "pan", "heladeria", "mesa_llena"]
 
+# Los carteles (serie «RAZÓN») necesitan 8,5 s de plano: son un solo plano con el tipo
+# entrando encima. Se ruedan aparte con la amplitud escalada, igual que los largos.
+CARTELES = ["congelada", "batido", "barra", "pulpa", "macro",
+            "mermelada", "manos", "entrega", "heladeria", "campo"]
+
 
 def rodar(nombre: str, placa: str, dur: float, mov: str, cx: int,
           inten: float = 1.15, sufijo: str = "") -> str:
@@ -107,6 +112,12 @@ def rodar(nombre: str, placa: str, dur: float, mov: str, cx: int,
 
 def main() -> None:
     pedidos = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if "--carteles" in sys.argv:
+        quiero = pedidos or CARTELES
+        for (nombre, placa, dur, mov, cx, inten) in SHOTS:
+            if nombre in quiero:
+                rodar(nombre, placa, 8.5, mov, cx, inten * 3.4, sufijo="_cartel")
+        return
     if "--largos" in sys.argv:
         for (nombre, placa, dur, mov, cx, inten) in SHOTS:
             if nombre in LARGOS:

@@ -323,7 +323,8 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
 
     # el número va en el acento del cartel; si ese acento no contrasta con la foto,
     # pasa a miel (el color con el que la marca dice los precios)
-    col_tel = acento if abs(_lum(acento) - lum) > 85 else MIEL
+    col_tel = (acento if abs(_lum(acento) - lum) > 85
+               else max([MIEL, CREMA, TINTA], key=lambda c: abs(_lum(c) - lum)))
 
     # 4 · el dato que sostiene la respuesta
     a = _aparicion(t, 0.94)
@@ -569,9 +570,20 @@ def geometria(spec: dict, formato: str) -> dict:
         rect = [120, 592, 760, 1246]
     else:
         rect = [64, 104, 1280 - 64, 662]
+    # el bloque de contacto se apoya en la foto igual que el dato: también se mide
+    y_regla = 1132 if formato == "9x16" else 466
+    mx = 120 if formato == "9x16" else 64
+    der = 760 if formato == "9x16" else W - 64
+    # el rectángulo real del bloque: etiqueta + número. La primera estimación (+122) se
+    # salía 44 px por debajo de la zona (1248) y el auditor lo marcó como fallo: medía el
+    # rectángulo, no el texto. El texto sí cabe.
+    contacto = [mx, y_regla + 10, der, y_regla + 108]
     return dict(formato=formato, zona=rotular.ZONA[formato],
                 cajas=[dict(plano=spec["plano"], t0=0.3, t1=DUR_CUERPO - 0.4,
-                            estilo="banda", px=148, lineas=spec["titulo"], rect=rect)])
+                            estilo="banda", px=148, lineas=spec["titulo"], rect=rect),
+                       dict(plano=spec["plano"] + " · contacto", t0=0.6,
+                            t1=DUR_CUERPO - 0.4, estilo="banda", px=58,
+                            lineas=["6065 1612"], rect=contacto, pie=True)])
 
 
 def main() -> None:
@@ -644,6 +656,54 @@ SPECS += [
          voz_p="¿Cuánto me gano yo por vaso?",
          voz_r="Un pack rinde treinta y cinco vasos de catorce onzas. Ahí empieza su cuenta.",
          nota="El dato que más se reenvía: el rendimiento, con la cuenta al lado."),
+]
+
+
+# --- ENCUENTRO, bloque C «La cuenta» (43-46): precio, rendimiento y envío -------------
+# Los cuatro guiones del bloque C de `GUIONES_30.md`. La cuenta se dice una vez y se deja en
+# pantalla: es lo que la gente guarda y reenvía (ver `TENDENCIAS_2026.md`).
+SPECS += [
+    dict(n=43, serie="nos", plano="congelada", color=VERDE, acento=MIEL,
+         pregunta="¿Qué trae el pack?",
+         titulo=["5 KG", "5 BOLSAS"],
+         dato="Fresa ₡14.500 · pulpa ₡13.000, en bolsas de 1 kg. Precio base, más IVA.",
+         voz_p="¿Qué trae el pack de cinco kilos?",
+         voz_r="Cinco kilos de fresa congelada. La pulpa viene en cinco bolsas de un kilo.",
+         nota="La pregunta que frena la compra por mayor: qué hay adentro del pack."),
+    dict(n=44, serie="nos", plano="mermelada", color=TINTA, acento=MIEL,
+         pregunta="¿Y para el pan?",
+         titulo=["MERMELADA", "DE TROZOS"],
+         dato="Cubeta de 2 kg · ₡7.800 base. Cliente frecuente ₡7.200, más IVA.",
+         voz_p="¿Y para el pan?",
+         voz_r="Mermelada artesanal con trozos, cubeta de dos kilos, siete mil ochocientos base.",
+         nota="El segundo producto, no como anexo: la mermelada abre la mañana."),
+    dict(n=45, serie="nos", plano="entrega", color=ROJO, acento=CREMA,
+         pregunta="¿Y el envío cuánto es?",
+         titulo=["TARIFA PLANA", "POR ZONA"],
+         dato="Poás ₡0 · Alajuela ₡2.500 · San José ₡4.500 · Liberia ₡9.500. Más IVA.",
+         voz_p="¿Y el envío cuánto cuesta?",
+         voz_r="Tarifa plana por zona: Poás sin costo, Alajuela dos mil quinientos, San José "
+               "cuatro mil quinientos, Liberia nueve mil quinientos.",
+         nota="La objeción más caro del recorrido, resuelta con la tarifa a la vista."),
+    dict(n=46, serie="nos", plano="macro", color=VERDE, acento=MIEL,
+         pregunta="¿Cuánta fresa le echo al vaso?",
+         titulo=["14 ONZAS", "POR VASO"],
+         dato="Un vaso de 14 oz por batido. Un pack de 5 kg rinde ≈35.",
+         voz_p="¿Cuánta fresa le echo al vaso?",
+         voz_r="Un vaso de catorce onzas por batido. Un pack de cinco kilos rinde unos "
+               "treinta y cinco.",
+         nota="Cierra el bloque C con la medida exacta: sin adivinar el rendimiento."),
+]
+
+# --- ENCUENTRO, bloque D «Cómo se usa» (49): la mermelada en la mañana -----------------
+SPECS += [
+    dict(n=49, serie="nos", plano="mermelada", color=VERDE, acento=MIEL,
+         pregunta="¿Y la mermelada aguanta?",
+         titulo=["AGUANTA", "EL PAN"],
+         dato="Cubeta de 2 kg · ₡7.800 base. De trozos y de fresa de verdad.",
+         voz_p="¿Y la mermelada aguanta el pan caliente?",
+         voz_r="Es de trozos y de fresa de verdad. Aguanta el pan caliente sin desaparecer.",
+         nota="La mermelada se prueba en el pan, no en la cuchara: la objeción real de la mañana."),
 ]
 
 

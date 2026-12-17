@@ -428,7 +428,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "El pack de 5 kilos",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -439,7 +439,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "La mermelada de trozos",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -450,7 +450,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "¿Cuánto es el envío?",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -461,7 +461,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "14 onzas, ni más ni menos",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -472,9 +472,10 @@
   "duracion": "15 s",
   "objetivo": "uso",
   "gancho": "Tres ingredientes",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
-  "documento": "fresas/GUIONES_30.md"
+  "documento": "fresas/GUIONES_30.md",
+  "pieza": "FRESAS_d47_15s_9x16"
  },
  {
   "id": 48,
@@ -494,9 +495,10 @@
   "duracion": "8,4 s",
   "objetivo": "uso",
   "gancho": "Para el pan del domingo",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
-  "documento": "fresas/GUIONES_30.md"
+  "documento": "fresas/GUIONES_30.md",
+  "pieza": "FRESAS_nos49_8s_9x16"
  },
  {
   "id": 50,
@@ -505,9 +507,10 @@
   "duracion": "15 s",
   "objetivo": "uso",
   "gancho": "El postre de cinco minutos",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
-  "documento": "fresas/GUIONES_30.md"
+  "documento": "fresas/GUIONES_30.md",
+  "pieza": "FRESAS_d50_15s_9x16"
  },
  {
   "id": 51,

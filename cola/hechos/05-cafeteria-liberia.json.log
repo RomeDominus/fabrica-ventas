@@ -1,0 +1,65 @@
+
+=== Enjambre · intento 1 · cafetería de especialidad en Liberia centro
+  [Guionista de spots        ] (nvidia, 2471 ms)
+  [Psicólogo del consumidor  ] (cloudflare, 2475 ms)
+  [Dialoguista / voz         ] (nvidia, 2658 ms)
+  [Director de arte / imagen ] (cloudflare, 1198 ms)
+  [Director de fotografía    ] (cloudflare, 3042 ms)
+  [Editor de vídeo           ] (cloudflare, 1190 ms)
+  [Supervisor de VFX         ] (cloudflare, 800 ms)
+  [Material de archivo]
+    · «café humeante» → 16 resultados
+    · «letrero visible» → 18 resultados
+    · «barista preparando café» → 16 resultados
+  [QA pre-render] 2 clips descartados por encuadre
+    × sin dimensiones declaradas
+    × sin dimensiones declaradas
+  [Voz]
+    7 líneas · 15.77 s de audio · es-CR-JuanNeural
+  [Ritmo] objetivo 22 s · voz 15.8 s → planos ×1.05
+  [Montaje] 13 cortes → /home/user/salidas/spot_cafeter-a-de-especialidad-en-liberia-cen_v1.mp4
+  [Audio] -16.5 → -14.0 LUFS (+2.5 dB) · pico -2.0 dBFS
+  [Tira QA] /home/user/salidas/spot_cafeter-a-de-especialidad-en-liberia-cen_v1_qa.jpg
+  [Control de calidad        ] (nvidia, 446 ms)
+  [QA] APTO · 95/100 · fallos: []
+  [Paquete] exportando formatos de publicación
+    · feed_4x5        1080x1350 · 2.1 MB
+    · cuadrado_1x1    1080x1080 · 1.6 MB
+    · youtube_16x9    1920x1080 · 1.8 MB
+    · miniatura YouTube → /home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen/miniatura_youtube.jpg
+    · portada 9:16 → /home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen/portada_9x16.jpg
+    · kit → /home/user/salidas/kit_cafeter-a-de-especialidad-en-liberia-cen
+
+Registro completo: /home/user/fabrica_ventas/equipo/registros/spot_cafeter-a-de-especialidad-en-liberia-cen.json
+{
+ "archivo": "/home/user/salidas/spot_cafeter-a-de-especialidad-en-liberia-cen_v1.mp4",
+ "veredicto": "APTO",
+ "puntaje": 95
+}
+{
+ "archivo": "/home/user/salidas/spot_cafeter-a-de-especialidad-en-liberia-cen_v1.mp4",
+ "bytes": 3410919,
+ "duracion": 22.0,
+ "ancho": 1080,
+ "alto": 1920,
+ "fps": 30.0,
+ "audio": "aac",
+ "db_medio": -23.3,
+ "db_pico": -2.0,
+ "audio_lufs": {
+  "antes": {
+   "lufs": -16.5,
+   "pico_dbfs": -4.5
+  },
+  "despues": {
+   "lufs": -14.0,
+   "pico_dbfs": -2.0
+  },
+  "aplicado": true,
+  "objetivo_lufs": -14.0,
+  "tope_dbtp": -1.5,
+  "ganancia_db": 2.5
+ },
+ "db_pico_medido": -2.0,
+ "lufs_medido": -14.0
+}

@@ -1,0 +1,187 @@
+# -*- coding: utf-8 -*-
+"""EL EVANGELIO DE LA CARNE VACIA - EDL (edit decision list)
+Segmentos de narracion + beats de montaje.
+Voz A = Archivista | Voz E = Elena (susurro)
+"""
+
+VOICE = {
+    "A": {"name": "es-ES-AlvaroNeural", "rate": "-10%", "pitch": "-4Hz"},
+    "E": {"name": "es-AR-ElenaNeural",  "rate": "-18%", "pitch": "-3Hz"},
+}
+
+SEGS = [
+ # ---------- PROLOGO ----------
+ ("p1", "A", "Esto no es un evangelio. Un evangelio promete salvación. Esto es un expediente: ciento treinta imágenes recuperadas de un archivo que nadie firmó. De ellas, solo ciento cinco sobrevivieron."),
+ ("p2", "A", "Octubre de mil novecientos setenta y ocho. Departamento de Patología. Protocolo A catorce. Clasificación: estrictamente confidencial."),
+ # ---------- ACTO I ----------
+ ("a1_1", "A", "Catorce de octubre de mil novecientos setenta y ocho. Bajo un tragaluz que no deja entrar a Dios, una facción herética del Departamento de Patología se dispone a terminar su blasfemia más pura: el Protocolo A catorce."),
+ ("a1_2", "A", "Sobre la mesa, el Hombre de Vitruvio, profanado con un pentagrama invertido. Un expediente que dice: estrictamente confidencial. Bisturíes oxidados. Latas de película de dieciséis milímetros."),
+ ("a1_3", "A", "Y una fotografía de mil novecientos setenta y siete, sujeta con un clip. Elena Reed. Viva. Sonriendo. Con los ojos llenos de futuro."),
+ ("a1_4", "A", "Toda historia de horror necesita, primero, recordar lo que fue amado."),
+ ("a1_5", "A", "No buscaban curar la muerte. Querían humillarla. Vacían su cráneo sobre una bandeja de plata, e invocan el Sello del Retorno: devolver la chispa consciente a una carne sin órgano, sin latido, y sin perdón."),
+ ("a1_6", "A", "No acude un demonio con cuernos. Acude algo infinitamente más cruel: la lucidez absoluta dentro de la descomposición."),
+ ("a1_7", "A", "Ella abre los ojos hacia el tragaluz. No resucita: es arrancada de la paz del no ser. El cuerpo obedece al sello contra su voluntad, y se alza en cruz. Una crucifixión sin redención. Y sin testigo celestial."),
+ ("a1_9", "A", "Da su primer paso descalza, fuera de las runas. Cada músculo es plomo frío; el cuerpo que antes era hogar, ahora es un ataúd ambulante."),
+ ("a1_9b","A", "Extiende cinco dedos cenicientos hacia el rayo lunar. Espera sentir algo: calor, viento, fe. Y descubre el primer abismo: sus nervios están muertos, pero su terror está intacto."),
+ ("a1_10","A", "Al fondo, bajo el arco de la puerta, el celebrante se marcha en silencio. Así actúan todos los dioses y todos los maestros oscuros: encienden la condena, y cierran la puerta por fuera."),
+ # ---------- ACTO II ----------
+ ("a2_1", "A", "El espacio se cierra. La cámara gira en trance ritual, mientras el círculo dorado la aprisiona."),
+ ("a2_2", "A", "Sesenta y cinco instantes de tiempo detenido, donde el vacío gira alrededor de ella, y le destruye cada ilusión de salvación."),
+ ("a2_3", "A", "La luz lunar no bendice: disecciona."),
+ ("a2_4", "A", "Lleva una mano sangrienta al pecho, buscando un latido. El silencio dentro de sus costillas es más ruidoso que cualquier grito."),
+ ("a2_5", "A", "El giro la envuelve por la espalda. La materia empieza a desdibujar quién fue Elena Reed."),
+ ("a2_6", "A", "Y entonces: la Marca Satánica. El círculo detrás de su cráneo estalla en un halo ardiente e impío."),
+ ("a2_7", "A", "Una corona de fuego frío sella su condena: ni el cielo la reclama, ni la tierra la descompone."),
+ ("a2_8", "A", "En perfil absoluto, levanta su mano ensangrentada, y la contempla sin odio, como quien mira una herramienta ajena."),
+ ("a2_9", "A", "Y por un segundo, el techo de ladrillo se borra ante una luna colosal y muerta."),
+ ("a2_10","A", "Comprende la verdad más desoladora: no hay trono divino arriba. Solo piedra muerta, girando en una noche eterna que jamás preguntó por nosotros."),
+ ("a2_11","A", "La lente se hunde hacia sus ojos de catarata blanca."),
+ ("a2_11b","A","Cada poro gris, cada costra oscura en la mejilla, grita que el tiempo ya ganó."),
+ ("a2_12","E", "Estoy viva. Estoy limpia. Estoy aquí."),
+ ("a2_13","A", "Y en medio del dolor, el vacío le proyecta una mentira perfecta. Por un latido fantasma, se ve intacta. Limpia. Viva. Serena. Vestida de terciopelo oscuro, sin una sola herida."),
+ ("a2_14","A", "El infierno nunca tortura solo con fuego. Tortura mostrándote, brevemente, lo que ya perdiste para siempre."),
+ ("a2_15","A", "El espejismo se pudre de golpe. Regresan la llaga, el frío y los ojos muertos."),
+ ("a2_15b","A","La carne se desploma hacia lo que siempre fue: materia. Sin dueño. Sin nombre."),
+ ("a2_16","A", "Un último destello de su rostro humano: cansado, melancólico, despidiéndose de sí misma."),
+ ("a2_17","A", "Su mano descompuesta se posa sobre la herida abierta de su mejilla. Elena Reed muere aquí, por segunda vez. Esta vez, para siempre. Lo que queda de pie es solo A catorce."),
+ # ---------- ACTO III ----------
+ ("a3_1", "A", "Se acerca a la caja de madera como a un altar negro. Sobre el metal deslustrado brilla el órgano rosado que le extirparon."),
+ ("a3_2", "A", "Sus dedos venosos, de ceniza, y uñas teñidas de sangre, aferran el cerebro."),
+ ("a3_3", "A", "Todo lo que un humano cree eterno: sus oraciones, su infancia, el nombre de su madre. Pesa menos de kilo y medio, y se enfría igual que el barro."),
+ ("a3_4", "A", "Lo aprieta contra su pecho, mirando directo al lente. Si eso es mi mente, ¿quién diablos está sufriendo detrás de estos ojos vacíos?"),
+ ("a3_5", "A", "Mira un charco negro en el concreto: ve su propio rostro invertido, abrazando su cerebro. Y una sola gota del techo cae, y hace pedazos su reflejo."),
+ ("a3_6", "A", "No hay identidad fija. Somos apenas agua temblando antes de evaporarse."),
+ ("a3_7", "A", "Lo eleva a la altura de su mirada muerta. Ya no es Hamlet ante la calavera de otro: es el cadáver interrogando a su propia conciencia extirpada."),
+ ("a3_8", "A", "Lo acerca a sus labios."),
+ ("a3_8b","A", "Lo apoya con ternura macabra contra su oído, esperando oír un último pensamiento. Solo resuena el vacío."),
+ ("a3_8c","A", "El brazo se desploma con el cerebro colgando inútilmente; inclina la cabeza al cielo roto del tragaluz. Ninguna voz responde."),
+ ("a3_9", "A", "La bandeja y el cerebro quedan abandonados en el polvo, mientras sus botas lodosas se alejan. La carne muerta no sacia al abismo."),
+ # ---------- ACTO IV ----------
+ ("a4_1", "A", "En el instante en que sus labios rozan el órgano frío, el pacto le inyecta un delirio febril de grandeza."),
+ ("a4_2", "A", "Durante quince visiones incandescentes, Elena deja de verse como un cadáver roto, y se sueña Soberana del Banquete Negro: corsé de terciopelo ceñido, encaje gótico desgarrado, argolla de plata."),
+ ("a4_3", "A", "La pose vitruviana cubierta de sangre carmesí, como manto real. Cruza el círculo de fuego con paso seductor y letal. Cabeza ladeada: desprecio soberano hacia lo humano."),
+ ("a4_4", "A", "Sostiene el cerebro en bandeja de plata, como un trofeo litúrgico. Manos de encaje negro y anillos antiguos, alzando la hostia de carne."),
+ ("a4_5", "A", "Elevándola hacia la luna, en misa negra. El instante previo a la profanación."),
+ ("a4_6", "A", "Sus dientes se hunden en el órgano, mientras un proyector antiguo de treinta y cinco milímetros gira mudo en la sombra."),
+ ("a4_7", "A", "Y mira fijamente a cámara durante la mordida. Te convierte en cómplice."),
+ ("a4_8", "A", "Sangre viva escurriendo por la barbilla y el cuello, en éxtasis profano. Limpia el carmesí de sus labios con uñas negras, mientras el símbolo dorado de Vitruvio arde detrás."),
+ ("a4_9", "A", "Camina entre vapor denso, con la certeza embriagadora de ser eterna. Hasta que el delirio se quiebra de golpe. Y vuelve el hielo."),
+ # ---------- ACTO V ----------
+ ("a5_1", "A", "De vuelta a la realidad cruda: una pequeña polilla nocturna revolotea alrededor de un foco de tungsteno."),
+ ("a5_2", "A", "Desde la penumbra helada, el rostro de A catorce la mira con una envidia insoportable. Ese insecto diminuto arderá esta noche, y desaparecerá para siempre. Tiene el privilegio supremo que el ritual le robó a Elena: un final verdadero."),
+ ("a5_3", "A", "Lleva los dedos a su propia mejilla agrietada. Ni la ciencia, ni Satán, pueden devolverle la muerte limpia. Solo le queda la eternidad hueca."),
+ ("a5_4", "A", "Un haz fino de luz corta el polvo, y golpea su ojo blanco. Su cabeza gira como un latigazo. Ha escuchado el pulso de quien sostiene la cámara de dieciséis milímetros."),
+ ("a5_5", "E", "Tú creías ser el observador seguro, detrás de la pantalla."),
+ ("a5_6", "A", "Nunca lo fuiste."),
+ ("a5_7", "A", "Avanza en línea recta por el centro de la nave. No hay prisa, ni furia: la nada nunca corre; simplemente, llega."),
+ ("a5_8", "A", "Sus dos manos de ceniza se abren sobre el objetivo, borrando el límite entre quien filma y quien muere."),
+ ("a5_9", "A", "El rostro a centímetros del tuyo. No hay rabia en sus ojos vítreos, sino una tristeza helada que hiela los huesos."),
+ ("a5_10","A", "Te mira sabiendo que tú también eres solo carne prestada. Un instante frágil de calor, antes del mismo silencio."),
+ ("a5_11","A", "La nave vuelve a estar vacía. En el suelo yace la cámara de dieciséis milímetros caída, con el rollo desenrollado en el polvo: todo lo que fuimos, reducido a una cinta suelta que nadie vendrá a recoger."),
+ ("a5_12","A", "La lluvia fría entra por el tragaluz roto, y disuelve la tiza del pentagrama en agua negra."),
+ ("a5_13","A", "Y del círculo borrado nacen unas pisadas descalzas, mojadas, que salen por la puerta abierta hacia la noche."),
+ ("a5_14","A", "El ritual no murió en mil novecientos setenta y ocho. Salió a caminar entre nosotros. Y el cielo, arriba, sigue completamente vacío."),
+ # ---------- CIERRE ----------
+ ("c1", "A", "De ciento treinta imágenes, ciento cinco sobrevivieron. Las otras veinticinco fueron borradas durante las limpiezas del archivo."),
+ ("c2", "A", "Nadie las vio. Nadie las llora. El expediente queda cerrado."),
+]
+
+# ---------------------------------------------------------------------------
+# BEATS:  id | segs | imgs (numeros de lamina 1..105) | card | hold_pre | hold_post | xfade
+# xfade = segundos de fundido cruzado entre imagenes del beat (0 = corte seco)
+# ---------------------------------------------------------------------------
+BEATS = [
+ # ---------------- PROLOGO ----------------
+ {"id":"B0_epigrafe", "segs":[], "imgs":[], "card":"EPIGRAFE", "hold_pre":0, "dur":9.0},
+ {"id":"B1_p1", "segs":["p1"], "imgs":[], "hold_pre":1.2, "hold_post":1.6, "bg":"black"},
+ {"id":"B2_p2", "segs":["p2"], "imgs":[1], "hold_pre":0.8, "hold_post":1.2, "motion":"slow_in"},
+ {"id":"B3_titulo", "segs":[], "imgs":[1], "card":"TITULO", "dur":7.5, "motion":"still_dim"},
+ {"id":"B4_card1", "segs":[], "imgs":[], "card":"ACTO1", "dur":4.5},
+ # ---------------- ACTO I ----------------
+ {"id":"I1", "segs":["a1_1"], "imgs":[1], "motion":"drift_right"},
+ {"id":"I2", "segs":["a1_2"], "imgs":[1], "motion":"zoom_page"},
+ {"id":"I3", "segs":["a1_3"], "imgs":[2], "motion":"slow_in"},
+ {"id":"I4", "segs":["a1_4"], "imgs":[2], "motion":"slow_out"},
+ {"id":"I5", "segs":["a1_5"], "imgs":[3], "motion":"slow_in"},
+ {"id":"I6", "segs":["a1_6"], "imgs":[3,4], "motion":"cross", "xfade":1.6},
+ {"id":"I7", "segs":["a1_7"], "imgs":[4], "motion":"slow_out"},
+ {"id":"I8", "segs":["a1_9"], "imgs":[5], "motion":"drift_left"},
+ {"id":"I9", "segs":["a1_9b"], "imgs":[6], "motion":"slow_in"},
+ {"id":"I10","segs":["a1_10"], "imgs":[7], "motion":"slow_in"},
+ # ---------------- ACTO II ----------------
+ {"id":"B5_card2", "segs":[], "imgs":[], "card":"ACTO2", "dur":4.5},
+ {"id":"II1", "segs":["a2_1"], "imgs":[8,9,10,11,12], "motion":"cross", "xfade":1.4},
+ {"id":"II2", "segs":["a2_2"], "imgs":[13,14,15,16], "motion":"cross", "xfade":1.4},
+ {"id":"II3", "segs":["a2_3"], "imgs":[16], "motion":"slow_in"},
+ {"id":"II4", "segs":["a2_4"], "imgs":[17,18,19,20,21,22,23], "motion":"cross", "xfade":1.4},
+ {"id":"II5", "segs":["a2_5"], "imgs":[24,25,26,27,28,29,30,31,32], "motion":"cross", "xfade":1.4},
+ {"id":"II6", "segs":["a2_6"], "imgs":[33,34,35,36], "motion":"cross", "xfade":1.4},
+ {"id":"II7", "segs":["a2_7"], "imgs":[37,38,39], "motion":"cross", "xfade":1.4},
+ {"id":"II8", "segs":["a2_8"], "imgs":[40,41,42], "motion":"cross", "xfade":1.4},
+ {"id":"II9", "segs":["a2_9"], "imgs":[43], "motion":"slow_in"},
+ {"id":"II10","segs":["a2_10"], "imgs":[43], "motion":"slow_out"},
+ {"id":"II11","segs":["a2_11"], "imgs":[44,45,46,47], "motion":"cross", "xfade":1.4},
+ {"id":"II12","segs":["a2_11b"], "imgs":[48,49,50,51,52,53,54,55,56,57,58,59,60], "motion":"cross", "xfade":1.2},
+ {"id":"II13","segs":["a2_12"], "imgs":[61], "motion":"slow_in", "voz":"E"},
+ {"id":"II14","segs":["a2_13"], "imgs":[61], "motion":"slow_out"},
+ {"id":"II15","segs":["a2_14"], "imgs":[61], "motion":"drift_left"},
+ {"id":"II16","segs":["a2_15"], "imgs":[62,63,64], "motion":"cross", "xfade":1.4},
+ {"id":"II17","segs":["a2_15b"], "imgs":[65,66,67,68,69,70], "motion":"cross", "xfade":1.4},
+ {"id":"II18","segs":["a2_16"], "imgs":[71], "motion":"slow_in"},
+ {"id":"II19","segs":["a2_17"], "imgs":[72], "motion":"slow_in"},
+ # ---------------- ACTO III ----------------
+ {"id":"B6_card3", "segs":[], "imgs":[], "card":"ACTO3", "dur":4.5},
+ {"id":"III1", "segs":["a3_1"], "imgs":[73], "motion":"slow_in"},
+ {"id":"III2", "segs":["a3_2"], "imgs":[74], "motion":"slow_in"},
+ {"id":"III3", "segs":["a3_3"], "imgs":[74], "motion":"drift_right"},
+ {"id":"III4", "segs":["a3_4"], "imgs":[75], "motion":"slow_in"},
+ {"id":"III5", "segs":["a3_5"], "imgs":[76], "motion":"slow_in"},
+ {"id":"III6", "segs":["a3_6"], "imgs":[76], "motion":"slow_out"},
+ {"id":"III7", "segs":["a3_7"], "imgs":[77], "motion":"slow_in"},
+ {"id":"III8", "segs":["a3_8"], "imgs":[78], "motion":"slow_in"},
+ {"id":"III9", "segs":["a3_8b"], "imgs":[79], "motion":"slow_in"},
+ {"id":"III10","segs":["a3_8c"], "imgs":[80], "motion":"slow_out"},
+ {"id":"III11","segs":["a3_9"], "imgs":[81], "motion":"slow_out"},
+ # ---------------- ACTO IV ----------------
+ {"id":"B7_card4", "segs":[], "imgs":[], "card":"ACTO4", "dur":4.5},
+ {"id":"IV1", "segs":["a4_1"], "imgs":[82], "motion":"slow_in"},
+ {"id":"IV2", "segs":["a4_2"], "imgs":[82,83,84], "motion":"cross", "xfade":1.4},
+ {"id":"IV3", "segs":["a4_3"], "imgs":[83,84,85,86], "motion":"cross", "xfade":1.4},
+ {"id":"IV4", "segs":["a4_4"], "imgs":[85,86,87], "motion":"cross", "xfade":1.4},
+ {"id":"IV5", "segs":["a4_5"], "imgs":[87,88], "motion":"cross", "xfade":1.4},
+ {"id":"IV6", "segs":["a4_6"], "imgs":[89], "motion":"slow_in"},
+ {"id":"IV7", "segs":["a4_7"], "imgs":[90], "motion":"slow_in"},
+ {"id":"IV8", "segs":["a4_8"], "imgs":[91,92], "motion":"cross", "xfade":1.4},
+ {"id":"IV9", "segs":["a4_9"], "imgs":[93,94,95,96], "motion":"cross", "xfade":1.4},
+ # ---------------- ACTO V ----------------
+ {"id":"B8_card5", "segs":[], "imgs":[], "card":"ACTO5", "dur":4.5},
+ {"id":"V1", "segs":["a5_1","a5_2"], "imgs":[97], "motion":"slow_in"},
+ {"id":"V2", "segs":["a5_3"], "imgs":[98], "motion":"slow_in"},
+ {"id":"V3", "segs":["a5_4"], "imgs":[99], "motion":"slow_in"},
+ {"id":"V4", "segs":["a5_5","a5_6"], "imgs":[100], "motion":"slow_in", "voz":"E"},
+ {"id":"V5", "segs":["a5_7"], "imgs":[101], "motion":"slow_in"},
+ {"id":"V6", "segs":["a5_8"], "imgs":[102], "motion":"slow_in"},
+ {"id":"V7", "segs":["a5_9","a5_10"], "imgs":[103], "motion":"slow_in"},
+ {"id":"V8", "segs":["a5_11"], "imgs":[104], "motion":"slow_out"},
+ {"id":"V9", "segs":["a5_12","a5_13","a5_14"], "imgs":[105], "motion":"slow_out", "hold_post":1.5},
+ # ---------------- CIERRE ----------------
+ {"id":"C1", "segs":["c1"], "imgs":[], "bg":"black", "hold_pre":1.5, "hold_post":1.2},
+ {"id":"C2", "segs":["c2"], "imgs":[], "bg":"black", "hold_pre":0.6, "hold_post":1.4},
+ {"id":"C3_fin", "segs":[], "imgs":[], "card":"FIN", "dur":12.0},
+]
+
+CARDS = {
+ "EPIGRAFE": {
+   "lines": ["«No hay infierno bajo la tierra ni cielo sobre el tragaluz.",
+             "El único infierno real es despertar dentro de tu propio cadáver,",
+             "tocar tu cerebro con tus propias manos…",
+             "y descubrir que ahí nunca vivió nadie.»"],
+   "attr": "— Expediente A-14, foja preliminar", "size": 46, "italic": True},
+ "TITULO": {"lines": ["EL EVANGELIO", "DE LA CARNE VACÍA"], "attr": "EXPEDIENTE A-14  ·  DEPARTAMENTO DE PATOLOGÍA  ·  1978", "big": True},
+ "ACTO1": {"lines": ["ACTO I", "LA BLASFEMIA DE LA RESURRECCIÓN"], "attr": "láminas 001 – 007"},
+ "ACTO2": {"lines": ["ACTO II", "LA LITURGIA DE LOS 360°"], "attr": "láminas 008 – 072"},
+ "ACTO3": {"lines": ["ACTO III", "LA EUCARISTÍA PROFANA"], "attr": "láminas 073 – 081"},
+ "ACTO4": {"lines": ["ACTO IV", "EL DELIRIO DE LA SOBERANA DEL ABISMO"], "attr": "láminas 082 – 096"},
+ "ACTO5": {"lines": ["ACTO V", "EL VACÍO EXISTENCIAL Y LA EXTINCIÓN DEL TESTIGO"], "attr": "láminas 097 – 105"},
+ "FIN": {"lines": ["EL EVANGELIO DE LA CARNE VACÍA"], "attr": "Devolver la chispa consciente a una carne sin órgano, sin latido y sin perdón.\n\nCiento cinco láminas sobrevivieron.", "end": True},
+}

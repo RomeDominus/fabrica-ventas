@@ -1,0 +1,1017 @@
+{
+  "titulo": "El Hacedor de Pájaros",
+  "descripcion": "Corto stop-motion de 60 s. 8 planos × 15 cuadros = 120 cuadros únicos a 1024×576. Reproducido a 12 fps con 3 frames por cuadro (on sixes) = 60 s.",
+  "formato": {
+    "resolucion": [
+      1024,
+      576
+    ],
+    "fps_salida": 24,
+    "cadencia": "3 frames por cuadro = 8 cuadros/s efectivos",
+    "duracion_s": 60
+  },
+  "planos": [
+    {
+      "escena": 1,
+      "titulo": "plano 1 — el taller duerme",
+      "cuadros": 15
+    },
+    {
+      "escena": 2,
+      "titulo": "plano 2 — brota la vida",
+      "cuadros": 15
+    },
+    {
+      "escena": 3,
+      "titulo": "plano 3 — elige su herramienta",
+      "cuadros": 15
+    },
+    {
+      "escena": 4,
+      "titulo": "plano 4 — primer trazo",
+      "cuadros": 15
+    },
+    {
+      "escena": 5,
+      "titulo": "plano 5 — el pájaro despierta",
+      "cuadros": 15
+    },
+    {
+      "escena": 6,
+      "titulo": "plano 6 — el vuelo",
+      "cuadros": 15
+    },
+    {
+      "escena": 7,
+      "titulo": "plano 7 — el clímax",
+      "cuadros": 15
+    },
+    {
+      "escena": 8,
+      "titulo": "plano 8 — cierre",
+      "cuadros": 15
+    }
+  ],
+  "cuadros": [
+    {
+      "escena": 1,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 1,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "wide establishing shot, tiny handmade clay workshop on a wooden table before sunrise, miniature paint jars and brushes, cold blue window light, dust suspended in the air, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77100
+    },
+    {
+      "escena": 2,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 2,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "the little clay puppetmaker sits up on the miniature workbench, clay body creaking, rubbing sleepy eyes with tiny sculpted hands, warm first light on his face, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77200
+    },
+    {
+      "escena": 3,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 3,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "the clay puppetmaker reaches toward a row of miniature carving tools, hesitates, picks the smallest chisel, close-up on his clay fingers, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77300
+    },
+    {
+      "escena": 4,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 4,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "the clay puppetmaker begins carving a tiny wooden bird, curls of clay shavings falling, focused expression, lamp light from the left, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77400
+    },
+    {
+      "escena": 5,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 5,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "the carved wooden bird opens its tiny eyes and flaps once, dust falling from its wings, the puppetmaker gasps and leans back, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77500
+    },
+    {
+      "escena": 6,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 6,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "the wooden bird takes flight inside the miniature workshop, the clay puppetmaker watches in wonder, wings blurred with motion, shelves in depth of field, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77600
+    },
+    {
+      "escena": 7,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 7,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "the bird circles the warm hanging lamp, the puppetmaker laughs with arms open, golden bokeh, miniature set glowing, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77700
+    },
+    {
+      "escena": 8,
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza_img2img": 0.0,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.3,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.32,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.34,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.37,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.39,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.41,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.43,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 8,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.45,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 9,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.47,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 10,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.49,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 11,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.52,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 12,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.54,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 13,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.56,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    },
+    {
+      "escena": 8,
+      "cuadro": 14,
+      "es_keyframe": false,
+      "fuerza_img2img": 0.58,
+      "prompt": "wide shot, the clay puppetmaker and the wooden bird on his shoulder, morning light flooding the workshop, everything still and quiet again, subtle continuous motion, same character and same set, only small pose change",
+      "seed": 77800
+    }
+  ]
+}

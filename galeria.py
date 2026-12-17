@@ -50,8 +50,8 @@ def piezas() -> list[dict]:
             a = arch.get(nombre)
             if not a:
                 continue
-            poster = f"{SAL}/{a['poster']}"
-            if not os.path.exists(poster):
+            poster = f"{SAL}/{a['poster']}" if a.get("poster") else ""
+            if not poster or not os.path.isfile(poster):
                 continue
             with open(poster, "rb") as fh:
                 b64 = base64.b64encode(fh.read()).decode()

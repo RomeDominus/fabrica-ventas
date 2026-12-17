@@ -1,0 +1,65 @@
+
+=== Enjambre · intento 1 · gimnasio de barrio en Liberia
+  [Guionista de spots        ] (nvidia, 2926 ms)
+  [Psicólogo del consumidor  ] (cloudflare, 2602 ms)
+  [Dialoguista / voz         ] (nvidia, 966 ms)
+  [Director de arte / imagen ] (cloudflare, 710 ms)
+  [Director de fotografía    ] (cloudflare, 2477 ms)
+  [Editor de vídeo           ] (cloudflare, 1060 ms)
+  [Supervisor de VFX         ] (cloudflare, 396 ms)
+  [Material de archivo]
+    · «gym exterior Liberia Costa Rica» → 15 resultados
+    · «persona ajustando pesa» → 15 resultados
+    · «persona corriendo en cinta» → 15 resultados
+  [QA pre-render] 1 clips descartados por encuadre
+    × ratio 1080x2048 se desvía 6 % de 1080x1920
+  [Voz]
+    4 líneas · 16.37 s de audio · es-CR-MariaNeural
+  [Duración] el guion necesita 21.8 s (pedidos 20): se entrega a 21.8 s en vez de cortar la voz
+  [Ritmo] objetivo 22 s · voz 16.4 s → planos ×1.00
+  [Montaje] 4 cortes → /home/user/salidas/spot_gimnasio-de-barrio-en-liberia_v1.mp4
+  [Audio] -16.4 → -14.0 LUFS (+2.4 dB) · pico -2.1 dBFS
+  [Tira QA] /home/user/salidas/spot_gimnasio-de-barrio-en-liberia_v1_qa.jpg
+  [Control de calidad        ] (nvidia, 1068 ms)
+  [QA] APTO · 95/100 · fallos: ['El audio tiene un pico de -2.1 dBFS, por encima del tope recomendado de -1.5 dBTP (campana de audio)']
+  [Paquete] exportando formatos de publicación
+    · feed_4x5        1080x1350 · 4.8 MB
+    · cuadrado_1x1    1080x1080 · 4.1 MB
+    · youtube_16x9    1920x1080 · 3.9 MB
+    · miniatura YouTube → /home/user/salidas/kit_gimnasio-de-barrio-en-liberia/miniatura_youtube.jpg
+    · portada 9:16 → /home/user/salidas/kit_gimnasio-de-barrio-en-liberia/portada_9x16.jpg
+    · kit → /home/user/salidas/kit_gimnasio-de-barrio-en-liberia
+
+Registro completo: /home/user/fabrica_ventas/equipo/registros/spot_gimnasio-de-barrio-en-liberia.json
+{
+ "archivo": "/home/user/salidas/spot_gimnasio-de-barrio-en-liberia_v1.mp4",
+ "veredicto": "APTO",
+ "puntaje": 95
+}
+{
+ "archivo": "/home/user/salidas/spot_gimnasio-de-barrio-en-liberia_v1.mp4",
+ "bytes": 7887204,
+ "duracion": 21.8,
+ "ancho": 1080,
+ "alto": 1920,
+ "fps": 30.0,
+ "audio": "aac",
+ "db_medio": -21.8,
+ "db_pico": -2.1,
+ "audio_lufs": {
+  "antes": {
+   "lufs": -16.4,
+   "pico_dbfs": -4.5
+  },
+  "despues": {
+   "lufs": -14.0,
+   "pico_dbfs": -2.1
+  },
+  "aplicado": true,
+  "objetivo_lufs": -14.0,
+  "tope_dbtp": -1.5,
+  "ganancia_db": 2.4
+ },
+ "db_pico_medido": -2.1,
+ "lufs_medido": -14.0
+}

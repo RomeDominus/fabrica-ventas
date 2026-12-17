@@ -30,7 +30,17 @@ import cv2
 import numpy as np
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VIDEO = next((a for a in sys.argv[1:] if a.endswith(".mp4")), f"{RAIZ}/salidas/ULTIMA_RONDA_v6_16x9.mp4")
+def _master_actual() -> str:
+    """El máster vigente: el TANDA más nuevo de salidas (antes estaba fijo a v6 y, cuando
+    se borró ese archivo, el QA del taller medía «sin vídeo» para siempre)."""
+    import glob
+    cand = sorted(glob.glob(f"{RAIZ}/salidas/TANDA*_v*.mp4")
+                  + glob.glob(f"{RAIZ}/salidas/ULTIMA_RONDA_v*.mp4"),
+                  key=os.path.getmtime)
+    return cand[-1] if cand else f"{RAIZ}/salidas/TANDA1_v11.mp4"
+
+
+VIDEO = next((a for a in sys.argv[1:] if a.endswith(".mp4")), _master_actual())
 SAL = f"{RAIZ}/salidas"
 FPS = 24.0
 

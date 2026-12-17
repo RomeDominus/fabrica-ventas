@@ -1,0 +1,66 @@
+
+=== Enjambre · intento 1 · panadería artesanal en Liberia
+  [Guionista de spots        ] (nvidia, 2708 ms)
+  [Psicólogo del consumidor  ] (cloudflare, 4812 ms)
+  [Dialoguista / voz         ] (nvidia, 2035 ms)
+  [Director de arte / imagen ] (cloudflare, 1037 ms)
+  [Director de fotografía    ] (cloudflare, 2324 ms)
+  [Editor de vídeo           ] (cloudflare, 1560 ms)
+  [Supervisor de VFX         ] (cloudflare, 865 ms)
+  [Material de archivo]
+    · «panadería interior» → 15 resultados
+    · «manos cortando pan» → 17 resultados
+    · «persona caminando calle Liberia» → 13 resultados
+  [QA pre-render] 2 clips descartados por encuadre
+    × ratio 1080x1440 se desvía 33 % de 1080x1920
+    × ratio 1080x2048 se desvía 6 % de 1080x1920
+  [Voz]
+    5 líneas · 19.22 s de audio · es-CR-MariaNeural
+  [Duración] el guion necesita 24.6 s (pedidos 20): se entrega a 24.6 s en vez de cortar la voz
+  [Ritmo] objetivo 25 s · voz 19.2 s → planos ×1.00
+  [Montaje] 6 cortes → /home/user/salidas/spot_panader-a-artesanal-en-liberia_v1.mp4
+  [Audio] -15.3 → -14.0 LUFS (+1.3 dB) · pico -2.9 dBFS
+  [Tira QA] /home/user/salidas/spot_panader-a-artesanal-en-liberia_v1_qa.jpg
+  [Control de calidad        ] (nvidia, 1738 ms)
+  [QA] APTO · 92/100 · fallos: ["El plano 4 (ritmo rápido) tiene una sola línea de diálogo: 'Sabores de siempre, entrega rápida'. El tiempo de exposición para un ritmo rápido en vertical puede resultar muy breve para leer completamente."]
+  [Paquete] exportando formatos de publicación
+    · feed_4x5        1080x1350 · 5.5 MB
+    · cuadrado_1x1    1080x1080 · 4.6 MB
+    · youtube_16x9    1920x1080 · 4.8 MB
+    · miniatura YouTube → /home/user/salidas/kit_panader-a-artesanal-en-liberia/miniatura_youtube.jpg
+    · portada 9:16 → /home/user/salidas/kit_panader-a-artesanal-en-liberia/portada_9x16.jpg
+    · kit → /home/user/salidas/kit_panader-a-artesanal-en-liberia
+
+Registro completo: /home/user/fabrica_ventas/equipo/registros/spot_panader-a-artesanal-en-liberia.json
+{
+ "archivo": "/home/user/salidas/spot_panader-a-artesanal-en-liberia_v1.mp4",
+ "veredicto": "APTO",
+ "puntaje": 92
+}
+{
+ "archivo": "/home/user/salidas/spot_panader-a-artesanal-en-liberia_v1.mp4",
+ "bytes": 9063463,
+ "duracion": 24.6,
+ "ancho": 1080,
+ "alto": 1920,
+ "fps": 30.0,
+ "audio": "aac",
+ "db_medio": -20.4,
+ "db_pico": -2.9,
+ "audio_lufs": {
+  "antes": {
+   "lufs": -15.3,
+   "pico_dbfs": -4.2
+  },
+  "despues": {
+   "lufs": -14.0,
+   "pico_dbfs": -2.9
+  },
+  "aplicado": true,
+  "objetivo_lufs": -14.0,
+  "tope_dbtp": -1.5,
+  "ganancia_db": 1.3
+ },
+ "db_pico_medido": -2.9,
+ "lufs_medido": -14.0
+}

@@ -1,0 +1,6 @@
+usage: orquesta.py [-h] [--producto PRODUCTO] [--publico PUBLICO]
+                   [--tono TONO] [--duracion DURACION] [--formato FORMATO]
+                   [--cta CTA] [--intentos INTENTOS] [--marca MARCA]
+                   [--handle HANDLE] [--paleta {cafe,tech,salud,fuego,neutro}]
+                   [--url URL] [--claim CLAIM] [--paquete]
+orquesta.py: error: argument --paleta: invalid choice: 'cálido' (choose from 'cafe', 'tech', 'salud', 'fuego', 'neutro')

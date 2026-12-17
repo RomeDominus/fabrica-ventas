@@ -31,9 +31,13 @@ FPS = 24
 #   (x 780-960) donde están me gusta / comentar / guardar.
 # · YouTube Shorts: 288 arriba, 672 abajo, 48 izq, 192 der (plantilla universal de Google).
 # Se usa la unión conservadora: si sirve para las tres, sirve para todas.
+TAM = {"9x16": (1080, 1920), "16x9": (1280, 720), "1x1": (1080, 1080), "4x5": (1080, 1350)}
 ZONA = {
     "9x16": dict(top=290, bottom=1920 - 672, left=120, right=1080 - 200, iconos_y=840),
     "16x9": dict(top=28, bottom=720 - 56, left=48, right=1280 - 48, iconos_y=10**9),
+    # feed: sin barra de botones; margen de 8 % y el rótulo apoyado al tercio inferior
+    "1x1": dict(top=64, bottom=1080 - 96, left=80, right=1080 - 80, iconos_y=10**9),
+    "4x5": dict(top=72, bottom=1350 - 112, left=80, right=1080 - 80, iconos_y=10**9),
 }
 
 
@@ -43,7 +47,9 @@ def _ffmpeg() -> str:
 
 
 def partir(texto: str, ancho: int) -> list[str]:
-    """Parte por segmentos «·», no por caracteres."""
+    """Parte por segmentos «·», no por caracteres. Un «\n» es un corte a mano."""
+    if "\n" in texto:
+        return [x.strip() for x in texto.split("\n") if x.strip()]
     segs = [x.strip() for x in texto.split("·")]
     lineas, act = [], ""
     for seg in segs:
@@ -107,12 +113,19 @@ def _maquetar(dib, texto, W, H, formato, estilo="caja"):
     """
     vertical = formato == "9x16"
     z = ZONA[formato]
+    ancho_fmt = TAM[formato][0]
     if estilo == "sub":
         # subtítulo de historia: sin caja, más grande que un rótulo de dato y con sombra
-        base = 56 if vertical else 44
+        base = 56 if vertical else (52 if ancho_fmt >= 1000 else 44)
+        # SUELO DE LEGIBILIDAD: 4,5 % del alto del cuadro (norma de ffmpeg-skill/`check.py`).
+        # A 56 px en 1080x1920 el subtítulo quedaba en 2,9 % y se leía mal en el móvil.
+        # OJO: el 4,5 % se mide sobre la TINTA (alto de «Ág»), que es ~0,95 del cuerpo de
+        # fuente. Poniendo el cuerpo a 0,045·H la tinta salía a 4,3 % y el auditor lo
+        # marcaba (pasó en el rótulo «pulpa» del 47). El cuerpo va a 0,052·H.
+        base = max(base, int(H * 0.052))
         limite = 3
     else:
-        base = 62 if vertical else 38
+        base = 62 if vertical else (52 if ancho_fmt >= 1000 else 38)
         limite = 3 if vertical else 2        # más de tres líneas ya no es un rótulo, es un párrafo
     mejor = None
     for px in range(base, 29, -4):
@@ -177,9 +190,20 @@ def _dibujar_sub(im, m):
     from PIL import ImageFilter
     x0, y0, x1, y1 = m["rect"]
     pad = 26
+    # VELO MEDIDO, no fijo: se mira la luminancia media de la franja y se calcula el negro
+    # necesario para que el crema quede por encima de 3:1. Con 132 fijo, el macro de fresa
+    # escarchada daba 1,96:1 y el gancho no se leía.
+    gris = im.convert("L").crop((max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1)))
+    hist = gris.histogram()
+    tot = max(1, sum(hist))
+    media = sum(i * c for i, c in enumerate(hist)) / tot
+    # objetivo: dejar la franja por debajo de ~78 de luminancia media
+    alpha = 132
+    if media > 78:
+        alpha = int(min(215, 132 + (media - 78) * 1.35))
     velo = Image.new("L", im.size, 0)
     ImageDraw.Draw(velo).rounded_rectangle(
-        [x0 - pad, y0 - pad, x1 + pad, y1 + pad], radius=18, fill=132)
+        [x0 - pad, y0 - pad, x1 + pad, y1 + pad], radius=18, fill=alpha)
     velo = velo.filter(ImageFilter.GaussianBlur(16))
     negro = Image.new("RGB", im.size, (0, 0, 0))
     im = Image.composite(negro, im, velo)
@@ -205,7 +229,7 @@ def _dibujar_marca(im, formato):
     """
     capa = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(capa)
-    px = 30 if formato == "9x16" else 26
+    px = 30 if formato in ("9x16", "1x1", "4x5") else 26
     f = ImageFont.truetype(FUENTE, px)
     z = ZONA[formato]
     x, y = z["left"], z["top"]
@@ -221,7 +245,7 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
            marca_fin: float | None = None,
            audio: str | None = None, geo_out: str | None = None) -> str:
     ff = _ffmpeg()
-    W, H = (1080, 1920) if formato == "9x16" else (1280, 720)
+    W, H = TAM[formato]
     lee = subprocess.Popen([ff, "-v", "error", "-i", entrada, "-f", "rawvideo",
                             "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     # ojo: para la ENTRADA de píxeles crudos el desmultiplexor pide `-pixel_format`

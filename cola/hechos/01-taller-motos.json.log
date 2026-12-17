@@ -1,0 +1,67 @@
+
+=== Enjambre · intento 1 · servicio de motos en Liberia
+  [Guionista de spots        ] (nvidia, 2923 ms)
+  [Psicólogo del consumidor  ] (cloudflare, 1970 ms)
+  [Dialoguista / voz         ] (nvidia, 2206 ms)
+  [Guardarraíl] 1 línea(s) descartada(s) por inventar cifras comerciales:
+      ✗ «Esa es exactamente la oferta que tenemos en nuestro taller.»
+  [Director de arte / imagen ] (cloudflare, 883 ms)
+  [Director de fotografía    ] (cloudflare, 1822 ms)
+  [Editor de vídeo           ] (cloudflare, 1195 ms)
+  [Supervisor de VFX         ] (cloudflare, 415 ms)
+  [Material de archivo]
+    · «mechanic working on motorcycle» → 19 resultados
+    · «motorcycle being serviced» → 21 resultados
+    · «piloto revisando su moto» → 22 resultados
+  [QA pre-render] 3 clips descartados por encuadre
+    × sin dimensiones declaradas
+    × sin dimensiones declaradas
+    × sin dimensiones declaradas
+  [Voz]
+    4 líneas · 16.34 s de audio · es-CR-JuanNeural
+  [Duración] el guion necesita 21.7 s (pedidos 20): se entrega a 21.7 s en vez de cortar la voz
+  [Ritmo] objetivo 22 s · voz 16.3 s → planos ×1.00
+  [Montaje] 4 cortes → /home/user/salidas/spot_servicio-de-motos-en-liberia_v1.mp4
+  [Audio] -16.5 → -14.0 LUFS (+2.5 dB) · pico -2.0 dBFS
+  [Tira QA] /home/user/salidas/spot_servicio-de-motos-en-liberia_v1_qa.jpg
+  [Control de calidad        ] (nvidia, 1208 ms)
+  [QA] APTO · 95/100 · fallos: ['El audio tiene un pico de -4.4 dB, por encima del tope recomendado de -1.5 dBTP']
+  [Paquete] exportando formatos de publicación
+    · feed_4x5        1080x1350 · 3.4 MB
+    · cuadrado_1x1    1080x1080 · 3.0 MB
+    · youtube_16x9    1920x1080 · 2.9 MB
+    · miniatura YouTube → /home/user/salidas/kit_servicio-de-motos-en-liberia/miniatura_youtube.jpg
+    · portada 9:16 → /home/user/salidas/kit_servicio-de-motos-en-liberia/portada_9x16.jpg
+    · kit → /home/user/salidas/kit_servicio-de-motos-en-liberia
+
+Registro completo: /home/user/fabrica_ventas/equipo/registros/spot_servicio-de-motos-en-liberia.json
+{
+ "archivo": "/home/user/salidas/spot_servicio-de-motos-en-liberia_v1.mp4",
+ "veredicto": "APTO",
+ "puntaje": 95
+}
+{
+ "archivo": "/home/user/salidas/spot_servicio-de-motos-en-liberia_v1.mp4",
+ "bytes": 5377172,
+ "duracion": 21.7,
+ "ancho": 1080,
+ "alto": 1920,
+ "fps": 30.0,
+ "audio": "aac",
+ "db_medio": -21.9,
+ "db_pico": -4.4,
+ "audio_lufs": {
+  "antes": {
+   "lufs": -16.5,
+   "pico_dbfs": -4.3
+  },
+  "despues": {
+   "lufs": -14.0,
+   "pico_dbfs": -2.0
+  },
+  "aplicado": true,
+  "objetivo_lufs": -14.0,
+  "tope_dbtp": -1.5,
+  "ganancia_db": 2.5
+ }
+}
