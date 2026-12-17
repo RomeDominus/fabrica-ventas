@@ -49,13 +49,13 @@ Un guion nuevo = una entrada en `PIEZAS` + agregar las líneas a este documento.
 
 | # | Plataforma | Formato | Duración | Objetivo | Estado |
 |---|---|---|---|---|---|
-| 1 | Reels | 9:16 | 7 s | alcance (loop) | guion listo |
+| 1 | Reels | 9:16 | 7 s | alcance (loop) | **hecho** |
 | 2 | Reels | 9:16 | 15 s | guardados | **hecho** |
 | 3 | Reels | 9:16 | 22 s | consultas | guion listo |
 | 4 | Reels | 9:16 | 30 s | confianza | guion listo |
 | 5 | TikTok | 9:16 | 34 s | retención | guion listo |
 | 6 | TikTok | 9:16 | 15 s | identificación | falta placa |
-| 7 | TikTok | 9:16 | 21 s | guardados | guion listo |
+| 7 | TikTok | 9:16 | 21 s | guardados | **hecho** |
 | 8 | Shorts | 9:16 | 45 s | suscripciones | guion listo |
 | 9 | Shorts | 9:16 | 30 s | búsqueda | guion listo |
 | 10 | YouTube | 16:9 | 90 s | presentación B2B | guion listo |
@@ -83,7 +83,8 @@ empuja. **Sin locución** — es un loop mudo a propósito.
 | 0,0–3,4 | macro (push-in) | FRESA FUERA DE TEMPORADA | — |
 | 3,4–7,0 | congelada (push-in) | PACK 5 KG · ₡14.500 BASE | — |
 
-Cierre: tarjeta no (rompería el loop). Marca arriba. **Se produce ya**, con los planos 03 y 04.
+Cierre: tarjeta no (rompería el loop). Marca arriba. **Hecho:** `salidas/fresas/FRESAS_loop_7s_9x16.mp4`
+(7,0 s · sin locución, música sola · rótulos entre y=615 y y=825, dentro de la zona segura).
 
 ---
 
@@ -185,7 +186,10 @@ Sin locución: POV se lee.
 | 7,0–11,0 | batido | RINDE ≈35 BATIDOS DE 14 OZ | Y rinde unos treinta y cinco batidos. |
 | 11,0–15,0 | batido | ≈₡414 POR BATIDO | Son unos cuatrocientos catorce por batido. |
 | 15,0–18,0 | pulpa | PRECIO BASE + IVA · SOLO FRUTA | Precio base, más IVA, y es solo la fruta. |
-| 18,0–21,0 | tarjeta | WhatsApp 6065 1612 | — |
+| 17,0–21,0 | tarjeta | WhatsApp 6065 1612 | — |
+
+**Hecho:** `salidas/fresas/FRESAS_cuenta_21s_9x16.mp4` (21,0 s · cinco líneas de voz, todas
+caben: factor máximo 0,99 · QA 0 defectos).
 
 ---
 

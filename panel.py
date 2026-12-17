@@ -55,6 +55,16 @@ FICHAS = {
         titulo="Spot 30 s vertical", marca="Fresas de Costa Rica", tipo="Reel", estado="Entregado",
         nota="El mismo spot montado para vertical, no recortado del 16:9.",
         drive="13ZFPdnJRtq34ycVHzoYpPQavOqUwYM9O"),
+    "FRESAS_loop_7s_9x16": dict(
+        titulo="Loop 7 s — «fuera de temporada»", marca="Fresas de Costa Rica", tipo="Reel",
+        estado="Entregado",
+        nota="Guion 1 de la cartera: dos planos que se repiten sin que se note el corte. Sin voz.",
+        drive="1WWPAMIVzmAEzJADew9MBK3Te1TTqGVF3"),
+    "FRESAS_cuenta_21s_9x16": dict(
+        titulo="«¿Cuánto cuesta un batido?» 21 s", marca="Fresas de Costa Rica", tipo="TikTok",
+        estado="Entregado",
+        nota="Guion 7 de la cartera: la cuenta en pantalla (₡14.500 ÷ 35 ≈ ₡414), visible y sin esconder el IVA.",
+        drive="1QDKz1asnEzxcrbaE0Dr92hpYB_o5jVDn"),
     "FRESAS_teaser_9s_9x16": dict(
         titulo="Teaser 9 s", marca="Fresas de Costa Rica", tipo="Stories", estado="Entregado",
         nota="Dos planos y un precio: para mandar por WhatsApp.",
