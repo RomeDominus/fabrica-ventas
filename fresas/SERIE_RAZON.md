@@ -151,3 +151,21 @@ la respuesta. Tiempos: pregunta a 0,35 s, respuesta desde ≈2,2 s, cierre a los
 
 Se producen con `python3 fresas/carteles.py` (`--16x9` para las horizontales). Los planos
 largos de 8,5 s se ruedan con `python3 fresas/rodar_fresas.py --carteles`.
+
+
+---
+
+## Ajustes de la versión final (17-dic-2026)
+
+- **El colón (₡) ya no sale como cajón.** `FreeSansBold` no trae U+20A1; `escribe()` y `ancho()`
+  dibujan glifo a glifo y cambian a `DejaVuSans-Bold` solo en los caracteres que faltan
+  (`_falta()` compara la huella del glifo contra el cajón de «no existe»). Verificado en las
+  diez piezas: `₡414`, `₡7.800`, `₡14.500` y los signos `÷ ≈ « »` se leen bien.
+- **Geometría cerrada:** columna de tipo 120 → 760 (los botones de TikTok viven en x≥780 desde
+  y=840), `y_dato=1008`, `y_regla=1132`. La etiqueta del sitio solo se escribe si cabe.
+- **QA por tandas** (`python3 fresas/qa_fresas.py --tanda 0 4`, luego `--juntar`): con 18 piezas
+  seguidas el proceso moría por falta de memoria; ahora se mide de cuatro en cuatro y da
+  **0 defectos** sobre las 18.
+- **`--fondos`**: genera `fresas/build/cartelNN_v_fondo.mp4` (mismo plano, sin una sola letra),
+  que es la única referencia válida para medir negros tapados. Se borran después de medir:
+  se regeneran en ~3 min y no ocupan el taller.
