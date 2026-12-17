@@ -101,9 +101,16 @@ dato que inventándolo.
 | 6 | Subtítulos un plano tarde en la historia | La EDL se arma contando fotogramas. El ritmo se escribe con números, no con sensaciones. |
 | 7 | Plano de barra con 1,95 % de recorrido | Norma propia: **≥ 2 % de recorrido**. Un plano quieto se percibe como error de montaje. |
 | 8 | Comparar el cartel con el plano rodado para medir negros | Referencia válida = el mismo plano sin gráficos. Se generaliza: **una medición sin referencia válida es ruido.** |
-| 9 | El taller llegó a 233 MB y 21 archivos no se guardaron | El espacio es parte del guion: si la pieza no cabe en el presupuesto, no existe. Ahora hay `fresas/presupuesto.py` y regla de archivo en Drive. |
+| 9 | Pieza 36 salió con el titular invisible (crema sobre crema) y el teléfono oscuro sobre foto oscura | El color del texto no se elige por el diseño, se elige por **luminancia de la franja donde cae**. Ahora el bloque de contacto mide la foto y el número pasa a miel si el acento no contrasta. Se detectó mirando la hoja de contacto, no el QA: **el QA mide contraste del rótulo, no legibilidad del dato** — hay que verlo. |
+| 10 | El taller llegó a 233 MB y 21 archivos no se guardaron | El espacio es parte del guion: si la pieza no cabe en el presupuesto, no existe. Ahora hay `fresas/presupuesto.py` y regla de archivo en Drive. |
 
 ---
+
+### 2.11 El color se decide por luz, no por gusto
+
+Un cartel de fondo claro (crema) pide tinta; uno oscuro pide crema. Y si el acento de la marca
+no contrasta con la foto que hay debajo, el número va en miel. Eso ahora está en el código
+(`col_foto` y `col_tel`), no en el ojo del que miró.
 
 ## 4. Lo que aprendimos del público costarricense (y se nota en cómo escribimos)
 
