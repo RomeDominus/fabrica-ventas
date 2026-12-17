@@ -138,6 +138,24 @@ Todo el antes→después está en `fresas/REGISTRO_FRESAS.json`.
 
 ---
 
+## 5bis. La historia: «Que no falte»
+
+Las cuatro piezas de arriba venden. Esta cuenta por qué vale la pena comprar, y se produjo
+después, con la misma norma de medición: **62 s, 16:9 y 9:16 por separado** (el vertical no es
+un recorte del horizontal: se recompone plano por plano), subtítulo en lugar de caja de precio
+y una sola tarjeta al cierre. La tesis va en la última línea y en la tarjeta: *que no falte,
+porque la mesa se llena entre todos*.
+
+- `salidas/fresas/FRESAS_historia_60s_16x9.mp4` · 62,1 s · 11,7 MB · −14,8 LUFS · 0 defectos
+- `salidas/fresas/FRESAS_historia_60s_9x16.mp4` · 62,1 s · 20,2 MB · −14,8 LUFS · 0 defectos
+- Escaleta, decisiones y medidas: `fresas/ESCALETA_HISTORIA.md`
+
+Tres cosas que sólo se pueden hacer en una pieza de marca y no en un anuncio: (1) el primer
+plano es un vacío, no un producto; (2) la voz es impersonal, habla de una costumbre del país y
+no de la empresa; (3) el precio aparece **una vez**, cuando la historia ya terminó.
+
+---
+
 ## 6. Límites, dichos sin adornos
 
 - **Los planos son placas generadas**, no rodaje: no hay cámara en Poás ni manos reales de la empresa. Se animan con paralaje por profundidad (Depth Anything V2) y movimiento de cámara real. Sustituirlas por material propio es cambiar `fresas/plates/*.jpg` y volver a correr los dos scripts — el resto del sistema no se toca.
@@ -155,7 +173,10 @@ Todo el antes→después está en `fresas/REGISTRO_FRESAS.json`.
 | `salidas/fresas/FRESAS_spot_30s_16x9.mp4` | pieza B |
 | `salidas/fresas/FRESAS_spot_30s_9x16.mp4` | pieza B vertical |
 | `salidas/fresas/FRESAS_teaser_9s_9x16.mp4` | pieza C |
-| `salidas/fresas/QA_FRESAS.md` | medición plano por plano |
+| `salidas/fresas/FRESAS_historia_60s_16x9.mp4` | historia de marca, horizontal |
+| `salidas/fresas/FRESAS_historia_60s_9x16.mp4` | historia de marca, vertical |
+| `salidas/fresas/QA_FRESAS.md` | medición plano por plano (8 piezas) |
+| `fresas/ESCALETA_HISTORIA.md` | escaleta y decisiones de la historia |
 | `fresas/MARCA.md` | paleta, tipografía, tono, datos autorizados |
 | `fresas/ESCALETA.md` | biblioteca de planos y montajes |
 | `fresas/rodar_fresas.py` · `montar_fresas.py` · `rotular.py` · `musica_fresas.py` · `qa_fresas.py` | la fábrica |

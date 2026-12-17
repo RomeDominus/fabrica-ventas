@@ -368,6 +368,27 @@ tipografía grande, tres precios, el teléfono enorme. Sin voz.
 
 ---
 
+## 21 · Pieza narrativa — «Que no falte» (**hecho**)
+
+No es un guion de los 20: es la pieza de marca que los 20 alimentan. Tesis explícita —**las
+fresas deben estar en la mesa de cada costarricense**— contada en 62 s, en 16:9 y 9:16, con
+subtítulo en vez de caja de precio y una sola tarjeta al final. Escaleta completa, decisiones
+y medidas en `fresas/ESCALETA_HISTORIA.md`.
+
+| | |
+|---|---|
+| Plataforma | YouTube (16:9) · Reels/TikTok (9:16, versión propia, no recorte) |
+| Duración | 62,1 s |
+| Objetivo | marca: que «fresa» deje de ser ingrediente de temporada y pase a ser costumbre |
+| Gancho | una mesa con las sillas encima y un plato vacío (el hueco, no el producto) |
+| Cierre | **QUE NO FALTE.** + WhatsApp 6065 1612 + los tres precios base |
+| Métrica | retención a 15 s y a 45 s; guardados; consultas que dicen «la mesa» |
+
+Texto por plano (locución = subtítulo, palabra por palabra): ver la escaleta. En una línea:
+*un puesto vacío · la fruta que falta · se recoge en Poás con neblina · se congela el mismo
+día · llega a la soda, a la mesa, a la panadería, a la heladería · que no falte.*
+
+---
 ## Qué falta para producirlos
 
 | Pieza | Necesita | Se resuelve con |
@@ -376,6 +397,7 @@ tipografía grande, tres precios, el teléfono enorme. Sin voz.
 | 17 (sello) | gráfico de marca animado | PIL + marimba (`musica_fresas.py`) |
 | 18 placa 5 | mapa de tarifas por zona | dibujo vectorial con los datos del sitio |
 | 10 (institucional) | un plano de voz de la empresa | rodaje: no se puede inventar |
+| 21 (historia) | versiones de 15 s y 30 s para pauta | cortar de la propia escaleta: los planos 1+2 (15 s) y 1-4 (30 s) ya existen |
 | Todos | aprobación de precios vigentes | revisar el 1-ene-2027 (cambia el frecuente de la pulpa) |
 
 ## Plan de publicación (2 semanas, 1 pieza diaria)

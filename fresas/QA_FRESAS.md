@@ -45,6 +45,44 @@ Zona segura: rótulos entre y=615 y y=825 (libre hasta y=840)
 
 - sin defectos por encima de norma.
 
+## historia · 16x9 · 62.12 s
+
+Audio: **-14.79 LUFS** integrado · pico **-1.36 dBTP** · LRA 7.1
+Zona segura: rótulos entre y=514 y y=664 (libre hasta y=664)
+
+| plano | t | recorrido | nitidez | foco | parpadeo | negro | rótulo |
+|---|---|---|---|---|---|---|---|
+| mesa_vacia | 0.0-6.2 | 0.096 | 1488 | 0.01 | 0.003 | 5 % | 18.4:1 |
+| campo | 6.2-12.2 | 0.072 | 2743 | 0.00 | 0.000 | 3 % | 18.1:1 |
+| manos | 12.2-18.4 | 0.148 | 827 | 0.01 | 0.000 | 1 % | 17.8:1 |
+| congelada | 18.4-24.8 | 0.076 | 1670 | 0.01 | 0.003 | 3 % | 12.8:1 |
+| entrega | 24.8-30.7 | 0.250 | 1649 | 0.01 | 0.002 | 6 % | 18.9:1 |
+| mesa_familia | 30.7-37.1 | 0.057 | 1478 | 0.03 | 0.003 | 9 % | 11.9:1 |
+| pan | 37.1-42.9 | 0.106 | 1240 | 0.01 | 0.000 | 3 % | 13.3:1 |
+| heladeria | 42.9-48.5 | 0.061 | 903 | 0.04 | 0.000 | 2 % | 10.8:1 |
+| mesa_llena | 48.5-55.3 | 0.136 | 1474 | 0.02 | 0.002 | 3 % | 12.3:1 |
+
+- sin defectos por encima de norma.
+
+## historia_v · 9x16 · 62.12 s
+
+Audio: **-14.8 LUFS** integrado · pico **-1.33 dBTP** · LRA 6.9
+Zona segura: rótulos entre y=558 y y=826 (libre hasta y=840)
+
+| plano | t | recorrido | nitidez | foco | parpadeo | negro | rótulo |
+|---|---|---|---|---|---|---|---|
+| mesa_vacia | 0.0-6.2 | 0.185 | 1112 | 0.01 | 0.002 | 13 % | 11.0:1 |
+| campo | 6.2-12.2 | 0.157 | 569 | 0.03 | 0.000 | 0 % | 8.3:1 |
+| manos | 12.2-18.4 | 0.183 | 580 | 0.01 | 0.002 | 0 % | 8.1:1 |
+| congelada | 18.4-24.8 | 0.389 | 1263 | 0.01 | 0.002 | 0 % | 7.0:1 |
+| entrega | 24.8-30.7 | 0.762 | 1038 | 0.13 | 0.002 | 0 % | 5.7:1 |
+| mesa_familia | 30.7-37.1 | 0.232 | 1089 | 0.10 | 0.003 | 4 % | 12.3:1 |
+| pan | 37.1-42.9 | 0.176 | 930 | 0.02 | 0.002 | 2 % | 9.2:1 |
+| heladeria | 42.9-48.5 | 0.068 | 1200 | 0.02 | 0.000 | 3 % | 8.1:1 |
+| mesa_llena | 48.5-55.3 | 0.441 | 1330 | 0.03 | 0.002 | 14 % | 8.6:1 |
+
+- sin defectos por encima de norma.
+
 ## loop7 · 9x16 · 7.0 s
 
 Audio: **-14.32 LUFS** integrado · pico **-1.17 dBTP** · LRA 2.5

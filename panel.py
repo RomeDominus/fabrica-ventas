@@ -65,6 +65,16 @@ FICHAS = {
         estado="Entregado",
         nota="Guion 7 de la cartera: la cuenta en pantalla (₡14.500 ÷ 35 ≈ ₡414), visible y sin esconder el IVA.",
         drive="1QDKz1asnEzxcrbaE0Dr92hpYB_o5jVDn"),
+    "FRESAS_historia_60s_16x9": dict(
+        titulo="Historia 62 s — «Que no falte»", marca="Fresas de Costa Rica", tipo="YouTube / web",
+        estado="Entregado",
+        nota="Pieza de marca: nueve planos, la tesis al final, el precio una sola vez. 0 defectos.",
+        drive="1UfgTg1OoMamnouvV6NTDC6PRJn_W8Cz-"),
+    "FRESAS_historia_60s_9x16": dict(
+        titulo="Historia 62 s — vertical", marca="Fresas de Costa Rica", tipo="Reel",
+        estado="Entregado",
+        nota="La misma historia compuesta para 9:16 (planos reencuadrados uno por uno). 0 defectos.",
+        drive="1e8DequC7ZwXn3gZSU8CcWDeFwly8XPBH"),
     "FRESAS_teaser_9s_9x16": dict(
         titulo="Teaser 9 s", marca="Fresas de Costa Rica", tipo="Stories", estado="Entregado",
         nota="Dos planos y un precio: para mandar por WhatsApp.",
@@ -78,6 +88,8 @@ BITACORA = [
     ("Fresas", "voz a presupuesto de plano", "2/7 líneas cabían; ahora 7/7 sin acelerar de forma audible"),
     ("Fresas", "recorrido por plano", "el plano de barra iba a 1,95 % del ancho (norma 2 %); ahora 14,8 %"),
     ("Fresas", "«negros tapados» era falso", "el QA comparaba un recorte contra el cuadro entero de la placa"),
+    ("Historia", "subtítulos un plano tarde", "cada corte duraba medio fotograma más; la EDL se arma contando fotogramas"),
+    ("Historia", "«plano casi muerto» en la historia", "el QA medía el subtítulo quemado, que no se mueve: ahora mide la imagen, no el rótulo"),
     ("Fresas", "zona segura 2026", "los rótulos verticales caían en y≈1344, debajo de la interfaz de la app; ahora se apoyan en y=826 y la marca baja a y=290"),
 ]
 

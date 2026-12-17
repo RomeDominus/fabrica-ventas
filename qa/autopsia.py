@@ -150,7 +150,10 @@ def _mov_camara(prev: np.ndarray, cur: np.ndarray) -> dict:
     k1, d1 = _ORB.detectAndCompute(prev, None)
     k2, d2 = _ORB.detectAndCompute(cur, None)
     if d1 is None or d2 is None or len(k1) < 8 or len(k2) < 8:
-        (dx, dy), _ = cv2.phaseCorrelate(prev.astype(np.float32), cur.astype(np.float32))
+        # el respaldo trabaja en gris de un canal: phaseCorrelate no acepta BGR
+        pg = prev if prev.ndim == 2 else cv2.cvtColor(prev, cv2.COLOR_BGR2GRAY)
+        cg = cur if cur.ndim == 2 else cv2.cvtColor(cur, cv2.COLOR_BGR2GRAY)
+        (dx, dy), _ = cv2.phaseCorrelate(pg.astype(np.float32), cg.astype(np.float32))
         return dict(tras=float(np.hypot(dx, dy)), zoom_px=0.0)
     bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
     m = bf.match(d1, d2)

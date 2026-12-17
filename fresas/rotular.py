@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""
+ROTULAR — quema los rótulos con PIL, fotograma a fotograma, por tubería.
+
+`drawtext` de ffmpeg fallaba en la pieza vertical: siete cajas de texto en 1080×1920 se comen
+la RAM de la máquina (1,9 GB) y el proceso muere con SIGKILL. Además dibuja con su propio
+motor: no se puede medir el ancho real del texto ni hacer una caja redondeada.
+
+Aquí se lee el vídeo como píxeles crudos, se dibuja con PIL (misma tipografía y mismas
+medidas que la tarjeta final) y se escribe al codificador por tubería. Una sola pasada, un
+fotograma en memoria.
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+CREMA = (255, 250, 243)
+ROJO = (189, 45, 66)
+MARCA = "FRESAS DE COSTA RICA"
+FPS = 24
+
+# ZONAS SEGURAS MEDIDAS (2026), no estimadas:
+# · Reels/Stories: 14 % arriba, 35 % abajo, 6 % por lado (Meta Ads Guide) → 269 / 672 / 65 px.
+# · TikTok: 240 arriba, 660 abajo y, debajo de y=840, una columna de iconos a la derecha
+#   (x 780-960) donde están me gusta / comentar / guardar.
+# · YouTube Shorts: 288 arriba, 672 abajo, 48 izq, 192 der (plantilla universal de Google).
+# Se usa la unión conservadora: si sirve para las tres, sirve para todas.
+ZONA = {
+    "9x16": dict(top=290, bottom=1920 - 672, left=120, right=1080 - 200, iconos_y=840),
+    "16x9": dict(top=28, bottom=720 - 56, left=48, right=1280 - 48, iconos_y=10**9),
+}
+
+
+def _ffmpeg() -> str:
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def partir(texto: str, ancho: int) -> list[str]:
+    """Parte por segmentos «·», no por caracteres."""
+    segs = [x.strip() for x in texto.split("·")]
+    lineas, act = [], ""
+    for seg in segs:
+        cand = f"{act} · {seg}" if act else seg
+        if act and len(cand) > ancho:
+            lineas.append(act)
+            act = seg
+        else:
+            act = cand
+    if act:
+        lineas.append(act)
+    return lineas
+
+
+def _envolver(dib, texto, f, maxw):
+    """Envuelve por palabras lo que no cabe ni al tamaño mínimo (un segmento largo)."""
+    palabras = texto.split()
+    lineas, act = [], ""
+    for w in palabras:
+        cand = f"{act} {w}".strip()
+        if act and dib.textbbox((0, 0), cand, font=f)[2] > maxw:
+            lineas.append(act)
+            act = w
+        else:
+            act = cand
+    if act:
+        lineas.append(act)
+    return lineas
+
+
+def _equilibrar(dib, lineas, f, maxw):
+    """Reparte el mismo texto en las mismas líneas pero con anchos parecidos.
+
+    Sin esto los subtítulos dejaban una palabra huérfana en la última línea («hay neblina.»,
+    «todos.»): el ojo lee un subtítulo como un bloque, y un bloque con una línea coja parece
+    un error. Se busca el ancho más angosto que conserve el número de líneas.
+    """
+    if len(lineas) < 2:
+        return lineas
+    palabras = " ".join(lineas).split()
+    lo, hi, mejor = maxw * 0.35, float(maxw), lineas
+    for _ in range(22):
+        medio = (lo + hi) / 2
+        cand = _envolver(dib, " ".join(palabras), f, medio)
+        if len(cand) <= len(lineas) and all(
+                dib.textbbox((0, 0), c, font=f)[2] <= maxw for c in cand):
+            mejor, hi = cand, medio
+        else:
+            lo = medio
+    return mejor
+
+
+def _maquetar(dib, texto, W, H, formato, estilo="caja"):
+    """Maqueta la caja de rótulo DENTRO de la zona segura del formato.
+
+    La primera versión ponía el rótulo al 70 % del alto (y≈1344 en 1080×1920). Medía bien,
+    pero ahí abajo va la interfaz de la app: Meta deja 672 px libres en el pie y TikTok
+    pone los botones desde y=840. Un rótulo en y=1344 se lo come el pie del post. Ahora la
+    caja se apoya justo encima de la columna de iconos, y se centra en la franja libre
+    (centro 500 px, no 540: la zona no está centrada en el cuadro).
+    """
+    vertical = formato == "9x16"
+    z = ZONA[formato]
+    if estilo == "sub":
+        # subtítulo de historia: sin caja, más grande que un rótulo de dato y con sombra
+        base = 56 if vertical else 44
+        limite = 3
+    else:
+        base = 62 if vertical else 38
+        limite = 3 if vertical else 2        # más de tres líneas ya no es un rótulo, es un párrafo
+    mejor = None
+    for px in range(base, 29, -4):
+        f = ImageFont.truetype(FUENTE, px)
+        pad = int(px * 0.42)
+        maxw = (z["right"] - z["left"]) - 2 * pad
+        lineas = partir(texto, 20 if vertical else 30)
+        # si un segmento solo no cabe, se envuelve por palabras antes de encoger más
+        nuevas = []
+        for ln in lineas:
+            if dib.textbbox((0, 0), ln, font=f)[2] <= maxw:
+                nuevas.append(ln)
+            else:
+                nuevas.extend(_envolver(dib, ln, f, maxw))
+        lineas = nuevas
+        anchos = [dib.textbbox((0, 0), ln, font=f)[2] for ln in lineas]
+        if estilo == "sub":
+            lineas = _equilibrar(dib, lineas, f, maxw)
+            anchos = [dib.textbbox((0, 0), ln, font=f)[2] for ln in lineas]
+        if max(anchos) <= maxw:
+            if mejor is None:
+                mejor = (f, px, pad, lineas, anchos)
+            if len(lineas) <= limite:
+                mejor = (f, px, pad, lineas, anchos)
+                break
+    f, px, pad, lineas, anchos = mejor
+    hh = dib.textbbox((0, 0), "Ág", font=f)[3]
+    alto = hh * len(lineas) + int(px * 0.28) * (len(lineas) - 1)
+    ancho = max(anchos)
+    alto_caja = alto + 2 * pad
+    y_inf = min(z["bottom"], z["iconos_y"]) - (14 if vertical else 0)
+    cy = int(y_inf - alto_caja / 2)
+    cx = (z["left"] + z["right"]) // 2
+    ancho_caja = ancho + 2 * pad
+    return dict(f=f, lineas=lineas, ancho=ancho, alto=alto, ancho_caja=ancho_caja,
+                alto_caja=alto_caja, cx=cx, cy=cy, pad=pad, px=px,
+                rect=(cx - ancho_caja // 2, cy - alto_caja // 2,
+                      cx + ancho_caja // 2, cy + alto_caja // 2))
+
+
+def _dibujar_caja(im, m):
+    capa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    x0 = m["cx"] - m["ancho_caja"] // 2
+    y0 = m["cy"] - m["alto_caja"] // 2
+    d.rounded_rectangle([x0, y0, x0 + m["ancho_caja"], y0 + m["alto_caja"]],
+                        radius=int(m["px"] * 0.22), fill=ROJO + (219,))
+    y = y0 + m["pad"]
+    for ln in m["lineas"]:
+        w = d.textbbox((0, 0), ln, font=m["f"])[2]
+        d.text((m["cx"] - w // 2, y), ln, font=m["f"], fill=CREMA)
+        y += int(m["px"] * 1.28)
+    return Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB")
+
+
+def _dibujar_sub(im, m):
+    """Subtítulo: texto crema con sombra, sin caja.
+
+    En una historia la caja roja de precio rompe la escena: aquí el texto acompaña a la
+    imagen. Se dibuja tres veces desplazado en negro al 55 % y encima el crema.
+    """
+    from PIL import ImageFilter
+    x0, y0, x1, y1 = m["rect"]
+    pad = 26
+    velo = Image.new("L", im.size, 0)
+    ImageDraw.Draw(velo).rounded_rectangle(
+        [x0 - pad, y0 - pad, x1 + pad, y1 + pad], radius=18, fill=132)
+    velo = velo.filter(ImageFilter.GaussianBlur(16))
+    negro = Image.new("RGB", im.size, (0, 0, 0))
+    im = Image.composite(negro, im, velo)
+
+    capa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    y = m["cy"] - m["alto_caja"] // 2 + m["pad"]
+    for ln in m["lineas"]:
+        w = d.textbbox((0, 0), ln, font=m["f"])[2]
+        x = m["cx"] - w // 2
+        for dx, dy in ((-2, 2), (2, 2), (0, 3)):
+            d.text((x + dx, y + dy), ln, font=m["f"], fill=(0, 0, 0, 150))
+        d.text((x, y), ln, font=m["f"], fill=CREMA + (245,))
+        y += int(m["px"] * 1.28)
+    return Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB")
+
+
+def _dibujar_marca(im, formato):
+    """Marca de agua con placa propia.
+
+    Sobre cielo o sobre una mesa clara, el texto crema no se lee: el borde negro no basta.
+    Se le pone una placa oscura translúcida, que es lo que hace cualquier rótulo de TV.
+    """
+    capa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    px = 30 if formato == "9x16" else 26
+    f = ImageFont.truetype(FUENTE, px)
+    z = ZONA[formato]
+    x, y = z["left"], z["top"]
+    bb = d.textbbox((x, y), MARCA, font=f)
+    p = int(px * 0.38)
+    d.rounded_rectangle([bb[0] - p, bb[1] - p, bb[2] + p, bb[3] + p],
+                        radius=int(px * 0.3), fill=(10, 14, 12, 120))
+    d.text((x, y), MARCA, font=f, fill=CREMA + (240,))
+    return Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB")
+
+
+def quemar(entrada: str, salida: str, info: list[dict], formato: str,
+           marca_fin: float | None = None,
+           audio: str | None = None, geo_out: str | None = None) -> str:
+    ff = _ffmpeg()
+    W, H = (1080, 1920) if formato == "9x16" else (1280, 720)
+    lee = subprocess.Popen([ff, "-v", "error", "-i", entrada, "-f", "rawvideo",
+                            "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    # ojo: para la ENTRADA de píxeles crudos el desmultiplexor pide `-pixel_format`
+    # (con `-pix_fmt` se ignora, se lee todo como yuv420p y el codificador muere)
+    orden = [ff, "-y", "-v", "error", "-f", "rawvideo", "-pixel_format", "rgb24",
+             "-video_size", f"{W}x{H}", "-framerate", str(FPS), "-i", "-"]
+    if audio:
+        # sin `-shortest`: con entrada por tubería, ffmpeg deja de leer cuando el audio
+        # termina y el que escribe se queda bloqueado para siempre (se vio a los 600 s).
+        # El audio ya viene recortado a la duración exacta del montaje.
+        orden += ["-i", audio, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac",
+                  "-b:a", "192k"]
+    orden += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+              "-threads", "2", "-pix_fmt", "yuv420p", "-movflags", "+faststart", salida]
+    escribe = subprocess.Popen(orden, stdin=subprocess.PIPE)
+
+    maquetas = {}
+    with Image.new("RGB", (W, H)) as lienzo:
+        d = ImageDraw.Draw(lienzo)
+        for i, ln in enumerate(info):
+            maquetas[i] = _maquetar(d, ln["rotulo"], W, H, formato,
+                                    ln.get("estilo", "caja"))
+
+    if geo_out:
+        # geometría de cada caja: el QA comprueba con esto que nadie quedó bajo la interfaz
+        import json as _json
+        z = ZONA[formato]
+        _json.dump(dict(formato=formato, zona=z,
+                        cajas=[dict(plano=ln["plano"], t0=ln["t0"], t1=ln["t1"],
+                                    estilo=ln.get("estilo", "caja"),
+                                    px=maquetas[i]["px"], lineas=maquetas[i]["lineas"],
+                                    rect=maquetas[i]["rect"])
+                               for i, ln in enumerate(info)]),
+                   open(geo_out, "w"), ensure_ascii=False, indent=1)
+    n = 0
+    tam = W * H * 3
+    while True:
+        buf = lee.stdout.read(tam)
+        if len(buf) < tam:
+            break
+        t = n / FPS
+        im = Image.frombytes("RGB", (W, H), buf)
+        for i, ln in enumerate(info):
+            ini, fin = ln["t0"] + 0.30, max(ln["t0"] + 0.35, ln["t1"] - 0.15)
+            if ini <= t < fin:
+                im = (_dibujar_sub if ln.get("estilo") == "sub" else _dibujar_caja)(
+                    im, maquetas[i])
+                break
+        if marca_fin is None or t < marca_fin:
+            im = _dibujar_marca(im, formato)
+        escribe.stdin.write(im.tobytes())
+        n += 1
+    escribe.stdin.close()
+    lee.wait()
+    escribe.wait()
+    if escribe.returncode != 0:
+        raise RuntimeError(f"codificador falló ({escribe.returncode})")
+    return salida
+
+
+if __name__ == "__main__":
+    print(quemar(sys.argv[1], sys.argv[2],
+                 [dict(t0=0.5, t1=2.5, rotulo="PRUEBA · ₡14.500 BASE")], "9x16"))
