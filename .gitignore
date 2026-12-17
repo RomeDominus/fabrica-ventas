@@ -1,8 +1,3 @@
-__pycache__/
-*.pyc
-cupo.json
-pruebas/_cupo_test.json
-salida/
-.env
+GALERIA.html
+PANEL_VIDEOS.html
 *.mp4
-pruebas/__pycache__/
