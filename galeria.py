@@ -229,6 +229,8 @@ def _card(p: dict) -> str:
         etiquetas.append("sinvoz")
     if "razon" in p["nombre"]:
         etiquetas.append("razon")
+    if "nos" in p["nombre"]:
+        etiquetas.append("encuentro")
     qa_txt = "—" if not qa else f'{qa.get("defectos", 0)} defectos'
     medidas = []
     if qa and "recorrido" in qa:
@@ -303,16 +305,16 @@ def _card(p: dict) -> str:
 
 def documentos() -> str:
     docs = [
-        ("GUIONES_30.md", "../fresas/GUIONES_30.md", "30 piezas nuevas (32-61): gancho, diálogo, dato y cómo nos encuentran"),
-        ("PELICULAS_POAS.md", "../fresas/PELICULAS_POAS.md", "Dos cortometrajes de 6 min: «La niebla que se come» y «Lo que cabe en un vaso»"),
-        ("GUIONES_OSCAR.md", "../fresas/GUIONES_OSCAR.md", "Tres guiones cortos: drama, ensayo documental y comedia de soda"),
-        ("CEREBRO_LO_QUE_APRENDIO.md", "../fresas/CEREBRO_LO_QUE_APRENDIO.md", "Lo que el taller aprendió escribiendo y midiendo para esta marca"),
-        ("ARCHIVO_DRIVE.md", "../fresas/ARCHIVO_DRIVE.md", "Qué vive en el taller y qué queda en Drive"),
+        ("GUIONES_30.md", "fresas/GUIONES_30.md", "30 piezas nuevas (32-61): gancho, diálogo, dato y cómo nos encuentran"),
+        ("PELICULAS_POAS.md", "fresas/PELICULAS_POAS.md", "Dos cortometrajes de 6 min: «La niebla que se come» y «Lo que cabe en un vaso»"),
+        ("GUIONES_OSCAR.md", "fresas/GUIONES_OSCAR.md", "Tres guiones cortos: drama, ensayo documental y comedia de soda"),
+        ("CEREBRO_LO_QUE_APRENDIO.md", "fresas/CEREBRO_LO_QUE_APRENDIO.md", "Lo que el taller aprendió escribiendo y midiendo para esta marca"),
+        ("ARCHIVO_DRIVE.md", "fresas/ARCHIVO_DRIVE.md", "Qué vive en el taller y qué queda en Drive"),
         ("ESCALETA_HISTORIA.md", "fresas/ESCALETA_HISTORIA.md", "La historia «Que no falte»: escaleta, decisiones y medidas"),
-        ("GUIONES_20.md", "../fresas/GUIONES_20.md", "21 guiones por formato y plataforma"),
+        ("GUIONES_20.md", "fresas/GUIONES_20.md", "61 guiones en cartera: los 20 originales, la serie RAZÓN y las 30 nuevas"),
         ("QA_FRESAS.md", "fresas/QA_FRESAS.md", "Medición plano por plano de las 8 piezas"),
         ("INFORME_FRESAS.md", "fresas/INFORME_FRESAS.md", "Informe de diseño"),
-        ("MARCA.md", "../fresas/MARCA.md", "Paleta, tipografía, tono y datos autorizados"),
+        ("MARCA.md", "fresas/MARCA.md", "Paleta, tipografía, tono y datos autorizados"),
         ("PANEL_VIDEOS.html", "PANEL_VIDEOS.html", "Panel de seguimiento: QA, bitácora y normas"),
     ]
     filas = []
@@ -370,6 +372,7 @@ def html(piezas_: list[dict]) -> str:
   <button class="chip" data-f="todo" aria-pressed="true">Todas</button>
   <button class="chip" data-f="historia" aria-pressed="false">La historia</button>
   <button class="chip" data-f="razon" aria-pressed="false">Serie RAZÓN</button>
+  <button class="chip" data-f="encuentro" aria-pressed="false">Serie ENCUENTRO</button>
   <button class="chip" data-f="vert" aria-pressed="false">9:16</button>
   <button class="chip" data-f="horiz" aria-pressed="false">16:9</button>
   <button class="chip" data-f="fresas" aria-pressed="false">Fresas</button>
@@ -412,7 +415,7 @@ def html(piezas_: list[dict]) -> str:
   <section class="bloque" id="guiones">
     <h2>Los 21 guiones</h2>
     <p class="sub">20 para redes por formato y plataforma, más el 21: la pieza narrativa.
-    El detalle toma por toma está en <a href="../fresas/GUIONES_20.md" download>GUIONES_20.md</a>.</p>
+    El detalle toma por toma está en <a href="fresas/GUIONES_20.md" download>GUIONES_20.md</a>.</p>
     {guiones()}
   </section>
 
