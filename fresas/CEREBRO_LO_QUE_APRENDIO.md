@@ -324,3 +324,39 @@ son 8,3 em y no entra de ninguna manera).
 **Herramienta nueva:** `fresas/hoja_qa.py` saca la hoja de contacto de la tanda tomando los
 fotogramas de **la mitad de cada rótulo declarado** (no al azar): es la imagen donde se juzga
 el contraste real sobre la foto, y es lo que se mira antes de subir nada.
+
+---
+
+## Lección 23 · Un vídeo que no dice cómo se pide está a medias
+Las piezas de la serie salían con el titular y el precio, pero **el teléfono vivía solo en el
+pie del post**, y el pie del post no lo abre casi nadie. Las de 15 s (bloque D) ahora llevan
+un **pie de contacto dentro del cuadro**: `PEDIDOS: WHATSAPP 6065 1612`, a 40 px, debajo del
+último rótulo, con velo medido y dentro de la misma zona segura.
+
+Cómo se hizo, por si vuelve a hacer falta:
+1. **El pie se maqueta ANTES que el rótulo grande**, porque su altura decide cuánto sitio
+   queda. La primera versión lo colgó debajo y el bloque completo se salió por arriba
+   (rect y0=270 < zona 290): el auditor lo marcó en las piezas 48 y 50. Ahora el grupo se
+   sube y, si no cabe, el rótulo baja de cuerpo solo.
+2. **Se exporta como caja aparte con `pie=True`**, igual que el contacto de los carteles: se
+   mide su contraste (17,4-18,9:1) y no se le exige el suelo de 4,5 %, que es para rótulos
+   grandes.
+
+## Lección 24 · La media de la franja no es lo que hay detrás de las letras
+En la pieza 51 el dato salió en tinta sobre pulpa oscura: **ilegible, y con PASS del auditor**
+porque el dato no estaba declarado en la geometría. La causa: el color se elegía por la
+**media** de la franja, y esa franja mezclaba una bolsa blanca con pulpa negra — media clara,
+texto oscuro, fondo oscuro.
+
+1. **Percentil 75, no media.** Se mide la parte clara que de verdad va a quedar detrás de las
+   letras; si pasa de 70 se pone un **velo oscuro medido** (alfa calculado, no fijo) y se
+   escribe siempre en crema. Aplicado al dato y a la pregunta.
+2. **La pregunta y el dato ahora se declaran y se miden** (`pulpa · pregunta` 17,5:1,
+   `pulpa · dato` 17,9:1). Es la lección 20 por tercera vez: lo que no se declara, no se mide,
+   y lo que no se mide acaba saliendo mal en la hoja de contacto.
+3. **El hueco de 6 px entre las dos barras del titular** dejaba ver la foto: sobre una bolsa
+   blanca se leía como una línea brillante partiendo el cartel. El ritmo de dos barras se
+   queda; el hueco se cierra con el mismo color.
+
+**Regla:** cuando el color se elige midiendo, se mide **donde va la letra**, no el promedio de
+la zona. Y toda caja que lleve texto se declara en la geometría, aunque sea letra pequeña.

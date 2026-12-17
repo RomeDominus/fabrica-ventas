@@ -472,7 +472,7 @@
   "duracion": "15 s",
   "objetivo": "uso",
   "gancho": "Tres ingredientes",
-  "estado": "rodado · pendiente de subir",
+  "estado": "rodado · v2 con CTA · pendiente de subir",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md",
   "pieza": "FRESAS_d47_15s_9x16"
@@ -484,9 +484,10 @@
   "duracion": "15 s",
   "objetivo": "uso",
   "gancho": "Hora pico en la soda",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
-  "documento": "fresas/GUIONES_30.md"
+  "documento": "fresas/GUIONES_30.md",
+  "pieza": "FRESAS_d48_15s_9x16"
  },
  {
   "id": 49,
@@ -519,9 +520,10 @@
   "duracion": "8,4 s",
   "objetivo": "uso",
   "gancho": "Sin azúcar añadida, solo fruta",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
-  "documento": "fresas/GUIONES_30.md"
+  "documento": "fresas/GUIONES_30.md",
+  "pieza": "FRESAS_nos51_8s_9x16"
  },
  {
   "id": 52,

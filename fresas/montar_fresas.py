@@ -159,6 +159,8 @@ PIEZAS["pov26_16"] = dict(formato="16x9", nombre="FRESAS_pov_congelador_26s_16x9
 # que se ve entera (watch time > shares) y la que se manda por WhatsApp.
 # las frases se midieron contra su hueco ANTES de elegirlas: con 40 caracteres en 3,2 s la
 # voz se aceleraba un 20 % (audible, y la casa no acelera). Ahora cada frase cabe sin forzar.
+CTA = "PEDIDOS: WHATSAPP 6065 1612"
+
 D47 = [
     # El rótulo se escribe PARA EL HUECO: en 9:16 con zona de 760 px el suelo de 4,5 %
     # admite ~7 letras por línea a cuerpo completo. «INGREDIENTES» (8,3 em) obligaba a
@@ -166,14 +168,24 @@ D47 = [
     ("pulpa", 0.0, 3.0, "FRESA\nLECHE\nHIELO", "Fresa, leche y hielo."),
     ("batido", 0.3, 3.0, "CUCHARADAS\nPOR VASO", "Tres cucharadas por vaso."),
     ("macro", 0.2, 3.6, "TODO EL AÑO", "El mismo sabor todo el año."),
-    ("batido", 1.4, 2.6, "≈₡414 EL VASO", ""),
+    ("batido", 1.4, 2.6, "≈₡414 EL VASO", "", "sub", CTA),
 ]
 D50 = [
     ("macro", 0.0, 3.4, "POSTRE EN CINCO MINUTOS", "Pulpa congelada y mermelada."),
     ("pulpa", 0.3, 3.0, "Y LO QUE HAYA EN LA REFRI", "Y lo que haya en la refri."),
     ("mermelada", 0.3, 3.2, "CINCO MINUTOS", "Cinco minutos y hay postre."),
-    ("mermelada", 1.6, 2.6, "2 KG · ₡7.800 BASE", ""),
+    ("mermelada", 1.6, 2.6, "2 KG · ₡7.800 BASE", "", "sub", CTA),
 ]
+# 48 · «Hora pico»: la objeción del que atiende una soda, no del que compra fresas.
+# 15 s, tres planos y el rendimiento como prueba (5 kg ≈ 35 vasos, dato de MARCA.md).
+D48 = [
+    ("barra", 0.0, 3.0, "HORA PICO", "En hora pico nadie limpia fresas.", "sub"),
+    ("pulpa", 0.3, 3.0, "CUCHARA\nY LISTO", "Una cuchara de pulpa y listo.", "sub"),
+    ("batido", 0.2, 3.2, "35 VASOS\nPOR PACK", "Un pack rinde treinta y cinco vasos.", "sub"),
+    ("barra", 1.4, 2.6, "5 KG\n₡14.500 BASE", "", "sub", CTA),
+]
+
+PIEZAS["d48"] = dict(formato="9x16", nombre="FRESAS_d48_15s_9x16", lineas=D48, estilo="sub")
 PIEZAS["d47"] = dict(formato="9x16", nombre="FRESAS_d47_15s_9x16", lineas=D47, estilo="sub")
 PIEZAS["d50"] = dict(formato="9x16", nombre="FRESAS_d50_15s_9x16", lineas=D50, estilo="sub")
 
@@ -617,11 +629,12 @@ def montar(clave: str) -> dict:
     for i, ln in enumerate(lineas):
         plano, ent, dur, rotulo, voz = ln[:5]
         estilo = ln[5] if len(ln) > 5 else pieza.get("estilo", "caja")
+        pie = ln[6] if len(ln) > 6 else pieza.get("pie")   # pie de contacto opcional
         clip = _corte(plano, ent, dur, formato, i)
         cortes.append(clip)
         real = frames_de(clip) / 24.0
         info.append(dict(plano=plano, t0=round(t, 3), t1=round(t + real, 3),
-                         rotulo=rotulo, voz=voz, estilo=estilo))
+                         rotulo=rotulo, voz=voz, estilo=estilo, pie=pie))
         t += real
     dur_total_cuerpo = t
     piezas_finales = list(cortes)

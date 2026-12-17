@@ -102,7 +102,7 @@ def _equilibrar(dib, lineas, f, maxw):
     return mejor
 
 
-def _maquetar(dib, texto, W, H, formato, estilo="caja"):
+def _maquetar(dib, texto, W, H, formato, estilo="caja", pie=None):
     """Maqueta la caja de rótulo DENTRO de la zona segura del formato.
 
     La primera versión ponía el rótulo al 70 % del alto (y≈1344 en 1080×1920). Medía bien,
@@ -114,6 +114,33 @@ def _maquetar(dib, texto, W, H, formato, estilo="caja"):
     vertical = formato == "9x16"
     z = ZONA[formato]
     ancho_fmt = TAM[formato][0]
+    y_inf = min(z["bottom"], z["iconos_y"]) - (14 if vertical else 0)
+    cx = (z["left"] + z["right"]) // 2
+
+    # PIE DE CONTACTO (opcional): «PEDIDOS: WHATSAPP 6065 1612» va debajo del rótulo, dentro
+    # de la MISMA zona segura. Un vídeo que no dice cómo se pide deja el trabajo a medias:
+    # el CTA vivía solo en el pie del post, que muchos no abren. Se mide PRIMERO, porque su
+    # altura es la que decide cuánto sitio le queda al rótulo grande.
+    m_pie, alto_p, hueco = None, 0, 0
+    if pie:
+        px_p = max(30, int(H * 0.021))
+        fp = ImageFont.truetype(FUENTE, px_p)
+        lineas_p = [x.strip() for x in pie.split("\n") if x.strip()]
+        maxw_p = z["right"] - z["left"]
+        ancho_p = max(dib.textbbox((0, 0), l, font=fp)[2] for l in lineas_p)
+        while px_p > 24 and ancho_p > maxw_p:      # se encoge solo si no entra
+            px_p -= 2
+            fp = ImageFont.truetype(FUENTE, px_p)
+            ancho_p = max(dib.textbbox((0, 0), l, font=fp)[2] for l in lineas_p)
+        alto_p = (dib.textbbox((0, 0), "Ág", font=fp)[3] * len(lineas_p)
+                  + int(px_p * 0.30) * (len(lineas_p) - 1))
+        hueco = int(px_p * 0.85)
+        m_pie = dict(f=fp, px=px_p, lineas=lineas_p, ancho=ancho_p, alto=alto_p, cx=cx,
+                     y0=y_inf - alto_p, y1=y_inf,
+                     rect=(cx - ancho_p // 2, y_inf - alto_p,
+                           cx + ancho_p // 2, y_inf))
+    disponible = (y_inf - z["top"]) - (hueco + alto_p if pie else 0)
+
     if estilo == "sub":
         # subtítulo de historia: sin caja, más grande que un rótulo de dato y con sombra
         base = 56 if vertical else (52 if ancho_fmt >= 1000 else 44)
@@ -145,23 +172,32 @@ def _maquetar(dib, texto, W, H, formato, estilo="caja"):
         if estilo == "sub":
             lineas = _equilibrar(dib, lineas, f, maxw)
             anchos = [dib.textbbox((0, 0), ln, font=f)[2] for ln in lineas]
-        if max(anchos) <= maxw:
+        # y AHORA también tiene que caber en ALTO: con el pie de contacto, un rótulo de dos
+        # líneas se salía por arriba (rect y0=270 < zona 290) y el auditor lo cazó.
+        alto_cand = (dib.textbbox((0, 0), "Ág", font=f)[3] * len(lineas)
+                     + int(px * 0.28) * (len(lineas) - 1)) + 2 * pad
+        if max(anchos) <= maxw and alto_cand <= disponible:
             if mejor is None:
                 mejor = (f, px, pad, lineas, anchos)
             if len(lineas) <= limite:
                 mejor = (f, px, pad, lineas, anchos)
                 break
+    if mejor is None:      # ni el cuerpo mínimo entra: se usa el mínimo y se deja medir
+        f = ImageFont.truetype(FUENTE, 30)
+        pad = int(30 * 0.42)
+        lineas = partir(texto, 20 if vertical else 30)
+        mejor = (f, 30, pad, lineas,
+                 [dib.textbbox((0, 0), ln, font=f)[2] for ln in lineas])
     f, px, pad, lineas, anchos = mejor
     hh = dib.textbbox((0, 0), "Ág", font=f)[3]
     alto = hh * len(lineas) + int(px * 0.28) * (len(lineas) - 1)
     ancho = max(anchos)
     alto_caja = alto + 2 * pad
-    y_inf = min(z["bottom"], z["iconos_y"]) - (14 if vertical else 0)
-    cy = int(y_inf - alto_caja / 2)
-    cx = (z["left"] + z["right"]) // 2
     ancho_caja = ancho + 2 * pad
+    alto_total = alto_caja + (hueco + alto_p if pie else 0)
+    cy = int(y_inf - alto_total + alto_caja / 2)
     return dict(f=f, lineas=lineas, ancho=ancho, alto=alto, ancho_caja=ancho_caja,
-                alto_caja=alto_caja, cx=cx, cy=cy, pad=pad, px=px,
+                alto_caja=alto_caja, cx=cx, cy=cy, pad=pad, px=px, pie=m_pie,
                 rect=(cx - ancho_caja // 2, cy - alto_caja // 2,
                       cx + ancho_caja // 2, cy + alto_caja // 2))
 
@@ -221,6 +257,35 @@ def _dibujar_sub(im, m):
     return Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB")
 
 
+def _dibujar_pie(im, m):
+    """El pie de contacto: mismo tratamiento que el subtítulo (velo medido + crema)."""
+    from PIL import ImageFilter
+    p = m["pie"]
+    x0, y0, x1, y1 = p["rect"]
+    pad = 20
+    gris = im.convert("L").crop((max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1)))
+    hist = gris.histogram()
+    tot = max(1, sum(hist))
+    media = sum(i * c for i, c in enumerate(hist)) / tot
+    alpha = 120 if media <= 78 else int(min(210, 120 + (media - 78) * 1.3))
+    velo = Image.new("L", im.size, 0)
+    ImageDraw.Draw(velo).rounded_rectangle([x0 - pad, y0 - pad, x1 + pad, y1 + pad],
+                                           radius=14, fill=alpha)
+    im = Image.composite(Image.new("RGB", im.size, (0, 0, 0)), im,
+                         velo.filter(ImageFilter.GaussianBlur(12)))
+    capa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    y = p["y0"]
+    for ln in p["lineas"]:
+        w = d.textbbox((0, 0), ln, font=p["f"])[2]
+        x = p["cx"] - w // 2
+        for dx, dy in ((-2, 2), (2, 2), (0, 3)):
+            d.text((x + dx, y + dy), ln, font=p["f"], fill=(0, 0, 0, 150))
+        d.text((x, y), ln, font=p["f"], fill=CREMA + (248,))
+        y += int(p["px"] * 1.30)
+    return Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB")
+
+
 def _dibujar_marca(im, formato):
     """Marca de agua con placa propia.
 
@@ -267,7 +332,7 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
         d = ImageDraw.Draw(lienzo)
         for i, ln in enumerate(info):
             maquetas[i] = _maquetar(d, ln["rotulo"], W, H, formato,
-                                    ln.get("estilo", "caja"))
+                                    ln.get("estilo", "caja"), ln.get("pie"))
 
     if geo_out:
         # geometría de cada caja: el QA comprueba con esto que nadie quedó bajo la interfaz
@@ -277,8 +342,14 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
                         cajas=[dict(plano=ln["plano"], t0=ln["t0"], t1=ln["t1"],
                                     estilo=ln.get("estilo", "caja"),
                                     px=maquetas[i]["px"], lineas=maquetas[i]["lineas"],
-                                    rect=maquetas[i]["rect"])
-                               for i, ln in enumerate(info)]),
+                                    rect=maquetas[i]["rect"],
+                                    **({"pie": True} if maquetas[i].get("pie") else {}))
+                               for i, ln in enumerate(info)]
+                        + [dict(plano=ln["plano"], t0=ln["t0"], t1=ln["t1"], estilo="pie",
+                                px=maquetas[i]["pie"]["px"],
+                                lineas=maquetas[i]["pie"]["lineas"],
+                                rect=maquetas[i]["pie"]["rect"], pie=True)
+                           for i, ln in enumerate(info) if maquetas[i].get("pie")]),
                    open(geo_out, "w"), ensure_ascii=False, indent=1)
     n = 0
     tam = W * H * 3
@@ -293,6 +364,8 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
             if ini <= t < fin:
                 im = (_dibujar_sub if ln.get("estilo") == "sub" else _dibujar_caja)(
                     im, maquetas[i])
+                if maquetas[i].get("pie"):
+                    im = _dibujar_pie(im, maquetas[i])
                 break
         if marca_fin is None or t < marca_fin:
             im = _dibujar_marca(im, formato)

@@ -269,12 +269,12 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
     Der = (760 if vertical else W - 64)
 
     if vertical:
-        y_kick, y_preg = 300, 600
+        y_kick, y_preg, px_preg = 300, 600, 38
         y_bar, alto_bar, px_tit = 662, 166, 140
         y_dato, px_dato = 1008, 29
         y_regla = 1132
     else:
-        y_kick, y_preg = 54, 112
+        y_kick, y_preg, px_preg = 54, 112, 26
         y_bar, alto_bar, px_tit = 150, 104, 78
         y_dato, px_dato = 376, 22
         y_regla = 466
@@ -292,10 +292,25 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
     # 2 · la objeción del cliente; entra la primera
     a = _aparicion(t, 0.16)
     if a > 0:
-        f_p = F(38 if vertical else 26)
+        f_p = F(px_preg)
         dy = int((1 - a) * 18)
+        # la pregunta también se apoya en la foto y también se mide: si detrás hay una
+        # bolsa blanca, el crema se pierde (pieza 51). Mismo criterio que el dato.
+        y1_p = y_preg + dy + int(px_preg * 1.32)
+        fr = im.convert("L").crop((0, max(0, y_preg - 12), W, min(H, y1_p + 8)))
+        q = list(fr.resize((96, 20)).getdata())
+        p75p = sorted(q)[int(len(q) * 0.75)]
+        alfap = 0 if p75p <= 78 else int(min(200, (1.0 - 78.0 / p75p) * 330))
+        if alfap:
+            velo_p = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(velo_p).rectangle([0, y_preg - 24, W, y1_p + 14],
+                                             fill=(6, 8, 7, alfap))
+            from PIL import ImageFilter as _IF2
+            im = Image.alpha_composite(
+                im.convert("RGBA"),
+                velo_p.filter(_IF2.GaussianBlur(10))).convert("RGB")
         _sombra(d, (Mx, y_preg + dy), f"«{spec['pregunta']}»", f_p,
-                tuple(list(tip) + [int(240 * a)]))
+                tuple(list(CREMA if alfap else tip) + [int(240 * a)]))
 
     # 3 · la respuesta, en barras de color a sangre: el gesto de cartel de la serie
     for i, ln in enumerate(spec["titulo"]):
@@ -305,6 +320,12 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
         yb = y_bar + i * alto_bar
         dy = int((1 - a) * (30 if vertical else 18))
         _barra(d, 0, W, yb + dy, yb + dy + alto_bar - (6 if vertical else 4), spec["color"])
+        # el hueco de 6 px entre las dos barras dejaba ver la foto: sobre una bolsa blanca
+        # (pieza 51) se leía como un fallo de render, una línea brillante partiendo el
+        # titular. El ritmo de dos barras se queda; el hueco se cierra con el mismo color.
+        if i > 0 and a > 0:
+            _barra(d, 0, W, yb + dy - (6 if vertical else 4), yb + dy,
+                   tuple(spec["color"]))
         f_ln = F(px_tit)
         while ancho(d, ln, f_ln) > Der - Mx and f_ln.size > 40:
             f_ln = F(f_ln.size - 4)
@@ -330,9 +351,29 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
     a = _aparicion(t, 0.94)
     if a > 0:
         f_d = F(px_dato)
+        lineas_d = lineas_de(d, spec["dato"], f_d, Der - Mx)[:2]
+        y1_d = y_dato + int(px_dato * 1.32) * max(1, len(lineas_d))
+        # El color elegido por la MEDIA de la franja falla cuando la foto mezcla una bolsa
+        # blanca con pulpa oscura: la media sale clara, el texto va en tinta y desaparece
+        # sobre la parte oscura (pieza 51, se vio en la hoja de contacto). Aquí se mira el
+        # PERCENTIL 75 —la parte clara que de verdad va a quedar detrás de las letras— y,
+        # si pasa de 70, se pone un velo oscuro medido y se escribe siempre en crema.
+        franja_d = im.convert("L").crop((0, max(0, y_dato - 12), W, min(H, y1_d + 12)))
+        px_d = list(franja_d.resize((96, 24)).getdata())
+        p75 = sorted(px_d)[int(len(px_d) * 0.75)]
+        alfa = 0 if p75 <= 70 else int(min(205, (1.0 - 70.0 / p75) * 330))
+        if alfa:
+            velo_d = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(velo_d).rectangle([0, y_dato - 26, W, y1_d + 18],
+                                             fill=(6, 8, 7, alfa))
+            from PIL import ImageFilter as _IF
+            im = Image.alpha_composite(
+                im.convert("RGBA"),
+                velo_d.filter(_IF.GaussianBlur(9))).convert("RGB")
+        col_dato = CREMA if alfa else col_foto
         yy = y_dato
-        for ln in lineas_de(d, spec["dato"], f_d, Der - Mx)[:2]:
-            _sombra(d, (Mx, yy), ln, f_d, tuple(list(col_foto) + [int(235 * a)]))
+        for ln in lineas_d:
+            _sombra(d, (Mx, yy), ln, f_d, tuple(list(col_dato) + [int(245 * a)]))
             yy += int(px_dato * 1.32)
 
     # 5 · contacto: regla, etiqueta y el número. Siempre en la zona segura, en las diez.
@@ -578,9 +619,23 @@ def geometria(spec: dict, formato: str) -> dict:
     # salía 44 px por debajo de la zona (1248) y el auditor lo marcó como fallo: medía el
     # rectángulo, no el texto. El texto sí cabe.
     contacto = [mx, y_regla + 10, der, y_regla + 108]
+    # el dato es la línea que sostiene la respuesta y también se apoya en la foto: se mide
+    # igual que el contacto (exento del suelo de 4,5 %, que es para rótulos grandes)
+    y_dato, px_dato = (1008, 29) if formato == "9x16" else (376, 22)
+    px_preg = 38 if formato == "9x16" else 26
+    dato = [mx, y_dato - 6, der, y_dato + int(px_dato * 1.32) * 2]
     return dict(formato=formato, zona=rotular.ZONA[formato],
                 cajas=[dict(plano=spec["plano"], t0=0.3, t1=DUR_CUERPO - 0.4,
                             estilo="banda", px=148, lineas=spec["titulo"], rect=rect),
+                       dict(plano=spec["plano"] + " · pregunta", t0=0.3,
+                            t1=DUR_CUERPO - 0.4, estilo="pregunta", px=px_preg,
+                            lineas=[f"«{spec['pregunta']}»"],
+                            rect=[mx, (600 if formato == "9x16" else 112) - 6,
+                                  der, (600 if formato == "9x16" else 112)
+                                  + int(px_preg * 1.4)], pie=True),
+                       dict(plano=spec["plano"] + " · dato", t0=0.9,
+                            t1=DUR_CUERPO - 0.4, estilo="dato", px=px_dato,
+                            lineas=[spec["dato"][:40]], rect=dato, pie=True),
                        dict(plano=spec["plano"] + " · contacto", t0=0.6,
                             t1=DUR_CUERPO - 0.4, estilo="banda", px=58,
                             lineas=["6065 1612"], rect=contacto, pie=True)])
@@ -704,6 +759,13 @@ SPECS += [
          voz_p="¿Y la mermelada aguanta el pan caliente?",
          voz_r="Es de trozos y de fresa de verdad. Aguanta el pan caliente sin desaparecer.",
          nota="La mermelada se prueba en el pan, no en la cuchara: la objeción real de la mañana."),
+    dict(n=51, serie="nos", plano="pulpa", color=TINTA, acento=CREMA,
+         pregunta="¿Es fresa de verdad?",
+         titulo=["SOLO", "FRUTA"],
+         dato="Pulpa 100 % natural: triturada y congelada. 5 kg ₡13.000 base + IVA.",
+         voz_p="¿Es fresa de verdad o es sirope?",
+         voz_r="Pulpa triturada y congelada. Solo fruta, sin nada más.",
+         nota="Cierra el bloque D con lo que la gente sospecha de una pulpa: que no lleve fruta."),
 ]
 
 

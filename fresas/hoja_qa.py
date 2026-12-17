@@ -65,8 +65,11 @@ def main(claves: list[str], salida: str) -> None:
         path = f"{base}/salidas/fresas/{nombre}"
         dur = _dur(path)
         cajas = _cajas(nombre.replace(".mp4", ""), base)
-        tiempos = ([(c["t0"] + c["t1"]) / 2 for c in cajas][:FILAS] if cajas
-                   else [dur * 0.25, dur * 0.75])
+        # el primero y el ÚLTIMO rótulo: el primero es el gancho y el último es donde vive el
+        # pie de contacto, que es justo lo que hay que mirar antes de subir
+        mitades = [(c["t0"] + c["t1"]) / 2 for c in cajas]
+        tiempos = ([mitades[0], mitades[-1]] if len(mitades) > 1 else mitades) if cajas \
+            else [dur * 0.25, dur * 0.75]
         piezas.append((k, nombre, path, tiempos))
 
     if not piezas:
