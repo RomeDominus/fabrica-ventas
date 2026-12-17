@@ -353,7 +353,10 @@ def html(videos: list[dict], gu: list[dict]) -> str:
   <h1>Todo lo rodado, <em>medido</em> y en la misma mesa</h1>
   <p class="sub">Panel de seguimiento de la fábrica de contenido: cada vídeo con sus
   características reales —medidas del archivo, no apuntadas de memoria—, su dictamen de QA
-  y la bitácora de lo que se arregló. Se regenera con <code>python3 panel.py</code>.</p>
+  y la bitácora de lo que se arregló. Se regenera con <code>python3 panel.py</code>.
+  <br><a href="GALERIA.html" style="display:inline-block;margin-top:10px;background:#BD2D42;
+  color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:9px">
+  Ir a la vitrina: ver y descargar los vídeos →</a></p>
   <div class="tot">
     <div><b>{len(videos)}</b><span>vídeos</span></div>
     <div><b>{tot_min:.1f}</b><span>minutos</span></div>
