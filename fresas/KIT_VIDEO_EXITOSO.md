@@ -40,7 +40,8 @@
 - [ ] Audio a **−14 LUFS**, pico ≤ **−1,5 dBTP**.
 
 ### Antes de exportar
-- [ ] Pasar **`python3 fresas/auditar.py`**: aspect, LUFS, pico real, dead-air, negro,
+- [ ] Pasar **`python3 fresas/prueba_auditor.py`** una vez por sesión (comprueba que el
+      auditor sigue cazando los tres defectos clásicos) y **`python3 fresas/auditar.py`**: aspect, LUFS, pico real, dead-air, negro,
       congelado, borde claro, zona segura, contraste medido y suelo de legibilidad.
       Código 1 = no se publica.
 - [ ] Ver el vídeo **en mute**, entero, en el teléfono.
@@ -91,6 +92,7 @@
 | Loop de 7 s | 2 planos sin cierre | pendiente (pieza `loop7` del taller) |
 
 | Carrusel 6 placas | Parte 4 | ✅ hecho (`salidas/fresas/carrusel/`) |
+| Placa a 2× (2160×2700) | `fresas/upscale_placas.py` (Real-ESRGAN CPU, 67 s) | ✅ probado en `pov_01_2x.jpg` |
 | Versión 26 s | remates «para quién» y «cómo llega» | ✅ hecha (`..._26s_9x16` / `_16x9`) |
 
 ---

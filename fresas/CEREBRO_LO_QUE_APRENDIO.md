@@ -228,3 +228,43 @@ Dos fallos encadenados en el mismo sitio:
 **luminancia media de la franja** y el tamaño mínimo sube al 4,5 % del alto (86 px en 1080×1920,
 antes 56). El auditor mide el cociente WCAG sobre el fotograma real: hoy las 19 piezas están
 entre **9:1 y 19:1**.
+
+
+---
+
+## Lección 18 · Una puerta que nunca ha fallado no es una puerta
+`fresas/prueba_auditor.py` rompe a propósito **tres piezas** (silencio en medio, 9:16 con
+nombre de 1:1, audio +8 dB) y exige que el auditor las cace **y devuelva código 1**.
+Resultado hoy:
+
+```
+✓ prueba_silencio_9x16: FAIL detectado · «silencio de 6.5 s entre 4.5 y 11.0»
+✓ prueba_aspecto_1x1:   FAIL detectado · «resolución 1080x1920 ≠ 1080x1080»
+✓ prueba_pico_9x16:     FAIL detectado · «pico 6.69 dBTP»
+✓ código de salida 1 · PRUEBA DEL AUDITOR: PASA
+```
+*Regla:* cada vez que se añada una puerta, se añade su defecto de prueba. Si la prueba no
+falla cuando debe, la puerta es decoración.
+
+## Lección 19 · Real-ESRGAN en CPU: sirve para placas, no para vídeo
+Probado con `RealESR_Gx4_fp16.onnx` (2,4 MB, Hugging Face `Zakyrie/best-image-upscale-models`,
+BSD-3-Clause) en `onnxruntime` con `CPUExecutionProvider`:
+
+| | Dato medido |
+|---|---|
+| Tesela 512² → 2048² | **8,9 s** |
+| Nitidez a 2048² (varianza del laplaciano) | Lanczos **2,5** · Real-ESRGAN **21,8** |
+| Placa completa a 2× (2160×2700, 30 teselas) | **67 s** · 0,68 MB |
+| Costuras | ninguna visible; con fundido lineal en el solape |
+
+**Dos trampas de esta máquina:**
+1. **Memoria**: con teselas de 512 el proceso moría (exit 137) a la segunda tesela — hay
+   ~945 MB libres y una salida 2048² float32 pide ~50 MB con la arena de onnxruntime
+   creciendo. Solución: tesela de **256**, `enable_cpu_mem_arena=False` y lienzo final
+   directo (nunca un lienzo 4× de 4320×5400, que son 70 MB).
+2. **`level=true` otra vez**: el upscaler no lleva limitador, pero la lección 16 aplica al
+   revisar el resultado: lo que se mide es el archivo final, no el intermedio.
+
+**Veredicto de uso:** SÍ para placas, pósters y miniaturas (1 minuto por imagen). **NO** para
+vídeo: 445 fotogramas × 30 teselas ≈ 8 horas por pieza de 18 s. El máster se queda en 720p
+y no se inventa un 1080p que no existe.

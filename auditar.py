@@ -22,6 +22,7 @@ Uso:
     python3 fresas/auditar.py                 # todas las piezas del taller
     python3 fresas/auditar.py --piezas pov... # solo las que coincidan
     python3 fresas/auditar.py --json fresas/build/auditoria.json
+    python3 fresas/auditar.py --archivo /tmp/pieza.mp4   # un archivo suelto
 Salida: PASS/WARN/FAIL por pieza; código 1 si alguna pieza falla.
 """
 from __future__ import annotations
@@ -348,9 +349,12 @@ def main() -> None:
         i = sys.argv.index("--json")
         if i + 1 < len(sys.argv):
             ruta_json = sys.argv[i + 1]
-    rutas = sorted(glob.glob(f"{RAIZ}/salidas/*.mp4")) + \
-        sorted(glob.glob(f"{RAIZ}/salidas/fresas/*.mp4"))
-    if filtros:
+    # --archivo permite auditar un archivo suelto (pruebas de regresión, piezas de fuera)
+    sueltos = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--archivo"
+               and i + 1 < len(sys.argv)]
+    rutas = sueltos or (sorted(glob.glob(f"{RAIZ}/salidas/*.mp4")) +
+                        sorted(glob.glob(f"{RAIZ}/salidas/fresas/*.mp4")))
+    if filtros and not sueltos:
         rutas = [r for r in rutas if any(f in os.path.basename(r) for f in filtros)]
     res = []
     for r in rutas:
