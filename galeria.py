@@ -13,6 +13,7 @@ Uso:  python3 galeria.py            # escribe salidas/GALERIA.html
 """
 from __future__ import annotations
 
+import base64
 import html as H
 import json
 import os
@@ -25,9 +26,18 @@ RAIZ = P.RAIZ
 SAL = f"{RAIZ}/salidas"
 
 
+def _archivo() -> dict:
+    """Piezas que ya no viven en el taller: quedan en Drive, con su miniatura local."""
+    try:
+        return json.load(open(f"{RAIZ}/fresas/build/archivo_drive.json"))
+    except Exception:
+        return {}
+
+
 def piezas() -> list[dict]:
     """Las piezas que se pueden ver, con lo que se mide del propio archivo."""
     fichas = P.FICHAS
+    arch = _archivo()
     out = []
     for nombre, f in fichas.items():
         if nombre == "TANDA1_v11":
@@ -37,6 +47,19 @@ def piezas() -> list[dict]:
             archivo = f"{SAL}/fresas/{nombre}.mp4"
             rel = f"fresas/{nombre}.mp4"
         if not os.path.exists(archivo):
+            a = arch.get(nombre)
+            if not a:
+                continue
+            poster = f"{SAL}/{a['poster']}"
+            if not os.path.exists(poster):
+                continue
+            with open(poster, "rb") as fh:
+                b64 = base64.b64encode(fh.read()).decode()
+            out.append(dict(nombre=nombre, rel="", ficha=f,
+                            specs=dict(dur=a["dur"], w=a["w"], h=a["h"], fps=0,
+                                       mb=a["mb"], audio=True),
+                            loud=None, qa=None, formato=a["formato"], rotulos=[],
+                            poster="data:image/jpeg;base64," + b64))
             continue
         sp = P.specs(archivo)
         lo = P.loudness(archivo) if sp.get("audio") else {}
@@ -96,6 +119,17 @@ font-size:14px;font-weight:700;text-decoration:none;border:1px solid transparent
 .btn.linea{background:#fff;color:var(--verde);border-color:var(--hueso)}
 .btn.linea:hover{border-color:var(--verde)}
 main{padding:26px 0 10px}
+.contacto{display:flex;gap:18px;align-items:center;justify-content:space-between;
+flex-wrap:wrap;background:var(--verde);color:var(--crema);border-radius:16px;
+padding:20px 22px;margin:0 0 24px}
+.contacto .kick{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--miel)}
+.contacto h2{margin:4px 0 6px;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.01em}
+.contacto h2 a{color:var(--crema);text-decoration:none;border-bottom:3px solid var(--miel)}
+.contacto p{margin:0;max-width:56ch;color:#D9E4DE;font-size:13.5px}
+.contacto p b{color:var(--miel)}
+.contacto .sitio{color:#AFC4BA;font-size:12.5px;margin-top:6px}
+.contacto .sitio a{color:#CFE0D8}
+.btn.grande{padding:14px 20px;font-size:16px}
 .grid{display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:#fff;border:1px solid var(--hueso);border-radius:16px;overflow:hidden;
@@ -187,6 +221,8 @@ def _card(p: dict) -> str:
         etiquetas.append("historia")
     if "loop" in p["nombre"]:
         etiquetas.append("sinvoz")
+    if "razon" in p["nombre"]:
+        etiquetas.append("razon")
     qa_txt = "—" if not qa else f'{qa.get("defectos", 0)} defectos'
     medidas = []
     if qa and "recorrido" in qa:
@@ -208,19 +244,31 @@ def _card(p: dict) -> str:
             continue
         ident = trozo.split()[-1].strip("`")
         etq = trozo.split()[0].strip("`")
+        if len(etq) > 20:          # el trozo era solo el id: se etiqueta «Drive»
+            etq = "Drive"
         if len(ident) > 20:
             enlaces += (f'<a class="btn linea" target="_blank" rel="noopener" '
                         f'href="https://drive.google.com/file/d/{ident}/view">{etq}</a>')
     audio = (f'−{abs(p["loud"]["i"]):.1f} LUFS · pico {p["loud"]["tp"]:.1f}' if p["loud"]
-             else "sin audio")
+             else ("en Drive" if not p["rel"] else "sin audio"))
+    if p["rel"]:
+        medio = (f'<div class="media" data-src="{p["rel"]}">'
+                 f'<button class="play" aria-label="Reproducir {H.escape(f["titulo"])}">'
+                 '<span>▶</span></button>')
+        acciones = (f'<a class="btn solido" href="{p["rel"]}" download>Descargar MP4</a>'
+                    f'<a class="btn linea" href="{p["rel"]}" target="_blank" '
+                    'rel="noopener">Abrir a pantalla completa</a>')
+    else:
+        medio = '<div class="media">'
+        acciones = ""
     return f"""
 <article class="card{" vert" if p["formato"] == "9:16" else ""}"
          data-etiquetas="{' '.join(etiquetas)}" id="{p["nombre"]}">
-  <div class="media" data-src="{p["rel"]}">
+  {medio}
     <img loading="lazy" alt="Miniatura de {H.escape(f["titulo"])}" src="{p["poster"]}">
     <span class="tag">{p["formato"]} · {p["nombre"].split("_")[0] if p["nombre"].startswith("TANDA1") else "FRESAS"}</span>
     <span class="tag dur">{sp["dur"]:.1f} s</span>
-    <button class="play" aria-label="Reproducir {H.escape(f["titulo"])}"><span>▶</span></button>
+    {"<span class=\"tag\">en Drive</span>" if not p["rel"] else ""}
   </div>
   <div class="cuerpo">
     <h2>{H.escape(f["titulo"])}</h2>
@@ -239,8 +287,7 @@ def _card(p: dict) -> str:
       {rot}
     </details>
     <div class="acciones">
-      <a class="btn solido" href="{p["rel"]}" download>Descargar MP4</a>
-      <a class="btn linea" href="{p["rel"]}" target="_blank" rel="noopener">Abrir a pantalla completa</a>
+      {acciones}
       {enlaces}
     </div>
   </div>
@@ -310,6 +357,7 @@ def html(piezas_: list[dict]) -> str:
 <div class="barra"><div class="wrap">
   <button class="chip" data-f="todo" aria-pressed="true">Todas</button>
   <button class="chip" data-f="historia" aria-pressed="false">La historia</button>
+  <button class="chip" data-f="razon" aria-pressed="false">Serie RAZÓN</button>
   <button class="chip" data-f="vert" aria-pressed="false">9:16</button>
   <button class="chip" data-f="horiz" aria-pressed="false">16:9</button>
   <button class="chip" data-f="fresas" aria-pressed="false">Fresas</button>
@@ -329,6 +377,19 @@ def html(piezas_: list[dict]) -> str:
 {tapa}
 {barra}
 <main><div class="wrap">
+  <section class="contacto" id="contacto">
+    <div class="ct">
+      <div class="kick">Cómo se pide</div>
+      <h2>WhatsApp <a href="https://wa.me/50660651612" target="_blank" rel="noopener">6065 1612</a></h2>
+      <p>Se pide por WhatsApp, con factura electrónica. <b>Sin checkout</b>: nadie le pide tarjeta
+      ni crea una cuenta. Precios base + IVA · mínimo 5 kg en Poás · tarifa plana por zona.</p>
+      <p class="sitio">Sitio: <a href="https://fresas-costa-rica.vercel.app" target="_blank"
+      rel="noopener">fresas-costa-rica.vercel.app</a></p>
+    </div>
+    <a class="btn solido grande" href="https://wa.me/50660651612?text=Hola%2C%20quiero%20pedir%20fresas"
+       target="_blank" rel="noopener">Escribir por WhatsApp →</a>
+  </section>
+
   <div class="grid">{cuerpo}</div>
 
   <div class="aviso"><b>Si abres este archivo suelto</b> (sin la carpeta al lado), las miniaturas

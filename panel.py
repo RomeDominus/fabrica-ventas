@@ -81,6 +81,41 @@ FICHAS = {
         drive="1IE9jFbWyX1sT0xNxBm7ntEB90ea_TEId"),
 }
 
+# ── serie «RAZÓN»: los diez carteles se registran solos desde el taller ───────────
+def _fichas_carteles() -> None:
+    """Añade a FICHAS las piezas de la serie que existan de verdad en disco.
+
+    No se escriben a mano: salen de `fresas/build/carteles.json` (el texto de cada razón) y
+    de `montaje.json` (el archivo que se montó), así el panel y la vitrina nunca muestran una
+    pieza que no está o pierden una que sí.
+    """
+    try:
+        specs = {s["n"]: s for s in json.load(open(f"{RAIZ}/fresas/build/carteles.json"))}
+        montajes = json.load(open(f"{RAIZ}/fresas/build/montaje.json"))
+    except Exception:
+        return
+    try:
+        drive = json.load(open(f"{RAIZ}/fresas/build/drive_carteles.json"))
+    except Exception:
+        drive = {}
+    for m in montajes:
+        if not m["pieza"].startswith("cartel"):
+            continue
+        n = int(re.sub(r"\D", "", m["pieza"])[:2])
+        s = specs.get(n)
+        arch = os.path.basename(m["archivo"]).replace(".mp4", "")
+        if not s or not os.path.exists(m["archivo"]):
+            continue
+        FICHAS[arch] = dict(
+            titulo=f"RAZÓN {n:02d} · {' '.join(s['titulo']).title()}",
+            marca="Fresas de Costa Rica", tipo="Cartel 9:16",
+            estado="Entregado",
+            nota=f"«{s['pregunta']}» — {s['dato']}",
+            drive=drive.get(arch, ""))
+
+
+_fichas_carteles()
+
 BITACORA = [
     ("Cortometraje", "15 → 2 defectos", "autopsia de 11 normas; nitidez 148→401, temblor 0,008 px, foco inestable 21,8 %→10,4 %"),
     ("Fresas", "rotulado con PIL en vez de drawtext", "7 cajas de texto en 1080×1920 mataban el proceso por falta de memoria"),
@@ -90,6 +125,8 @@ BITACORA = [
     ("Fresas", "«negros tapados» era falso", "el QA comparaba un recorte contra el cuadro entero de la placa"),
     ("Historia", "subtítulos un plano tarde", "cada corte duraba medio fotograma más; la EDL se arma contando fotogramas"),
     ("Historia", "«plano casi muerto» en la historia", "el QA medía el subtítulo quemado, que no se mueve: ahora mide la imagen, no el rótulo"),
+    ("Serie RAZÓN", "«₡» salía como cajón «?»", "FreeSansBold no trae U+20A1: ahora se dibuja glifo a glifo y los montos caen en DejaVu Sans Bold"),
+    ("Serie RAZÓN", "QA por tandas", "con 18 piezas la máquina se queda sin memoria: `--tanda i 4` y `--juntar` miden todo sin romperse"),
     ("Fresas", "zona segura 2026", "los rótulos verticales caían en y≈1344, debajo de la interfaz de la app; ahora se apoyan en y=826 y la marca baja a y=290"),
 ]
 
@@ -432,6 +469,27 @@ def main() -> None:
                            loud=loudness(p) if s["audio"] else {},
                            qa=qa_de(nombre),
                            thumb=miniatura(p, (s["dur"] or 1) * 0.35)))
+    # piezas que ya no viven en el taller: siguen en el panel, con su miniatura y su Drive
+    try:
+        arch = json.load(open(f"{RAIZ}/fresas/build/archivo_drive.json"))
+    except Exception:
+        arch = {}
+    for nombre, a in arch.items():
+        if os.path.exists(f"{RAIZ}/salidas/fresas/{nombre}.mp4") or os.path.exists(f"{RAIZ}/salidas/{nombre}.mp4"):
+            continue
+        ficha = dict(FICHAS.get(nombre, {}))
+        if not ficha:
+            continue
+        ficha["estado"] = "Archivado en Drive"
+        try:
+            with open(f"{RAIZ}/salidas/{a['poster']}", "rb") as fh:
+                thumb = "data:image/jpeg;base64," + base64.b64encode(fh.read()).decode()
+        except Exception:
+            thumb = ""
+        videos.append(dict(path="", nombre=nombre, ficha=ficha,
+                           specs=dict(dur=a["dur"], w=a["w"], h=a["h"], fps=0,
+                                      mb=a["mb"], audio=False),
+                           loud={}, qa=None, thumb=thumb))
     videos.sort(key=lambda v: (v["ficha"]["marca"] != "Cortometraje", v["specs"]["dur"]))
     gu = guiones()
     os.makedirs(f"{RAIZ}/salidas", exist_ok=True)

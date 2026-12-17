@@ -1,0 +1,42 @@
+{
+ "TANDA1_v11": {
+  "poster": "poster/TANDA1_v11.jpg",
+  "dur": 59.0,
+  "w": 1280,
+  "h": 720,
+  "mb": 18.2,
+  "formato": "16:9"
+ },
+ "FRESAS_historia_60s_9x16": {
+  "poster": "poster/FRESAS_historia_60s_9x16.jpg",
+  "dur": 62.1,
+  "w": 1080,
+  "h": 1920,
+  "mb": 20.2,
+  "formato": "9:16"
+ },
+ "FRESAS_historia_60s_16x9": {
+  "poster": "poster/FRESAS_historia_60s_16x9.jpg",
+  "dur": 62.1,
+  "w": 1280,
+  "h": 720,
+  "mb": 11.7,
+  "formato": "16:9"
+ },
+ "FRESAS_spot_30s_9x16": {
+  "poster": "poster/FRESAS_spot_30s_9x16.jpg",
+  "dur": 29.2,
+  "w": 1080,
+  "h": 1920,
+  "mb": 11.0,
+  "formato": "9:16"
+ },
+ "FRESAS_spot_30s_16x9": {
+  "poster": "poster/FRESAS_spot_30s_16x9.jpg",
+  "dur": 28.8,
+  "w": 1280,
+  "h": 720,
+  "mb": 6.4,
+  "formato": "16:9"
+ }
+}
