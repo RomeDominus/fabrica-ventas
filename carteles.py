@@ -283,7 +283,8 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
         f_k = F(23 if vertical else 18)
         col = tuple(list(acento) + [int(245 * a)])
         _sombra(d, (Mx, y_kick), "FRESAS DE COSTA RICA", f_k, col, 0.16)
-        num = f"{spec['n']:02d}/10"
+        num = (f"{spec['n']:02d}/10" if spec.get("serie", "razon") == "razon"
+               else f"pieza {spec['n']:02d}")
         _sombra(d, (Der - ancho(d, num, f_k, 0.16), y_kick), num, f_k, col, 0.16)
 
     # 2 · la objeción del cliente; entra la primera
@@ -355,7 +356,7 @@ def dibujar_cierre(im: Image.Image, t: float, spec: dict, formato: str) -> Image
     Mx = 120 if vertical else 76
     Der = 760 if vertical else W - 76
     if vertical:
-        escribe(d, (Mx, 300), "FRESAS DE COSTA RICA · SERIE RAZÓN", F(24),
+        escribe(d, (Mx, 300), f"FRESAS DE COSTA RICA · SERIE {_serie_nombre(spec)}", F(24),
                tuple(list(acento) + [int(235 * _ease_out((t - DUR_CUERPO - 0.28) / 0.4))]), 0.16)
         a = _ease_out((t - DUR_CUERPO - 0.34) / 0.5)
         escribe(d, (Mx, 348), f"{spec['n']:02d}", F(240),
@@ -380,7 +381,7 @@ def dibujar_cierre(im: Image.Image, t: float, spec: dict, formato: str) -> Image
             col_a = tuple(list(col) + [int((255 if i < 3 else 195) * a)])
             escribe(d, (Mx, 1020 + (0, 32, 138, 184, 216)[i]), txt, F(px), col_a, track)
     else:
-        escribe(d, (Mx, 92), "FRESAS DE COSTA RICA · SERIE RAZÓN", F(16),
+        escribe(d, (Mx, 92), f"FRESAS DE COSTA RICA · SERIE {_serie_nombre(spec)}", F(16),
                tuple(list(acento) + [int(235 * _ease_out((t - DUR_CUERPO - 0.28) / 0.4))]), 0.16)
         a = _ease_out((t - DUR_CUERPO - 0.34) / 0.5)
         escribe(d, (Mx, 122), f"{spec['n']:02d}", F(150),
@@ -503,7 +504,8 @@ def montar(spec: dict, formato: str) -> dict:
     mix = audio(spec, clave, dur)
     final_wav = f"{BUILD}/{clave}_final.wav"
     M.normalizar(mix, final_wav, dur)
-    nombre = f"FRESAS_razon{spec['n']:02d}_{int(dur)}s_{formato.replace('x', 'x')}.mp4"
+    serie = spec.get("serie", "razon")
+    nombre = f"FRESAS_{serie}{spec['n']:02d}_{int(dur)}s_{formato.replace('x', 'x')}.mp4"
     final = f"{SAL}/{nombre}"
     subprocess.run([M.ffmpeg(), "-y", "-v", "error", "-i", mudo, "-i", final_wav,
                     "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
@@ -517,8 +519,13 @@ def montar(spec: dict, formato: str) -> dict:
                            voz=spec["voz_r"], estilo="banda")])
 
 
+def _serie_nombre(spec: dict) -> str:
+    return "RAZÓN" if spec.get("serie", "razon") == "razon" else "ENCUENTRO"
+
+
 def nombre_de(spec: dict, formato: str) -> str:
-    return f"{SAL}/FRESAS_razon{spec['n']:02d}_8s_{formato}.mp4"
+    serie = spec.get("serie", "razon")
+    return f"{SAL}/FRESAS_{serie}{spec['n']:02d}_8s_{formato}.mp4"
 
 
 def ficha(spec: dict, formato: str) -> dict:
@@ -594,6 +601,32 @@ def main() -> None:
     json.dump(previo + reg, open(ruta, "w"), ensure_ascii=False, indent=1)
     json.dump(SPECS, open(f"{BUILD}/carteles.json", "w"), ensure_ascii=False, indent=1)
     print(f"\n✓ {len(reg)} piezas · registro con {len(previo) + len(reg)} entradas")
+
+
+# --- serie ENCUENTRO (32-61): «que nos encuentren y sepan quiénes somos» -------------
+SPECS += [
+    dict(n=32, serie="nos", plano="manos", color=VERDE, acento=MIEL,
+         pregunta="¿Y ustedes quiénes son?",
+         titulo=["SOMOS", "LA FINCA"],
+         dato="De Poás, sin intermediarios. Se pide por WhatsApp, contesta una persona.",
+         voz_p="¿Y ustedes quiénes son?",
+         voz_r="Fresas de Costa Rica. La fresa se recoge en Poás y se congela el mismo día.",
+         nota="La pieza de presentación: quién habla, de dónde sale la fruta y por dónde se pide."),
+    dict(n=37, serie="nos", plano="campo", color=TINTA, acento=MIEL,
+         pregunta="¿Por qué la de Poás sabe distinto?",
+         titulo=["AQUÍ NO", "SECA NUNCA"],
+         dato="Tierra de volcán y neblina todo el año: la fruta madura despacio.",
+         voz_p="¿Por qué la fresa de Poás sabe distinto?",
+         voz_r="Porque aquí la neblina no deja secar la tierra, y la fruta madura despacio.",
+         nota="El origen como argumento de sabor, no como postal."),
+    dict(n=42, serie="nos", plano="batido", color=ROJO, acento=CREMA,
+         pregunta="¿Cuánto me gano por vaso?",
+         titulo=["35", "VASOS"],
+         dato="₡14.500 ÷ 35 vasos de 14 oz = ₡414 por vaso. Precio base, más IVA.",
+         voz_p="¿Cuánto me gano yo por vaso?",
+         voz_r="Un pack rinde treinta y cinco vasos de catorce onzas. Ahí empieza su cuenta.",
+         nota="El dato que más se reenvía: el rendimiento, con la cuenta al lado."),
+]
 
 
 if __name__ == "__main__":

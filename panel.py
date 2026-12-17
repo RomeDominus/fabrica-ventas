@@ -107,7 +107,8 @@ def _fichas_carteles() -> None:
         if not s or not os.path.exists(m["archivo"]):
             continue
         FICHAS[arch] = dict(
-            titulo=f"RAZÓN {n:02d} · {' '.join(s['titulo']).title()}",
+            titulo=f"{'RAZÓN' if s.get('serie', 'razon') == 'razon' else 'ENCUENTRO'} "
+                   f"{n:02d} · {' '.join(s['titulo']).title()}",
             marca="Fresas de Costa Rica", tipo="Cartel 9:16",
             estado="Entregado",
             nota=f"«{s['pregunta']}» — {s['dato']}",

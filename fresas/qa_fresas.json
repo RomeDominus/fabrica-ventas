@@ -2267,6 +2267,183 @@
     ]
    },
    "defectos": []
+  },
+  {
+   "pieza": "cartel32_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos32_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.5023,
+     "foco": 0.028,
+     "nitidez": 226.1,
+     "parpadeo": 0.002,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0015,
+     "quemado": 0.0,
+     "contraste_rotulo": 11.69,
+     "plano": "manos",
+     "rotulo": "«¿Y ustedes quiénes son?» / SOMOS LA FINCA",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -14.36,
+    "tp": -1.48,
+    "lra": 2.6
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "manos",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "SOMOS",
+       "LA FINCA"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel37_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos37_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.2273,
+     "foco": 0.005,
+     "nitidez": 1093.9,
+     "parpadeo": 0.0039,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0,
+     "quemado": 0.0,
+     "contraste_rotulo": 13.2,
+     "plano": "campo",
+     "rotulo": "«¿Por qué la de Poás sabe distinto?» / AQUÍ NO SECA NUNCA",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -14.08,
+    "tp": -1.47,
+    "lra": 2.4
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "campo",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "AQUÍ NO",
+       "SECA NUNCA"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel42_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos42_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.033,
+     "foco": 0.014,
+     "nitidez": 227.7,
+     "parpadeo": 0.0005,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0,
+     "quemado": 0.0,
+     "contraste_rotulo": 5.7,
+     "plano": "batido",
+     "rotulo": "«¿Cuánto me gano por vaso?» / 35 VASOS",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -13.99,
+    "tp": -1.5,
+    "lra": 3.1
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "batido",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "35",
+       "VASOS"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
   }
  ]
 }

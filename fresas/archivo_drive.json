@@ -38,5 +38,37 @@
   "h": 720,
   "mb": 6.4,
   "formato": "16:9"
+ },
+ "FRESAS_cuenta_21s_9x16": {
+  "poster": "poster/FRESAS_cuenta_21s_9x16.jpg",
+  "dur": 21.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 7.4,
+  "formato": "9:16"
+ },
+ "FRESAS_hero_15s_9x16": {
+  "poster": "poster/FRESAS_hero_15s_9x16.jpg",
+  "dur": 15.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 5.9,
+  "formato": "9:16"
+ },
+ "FRESAS_teaser_9s_9x16": {
+  "poster": "poster/FRESAS_teaser_9s_9x16.jpg",
+  "dur": 9.8,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.2,
+  "formato": "9:16"
+ },
+ "FRESAS_loop_7s_9x16": {
+  "poster": "poster/FRESAS_loop_7s_9x16.jpg",
+  "dur": 7.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.8,
+  "formato": "9:16"
  }
 }

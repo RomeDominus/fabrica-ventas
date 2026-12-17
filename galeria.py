@@ -303,6 +303,11 @@ def _card(p: dict) -> str:
 
 def documentos() -> str:
     docs = [
+        ("GUIONES_30.md", "../fresas/GUIONES_30.md", "30 piezas nuevas (32-61): gancho, diálogo, dato y cómo nos encuentran"),
+        ("PELICULAS_POAS.md", "../fresas/PELICULAS_POAS.md", "Dos cortometrajes de 6 min: «La niebla que se come» y «Lo que cabe en un vaso»"),
+        ("GUIONES_OSCAR.md", "../fresas/GUIONES_OSCAR.md", "Tres guiones cortos: drama, ensayo documental y comedia de soda"),
+        ("CEREBRO_LO_QUE_APRENDIO.md", "../fresas/CEREBRO_LO_QUE_APRENDIO.md", "Lo que el taller aprendió escribiendo y midiendo para esta marca"),
+        ("ARCHIVO_DRIVE.md", "../fresas/ARCHIVO_DRIVE.md", "Qué vive en el taller y qué queda en Drive"),
         ("ESCALETA_HISTORIA.md", "fresas/ESCALETA_HISTORIA.md", "La historia «Que no falte»: escaleta, decisiones y medidas"),
         ("GUIONES_20.md", "../fresas/GUIONES_20.md", "21 guiones por formato y plataforma"),
         ("QA_FRESAS.md", "fresas/QA_FRESAS.md", "Medición plano por plano de las 8 piezas"),

@@ -1,0 +1,152 @@
+# Lo que el cerebro del taller aprendió a escribir para Fresas de Costa Rica
+
+No es una lista de buenas intenciones: es lo que salió de medir 18 piezas terminadas, de romper
+el proceso siete veces y de corregir sobre el archivo, no sobre la idea. Cada regla de aquí
+tiene un número o un defecto detrás.
+
+---
+
+## 1. La evidencia que tenemos
+
+| Qué se midió | Dato |
+|---|---|
+| Piezas terminadas y auditadas | 18 (8 de la primera ronda + 10 de la serie RAZÓN) |
+| Defectos abiertos | **0** (recorrido ≥ 2 %, contraste ≥ 4,5:1, audio −14 LUFS, pico ≤ −1 dBTP, zona segura 2026) |
+| Guiones escritos en cartera | 31 → **61** con esta entrega |
+| Veces que el proceso se rompió | 9 (ver §3) |
+| Correcciones hechas sobre el archivo final | 27 |
+
+Escribir para esta marca no es escribir bonito: es escribir algo que **sobreviva a la medición**.
+Un rótulo precioso que cae debajo de los botones de TikTok es un rótulo que no existe.
+
+---
+
+## 2. Diez reglas de escritura que ahora se aplican solas
+
+### 2.1 La objeción primero, el producto después
+
+La primera ronda escribía desde la marca: «Fresa congelada de primera calidad».
+Eso no lo busca nadie. La serie RAZÓN se escribe desde la boca del cliente:
+
+> *Antes:* «Conozca nuestra pulpa 100 % natural».
+> *Ahora:* «¿Cuánto tiempo pierdo limpiando?» → **LLEGA LISTA**.
+
+Cada pieza arranca con la frase que la persona diría en voz alta si estuviera incómoda. La marca
+contesta con un hecho. Nunca con un adjetivo.
+
+### 2.2 La aritmética va en pantalla, completa
+
+₡14.500 ÷ 35 = ₡414. Si el número aparece sin la cuenta, es una promesa; con la cuenta, es un
+dato. Se aprendió mirando el comentario típico de la primera ronda («¿y eso cuánto es por vaso?»):
+la gente no desconfía del precio, desconfía del cálculo escondido.
+
+### 2.3 Precio base + IVA, siempre, incluso cuando duele
+
+El sitio lo dice y el vídeo lo repite aunque alarga la frase. La tentación de decir «₡414» a
+secas se rechazó: es exactamente el tipo de mentira pequeña que arruina la atención humana.
+En pantalla va «₡414 · base, más IVA» en 29 px, dos líneas como máximo.
+
+### 2.4 «Sin checkout» es un argumento de venta, no una aclaración
+
+Al principio se escribía como nota legal al final. Ahora es titular: **SIN / CHECKOUT**. En un
+país donde pedir por WhatsApp es lo normal y llenar un formulario es sospechoso, decir que no hay
+carrito es decir «aquí te contesta una persona». La ficha 09 de la serie existe solo para eso.
+
+### 2.5 Dos voces, una pregunta y una respuesta
+
+Cliente (mujer, es-CR) pregunta; marca (hombre, es-CR) contesta con una frase que **cabe en el
+tiempo del plano**. Ese diálogo se escribió primero como texto y después se ajustó al presupuesto
+de voz (≈14 caracteres por segundo). Regla de oro: si no cabe, se reescribe; **nunca se acelera
+más del 15 %** —la voz acelerada se oye como anuncio de feria.
+
+### 2.6 El gancho no puede depender del sonido
+
+El 80 % de las reproducciones empieza en silencio. Todo lo que sostiene la pieza —pregunta,
+titular, dato, teléfono— está escrito en pantalla. La voz acompaña; no carga.
+
+### 2.7 Un solo dato por pieza
+
+La primera ronda metía precio, rendimiento, envío y factura en el mismo cierre. Nadie retiene
+cuatro datos. La serie RAZÓN dejó **un** dato por pieza y una cola de contacto fija
+(WhatsApp, sitio, base + IVA). La consecuencia: se pueden ver las diez seguidas sin cansancio.
+
+### 2.8 El cierre es precio + WhatsApp, no logotipo
+
+> *Antes:* tarjeta con logo, «síganos», y el número en 24 px.
+> *Ahora:* número en 240 px dentro del cierre, teléfono en 92 px, y una línea que dice cómo se
+> pide. El número es el protagonista; la marca es el marco.
+
+### 2.9 Escribir para el pulgar, no para el ojo
+
+Frases de 5-8 palabras, titulares de dos líneas máximo, mayúsculas solo en la primera. En 1080 px
+de ancho, 760 px útiles: cualquier línea de más de 24 caracteres se parte y deja de leerse.
+
+### 2.10 Lo que no está en el sitio, no se escribe
+
+Ni años de trayectoria, ni clientes con nombre, ni «el más fresco del país», ni horarios de
+atención que nadie confirmó. Se descartaron 41 frases por eso. La marca gana más callando un
+dato que inventándolo.
+
+---
+
+## 3. Lo que aprendimos rompiéndonos (los nueve errores)
+
+| # | Error | Qué enseñó sobre escribir |
+|---|---|---|
+| 1 | 13 rótulos fuera de zona segura (caja hasta x=880) | La columna de botones de TikTok vive en x ≥ 780 desde y = 840. **El texto termina en 760.** Se escribe para 760 px, no para 1080. |
+| 2 | «Negros tapados» en 5 carteles | El QA comparaba contra el plano equivocado. Moraleja: **el criterio se escribe antes que la pieza**; si el criterio está mal, la pieza buena parece mala. |
+| 3 | `₡` salía como cajón «?» | FreeSans no trae el colón. Ahora hay fuente alternativa por glifo. Moraleja: **verificar el alfabeto antes de escribir el titular** — el símbolo de la moneda es el carácter más importante de esta marca. |
+| 4 | 7 cajas de texto en 1080×1920 mataron el proceso | Menos capas, menos cajas, menos adornos. La economía visual también es economía de máquina. |
+| 5 | Dos pasadas de *loudness* mal hechas (−19,7 LUFS) | El audio «bajito» no se arregla escribiendo más fuerte: se arregla midiendo. −14 LUFS integrado, pico ≤ −1. |
+| 6 | Subtítulos un plano tarde en la historia | La EDL se arma contando fotogramas. El ritmo se escribe con números, no con sensaciones. |
+| 7 | Plano de barra con 1,95 % de recorrido | Norma propia: **≥ 2 % de recorrido**. Un plano quieto se percibe como error de montaje. |
+| 8 | Comparar el cartel con el plano rodado para medir negros | Referencia válida = el mismo plano sin gráficos. Se generaliza: **una medición sin referencia válida es ruido.** |
+| 9 | El taller llegó a 233 MB y 21 archivos no se guardaron | El espacio es parte del guion: si la pieza no cabe en el presupuesto, no existe. Ahora hay `fresas/presupuesto.py` y regla de archivo en Drive. |
+
+---
+
+## 4. Lo que aprendimos del público costarricense (y se nota en cómo escribimos)
+
+1. **Aquí se pide por WhatsApp.** El canal no es un detalle de producción: es la llamada a la
+   acción. Por eso el número va grande y no un botón.
+2. **La factura electrónica es confianza, no burocracia.** Decirla sube el estatus de la marca:
+   «esto es un negocio, no un chat de vecina».
+3. **«Mae», «vos», «ñor»** funcionan en boca de personaje, nunca en boca de marca. La marca habla
+   claro y neutro; el cliente habla como la gente.
+4. **El precio se respeta.** En un mercado donde la fresa sube y baja, decir base + IVA y explicar
+   la cuenta es más seductor que un precio redondo falso.
+5. **La neblina de Poás es imagen, no eslogan.** Sirve como plano, como metáfora y como prueba de
+   origen. No se escribe «frescura de montaña»: se muestra la niebla y se dice el nombre del lugar.
+6. **La soda, la barra y el congelador son escenografía nacional.** Escribir para esos espacios
+   (en vez de cocinas de revista) hace que la marca se sienta de aquí.
+
+---
+
+## 5. Las cinco cosas que todavía no sabemos
+
+1. Si la serie cartel (8 s, una objeción) retiene mejor que el formato historia (62 s) **en frío**.
+   Falta medir retención real en la plataforma, no solo el QA técnico.
+2. Si el cierre a 2,0 s es suficiente para que alguien anote un número, o hay que subir a 2,6 s.
+3. Si conviene decir «Poás» en el primer segundo de cada pieza o reservarlo para el final.
+4. Si la voz de marca debe ser hombre o mujer de forma consistente, o alternar por audiencia.
+5. Cuántas piezas soporta la marca por semana sin que el feed la lea como publicidad.
+
+Estas cinco se convierten en experimentos cuando haya plataforma conectada; hoy se escriben como
+hipótesis, no como verdad.
+
+---
+
+## 6. La lista de chequeo que ahora se aplica antes de escribir una línea
+
+1. ¿Cuál es la objeción literal del cliente? (Escribirla como se diría en voz alta.)
+2. ¿Cuál es el **único** dato que la contesta? ¿Está en el sitio?
+3. ¿Cabe la respuesta en el tiempo del plano con voz a ritmo normal?
+4. ¿Todo se entiende sin sonido?
+5. ¿El texto cabe en 760 px en dos líneas?
+6. ¿Los números llevan su cuenta al lado?
+7. ¿Dice «base, más IVA» donde toca?
+8. ¿El cierre tiene número, canal y cómo se pide?
+9. ¿Hay algún adjetivo que se pueda cambiar por un hecho?
+10. ¿Hay algo que no esté en el sitio? Entonces se borra.
+11. ¿La pieza se sostiene sola si se ve sin las otras nueve?
+12. ¿Cabe en el presupuesto de espacio y de máquina? (Sí: 2,4-3,5 MB por pieza de 8 s.)
