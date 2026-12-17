@@ -31,13 +31,16 @@ FPS = 24
 #   (x 780-960) donde están me gusta / comentar / guardar.
 # · YouTube Shorts: 288 arriba, 672 abajo, 48 izq, 192 der (plantilla universal de Google).
 # Se usa la unión conservadora: si sirve para las tres, sirve para todas.
-TAM = {"9x16": (1080, 1920), "16x9": (1280, 720), "1x1": (1080, 1080), "4x5": (1080, 1350)}
+TAM = {"9x16": (1080, 1920), "16x9": (1280, 720), "1x1": (1080, 1080),
+       "4x5": (1080, 1350), "2x3": (1080, 1620)}
 ZONA = {
     "9x16": dict(top=290, bottom=1920 - 672, left=120, right=1080 - 200, iconos_y=840),
     "16x9": dict(top=28, bottom=720 - 56, left=48, right=1280 - 48, iconos_y=10**9),
     # feed: sin barra de botones; margen de 8 % y el rótulo apoyado al tercio inferior
     "1x1": dict(top=64, bottom=1080 - 96, left=80, right=1080 - 80, iconos_y=10**9),
     "4x5": dict(top=72, bottom=1350 - 112, left=80, right=1080 - 80, iconos_y=10**9),
+    # Pinterest: la ficha ocupa el tercio inferior y el texto se apoya arriba del todo
+    "2x3": dict(top=64, bottom=1620 - 150, left=78, right=1080 - 78, iconos_y=10**9),
 }
 
 
@@ -111,7 +114,10 @@ def _maquetar(dib, texto, W, H, formato, estilo="caja", pie=None):
     caja se apoya justo encima de la columna de iconos, y se centra en la franja libre
     (centro 500 px, no 540: la zona no está centrada en el cuadro).
     """
-    vertical = formato == "9x16"
+    # «vertical» = los formatos de historia y de tablero: mandan el suelo de legibilidad
+    # alto y la colocación sobre la columna de iconos. 2:3 es tan alto como 9:16 y se trata
+    # igual; 4:5 y 1:1 son de feed y tienen su propia regla de margen.
+    vertical = formato in ("9x16", "2x3")
     z = ZONA[formato]
     ancho_fmt = TAM[formato][0]
     y_inf = min(z["bottom"], z["iconos_y"]) - (14 if vertical else 0)
@@ -311,6 +317,16 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
            audio: str | None = None, geo_out: str | None = None) -> str:
     ff = _ffmpeg()
     W, H = TAM[formato]
+    # GUARDA: si el clip de entrada no mide lo que pide el formato, PIL lee bytes de otro
+    # tamaño y el vídeo sale como ruido a 33 Mb/s (pasó con el 2:3 cuando el recorte se
+    # quedó en 16:9 y nadie avisó). Se comprueba antes de abrir la tubería.
+    import re as _re
+    _e = subprocess.run([ff, "-hide_banner", "-i", entrada],
+                        capture_output=True, text=True).stderr
+    _m = _re.search(r"Video:.*?(\d{2,5})x(\d{2,5})", _e)
+    if _m and (int(_m.group(1)), int(_m.group(2))) != (W, H):
+        raise RuntimeError(f"la entrada mide {_m.group(1)}x{_m.group(2)} y el formato "
+                           f"{formato} pide {W}x{H}: se cortó con el recorte equivocado")
     lee = subprocess.Popen([ff, "-v", "error", "-i", entrada, "-f", "rawvideo",
                             "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     # ojo: para la ENTRADA de píxeles crudos el desmultiplexor pide `-pixel_format`
@@ -342,8 +358,7 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
                         cajas=[dict(plano=ln["plano"], t0=ln["t0"], t1=ln["t1"],
                                     estilo=ln.get("estilo", "caja"),
                                     px=maquetas[i]["px"], lineas=maquetas[i]["lineas"],
-                                    rect=maquetas[i]["rect"],
-                                    **({"pie": True} if maquetas[i].get("pie") else {}))
+                                    rect=maquetas[i]["rect"])
                                for i, ln in enumerate(info)]
                         + [dict(plano=ln["plano"], t0=ln["t0"], t1=ln["t1"], estilo="pie",
                                 px=maquetas[i]["pie"]["px"],

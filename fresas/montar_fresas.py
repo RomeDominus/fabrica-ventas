@@ -211,7 +211,8 @@ PIEZAS["d61"] = dict(formato="9x16", nombre="FRESAS_d61_15s_9x16", lineas=D61, e
 PIEZAS["d47"] = dict(formato="9x16", nombre="FRESAS_d47_15s_9x16", lineas=D47, estilo="sub")
 PIEZAS["d50"] = dict(formato="9x16", nombre="FRESAS_d50_15s_9x16", lineas=D50, estilo="sub")
 
-DUR_TARJETA = {"9x16": 3.2, "16x9": 3.0, "1x1": 3.2, "4x5": 3.2, "historia": 6.5}
+DUR_TARJETA = {"9x16": 3.2, "16x9": 3.0, "1x1": 3.2, "4x5": 3.2, "2x3": 3.2,
+               "historia": 6.5}
 LEGAL = "Precios base; se agrega el IVA según factura electrónica."
 
 
@@ -438,9 +439,10 @@ def tarjeta_feed(W: int, H: int, dur: float = 4.0) -> str:
 
 def clip_tarjeta(formato: str, dur: float, tipo: str = "precios") -> str:
     TAM = {"9x16": (1080, 1920), "16x9": (1280, 720),
-           "1x1": (1080, 1080), "4x5": (1080, 1350)}
+           "1x1": (1080, 1080), "4x5": (1080, 1350), "2x3": (1080, 1620)}
     W, H = TAM[formato]
-    png = (tarjeta_feed(W, H) if formato in ("1x1", "4x5") else tarjeta(formato, tipo))
+    # la tarjeta de cierre se maqueta por proporción: 1:1, 4:5 y 2:3 comparten la de feed
+    png = (tarjeta_feed(W, H) if formato in ("1x1", "4x5", "2x3") else tarjeta(formato, tipo))
     out = f"{BUILD}/tarjeta_{tipo}_{formato}.mp4"
     # push-in lentísimo sobre la tarjeta: una foto fija es lo más falso que hay
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-loop", "1", "-t", str(dur),
@@ -478,6 +480,10 @@ def _corte(plano: str, entrada: float, dur: float, formato: str, idx: int) -> st
               "fps=24,format=yuv420p")
     elif formato == "4x5":
         vf = ("crop=576:720:352:0,scale=1080:1350:flags=lanczos,setsar=1,"
+              "fps=24,format=yuv420p")
+    elif formato == "2x3":
+        # tablero: 480x720 del centro del máster -> 1080x1620
+        vf = ("crop=480:720:400:0,scale=1080:1620:flags=lanczos,setsar=1,"
               "fps=24,format=yuv420p")
     else:
         vf = "scale=1280:720,setsar=1,fps=24,format=yuv420p"
@@ -640,7 +646,16 @@ def frames_de(path: str) -> int:
 
 
 def montar(clave: str) -> dict:
-    pieza = PIEZAS[clave]
+    # UN máster, TODOS los formatos: `--formato=16x9|1x1|4x5|2x3` vuelve a montar la misma
+    # pieza cambiando sólo el encuadre y la maqueta del rótulo. El audio se re-normaliza en
+    # cada formato (el archivo final es el que se mide), y los intermedios llevan el formato
+    # en el nombre para no pisarse entre tandas.
+    pedido = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--formato=")), None)
+    pieza = dict(PIEZAS[clave])
+    if pedido:
+        pieza["formato"] = pedido
+        pieza["nombre"] = f"{PIEZAS[clave]['nombre'].rsplit('_', 1)[0]}_{pedido}"
+        clave = f"{clave}_{pedido}"
     formato = pieza["formato"]
     lineas = pieza["lineas"]
     os.makedirs(BUILD, exist_ok=True)

@@ -45,6 +45,7 @@ FORMATOS = {
     "16x9": dict(w=1280, h=720, ar=16 / 9),
     "1x1": dict(w=1080, h=1080, ar=1.0),
     "4x5": dict(w=1080, h=1350, ar=4 / 5),
+    "2x3": dict(w=1080, h=1620, ar=2 / 3),
 }
 LUFS_OK = (-15.5, -13.0)       # la casa normaliza a −14; se admite medio dB arriba y abajo
 TP_OBJ = -1.2                  # aviso solo al acercarse al techo (la casa vive en −1,3/−1,5)
@@ -206,8 +207,23 @@ def geo_de(nombre: str) -> str | None:
     """Localiza el JSON de geometría de una pieza (carteles por número, montajes por clave)."""
     m = re.search(r"(razon|nos)(\d{2})", nombre)
     if m:
-        p = f"{BUILD}/cartel{m.group(2)}_v_rotulos.json"
+        # el cartel tiene DOS maquetas: la vertical (cartelNN_v) y la horizontal (cartelNN).
+        # Se elige por el formato del archivo; antes siempre se leía la vertical y el bloque
+        # de contacto del 16:9 se medía con coordenadas de 1920 de alto (FAIL falso).
+        horiz = nombre.endswith("_16x9") or "_16x9" in nombre
+        p = f"{BUILD}/cartel{m.group(2)}{'' if horiz else '_v'}_rotulos.json"
         return p if os.path.exists(p) else None
+    # el formato manda: «FRESAS_d47_15s_16x9» tiene que leer la geometría del 16:9, no la
+    # del 9:16. Antes se buscaba por subcadena y caía en la primera que aparecía; el pie de
+    # contacto del 16:9 se medía con coordenadas del 9:16 y salía «caja fuera de cuadro»
+    # (FAIL falso en las tres piezas horizontales).
+    m = re.match(r"FRESAS_(.+?)_(\d+)s_(\d+x\d+)$", nombre)
+    if m:
+        base, _, fmt = m.groups()
+        exacta = f"{BUILD}/{base}_{fmt}_rotulos.json" if fmt != "9x16" \
+            else f"{BUILD}/{base}_rotulos.json"
+        if os.path.exists(exacta):
+            return exacta
     for p in glob.glob(f"{BUILD}/*_rotulos.json"):
         if os.path.basename(p).replace("_rotulos.json", "") in nombre:
             return p

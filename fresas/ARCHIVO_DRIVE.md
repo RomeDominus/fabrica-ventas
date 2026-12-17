@@ -75,3 +75,31 @@ su tamaño y su miniatura (`fresas/archivar.py`).
 
 El detalle medido de cada una (loudness, true peak, contraste por caja, rótulos) está en
 `fresas/build/auditoria.json`; las hojas de contacto, en `fresas/qa_visual/`.
+
+
+## Matriz de formatos (17-dic-2026) — un máster, cinco salidas
+
+Los cinco formatos por pieza, con lo medido en el archivo final (no en el proyecto).
+La hoja para el cliente es `salidas/PACK_FORMATOS.html`.
+
+| Pieza · formato | Resolución | Duración | Loudness | Peso | Drive |
+|---|---|---|---|---|---|
+| 47 · 9:16 | 1080×1920 | 15.5 s | -14.18 LUFS | 5.77 MB | `11K8MNbV5OlY8xaYukxqEITfZAddONKO6` |
+| 47 · 4:5 | 1080×1350 | 15.5 s | -14.17 LUFS | 4.33 MB | `1_8nH1xvysoIrusTDatBlY0idb1cMMO7M` |
+| 47 · 1:1 | 1080×1080 | 15.5 s | -14.18 LUFS | 3.59 MB | `1UB8Zz7PemXSTOc8qmmfzxjsCmCex6Bnv` |
+| 47 · 16:9 | 1280×720 | 15.3 s | -14.18 LUFS | 3.19 MB | `1H_ebd16Dk1GozxM2bcRdWfunJFgIbYPU` |
+| 47 · 2:3 | 1080×1620 | 15.5 s | -14.18 LUFS | 4.86 MB | `1FrU9ithq7V2Onc1ljdO44zmNVk7k-pY0` |
+| 56 · 9:16 | 1080×1920 | 29.0 s | -14.17 LUFS | 10.61 MB | `186kVGSM2tlbEB1P5UPO_CrPVnMvx_UYy` |
+| 56 · 4:5 | 1080×1350 | 29.0 s | -14.18 LUFS | 8.07 MB | `14ZpzJpvzFaTqNXqgKVKUyeVNSQM3ASyQ` |
+| 56 · 1:1 | 1080×1080 | 29.0 s | -14.18 LUFS | 6.69 MB | `1rub7IlHQrFERUgEjBG4-LMhi4-rjb_FZ` |
+| 56 · 16:9 | 1280×720 | 28.8 s | -14.15 LUFS | 5.68 MB | `1i63R1hWSovCUSTN2FUgnGosxebcYvTpS` |
+| 56 · 2:3 | 1080×1620 | 29.0 s | -14.17 LUFS | 9.09 MB | `1ICPqVbWrTJrIMiwam0xZOfvHDM8ItU-o` |
+| 60 · 9:16 | 1080×1920 | 15.2 s | -14.13 LUFS | 5.12 MB | `16B_Kg2ugOYjO9_iCAxnBV62u8v9U9TV2` |
+| 60 · 4:5 | 1080×1350 | 14.7 s | -14.16 LUFS | 4.0 MB | `1b5Ws9BsEgu0rhO_d5vTaCmeYPFw63E5N` |
+| 60 · 1:1 | 1080×1080 | 14.7 s | -14.16 LUFS | 3.49 MB | `1Ynmq8_8jW6rKDXXQubLz4i94Gb99-0Ed` |
+| 60 · 16:9 | 1280×720 | 14.5 s | -14.16 LUFS | 3.37 MB | `1TN-7OiLzi1JsOll_ghsogGz_WyRG3z6b` |
+| 60 · 2:3 | 1080×1620 | 14.7 s | -14.14 LUFS | 4.38 MB | `1MsF62-8ooLm-oGJzJdlQXZJvmxq_EzQN` |
+| 51 · 9:16 | 1080×1920 | 8.5 s | -14.31 LUFS | 3.06 MB | `11diWHLmb9efJk0gK8ij5ezLxn2vG8dwB` |
+| 51 · 16:9 | 1280×720 | 8.5 s | -14.15 LUFS | 1.34 MB | `1en-qub0Nlsc2RYjQoLwNHpLS6a7DJwhu` |
+| 52 · 9:16 | 1080×1920 | 8.5 s | -14.22 LUFS | 3.0 MB | `1nniA_H06tDaOyUpkBrUVfRnKRTEK2YN5` |
+| 52 · 16:9 | 1280×720 | 8.5 s | -14.2 LUFS | 1.61 MB | `1cB0Z21KDdIphnQw_wwmVXCLBEP4Yb7k0` |

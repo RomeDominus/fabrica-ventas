@@ -375,3 +375,25 @@ mide el archivo codificado y se corrige con `-c:v copy`. Las dos piezas quedaron
 
 **Regla:** cualquier camino que produzca un MP4 termina en el mismo lazo cerrado. Si hay dos
 caminos (cartel y montaje), el lazo se comparte, no se copia.
+
+---
+
+## Lección 26 · El formato se elige en el NOMBRE del archivo (o el auditor mide con la regla equivocada)
+Al abrir los cinco formatos, tres piezas horizontales dieron **FAIL de contraste** con «caja
+fuera de cuadro». No era la pieza: `auditar.geo_de()` buscaba la geometría por **subcadena**
+y «FRESAS_d47_15s_16x9» caía en la geometría del 9:16 — el pie de contacto se medía con
+coordenadas de 1920 de alto en un cuadro de 720. Un FAIL falso es tan caro como un PASS falso:
+las dos veces se para la línea por nada.
+
+**Arreglo:** la geometría se elige por **formato**, no por subcadena (`<clave>_<formato>_rotulos.json`,
+y en los carteles `cartelNN` para el horizontal / `cartelNN_v` para el vertical).
+
+## Lección 27 · Un recorte que no se aplicó = ruido a 33 Mb/s
+El 2:3 se montó sin el recorte nuevo (`_corte` se quedó en la rama 16:9) y salieron 32 MB de
+**ruido** en vez de 4 MB de vídeo: PIL leía los bytes de un fotograma de otro tamaño. Dos
+cosas quedan:
+1. **Guarda en `quemar()`**: si el clip de entrada no mide lo que pide el formato, se aborta
+   con un mensaje claro. Treinta segundos de comprobación ahorran veinte minutos de basura.
+2. **Los parches se verifican**: cuando un `str.replace` no encuentra su ancla no falla —
+   calla. Ahora cada parche de este taller lleva `assert s != antes` y `py_compile`. Tres
+   veces hoy el parche «entró» sin entrar.
