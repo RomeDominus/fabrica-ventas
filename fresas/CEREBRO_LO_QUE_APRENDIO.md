@@ -268,3 +268,22 @@ BSD-3-Clause) en `onnxruntime` con `CPUExecutionProvider`:
 **Veredicto de uso:** SÍ para placas, pósters y miniaturas (1 minuto por imagen). **NO** para
 vídeo: 445 fotogramas × 30 teselas ≈ 8 horas por pieza de 18 s. El máster se queda en 720p
 y no se inventa un 1080p que no existe.
+
+
+---
+
+## Lección 20 · El bloque de contacto también se mide (y el rectángulo no es el texto)
+La geometría que iba al auditor solo tenía la **caja del titular**. El dato y el teléfono se
+apoyan en la foto y nadie los medía: en la 43 el número caía sobre una zona clara y a ojo se
+perdía. Ahora `carteles.geometria()` exporta **dos cajas** —titular y contacto— y el auditor
+mide contraste en las dos (hoy: titular 14–19:1, contacto 13,4–19:1).
+
+Dos cosas que salieron de ahí:
+1. **`col_tel` estaba sesgado**: si el acento no contrastaba, caía siempre en MIEL, y sobre
+   foto clara el miel es invisible. Ahora elige, entre miel, crema y tinta, **el que más
+   contraste da** contra la luminancia medida de la franja.
+2. **El rectángulo que se mide no es el texto**: la primera estimación del bloque de contacto
+   (`+122 px`) se salía 44 px por debajo de la zona segura y el auditor marcó «fuera de zona».
+   El texto acababa en y≈1240, dentro. *Regla:* el rectángulo se calcula con el tamaño real
+   de la fuente, no a ojo; y el pie de contacto no está sujeto al suelo de legibilidad del
+   4,5 % (ese suelo es para rótulos y datos).

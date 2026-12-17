@@ -318,8 +318,8 @@
   "duracion": "8,4 s",
   "objetivo": "descubrimiento",
   "gancho": "Contesta una persona",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos33_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -329,8 +329,8 @@
   "duracion": "8,4 s",
   "objetivo": "descubrimiento",
   "gancho": "Factura electrónica",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos34_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -340,8 +340,8 @@
   "duracion": "8,4 s",
   "objetivo": "descubrimiento",
   "gancho": "Desde 5 kilos",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos35_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -351,8 +351,8 @@
   "duracion": "15 s",
   "objetivo": "descubrimiento",
   "gancho": "Esto es una finca, no un anuncio",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos36_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -373,8 +373,8 @@
   "duracion": "8,4 s",
   "objetivo": "origen",
   "gancho": "Se recoge antes que el sol",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos38_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -384,8 +384,8 @@
   "duracion": "15 s",
   "objetivo": "origen",
   "gancho": "Del volcán al congelador",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos39_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -395,8 +395,8 @@
   "duracion": "8,4 s",
   "objetivo": "origen",
   "gancho": "Madura, no verde",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos40_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -406,8 +406,8 @@
   "duracion": "8,4 s",
   "objetivo": "origen",
   "gancho": "Sin intermediarios",
-  "estado": "guion",
-  "archivo": "",
+  "estado": "hecho",
+  "archivo": "FRESAS_nos41_8s_9x16.mp4",
   "documento": "fresas/GUIONES_30.md"
  },
  {
@@ -428,7 +428,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "El pack de 5 kilos",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -439,7 +439,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "La mermelada de trozos",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -450,7 +450,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "¿Cuánto es el envío?",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -461,7 +461,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "14 onzas, ni más ni menos",
-  "estado": "guion",
+  "estado": "rodado · pendiente de subir",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },

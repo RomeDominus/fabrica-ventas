@@ -157,3 +157,133 @@ hipótesis, no como verdad.
 10. ¿Hay algo que no esté en el sitio? Entonces se borra.
 11. ¿La pieza se sostiene sola si se ve sin las otras nueve?
 12. ¿Cabe en el presupuesto de espacio y de máquina? (Sí: 2,4-3,5 MB por pieza de 8 s.)
+
+
+---
+
+## Lección 11 · La caché de profundidad vive en `/tmp`, no en el taller
+`cortometraje/profundidad.py` guardaba un `.npy` de **3,7 MB por placa** dentro de
+`cortometraje/profundidad/`. Cada tanda de rodaje lo repoblaba y el taller se iba a
+**133 MB** (techo 128) sin que ningún registro lo avisara: parecía «un demonio», y era el
+propio `rodar_fresas.py` escribiendo su caché. Ahora va a `/tmp/fresas_profundidad/`.
+*Regla:* todo lo que sea caché se escribe fuera del taller; dentro solo quedan entregables.
+
+## Lección 12 · Si se borra el MP4, la pieza desaparece del panel
+`panel.py` montaba la ficha solo si el archivo existía en disco. Al archivar en Drive y borrar
+para liberar espacio, **35, 38 y 41 se cayeron de la vitrina** (30 → 27 piezas) aunque sus
+datos seguían en `archivo_drive.json`. Ahora la ficha se crea desde `montaje.json` sin exigir
+el MP4, y las archivadas salen con su póster y su enlace de Drive.
+*Regla:* el registro manda sobre el archivo; borrar un intermedio no puede borrar una pieza.
+
+## Lección 13 · Los formatos de feed se montan, no se recortan del máster
+El pipeline solo sabía 9:16 y 16:9. Para 1:1 y 4:5 se añadieron tres cosas: `crop` centrado
+desde el máster 720p (`720×720` y `576×720`), `ZONA` propia en `rotular.py` (margen del 8 %,
+sin barra de iconos) y una tarjeta de cierre nueva (`tarjeta_feed`) con todo por fracción del
+alto — la primera versión dejaba el 40 % inferior vacío y parecía un banner sin terminar.
+*Regla:* cada formato tiene su zona segura y su tarjeta; el texto nunca se hereda de otro
+encuadre. Y el QA de la casa **todavía no mide 1:1 ni 4:5**: ahí se comprueba la geometría
+(`*_rotulos.json` contra `ZONA`) y se mira a ojo.
+
+
+---
+
+## Lección 14 · Las puertas de calidad que no teníamos (investigación 18-dic-2026)
+Buscando en GitHub aparecieron tres pipelines que publican a diario y que codifican lo que a
+este taller le faltaba. Se adoptaron **todas** en `fresas/auditar.py`:
+
+| De dónde | Puerta | Qué caza |
+|---|---|---|
+| `DangTruong96/shorts-qc` | probe con aspect obligatorio | una pieza exportada al formato equivocado |
+| | banda de loudness | piezas 1,5 dB abajo («suena bajito») |
+| | **dead-air** (silencio > 2,5 s) | el hueco de música que tenían los POV |
+| | borde casi-blanco (15 % exterior) | bordes quemados que se ven sucios |
+| `kajisho5/ffmpeg-skill` | suelo de legibilidad **4,5 % del alto** | subtítulos de 56 px en 1080×1920 (2,9 %) |
+| | negro / congelado / destello | planos muertos y fades mal puestos |
+| `skeptical-agency/shorts-factory` | safezone del pulgar | el gancho que no se ve en la rejilla |
+| `jasoncookdesign/video-pipeline` | QC de zona contra polígono, no intuición | rótulos en la interfaz de la app |
+| **de la casa** | **contraste medido sobre el píxel** | crema sobre crema (pieza 36) y números ilegibles |
+
+Resultado de la primera pasada honesta: **19 piezas, 19 PASS**, y tres defectos reales que el
+QA viejo no veía (abajo).
+
+## Lección 15 · La música no cubría la pieza
+`musica.wav` medía **12,5 s** y se reutilizaba en piezas de 18,7 y de 26,8 s: la cola quedaba
+muda. En la versión larga eran **4,3 s de silencio** entre 14,0 y 18,3 s, justo donde va el
+cierre. Lo cazó la puerta de dead-air, no el oído. Ahora `montar_fresas.py` mide la pista y
+**la regenera si es más corta que la pieza**.
+
+## Lección 16 · `alimiter` con `level=true` sube la señal (y el lazo de ganancia no se rinde)
+Dos fallos encadenados en el mismo sitio:
+1. Con la música continua, el pico quedaba pegado al techo y el lazo de normalización hacía
+   `g = min(falta, margen)`: con margen negativo **se rendía** y la pieza salía a −15,5 LUFS.
+   Ahora, si el pico bloquea la ganancia, se **comprime y se limita** en vez de renunciar.
+2. `alimiter` trae `level=true` por defecto, que **compensa el nivel y sube todo**: la
+   corrección dejó las piezas a −11,6 LUFS con true peak +1,1 dBTP. Ahora va `level=false`.
+   *Regla:* al limitar, `level=false`; y el pico se mide **en el MP4 ya codificado**, porque
+   el AAC y los picos inter-muestra suben lo que el WAV daba por bueno.
+
+## Lección 17 · El contraste se mide, no se declara
+`_dibujar_sub` pintaba un velo fijo al 132/255. Sobre el macro de fresa escarchada eso daba
+**1,96:1** (mínimo legible 3:1) y el gancho no se leía. Ahora el velo se calcula con la
+**luminancia media de la franja** y el tamaño mínimo sube al 4,5 % del alto (86 px en 1080×1920,
+antes 56). El auditor mide el cociente WCAG sobre el fotograma real: hoy las 19 piezas están
+entre **9:1 y 19:1**.
+
+
+---
+
+## Lección 18 · Una puerta que nunca ha fallado no es una puerta
+`fresas/prueba_auditor.py` rompe a propósito **tres piezas** (silencio en medio, 9:16 con
+nombre de 1:1, audio +8 dB) y exige que el auditor las cace **y devuelva código 1**.
+Resultado hoy:
+
+```
+✓ prueba_silencio_9x16: FAIL detectado · «silencio de 6.5 s entre 4.5 y 11.0»
+✓ prueba_aspecto_1x1:   FAIL detectado · «resolución 1080x1920 ≠ 1080x1080»
+✓ prueba_pico_9x16:     FAIL detectado · «pico 6.69 dBTP»
+✓ código de salida 1 · PRUEBA DEL AUDITOR: PASA
+```
+*Regla:* cada vez que se añada una puerta, se añade su defecto de prueba. Si la prueba no
+falla cuando debe, la puerta es decoración.
+
+## Lección 19 · Real-ESRGAN en CPU: sirve para placas, no para vídeo
+Probado con `RealESR_Gx4_fp16.onnx` (2,4 MB, Hugging Face `Zakyrie/best-image-upscale-models`,
+BSD-3-Clause) en `onnxruntime` con `CPUExecutionProvider`:
+
+| | Dato medido |
+|---|---|
+| Tesela 512² → 2048² | **8,9 s** |
+| Nitidez a 2048² (varianza del laplaciano) | Lanczos **2,5** · Real-ESRGAN **21,8** |
+| Placa completa a 2× (2160×2700, 30 teselas) | **67 s** · 0,68 MB |
+| Costuras | ninguna visible; con fundido lineal en el solape |
+
+**Dos trampas de esta máquina:**
+1. **Memoria**: con teselas de 512 el proceso moría (exit 137) a la segunda tesela — hay
+   ~945 MB libres y una salida 2048² float32 pide ~50 MB con la arena de onnxruntime
+   creciendo. Solución: tesela de **256**, `enable_cpu_mem_arena=False` y lienzo final
+   directo (nunca un lienzo 4× de 4320×5400, que son 70 MB).
+2. **`level=true` otra vez**: el upscaler no lleva limitador, pero la lección 16 aplica al
+   revisar el resultado: lo que se mide es el archivo final, no el intermedio.
+
+**Veredicto de uso:** SÍ para placas, pósters y miniaturas (1 minuto por imagen). **NO** para
+vídeo: 445 fotogramas × 30 teselas ≈ 8 horas por pieza de 18 s. El máster se queda en 720p
+y no se inventa un 1080p que no existe.
+
+
+---
+
+## Lección 20 · El bloque de contacto también se mide (y el rectángulo no es el texto)
+La geometría que iba al auditor solo tenía la **caja del titular**. El dato y el teléfono se
+apoyan en la foto y nadie los medía: en la 43 el número caía sobre una zona clara y a ojo se
+perdía. Ahora `carteles.geometria()` exporta **dos cajas** —titular y contacto— y el auditor
+mide contraste en las dos (hoy: titular 14–19:1, contacto 13,4–19:1).
+
+Dos cosas que salieron de ahí:
+1. **`col_tel` estaba sesgado**: si el acento no contrastaba, caía siempre en MIEL, y sobre
+   foto clara el miel es invisible. Ahora elige, entre miel, crema y tinta, **el que más
+   contraste da** contra la luminancia medida de la franja.
+2. **El rectángulo que se mide no es el texto**: la primera estimación del bloque de contacto
+   (`+122 px`) se salía 44 px por debajo de la zona segura y el auditor marcó «fuera de zona».
+   El texto acababa en y≈1240, dentro. *Regla:* el rectángulo se calcula con el tamaño real
+   de la fuente, no a ojo; y el pie de contacto no está sujeto al suelo de legibilidad del
+   4,5 % (ese suelo es para rótulos y datos).

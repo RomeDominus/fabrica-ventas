@@ -235,7 +235,7 @@ def rotulos(nombre: str, path: str, p: dict) -> dict:
             avisos.append(f"{c['plano']}: roza el raíl de iconos {c['rect']}")
         # 2) suelo de legibilidad: 4,5 % del alto del cuadro
         px_rel = c["px"] / p["h"]
-        if px_rel < MIN_REL_PX - 5e-4:
+        if px_rel < MIN_REL_PX - 5e-4 and not c.get("pie"):
             avisos.append(f"{c['plano']}: {c['px']} px = {px_rel:.1%} del alto "
                           f"(suelo {MIN_REL_PX:.1%})")
         # 3) la línea más ancha no puede pasarse de la caja
