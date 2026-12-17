@@ -189,7 +189,7 @@ def referencia_placas() -> dict:
     """Placa original pasada por el mismo grado: el nivel de negro que la foto YA trae."""
     import cv2
     from imageio_ffmpeg import get_ffmpeg_exe
-    os.makedirs(f"{RAIZ}/fresas/build/qa", exist_ok=True)
+    os.makedirs("/tmp/fresas_qa", exist_ok=True)
     import rodar_fresas as R
     recortes = {}
     if os.path.exists(f"{RAIZ}/fresas/build/recortes.json"):
@@ -201,7 +201,9 @@ def referencia_placas() -> dict:
                 pass
     ref = {}
     for (nombre, placa, *_ ) in R.SHOTS:
-        png = f"{RAIZ}/fresas/build/qa/placa_{nombre}.png"
+        # la placa de referencia es una caché de 2 MB por plano: se escribe fuera del
+        # taller (/tmp), que el taller ya tiene techo de 128 MB y esto lo llenaba solo.
+        png = f"/tmp/fresas_qa/placa_{nombre}.png"
         subprocess.run([get_ffmpeg_exe(), "-y", "-v", "error",
                         "-i", f"{RAIZ}/fresas/plates/{placa}.jpg",
                         "-vf", R.grado_fresas(), png], check=True)

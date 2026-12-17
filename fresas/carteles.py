@@ -253,7 +253,9 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
     """Compone el cartel de un fotograma: foto a sangre, barras de color y bloque de contacto."""
     W, H = im.size
     vertical = formato == "9x16"
-    tip = spec.get("tip", CREMA)
+    # si el cartel es de fondo claro (CREMA) el texto tiene que ser tinta: con crema sobre
+    # crema el titular desaparece (pasó con la pieza 36 y se vio en la hoja de contacto)
+    tip = spec.get("tip", TINTA if spec["color"] == CREMA else CREMA)
     acento = spec["acento"]
     im = _velo(im, formato)
 
@@ -283,7 +285,8 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
         f_k = F(23 if vertical else 18)
         col = tuple(list(acento) + [int(245 * a)])
         _sombra(d, (Mx, y_kick), "FRESAS DE COSTA RICA", f_k, col, 0.16)
-        num = f"{spec['n']:02d}/10"
+        num = (f"{spec['n']:02d}/10" if spec.get("serie", "razon") == "razon"
+               else f"pieza {spec['n']:02d}")
         _sombra(d, (Der - ancho(d, num, f_k, 0.16), y_kick), num, f_k, col, 0.16)
 
     # 2 · la objeción del cliente; entra la primera
@@ -308,13 +311,27 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
         yy = yb + dy + (alto_bar - int(f_ln.size * 1.16)) // 2 + (4 if vertical else 2)
         escribe(d, (Mx, yy), ln, f_ln, tuple(list(tip) + [int(255 * a)]), -0.005)
 
+    # el bloque de contacto se apoya en la FOTO, no en una barra: el color se elige
+    # midiendo la franja (si es oscura, crema; si es clara, tinta). Antes se usaba `tip`
+    # y el teléfono desaparecía sobre fotos oscuras (pieza 36).
+    franja = im.convert("L").crop((0, y_dato - 30, W, min(H, y_regla + 110)))
+    lum = sum(franja.resize((64, 32)).getdata()) / 2048
+    col_foto = CREMA if lum < 118 else TINTA
+
+    def _lum(c):
+        return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+    # el número va en el acento del cartel; si ese acento no contrasta con la foto,
+    # pasa a miel (el color con el que la marca dice los precios)
+    col_tel = acento if abs(_lum(acento) - lum) > 85 else MIEL
+
     # 4 · el dato que sostiene la respuesta
     a = _aparicion(t, 0.94)
     if a > 0:
         f_d = F(px_dato)
         yy = y_dato
         for ln in lineas_de(d, spec["dato"], f_d, Der - Mx)[:2]:
-            _sombra(d, (Mx, yy), ln, f_d, tuple(list(tip) + [int(225 * a)]))
+            _sombra(d, (Mx, yy), ln, f_d, tuple(list(col_foto) + [int(235 * a)]))
             yy += int(px_dato * 1.32)
 
     # 5 · contacto: regla, etiqueta y el número. Siempre en la zona segura, en las diez.
@@ -324,15 +341,15 @@ def dibujar_cuerpo(im: Image.Image, t: float, spec: dict, formato: str) -> Image
                     fill=tuple(list(acento) + [int(240 * a)]))
         f1 = F(19 if vertical else 14)
         _sombra(d, (Mx, y_regla + (14 if vertical else 10)), CONTACTO["linea"], f1,
-                tuple(list(acento) + [int(235 * a)]), 0.14)
+                tuple(list(col_tel) + [int(235 * a)]), 0.14)
         etq = CONTACTO["sitio"]
         # el sitio sólo cabe a la derecha si no pisa la etiqueta; si no, vive en el cierre
         if ancho(d, CONTACTO["linea"], f1, 0.14) + ancho(d, etq, f1, 0.06) + 60 < Der - Mx:
             _sombra(d, (Der - ancho(d, etq, f1, 0.06), y_regla + (14 if vertical else 10)),
-                    etq, f1, tuple(list(tip) + [int(200 * a)]), 0.06)
+                    etq, f1, tuple(list(col_foto) + [int(215 * a)]), 0.06)
         f2 = F(58 if vertical else 34)
         escribe(d, (Mx, y_regla + (38 if vertical else 26)), CONTACTO["tel"], f2,
-                tuple(list(acento) + [int(255 * a)]), 0.01)
+                tuple(list(col_tel) + [int(255 * a)]), 0.01)
 
     return Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB")
 
@@ -341,7 +358,9 @@ def dibujar_cierre(im: Image.Image, t: float, spec: dict, formato: str) -> Image
     """El cierre: el cartel se come el cuadro. Número, tesis y contacto, nada más."""
     W, H = im.size
     vertical = formato == "9x16"
-    tip = spec.get("tip", CREMA)
+    # si el cartel es de fondo claro (CREMA) el texto tiene que ser tinta: con crema sobre
+    # crema el titular desaparece (pasó con la pieza 36 y se vio en la hoja de contacto)
+    tip = spec.get("tip", TINTA if spec["color"] == CREMA else CREMA)
     acento = spec["acento"]
     p = _ease_out((t - DUR_CUERPO) / 0.42)
     capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -355,7 +374,7 @@ def dibujar_cierre(im: Image.Image, t: float, spec: dict, formato: str) -> Image
     Mx = 120 if vertical else 76
     Der = 760 if vertical else W - 76
     if vertical:
-        escribe(d, (Mx, 300), "FRESAS DE COSTA RICA · SERIE RAZÓN", F(24),
+        escribe(d, (Mx, 300), f"FRESAS DE COSTA RICA · SERIE {_serie_nombre(spec)}", F(24),
                tuple(list(acento) + [int(235 * _ease_out((t - DUR_CUERPO - 0.28) / 0.4))]), 0.16)
         a = _ease_out((t - DUR_CUERPO - 0.34) / 0.5)
         escribe(d, (Mx, 348), f"{spec['n']:02d}", F(240),
@@ -380,7 +399,7 @@ def dibujar_cierre(im: Image.Image, t: float, spec: dict, formato: str) -> Image
             col_a = tuple(list(col) + [int((255 if i < 3 else 195) * a)])
             escribe(d, (Mx, 1020 + (0, 32, 138, 184, 216)[i]), txt, F(px), col_a, track)
     else:
-        escribe(d, (Mx, 92), "FRESAS DE COSTA RICA · SERIE RAZÓN", F(16),
+        escribe(d, (Mx, 92), f"FRESAS DE COSTA RICA · SERIE {_serie_nombre(spec)}", F(16),
                tuple(list(acento) + [int(235 * _ease_out((t - DUR_CUERPO - 0.28) / 0.4))]), 0.16)
         a = _ease_out((t - DUR_CUERPO - 0.34) / 0.5)
         escribe(d, (Mx, 122), f"{spec['n']:02d}", F(150),
@@ -503,7 +522,8 @@ def montar(spec: dict, formato: str) -> dict:
     mix = audio(spec, clave, dur)
     final_wav = f"{BUILD}/{clave}_final.wav"
     M.normalizar(mix, final_wav, dur)
-    nombre = f"FRESAS_razon{spec['n']:02d}_{int(dur)}s_{formato.replace('x', 'x')}.mp4"
+    serie = spec.get("serie", "razon")
+    nombre = f"FRESAS_{serie}{spec['n']:02d}_{int(dur)}s_{formato.replace('x', 'x')}.mp4"
     final = f"{SAL}/{nombre}"
     subprocess.run([M.ffmpeg(), "-y", "-v", "error", "-i", mudo, "-i", final_wav,
                     "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
@@ -517,8 +537,13 @@ def montar(spec: dict, formato: str) -> dict:
                            voz=spec["voz_r"], estilo="banda")])
 
 
+def _serie_nombre(spec: dict) -> str:
+    return "RAZÓN" if spec.get("serie", "razon") == "razon" else "ENCUENTRO"
+
+
 def nombre_de(spec: dict, formato: str) -> str:
-    return f"{SAL}/FRESAS_razon{spec['n']:02d}_8s_{formato}.mp4"
+    serie = spec.get("serie", "razon")
+    return f"{SAL}/FRESAS_{serie}{spec['n']:02d}_8s_{formato}.mp4"
 
 
 def ficha(spec: dict, formato: str) -> dict:
@@ -595,6 +620,92 @@ def main() -> None:
     json.dump(SPECS, open(f"{BUILD}/carteles.json", "w"), ensure_ascii=False, indent=1)
     print(f"\n✓ {len(reg)} piezas · registro con {len(previo) + len(reg)} entradas")
 
+
+# --- serie ENCUENTRO (32-61): «que nos encuentren y sepan quiénes somos» -------------
+SPECS += [
+    dict(n=32, serie="nos", plano="manos", color=VERDE, acento=MIEL,
+         pregunta="¿Y ustedes quiénes son?",
+         titulo=["SOMOS", "LA FINCA"],
+         dato="De Poás, sin intermediarios. Se pide por WhatsApp, contesta una persona.",
+         voz_p="¿Y ustedes quiénes son?",
+         voz_r="Fresas de Costa Rica. La fresa se recoge en Poás y se congela el mismo día.",
+         nota="La pieza de presentación: quién habla, de dónde sale la fruta y por dónde se pide."),
+    dict(n=37, serie="nos", plano="campo", color=TINTA, acento=MIEL,
+         pregunta="¿Por qué la de Poás sabe distinto?",
+         titulo=["AQUÍ NO", "SECA NUNCA"],
+         dato="Tierra de volcán y neblina todo el año: la fruta madura despacio.",
+         voz_p="¿Por qué la fresa de Poás sabe distinto?",
+         voz_r="Porque aquí la neblina no deja secar la tierra, y la fruta madura despacio.",
+         nota="El origen como argumento de sabor, no como postal."),
+    dict(n=42, serie="nos", plano="batido", color=ROJO, acento=CREMA,
+         pregunta="¿Cuánto me gano por vaso?",
+         titulo=["35", "VASOS"],
+         dato="₡14.500 ÷ 35 vasos de 14 oz = ₡414 por vaso. Precio base, más IVA.",
+         voz_p="¿Cuánto me gano yo por vaso?",
+         voz_r="Un pack rinde treinta y cinco vasos de catorce onzas. Ahí empieza su cuenta.",
+         nota="El dato que más se reenvía: el rendimiento, con la cuenta al lado."),
+]
+
+
+# --- ENCUENTRO, bloque A y B (33-41): quiénes somos y el volcán -----------------------
+SPECS += [
+    dict(n=33, serie="nos", plano="barra", color=TINTA, acento=MIEL,
+         pregunta="¿Y quién me contesta?",
+         titulo=["CONTESTA", "UNA PERSONA"],
+         dato="Sin checkout, sin carrito y sin cuenta: se conversa y se coordina la entrega.",
+         voz_p="¿Y quién me va a contestar?",
+         voz_r="Una persona. Se pide por WhatsApp, se conversa y se coordina la entrega.",
+         nota="El canal es la promesa: en un país donde llenar un formulario es sospechoso."),
+    dict(n=34, serie="nos", plano="entrega", color=ROJO, acento=CREMA,
+         pregunta="¿Me dan factura?",
+         titulo=["FACTURA", "ELECTRÓNICA"],
+         dato="Para cafeterías, sodas y cocinas que llevan cuenta. Precio base, más IVA.",
+         voz_p="¿Me dan factura?",
+         voz_r="Sí, factura electrónica. Precio base, más IVA, como debe ser.",
+         nota="La factura no es burocracia: es estatus. Habla con el que lleva libros."),
+    dict(n=35, serie="nos", plano="pulpa", color=VERDE, acento=CREMA,
+         pregunta="¿Y si soy pequeño?",
+         titulo=["DESDE", "5 KILOS"],
+         dato="Mínimo 5 kg en Poás y 10 kg en las demás zonas. Nadie tiene que empezar grande.",
+         voz_p="¿Y si soy pequeño?",
+         voz_r="En Poás se empieza desde cinco kilos. En las demás zonas, desde diez.",
+         nota="Baja la barrera de entrada sin prometer nada que el sitio no diga."),
+    dict(n=36, serie="nos", plano="campo", color=CREMA, acento=TINTA,
+         pregunta="¿Y esto quién lo hace?",
+         titulo=["ESTO ES", "UNA FINCA"],
+         dato="En Poás, a la orilla del volcán. Recogida temprano, congelada el mismo día.",
+         voz_p="¿Y esto quién lo hace?",
+         voz_r="Una finca en Poás, a la orilla del volcán. La fruta se recoge temprano y se congela el mismo día.",
+         nota="La pieza de presentación: el lugar hace de logotipo."),
+    dict(n=38, serie="nos", plano="manos", color=ROJO, acento=CREMA,
+         pregunta="¿A qué hora la recogen?",
+         titulo=["ANTES QUE", "EL SOL"],
+         dato="Recogida temprano y al congelador el mismo día. La hora es el sabor.",
+         voz_p="¿A qué hora la recogen?",
+         voz_r="Temprano: antes de que el sol caliente, y al congelador el mismo día.",
+         nota="La madrugada como prueba de frescura, sin decir «fresco»."),
+    dict(n=39, serie="nos", plano="congelada", color=TINTA, acento=MIEL,
+         pregunta="¿Y cuánto tarda en congelarse?",
+         titulo=["DEL VOLCÁN", "AL FRÍO"],
+         dato="El mismo día. Esa es toda la distancia: de la mata al congelador.",
+         voz_p="¿Cuánto tarda del campo al congelador?",
+         voz_r="El mismo día. Esa es toda la distancia: de la mata al frío.",
+         nota="El proceso contado como distancia, no como promesa."),
+    dict(n=40, serie="nos", plano="macro", color=ROJO, acento=CREMA,
+         pregunta="¿Por qué la congelada sabe mejor?",
+         titulo=["MADURA", "NO VERDE"],
+         dato="Se congela madura: no tiene que aguantar el viaje hasta una góndola.",
+         voz_p="¿Por qué la congelada sabe mejor que la fresca del súper?",
+         voz_r="Porque esa se recoge verde para que aguante el viaje. Esta madura en la mata.",
+         nota="La comparación incómoda, dicha sin insultar a nadie."),
+    dict(n=41, serie="nos", plano="entrega", color=VERDE, acento=MIEL,
+         pregunta="¿Y quién la trae?",
+         titulo=["SIN", "INTERMEDIARIOS"],
+         dato="Ruta desde Poás, tarifa plana por zona. De la finca a la puerta.",
+         voz_p="¿Y quién la trae hasta aquí?",
+         voz_r="Nosotros. De la finca a la puerta, sin intermediarios en medio.",
+         nota="Cierra el bloque de origen con la logística: el que siembra es el que entrega."),
+]
 
 if __name__ == "__main__":
     main()

@@ -745,13 +745,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Y si no es temporada?",
-    "dur": 2.18
+    "texto": "¿Y si no es temporada?"
    },
    {
     "linea": 1,
-    "texto": "Se congela el mismo día. Por eso hay fresa todo el año.",
-    "dur": 4.87
+    "texto": "Se congela el mismo día. Por eso hay fresa todo el año."
    }
   ],
   "info": [
@@ -773,13 +771,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Cuánto cuesta un batido?",
-    "dur": 2.28
+    "texto": "¿Cuánto cuesta un batido?"
    },
    {
     "linea": 1,
-    "texto": "Cuatrocientos catorce colones: catorce mil quinientos entre treinta y cinco.",
-    "dur": 5.28
+    "texto": "Cuatrocientos catorce colones: catorce mil quinientos entre treinta y cinco."
    }
   ],
   "info": [
@@ -801,13 +797,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Y lo que se me madura?",
-    "dur": 2.02
+    "texto": "¿Y lo que se me madura?"
    },
    {
     "linea": 1,
-    "texto": "La merma no se sirve. Congelada, la fresa no se pasa.",
-    "dur": 5.16
+    "texto": "La merma no se sirve. Congelada, la fresa no se pasa."
    }
   ],
   "info": [
@@ -829,13 +823,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Cuánto tiempo pierdo limpiando?",
-    "dur": 2.62
+    "texto": "¿Cuánto tiempo pierdo limpiando?"
    },
    {
     "linea": 1,
-    "texto": "Llega lista. Sin limpiar, sin cortar, sin hielo.",
-    "dur": 5.26
+    "texto": "Llega lista. Sin limpiar, sin cortar, sin hielo."
    }
   ],
   "info": [
@@ -857,13 +849,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Cuánta le echo al vaso?",
-    "dur": 2.26
+    "texto": "¿Cuánta le echo al vaso?"
    },
    {
     "linea": 1,
-    "texto": "Catorce onzas por batido. Siempre igual.",
-    "dur": 4.25
+    "texto": "Catorce onzas por batido. Siempre igual."
    }
   ],
   "info": [
@@ -885,13 +875,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Y para el pan?",
-    "dur": 1.87
+    "texto": "¿Y para el pan?"
    },
    {
     "linea": 1,
-    "texto": "Mermelada de trozos, dos kilos. Se ve la fruta.",
-    "dur": 5.02
+    "texto": "Mermelada de trozos, dos kilos. Se ve la fruta."
    }
   ],
   "info": [
@@ -913,13 +901,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿De dónde viene?",
-    "dur": 1.87
+    "texto": "¿De dónde viene?"
    },
    {
     "linea": 1,
-    "texto": "De Poás. Se recoge temprano, cuando todavía hay neblina.",
-    "dur": 5.5
+    "texto": "De Poás. Se recoge temprano, cuando todavía hay neblina."
    }
   ],
   "info": [
@@ -941,13 +927,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Cuánto es el envío?",
-    "dur": 2.02
+    "texto": "¿Cuánto es el envío?"
    },
    {
     "linea": 1,
-    "texto": "Tarifa plana por zona. Y en Poás, desde cinco kilos.",
-    "dur": 5.3
+    "texto": "Tarifa plana por zona. Y en Poás, desde cinco kilos."
    }
   ],
   "info": [
@@ -969,13 +953,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Cómo lo pido?",
-    "dur": 1.87
+    "texto": "¿Cómo lo pido?"
    },
    {
     "linea": 1,
-    "texto": "Por WhatsApp, con factura electrónica. Sin checkout.",
-    "dur": 4.99
+    "texto": "Por WhatsApp, con factura electrónica. Sin checkout."
    }
   ],
   "info": [
@@ -997,13 +979,11 @@
   "voz": [
    {
     "linea": 0,
-    "texto": "¿Por qué fresas?",
-    "dur": 1.97
+    "texto": "¿Por qué fresas?"
    },
    {
     "linea": 1,
-    "texto": "Porque no pueden faltar. Y porque un pack rinde y no se pasa.",
-    "dur": 5.21
+    "texto": "Porque no pueden faltar. Y porque un pack rinde y no se pasa."
    }
   ],
   "info": [
@@ -1013,6 +993,294 @@
     "t1": 6.25,
     "rotulo": "«¿Por qué fresas?» / QUE NO FALTE",
     "voz": "Porque no pueden faltar. Y porque un pack rinde y no se pasa.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel32_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos32_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Y ustedes quiénes son?"
+   },
+   {
+    "linea": 1,
+    "texto": "Fresas de Costa Rica. La fresa se recoge en Poás y se congela el mismo día."
+   }
+  ],
+  "info": [
+   {
+    "plano": "manos",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Y ustedes quiénes son?» / SOMOS LA FINCA",
+    "voz": "Fresas de Costa Rica. La fresa se recoge en Poás y se congela el mismo día.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel37_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos37_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Por qué la fresa de Poás sabe distinto?"
+   },
+   {
+    "linea": 1,
+    "texto": "Porque aquí la neblina no deja secar la tierra, y la fruta madura despacio."
+   }
+  ],
+  "info": [
+   {
+    "plano": "campo",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Por qué la de Poás sabe distinto?» / AQUÍ NO SECA NUNCA",
+    "voz": "Porque aquí la neblina no deja secar la tierra, y la fruta madura despacio.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel42_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos42_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Cuánto me gano yo por vaso?"
+   },
+   {
+    "linea": 1,
+    "texto": "Un pack rinde treinta y cinco vasos de catorce onzas. Ahí empieza su cuenta."
+   }
+  ],
+  "info": [
+   {
+    "plano": "batido",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Cuánto me gano por vaso?» / 35 VASOS",
+    "voz": "Un pack rinde treinta y cinco vasos de catorce onzas. Ahí empieza su cuenta.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel33_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos33_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Y quién me va a contestar?"
+   },
+   {
+    "linea": 1,
+    "texto": "Una persona. Se pide por WhatsApp, se conversa y se coordina la entrega."
+   }
+  ],
+  "info": [
+   {
+    "plano": "barra",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Y quién me contesta?» / CONTESTA UNA PERSONA",
+    "voz": "Una persona. Se pide por WhatsApp, se conversa y se coordina la entrega.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel34_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos34_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Me dan factura?"
+   },
+   {
+    "linea": 1,
+    "texto": "Sí, factura electrónica. Precio base, más IVA, como debe ser."
+   }
+  ],
+  "info": [
+   {
+    "plano": "entrega",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Me dan factura?» / FACTURA ELECTRÓNICA",
+    "voz": "Sí, factura electrónica. Precio base, más IVA, como debe ser.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel35_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos35_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Y si soy pequeño?"
+   },
+   {
+    "linea": 1,
+    "texto": "En Poás se empieza desde cinco kilos. En las demás zonas, desde diez."
+   }
+  ],
+  "info": [
+   {
+    "plano": "pulpa",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Y si soy pequeño?» / DESDE 5 KILOS",
+    "voz": "En Poás se empieza desde cinco kilos. En las demás zonas, desde diez.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel38_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos38_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿A qué hora la recogen?"
+   },
+   {
+    "linea": 1,
+    "texto": "Temprano: antes de que el sol caliente, y al congelador el mismo día."
+   }
+  ],
+  "info": [
+   {
+    "plano": "manos",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿A qué hora la recogen?» / ANTES QUE EL SOL",
+    "voz": "Temprano: antes de que el sol caliente, y al congelador el mismo día.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel39_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos39_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Cuánto tarda del campo al congelador?"
+   },
+   {
+    "linea": 1,
+    "texto": "El mismo día. Esa es toda la distancia: de la mata al frío."
+   }
+  ],
+  "info": [
+   {
+    "plano": "congelada",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Y cuánto tarda en congelarse?» / DEL VOLCÁN AL FRÍO",
+    "voz": "El mismo día. Esa es toda la distancia: de la mata al frío.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel40_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos40_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Por qué la congelada sabe mejor que la fresca del súper?"
+   },
+   {
+    "linea": 1,
+    "texto": "Porque esa se recoge verde para que aguante el viaje. Esta madura en la mata."
+   }
+  ],
+  "info": [
+   {
+    "plano": "macro",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Por qué la congelada sabe mejor?» / MADURA NO VERDE",
+    "voz": "Porque esa se recoge verde para que aguante el viaje. Esta madura en la mata.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel41_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos41_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Y quién la trae hasta aquí?"
+   },
+   {
+    "linea": 1,
+    "texto": "Nosotros. De la finca a la puerta, sin intermediarios en medio."
+   }
+  ],
+  "info": [
+   {
+    "plano": "entrega",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Y quién la trae?» / SIN INTERMEDIARIOS",
+    "voz": "Nosotros. De la finca a la puerta, sin intermediarios en medio.",
+    "estilo": "banda"
+   }
+  ]
+ },
+ {
+  "pieza": "cartel36_v",
+  "archivo": "/home/user/salidas/fresas/FRESAS_nos36_8s_9x16.mp4",
+  "formato": "9x16",
+  "duracion": 8.5,
+  "voz": [
+   {
+    "linea": 0,
+    "texto": "¿Y esto quién lo hace?",
+    "dur": 2.06
+   },
+   {
+    "linea": 1,
+    "texto": "Una finca en Poás, a la orilla del volcán. La fruta se recoge temprano y se congela el mismo día.",
+    "dur": 7.44
+   }
+  ],
+  "info": [
+   {
+    "plano": "campo",
+    "t0": 0.3,
+    "t1": 6.25,
+    "rotulo": "«¿Y esto quién lo hace?» / ESTO ES UNA FINCA",
+    "voz": "Una finca en Poás, a la orilla del volcán. La fruta se recoge temprano y se congela el mismo día.",
     "estilo": "banda"
    }
   ]

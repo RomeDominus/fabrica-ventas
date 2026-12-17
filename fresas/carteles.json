@@ -233,5 +233,269 @@
   "voz_p": "¿Por qué fresas?",
   "voz_r": "Porque no pueden faltar. Y porque un pack rinde y no se pasa.",
   "nota": "Cierre de la serie: la tesis de la marca, en dos palabras."
+ },
+ {
+  "n": 32,
+  "serie": "nos",
+  "plano": "manos",
+  "color": [
+   23,
+   63,
+   48
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Y ustedes quiénes son?",
+  "titulo": [
+   "SOMOS",
+   "LA FINCA"
+  ],
+  "dato": "De Poás, sin intermediarios. Se pide por WhatsApp, contesta una persona.",
+  "voz_p": "¿Y ustedes quiénes son?",
+  "voz_r": "Fresas de Costa Rica. La fresa se recoge en Poás y se congela el mismo día.",
+  "nota": "La pieza de presentación: quién habla, de dónde sale la fruta y por dónde se pide."
+ },
+ {
+  "n": 37,
+  "serie": "nos",
+  "plano": "campo",
+  "color": [
+   34,
+   32,
+   30
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Por qué la de Poás sabe distinto?",
+  "titulo": [
+   "AQUÍ NO",
+   "SECA NUNCA"
+  ],
+  "dato": "Tierra de volcán y neblina todo el año: la fruta madura despacio.",
+  "voz_p": "¿Por qué la fresa de Poás sabe distinto?",
+  "voz_r": "Porque aquí la neblina no deja secar la tierra, y la fruta madura despacio.",
+  "nota": "El origen como argumento de sabor, no como postal."
+ },
+ {
+  "n": 42,
+  "serie": "nos",
+  "plano": "batido",
+  "color": [
+   189,
+   45,
+   66
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Cuánto me gano por vaso?",
+  "titulo": [
+   "35",
+   "VASOS"
+  ],
+  "dato": "₡14.500 ÷ 35 vasos de 14 oz = ₡414 por vaso. Precio base, más IVA.",
+  "voz_p": "¿Cuánto me gano yo por vaso?",
+  "voz_r": "Un pack rinde treinta y cinco vasos de catorce onzas. Ahí empieza su cuenta.",
+  "nota": "El dato que más se reenvía: el rendimiento, con la cuenta al lado."
+ },
+ {
+  "n": 33,
+  "serie": "nos",
+  "plano": "barra",
+  "color": [
+   34,
+   32,
+   30
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Y quién me contesta?",
+  "titulo": [
+   "CONTESTA",
+   "UNA PERSONA"
+  ],
+  "dato": "Sin checkout, sin carrito y sin cuenta: se conversa y se coordina la entrega.",
+  "voz_p": "¿Y quién me va a contestar?",
+  "voz_r": "Una persona. Se pide por WhatsApp, se conversa y se coordina la entrega.",
+  "nota": "El canal es la promesa: en un país donde llenar un formulario es sospechoso."
+ },
+ {
+  "n": 34,
+  "serie": "nos",
+  "plano": "entrega",
+  "color": [
+   189,
+   45,
+   66
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Me dan factura?",
+  "titulo": [
+   "FACTURA",
+   "ELECTRÓNICA"
+  ],
+  "dato": "Para cafeterías, sodas y cocinas que llevan cuenta. Precio base, más IVA.",
+  "voz_p": "¿Me dan factura?",
+  "voz_r": "Sí, factura electrónica. Precio base, más IVA, como debe ser.",
+  "nota": "La factura no es burocracia: es estatus. Habla con el que lleva libros."
+ },
+ {
+  "n": 35,
+  "serie": "nos",
+  "plano": "pulpa",
+  "color": [
+   23,
+   63,
+   48
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Y si soy pequeño?",
+  "titulo": [
+   "DESDE",
+   "5 KILOS"
+  ],
+  "dato": "Mínimo 5 kg en Poás y 10 kg en las demás zonas. Nadie tiene que empezar grande.",
+  "voz_p": "¿Y si soy pequeño?",
+  "voz_r": "En Poás se empieza desde cinco kilos. En las demás zonas, desde diez.",
+  "nota": "Baja la barrera de entrada sin prometer nada que el sitio no diga."
+ },
+ {
+  "n": 36,
+  "serie": "nos",
+  "plano": "campo",
+  "color": [
+   255,
+   250,
+   243
+  ],
+  "acento": [
+   34,
+   32,
+   30
+  ],
+  "pregunta": "¿Y esto quién lo hace?",
+  "titulo": [
+   "ESTO ES",
+   "UNA FINCA"
+  ],
+  "dato": "En Poás, a la orilla del volcán. Recogida temprano, congelada el mismo día.",
+  "voz_p": "¿Y esto quién lo hace?",
+  "voz_r": "Una finca en Poás, a la orilla del volcán. La fruta se recoge temprano y se congela el mismo día.",
+  "nota": "La pieza de presentación: el lugar hace de logotipo."
+ },
+ {
+  "n": 38,
+  "serie": "nos",
+  "plano": "manos",
+  "color": [
+   189,
+   45,
+   66
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿A qué hora la recogen?",
+  "titulo": [
+   "ANTES QUE",
+   "EL SOL"
+  ],
+  "dato": "Recogida temprano y al congelador el mismo día. La hora es el sabor.",
+  "voz_p": "¿A qué hora la recogen?",
+  "voz_r": "Temprano: antes de que el sol caliente, y al congelador el mismo día.",
+  "nota": "La madrugada como prueba de frescura, sin decir «fresco»."
+ },
+ {
+  "n": 39,
+  "serie": "nos",
+  "plano": "congelada",
+  "color": [
+   34,
+   32,
+   30
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Y cuánto tarda en congelarse?",
+  "titulo": [
+   "DEL VOLCÁN",
+   "AL FRÍO"
+  ],
+  "dato": "El mismo día. Esa es toda la distancia: de la mata al congelador.",
+  "voz_p": "¿Cuánto tarda del campo al congelador?",
+  "voz_r": "El mismo día. Esa es toda la distancia: de la mata al frío.",
+  "nota": "El proceso contado como distancia, no como promesa."
+ },
+ {
+  "n": 40,
+  "serie": "nos",
+  "plano": "macro",
+  "color": [
+   189,
+   45,
+   66
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Por qué la congelada sabe mejor?",
+  "titulo": [
+   "MADURA",
+   "NO VERDE"
+  ],
+  "dato": "Se congela madura: no tiene que aguantar el viaje hasta una góndola.",
+  "voz_p": "¿Por qué la congelada sabe mejor que la fresca del súper?",
+  "voz_r": "Porque esa se recoge verde para que aguante el viaje. Esta madura en la mata.",
+  "nota": "La comparación incómoda, dicha sin insultar a nadie."
+ },
+ {
+  "n": 41,
+  "serie": "nos",
+  "plano": "entrega",
+  "color": [
+   23,
+   63,
+   48
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Y quién la trae?",
+  "titulo": [
+   "SIN",
+   "INTERMEDIARIOS"
+  ],
+  "dato": "Ruta desde Poás, tarifa plana por zona. De la finca a la puerta.",
+  "voz_p": "¿Y quién la trae hasta aquí?",
+  "voz_r": "Nosotros. De la finca a la puerta, sin intermediarios en medio.",
+  "nota": "Cierra el bloque de origen con la logística: el que siembra es el que entrega."
  }
 ]

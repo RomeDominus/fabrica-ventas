@@ -2444,6 +2444,478 @@
     ]
    },
    "defectos": []
+  },
+  {
+   "pieza": "cartel33_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos33_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 1.3611,
+     "foco": 0.02,
+     "nitidez": 606.1,
+     "parpadeo": 0.0015,
+     "dup": 0,
+     "emparejamientos_descartados": 5,
+     "negro": 0.4004,
+     "quemado": 0.0,
+     "contraste_rotulo": 16.1,
+     "plano": "barra",
+     "rotulo": "«¿Y quién me contesta?» / CONTESTA UNA PERSONA",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -13.87,
+    "tp": -1.49,
+    "lra": 1.9
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "barra",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "CONTESTA",
+       "UNA PERSONA"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel34_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos34_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.8914,
+     "foco": 0.022,
+     "nitidez": 331.8,
+     "parpadeo": 0.0068,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0,
+     "quemado": 0.0,
+     "contraste_rotulo": 5.58,
+     "plano": "entrega",
+     "rotulo": "«¿Me dan factura?» / FACTURA ELECTRÓNICA",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -14.05,
+    "tp": -1.45,
+    "lra": 2.3
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "entrega",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "FACTURA",
+       "ELECTRÓNICA"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel35_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos35_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.2518,
+     "foco": 0.007,
+     "nitidez": 731.6,
+     "parpadeo": 0.0045,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0804,
+     "quemado": 0.0,
+     "contraste_rotulo": 11.15,
+     "plano": "pulpa",
+     "rotulo": "«¿Y si soy pequeño?» / DESDE 5 KILOS",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -14.06,
+    "tp": -1.45,
+    "lra": 1.7
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "pulpa",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "DESDE",
+       "5 KILOS"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel36_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos36_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.2629,
+     "foco": 0.005,
+     "nitidez": 1093.6,
+     "parpadeo": 0.0037,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0,
+     "quemado": 0.0,
+     "contraste_rotulo": 6.16,
+     "plano": "campo",
+     "rotulo": "«¿Y esto quién lo hace?» / ESTO ES UNA FINCA",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -14.04,
+    "tp": -1.45,
+    "lra": 1.2
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "campo",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "ESTO ES",
+       "UNA FINCA"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel38_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos38_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.4985,
+     "foco": 0.031,
+     "nitidez": 226.8,
+     "parpadeo": 0.002,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0015,
+     "quemado": 0.0,
+     "contraste_rotulo": 5.88,
+     "plano": "manos",
+     "rotulo": "«¿A qué hora la recogen?» / ANTES QUE EL SOL",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -14.15,
+    "tp": -1.46,
+    "lra": 4.5
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "manos",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "ANTES QUE",
+       "EL SOL"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel39_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos39_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.3637,
+     "foco": 0.009,
+     "nitidez": 1428.9,
+     "parpadeo": 0.0022,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0,
+     "quemado": 0.0,
+     "contraste_rotulo": 13.74,
+     "plano": "congelada",
+     "rotulo": "«¿Y cuánto tarda en congelarse?» / DEL VOLCÁN AL FRÍO",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -14.15,
+    "tp": -1.46,
+    "lra": 1.4
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "congelada",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "DEL VOLCÁN",
+       "AL FRÍO"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel40_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos40_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.4219,
+     "foco": 0.018,
+     "nitidez": 271.1,
+     "parpadeo": 0.0057,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.3532,
+     "quemado": 0.0,
+     "contraste_rotulo": 6.03,
+     "plano": "macro",
+     "rotulo": "«¿Por qué la congelada sabe mejor?» / MADURA NO VERDE",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -13.73,
+    "tp": -1.47,
+    "lra": 1.2
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "macro",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "MADURA",
+       "NO VERDE"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
+  },
+  {
+   "pieza": "cartel41_v",
+   "formato": "9x16",
+   "archivo": "/home/user/salidas/fresas/FRESAS_nos41_8s_9x16.mp4",
+   "duracion": 8.5,
+   "medidas": [
+    {
+     "fotogramas": 71,
+     "recorrido": 0.7554,
+     "foco": 0.024,
+     "nitidez": 332.1,
+     "parpadeo": 0.0066,
+     "dup": 0,
+     "emparejamientos_descartados": 0,
+     "negro": 0.0,
+     "quemado": 0.0,
+     "contraste_rotulo": 11.08,
+     "plano": "entrega",
+     "rotulo": "«¿Y quién la trae?» / SIN INTERMEDIARIOS",
+     "t0": 0.3,
+     "t1": 6.25
+    }
+   ],
+   "audio": {
+    "i": -13.67,
+    "tp": -1.47,
+    "lra": 2.3
+   },
+   "geometria": {
+    "formato": "9x16",
+    "zona": {
+     "top": 290,
+     "bottom": 1248,
+     "left": 120,
+     "right": 880,
+     "iconos_y": 840
+    },
+    "cajas": [
+     {
+      "plano": "entrega",
+      "t0": 0.3,
+      "t1": 6.0,
+      "estilo": "banda",
+      "px": 148,
+      "lineas": [
+       "SIN",
+       "INTERMEDIARIOS"
+      ],
+      "rect": [
+       120,
+       592,
+       760,
+       1246
+      ]
+     }
+    ]
+   },
+   "defectos": []
   }
  ]
 }
