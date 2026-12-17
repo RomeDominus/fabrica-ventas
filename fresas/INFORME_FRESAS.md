@@ -116,7 +116,13 @@ No declaro calidad: la mido con `fresas/qa_fresas.py`, que aplica las mismas nor
 2. **Un plano no recorría** (`barra`, 1,95 % vs. 2,0 %). Un plano general mueve menos píxeles que un macro con el mismo gesto. Se cambió el gesto a lateral y se subió la intensidad por plano: **1,95 % → 14,8 %**.
 3. **La voz no cabía** en 5 de 7 planos del spot (hasta 1,9× de aceleración = ininteligible). Se reescribió el copy a presupuesto de ~14 caracteres por segundo y se subió el ritmo a +10 %: **7 de 7 caben**.
 4. **Las piezas sonaban bajito.** `loudnorm` en una sola pasada adivina: la primera tanda salió a **−16,5, −16,8 y −19,7 LUFS** (medido, no supuesto). Se pasó a two-pass con los valores medidos, se puso un compresor suave antes del normalizador y una segunda pasada de corrección: **−14,5 a −15,5 LUFS**, pico −1,45 dBTP.
-5. **Falso positivo de «negros tapados»:** el QA comparaba el recorte vertical contra el cuadro entero de la placa y acusaba al grado de tapar negros que ya estaban en la foto. Se corrigió la referencia para que compare **el mismo recorte**: 0 defectos, y la norma sigue viva.
+5. **Los rótulos verticales caían debajo de la interfaz.** Se midieron las zonas seguras
+   publicadas para 2026 (Meta: 14 % arriba, 35 % abajo, 6 % por lado; TikTok: 240 px arriba,
+   660 abajo y una columna de iconos desde y=840; Shorts: 288/672/48/192) y la caja de rótulo
+   estaba en y≈1344 sobre 1920: justo donde el pie del post la tapa. Ahora la caja se apoya en
+   y=826, la marca de agua baja a y=290 y todo se centra en x=500, porque la franja libre no
+   está centrada en el cuadro. El QA comprueba la geometría de cada caja, plano por plano.
+6. **Falso positivo de «negros tapados»:** el QA comparaba el recorte vertical contra el cuadro entero de la placa y acusaba al grado de tapar negros que ya estaban en la foto. Se corrigió la referencia para que compare **el mismo recorte**: 0 defectos, y la norma sigue viva.
 
 Todo el antes→después está en `fresas/REGISTRO_FRESAS.json`.
 
@@ -154,3 +160,6 @@ Todo el antes→después está en `fresas/REGISTRO_FRESAS.json`.
 | `fresas/ESCALETA.md` | biblioteca de planos y montajes |
 | `fresas/rodar_fresas.py` · `montar_fresas.py` · `rotular.py` · `musica_fresas.py` · `qa_fresas.py` | la fábrica |
 | `fresas/REGISTRO_FRESAS.json` | antes → después de cada reparación |
+| `salidas/PANEL_VIDEOS.html` | panel de seguimiento: todo lo rodado, medido y con su estado |
+| `fresas/GUIONES_20.md` | 20 guiones por formato y plataforma, toma por toma |
+| `fresas/guiones20.json` | los mismos 20, en formato legible por la fábrica |
