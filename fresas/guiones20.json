@@ -461,7 +461,7 @@
   "duracion": "8,4 s",
   "objetivo": "precio",
   "gancho": "14 onzas, ni más ni menos",
-  "estado": "rodado · pendiente de subir",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -472,7 +472,7 @@
   "duracion": "15 s",
   "objetivo": "uso",
   "gancho": "Tres ingredientes",
-  "estado": "rodado · v2 con CTA · pendiente de subir",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md",
   "pieza": "FRESAS_d47_15s_9x16"
@@ -484,7 +484,7 @@
   "duracion": "15 s",
   "objetivo": "uso",
   "gancho": "Hora pico en la soda",
-  "estado": "rodado · pendiente de subir",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md",
   "pieza": "FRESAS_d48_15s_9x16"
@@ -496,7 +496,7 @@
   "duracion": "8,4 s",
   "objetivo": "uso",
   "gancho": "Para el pan del domingo",
-  "estado": "rodado · pendiente de subir",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md",
   "pieza": "FRESAS_nos49_8s_9x16"
@@ -508,7 +508,7 @@
   "duracion": "15 s",
   "objetivo": "uso",
   "gancho": "El postre de cinco minutos",
-  "estado": "rodado · pendiente de subir",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md",
   "pieza": "FRESAS_d50_15s_9x16"
@@ -520,7 +520,7 @@
   "duracion": "8,4 s",
   "objetivo": "uso",
   "gancho": "Sin azúcar añadida, solo fruta",
-  "estado": "rodado · pendiente de subir",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md",
   "pieza": "FRESAS_nos51_8s_9x16"
@@ -532,7 +532,7 @@
   "duracion": "8,4 s",
   "objetivo": "confianza",
   "gancho": "¿Se me derrite en el camino?",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -543,7 +543,7 @@
   "duracion": "8,4 s",
   "objetivo": "confianza",
   "gancho": "¿Cómo se paga?",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -554,7 +554,7 @@
   "duracion": "8,4 s",
   "objetivo": "confianza",
   "gancho": "¿Es fresa nacional?",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -565,7 +565,7 @@
   "duracion": "8,4 s",
   "objetivo": "confianza",
   "gancho": "¿Y si no me gusta?",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -576,7 +576,7 @@
   "duracion": "30 s",
   "objetivo": "confianza",
   "gancho": "Para cafeterías que llevan cuenta",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -587,7 +587,7 @@
   "duracion": "8,4 s",
   "objetivo": "encuentro",
   "gancho": "Guardá este video",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -598,7 +598,7 @@
   "duracion": "8,4 s",
   "objetivo": "encuentro",
   "gancho": "El nombre completo",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -609,7 +609,7 @@
   "duracion": "8,4 s",
   "objetivo": "encuentro",
   "gancho": "Para el vecino de Poás",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -620,7 +620,7 @@
   "duracion": "15 s",
   "objetivo": "encuentro",
   "gancho": "La ruta de la entrega",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  },
@@ -631,7 +631,7 @@
   "duracion": "15 s",
   "objetivo": "encuentro",
   "gancho": "Que no falte",
-  "estado": "guion",
+  "estado": "hecho",
   "archivo": "",
   "documento": "fresas/GUIONES_30.md"
  }

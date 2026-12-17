@@ -119,8 +119,9 @@ def main() -> None:
                 rodar(nombre, placa, 8.5, mov, cx, inten * 3.4, sufijo="_cartel")
         return
     if "--largos" in sys.argv:
+        quiero_l = pedidos or LARGOS      # con nombres, se ruedan ESOS a 7 s
         for (nombre, placa, dur, mov, cx, inten) in SHOTS:
-            if nombre in LARGOS:
+            if nombre in quiero_l:
                 # el mismo gesto repartido en 7 s movería la mitad de píxeles por plano;
                 # para que el plano respire y siga midiendo recorrido, se sube la amplitud
                 rodar(nombre, placa, 7.0, mov, cx, inten * 2.9, sufijo="_largo")

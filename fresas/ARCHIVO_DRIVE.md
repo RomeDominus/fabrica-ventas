@@ -47,3 +47,31 @@ Las miniaturas de las cinco piezas archivadas están en `salidas/poster/*.jpg` (
 
 Antes de añadir una tanda nueva: `du -sh --exclude=.cache .` y, si pasa de 115 MB, archivar
 otra pieza con el mismo procedimiento.
+
+## Archivado el 17-dic-2026 — bloques C, D, E y F (43-61)
+
+Las dieciséis piezas del tramo final están en Drive, con póster local y auditoría PASS.
+El taller se queda en 90 MB porque cada MP4 se borra **después** de subirlo y de guardar
+su tamaño y su miniatura (`fresas/archivar.py`).
+
+| Pieza | Peso | Drive | Qué es |
+|---|---|---|---|
+| `FRESAS_d47_15s_9x16` | — MB | `11K8MNbV5OlY8xaYukxqEITfZAddONKO6` | 47 · v2 con pie de contacto |
+| `FRESAS_d48_15s_9x16` | — MB | `1ygWxv0JU1aq0d7MwYDWUY0eFx6C-MenZ` | 48 · hora pico en la soda |
+| `FRESAS_d50_15s_9x16` | 5.64 MB | `1PKAPkwnvUcciOfctk0OaLE9MNkMsEiJ1` | 50 · el postre de cinco minutos |
+| `FRESAS_d56_30s_9x16` | 10.61 MB | `186kVGSM2tlbEB1P5UPO_CrPVnMvx_UYy` | 56 · para cafeterías que llevan cuenta |
+| `FRESAS_d60_15s_9x16` | 5.12 MB | `16B_Kg2ugOYjO9_iCAxnBV62u8v9U9TV2` | 60 · la ruta de la entrega |
+| `FRESAS_d61_15s_9x16` | 5.34 MB | `1RG0EWsK3Ds24AEWbs9dHExx83WyEe4t9` | 61 · que no falte |
+| `FRESAS_nos46_8s_9x16` | 2.61 MB | `1gL6vB7VL0SME_TJPoGiTKCwNvn45YRVN` | 46 · 14 onzas por vaso |
+| `FRESAS_nos49_8s_9x16` | 3.01 MB | `1dc1l1N_P7SiAHbnsIpA1f6vlfSE9j-hF` | 49 · para el pan del domingo |
+| `FRESAS_nos51_8s_9x16` | 3.06 MB | `11diWHLmb9efJk0gK8ij5ezLxn2vG8dwB` | 51 · solo fruta |
+| `FRESAS_nos52_8s_9x16` | 3.0 MB | `1nniA_H06tDaOyUpkBrUVfRnKRTEK2YN5` | 52 · llega congelada |
+| `FRESAS_nos53_8s_9x16` | 3.3 MB | `1zo2rrfsy82b3T5HZ2NEH8-ZGrhuFU-7C` | 53 · nada de checkout |
+| `FRESAS_nos54_8s_9x16` | 2.91 MB | `1d4SUtuxpXkd-baXvL1PSCIoUJeW_TBuR` | 54 · hecha aquí |
+| `FRESAS_nos55_8s_9x16` | 2.46 MB | `1SvW6RQUMo2U3OZ3GZsw_qEP4mVTmEMPy` | 55 · habla con alguien |
+| `FRESAS_nos57_8s_9x16` | 2.39 MB | `1Uw9PbZ8OmdsjZYwh_c7y0-daClqzf3kU` | 57 · guardá este video |
+| `FRESAS_nos58_8s_9x16` | 2.91 MB | `1jZnsnYHZR4CaRgSFzx8NQ9mDlrFGP2U2` | 58 · el nombre completo |
+| `FRESAS_nos59_8s_9x16` | 2.71 MB | `10DXBwP7AexjZxsJ5ddNlYoyOrLyG4N3j` | 59 · para el vecino de Poás |
+
+El detalle medido de cada una (loudness, true peak, contraste por caja, rótulos) está en
+`fresas/build/auditoria.json`; las hojas de contacto, en `fresas/qa_visual/`.

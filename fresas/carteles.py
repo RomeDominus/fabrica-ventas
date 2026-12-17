@@ -135,6 +135,61 @@ SPECS = [
          nota="Cierre de la serie: la tesis de la marca, en dos palabras."),
 ]
 
+# --- ENCUENTRO, bloque E «objeciones y confianza» (52-56) y bloque F «cómo nos encuentran» (57-61) ---
+# La voz de estas siete es la del que ya quiere comprar y le falta un dato para decidirse.
+SPECS += [
+    dict(n=52, serie="nos", plano="congelada", color=VERDE, acento=MIEL,
+         pregunta="¿Y si se me derrite en el camino?",
+         titulo=["LLEGA", "CONGELADA"],
+         dato="Va congelada y llega congelada. Poás, tarifa plana por zona.",
+         voz_p="¿Y si se me derrite en el camino?",
+         voz_r="Va congelada y llega congelada. Si llega blanda, no la recibe.",
+         nota="La objeción logística, resuelta con lo que sí pasa: la cadena de frío."),
+    dict(n=53, serie="nos", plano="barra", color=ROJO, acento=CREMA,
+         pregunta="¿Tengo que pagar en línea?",
+         titulo=["NADA DE", "CHECKOUT"],
+         dato="Atención humana · factura electrónica · base + IVA.",
+         voz_p="¿Tengo que pagar en línea?",
+         voz_r="No hay checkout: se coordina por WhatsApp y se emite factura.",
+         nota="En una soda el que paga es el dueño: quiere factura, no un carrito."),
+    dict(n=54, serie="nos", plano="campo", color=TINTA, acento=MIEL,
+         pregunta="¿Esto es fresa de afuera?",
+         titulo=["HECHA", "AQUÍ"],
+         dato="Poás, Costa Rica · sin intermediarios.",
+         voz_p="¿Esto es fresa de afuera?",
+         voz_r="Es de Poás. Se recoge aquí y se congela aquí.",
+         nota="Origen como respuesta, no como discurso: una pregunta, dos palabras."),
+    dict(n=55, serie="nos", plano="macro", color=VERDE, acento=CREMA,
+         pregunta="¿Y si no me gusta?",
+         titulo=["HABLA", "CON ALGUIEN"],
+         dato="WhatsApp 6065 1612 · atención humana.",
+         voz_p="¿Y si no me gusta?",
+         voz_r="Me lo dice por WhatsApp. Aquí contesta una persona.",
+         nota="No se promete devolución (el sitio no la ofrece): se promete conversación."),
+    dict(n=57, serie="nos", plano="batido", color=ROJO, acento=MIEL,
+         pregunta="¿Y después cómo lo pido?",
+         titulo=["GUARDÁ", "ESTE VIDEO"],
+         dato="WhatsApp 6065 1612 · fresas-costa-rica.vercel.app",
+         voz_p="¿Y después cómo lo pido?",
+         voz_r="Guardá el video. El número está en pantalla y en el sitio.",
+         nota="Pide el guardado, que es la señal que más pesa para que la pieza vuelva."),
+    dict(n=58, serie="nos", plano="campo", color=TINTA, acento=CREMA,
+         pregunta="¿Cómo los busco?",
+         titulo=["FRESAS DE", "COSTA RICA"],
+         dato="La fresa es de Poás · atención por WhatsApp.",
+         voz_p="¿Cómo los busco?",
+         voz_r="Fresas de Costa Rica. La fresa es de Poás y se pide por WhatsApp.",
+         nota="El nombre completo en pantalla: es lo que se teclea en el buscador."),
+    dict(n=59, serie="nos", plano="entrega", color=VERDE, acento=MIEL,
+         pregunta="¿Y si vivo aquí mismo?",
+         titulo=["EN POÁS", "₡0 ENVÍO"],
+         dato="Mínimo 5 kg en Poás · tarifa plana por zona.",
+         voz_p="¿Y si vivo aquí mismo?",
+         voz_r="En Poás no se cobra envío. El mínimo son cinco kilos.",
+         nota="El vecino de Poás es el cliente más barato de servir: se le dice en pantalla."),
+]
+
+
 CONTACTO = dict(tel="6065 1612", sitio="fresas-costa-rica.vercel.app",
                 linea="PEDIDOS POR WHATSAPP · SIN CHECKOUT",
                 pie="sin checkout · factura electrónica · atención humana",
@@ -570,6 +625,10 @@ def montar(spec: dict, formato: str) -> dict:
     subprocess.run([M.ffmpeg(), "-y", "-v", "error", "-i", mudo, "-i", final_wav,
                     "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "192k", "-movflags", "+faststart", final], check=True)
+    # LAZO CERRADO sobre el MP4, igual que en los montajes: `normalizar()` trabaja sobre el
+    # wav y se queda corta en las piezas donde la voz entra tarde (54 y 55 salieron a −16,7
+    # LUFS: dentro del wav, fuera de la norma del archivo final). Aquí se mide el archivo.
+    M.ajustar_mp4(final)
     print(f"  ✓ {nombre} · {os.path.getsize(final)/1048576:.2f} MB")
     return dict(pieza=clave, archivo=final, formato=formato, duracion=round(dur, 2),
                 voz=[dict(linea=0, texto=spec["voz_p"], dur=round(M.dur_wav(f'{BUILD}/{clave}_p.wav'), 2)),

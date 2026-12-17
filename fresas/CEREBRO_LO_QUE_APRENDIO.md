@@ -360,3 +360,18 @@ texto oscuro, fondo oscuro.
 
 **Regla:** cuando el color se elige midiendo, se mide **donde va la letra**, no el promedio de
 la zona. Y toda caja que lleve texto se declara en la geometría, aunque sea letra pequeña.
+
+---
+
+## Lección 25 · Los carteles no cerraban el lazo de sonido (y se quedaban 2,5 dB bajos)
+Las piezas 54 y 55 salieron a **−16,7 y −16,6 LUFS**: fuera de la banda de plataforma
+(−15,5 a −13,0) y con FAIL del auditor. El montaje sí cerraba el lazo sobre el MP4
+(`ajustar_mp4`), pero **`carteles.py` se quedaba en `normalizar()`**, que trabaja sobre el wav
+y se queda corta cuando la voz entra tarde sobre la música.
+
+**Arreglo:** `carteles.montar()` termina con `ajustar_mp4(final)`, igual que los montajes: se
+mide el archivo codificado y se corrige con `-c:v copy`. Las dos piezas quedaron en −14,26 y
+−14,18 LUFS sin volver a renderizar imagen.
+
+**Regla:** cualquier camino que produzca un MP4 termina en el mismo lazo cerrado. Si hay dos
+caminos (cartel y montaje), el lazo se comparte, no se copia.

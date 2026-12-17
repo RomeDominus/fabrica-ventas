@@ -186,6 +186,28 @@ D48 = [
 ]
 
 PIEZAS["d48"] = dict(formato="9x16", nombre="FRESAS_d48_15s_9x16", lineas=D48, estilo="sub")
+# --- bloque E (56) y bloque F (60, 61): las piezas con voz completa ---------------------
+# 56 es la única de 30 s: va a un dueño de soda, que decide con números, no con estética.
+D56 = [
+    ("barra", 0.0, 6.4, "SI SU SODA\nSIRVE BATIDOS", "Si su soda sirve batidos, esto le cambia la cuenta.", "sub"),
+    ("pulpa", 0.3, 6.4, "35 VASOS\nPOR PACK", "Un pack rinde treinta y cinco vasos.", "sub"),
+    ("batido", 0.3, 6.4, "NO SE PASA", "La pulpa no se pasa porque está congelada.", "sub"),
+    ("entrega", 0.3, 6.4, "≈₡414\nEL VASO", "Se pide por WhatsApp, con factura electrónica.", "sub", CTA),
+]
+D60 = [
+    ("entrega", 0.0, 4.0, "DE POÁS", "Sale de Poás para Alajuela, Heredia y San José.", "sub"),
+    ("campo", 0.3, 4.0, "Y TAMBIÉN\nLIBERIA", "Y también llega a Liberia y Bagaces.", "sub"),
+    ("congelada", 0.3, 4.2, "TARIFA PLANA\nPOR ZONA", "Tarifa plana por zona.", "sub", CTA),
+]
+D61 = [
+    ("campo", 0.0, 4.0, "QUE NO\nFALTE", "Que no falte fresa en la casa.", "sub"),
+    ("congelada", 0.3, 4.0, "NI EN LA SODA", "Que no falte en la soda.", "sub"),
+    ("batido", 0.3, 4.2, "UN PACK\nRINDE", "Un pack rinde y no se pasa.", "sub", CTA),
+]
+PIEZAS["d56"] = dict(formato="9x16", nombre="FRESAS_d56_30s_9x16", lineas=D56, estilo="sub")
+PIEZAS["d60"] = dict(formato="9x16", nombre="FRESAS_d60_15s_9x16", lineas=D60, estilo="sub")
+PIEZAS["d61"] = dict(formato="9x16", nombre="FRESAS_d61_15s_9x16", lineas=D61, estilo="sub")
+
 PIEZAS["d47"] = dict(formato="9x16", nombre="FRESAS_d47_15s_9x16", lineas=D47, estilo="sub")
 PIEZAS["d50"] = dict(formato="9x16", nombre="FRESAS_d50_15s_9x16", lineas=D50, estilo="sub")
 
