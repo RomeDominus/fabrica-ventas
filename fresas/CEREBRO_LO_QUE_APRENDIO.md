@@ -446,3 +446,21 @@ duración, loudness y auditoría** de las 80 que viven en Drive. El id de Drive 
 disco) + `catalogo_fichas.json` (lo medido a mano) y emite `build/catalogo.json` y
 `salidas/fresas/CATALOGO.md`. El registro del taller es para montar; el catálogo es para
 entregar.
+
+## Lección 34 · Lo que sube el cuerpo de un rótulo es decir menos, no partir más
+Los tres WARN de la tanda anterior (79, 71 y 83 px) se arreglaron con la única palanca que
+quedaba: **quitar texto**. «PULPA ₡13.000 / MERMELADA / ₡7.800» → «PULPA NO ES MERMELADA»;
+«¿CUÁNTO PAGÁS EL KILO?» → «¿A CÓMO EL KILO?» (que además es como se pregunta en Costa Rica);
+«DESDE POÁS / TARIFA / PLANA POR ZONA» → «TARIFA PLANA POR ZONA». Los tres dieron **PASS**.
+La regla, ya sin excepciones: tres líneas no son una solución, son un síntoma.
+
+## Lección 35 · La tarjeta de archivo no sirve para Stories (y hay que maquetarla aparte)
+`montar.tarjeta()` sangra hasta el borde: su tipo arranca en x=72, y la zona segura del 9:16
+empieza en x=120. Reutilizarla para el guion 14 habría dado un FAIL de zona en once cajas.
+Se maquetó `graficos_fresas.tarjeta_precios()` con todo el tipo dentro de la zona (x 140…760),
+el CTA arriba de y=1248 y ornamento —marca de agua, silueta— fuera de la zona, que es lo único
+que puede sangrar. Dos detalles que costaron un render cada uno:
+· el **push-in del 3,5 %** desplaza todo respecto al centro, así que el rect que se declara al
+auditor se calcula **ya zoomeado** (`_zoom_rect`), no con las coordenadas del diseño;
+· el bloque de contacto se apila **de arriba abajo**: se declara el alto real y se comprueba
+contra el pie antes de renderizar, no después.

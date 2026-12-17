@@ -1,6 +1,6 @@
 # Catálogo de entregas · FRESAS DE COSTA RICA
 
-93 archivos subidos a Drive (carpeta `1go093nIMe2b3dhvBCFtZiS0g6aCKq13r`).
+96 archivos subidos a Drive (carpeta `1go093nIMe2b3dhvBCFtZiS0g6aCKq13r`).
 
 | archivo | formato | seg | LUFS | auditoría | Drive |
 |---|---|---|---|---|---|
@@ -12,13 +12,16 @@
 | `FRESAS_cuenta_21s_9x16` | 9:16 | 21.0 | — | — | None |
 | `FRESAS_d03_23s_9x16` | 9:16 | 23.0 | — | — | Drive 1QPMhDeRqlXKmiQjCldrLAZ7bdcwfsCu9 |
 | `FRESAS_d04_30s_9x16` | 9:16 | 30.0 | — | — | Drive 1umQYj9pip5Xc0iYmm3NSechzKHdMGqgA |
-| `FRESAS_d05_34s_9x16` | 9:16 | 34.0 | — | — | Drive 1dGEW0rwP64KwAxYvolzHrua5LZM2mZIy |
+| `FRESAS_d05_34s_9x16` | 9:16 | 34.0 | — | — | Drive 1g_zxQ8FxYgbevNdp7wWrNxyBuJ98Ujet (v2 PASS) |
+| `FRESAS_d06_15s_9x16` | 9:16 | 15.0 | — | — | Drive 1hqIXGnbRvHqAG9mtors7RBC7dFyQ1oNb |
+| `FRESAS_d08_45s_9x16` | 9:16 | 45.0 | — | — | Drive 1mz_wksiLugybt8bFAJKAeBVIWrGOdjOj |
 | `FRESAS_d09_30s_9x16` | 9:16 | 30.0 | — | — | Drive 1kbHw7vB7TZqAlqaAv-c3d2QpEyjF45Kn |
 | `FRESAS_d10_90s_16x9` | 16:9 | 90.0 | — | — | Drive 1PrTxVA6a1XwB4fhnFQLV7d8INEsNmNvc |
 | `FRESAS_d11_6s_16x9` | 16:9 | 6.0 | — | — | Drive 1z3s7-54xf4l-QKfHJJ7EC8XJV8QZXOG6 |
-| `FRESAS_d13a_7s_9x16` | 9:16 | 7.0 | — | — | Drive 1EGHTA5O1x0s5n-fDWcjkD5DqBKQVnPM4 |
-| `FRESAS_d13b_7s_9x16` | 9:16 | 7.0 | — | — | Drive 13u5vPDsIQUUwuqqxElVj4Bbq8AT6ERSs |
+| `FRESAS_d13a_7s_9x16` | 9:16 | 7.0 | — | — | Drive 1TwQJuIoASZzb0DKVgj5Tg9dA0rDL85SK (v2 PASS) |
+| `FRESAS_d13b_7s_9x16` | 9:16 | 7.0 | — | — | Drive 1KbZbGvfGg02m-HR70SDZUdqSXsiqVFfY (v2 PASS) |
 | `FRESAS_d13c_7s_9x16` | 9:16 | 7.0 | — | — | Drive 1lYDJpRHP59g241ptS7pq48oeLQVNI_6t |
+| `FRESAS_d14_10s_9x16` | 9:16 | 10.0 | — | — | Drive 1MmJR_WyODupeV4Q_b--wRsMGsDlC0A5t |
 | `FRESAS_d15_12s_4x5` | 4:5 | 12.0 | — | — | Drive 1HkTbfbLkRtulmKJrEE4fbzTMG6ssYIfz |
 | `FRESAS_d16_12s_4x5` | 4:5 | 12.0 | — | — | Drive 1JUHFPFdj54W9APydBUET6D6nZdn_jjy4 |
 | `FRESAS_d17_8s_16x9` | 16:9 | 8.0 | — | — | Drive 1taffRodbRnjoM1wSmKu9Z6UnHfuSAeMD |

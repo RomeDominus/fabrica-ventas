@@ -239,7 +239,9 @@ D05 = [
     ("congelada", 0.3, 5.8, "1 · COMPRAR\nPOR PESO", "Uno: comprar por peso sin saber qué rinde.", "sub"),
     ("batido", 0.3, 5.6, "≈35 BATIDOS\nDE 14 OZ", "Un pack rinde treinta y cinco batidos.", "sub"),
     ("pulpa", 0.3, 5.6, "2 · PULPA\nNO ES MERMELADA", "Dos: creer que la pulpa es mermelada.", "sub"),
-    ("mermelada", 0.3, 5.6, "PULPA ₡13.000\nMERMELADA\n₡7.800", "Son cosas distintas y precios distintos.", "sub"),
+    # 79 px = 4,1 % del alto. Partir el rótulo en tres líneas no subió el cuerpo: lo que lo
+    # sube es decir menos. El precio ya lo dice la voz y lo repite la tarjeta de cierre.
+    ("mermelada", 0.3, 5.6, "PULPA\nNO ES\nMERMELADA", "Son cosas distintas y precios distintos.", "sub"),
     ("barra", 0.3, 3.0, "3 · PREGUNTE\nLA RUTA", "Tres: no preguntar por la ruta.", "sub"),
     ("entrega", 0.3, 4.0, "TARIFA PLANA\nPOR ZONA", "Hay tarifa plana por zona.", "sub", CTA),
 ]
@@ -293,8 +295,11 @@ D20 = [
     ("pulpa", 0.3, 3.4, "MERMELADA\n2 KG · ₡7.800", "", "sub", CTA),
 ]
 # 13 · encuesta de Stories, tres placas de 7 s (sin voz; el sticker se pone al publicar)
-D13A = [("macro", 0.0, 7.0, "¿CUÁNTO\nPAGÁS EL\nKILO?", "", "sub")]
-D13B = [("campo", 0.0, 7.0, "DESDE POÁS\nTARIFA\nPLANA POR ZONA", "", "sub")]
+# 71 px = 3,7 %: «¿CUÁNTO PAGÁS EL KILO?» en tres líneas no iba a subir del suelo nunca.
+# En Costa Rica la pregunta se hace corta y así entra grande: «¿a cómo el kilo?».
+D13A = [("macro", 0.0, 7.0, "¿A CÓMO\nEL KILO?", "", "sub")]
+# 83 px = 4,3 %: sobraba «DESDE POÁS» (el plano ya lo dice y la marca está en pantalla)
+D13B = [("campo", 0.0, 7.0, "TARIFA PLANA\nPOR ZONA", "", "sub")]
 D13C = [("entrega", 0.0, 7.0, "PACK 5 KG\n₡14.500 BASE", "", "sub", CTA)]
 # 18 · la placa que se mueve del carrusel (las otras cinco son fijas)
 D18 = [("batido", 0.0, 6.0, "≈35 BATIDOS\nDE 14 OZ", "", "sub")]
@@ -319,6 +324,30 @@ _pieza("d13a", "FRESAS_d13a_7s_9x16", D13A, tarjeta=False)
 _pieza("d13b", "FRESAS_d13b_7s_9x16", D13B, tarjeta=False)
 _pieza("d13c", "FRESAS_d13c_7s_9x16", D13C, tarjeta=False)
 _pieza("d18", "FRESAS_d18_6s_4x5", D18, formato="4x5", tarjeta=False)
+
+# ── guiones 6, 8 y 14 (el resto del primer lote, cerrado el 17-12-2026) ─────────────
+# 6 · POV soda en hora pico. El guion pedía una placa de barra con gente y prisa real y no
+# la hay: esto es la VERSIÓN B que el propio guion autoriza —barra + batido— y se declara
+# como tal, sin inventar clientes ni comandas. Sin locución: el POV se lee.
+D06 = [
+    ("barra", 0.0, 3.0, "POV: 6 PM\nOCHO BATIDOS", "", "sub"),
+    ("barra", 0.3, 5.8, "LA FRESA\nNO PUEDE FALTAR", "", "sub"),
+    ("batido", 0.3, 4.0, "UN PACK =\n≈35 BATIDOS", "", "sub"),
+    ("entrega", 0.3, 3.0, "WHATSAPP\n6065 1612", "", "sub", CTA),
+]
+# 8 · Shorts 45 s «cuánto rinde un pack». Manual, no anuncio: qué entra, qué rinde, qué se
+# guarda. Cierra en tarjeta porque el último dato es una lista de precios.
+D08 = [
+    ("congelada", 0.0, 4.0, "RINDE UN PACK\nDE 5 KG", "Cuánto rinde un pack de cinco kilos.", "sub"),
+    ("macro", 0.3, 6.0, "≈35 BATIDOS\nDE 14 OZ", "Rinde unos treinta y cinco batidos de catorce onzas.", "sub"),
+    ("pulpa", 0.3, 6.0, "PULPA 1 KG\n₡13.000", "La pulpa viene en bolsa de un kilo.", "sub"),
+    ("mermelada", 0.3, 6.0, "MERMELADA 2 KG\n₡7.800", "La mermelada, en cubeta de dos kilos.", "sub"),
+    ("batido", 0.3, 6.0, "EL AZÚCAR\nES SUYO", "El rendimiento es de fruta sola: el azúcar y la leche los pone usted.", "sub"),
+    ("entrega", 0.3, 6.0, "MÍNIMO 5 KG\nEN POÁS", "El mínimo en Poás son cinco kilos.", "sub"),
+    ("barra", 0.3, 6.0, "SODAS,\nCAFETERÍAS,\nHELADERÍAS", "Para sodas, cafeterías y heladerías.", "sub"),
+]
+_pieza("d06", "FRESAS_d06_15s_9x16", D06, tarjeta=False)
+_pieza("d08", "FRESAS_d08_45s_9x16", D08)
 
 PIEZAS["d47"] = dict(formato="9x16", nombre="FRESAS_d47_15s_9x16", lineas=D47, estilo="sub")
 PIEZAS["d50"] = dict(formato="9x16", nombre="FRESAS_d50_15s_9x16", lineas=D50, estilo="sub")

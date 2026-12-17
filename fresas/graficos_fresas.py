@@ -326,6 +326,15 @@ def _diseno(W: int, H: int, fmt: str) -> dict:
                         pie_y + int(pie * 1.35)] if pie else None)
 
 
+def _marca(lado: int, color, alpha: int = 255) -> Image.Image:
+    """Silueta de la fresa en un solo color: marca de agua, no logotipo."""
+    f = _fresa(lado)
+    m = f.getchannel("A")
+    out = Image.new("RGBA", f.size, color + (0,))
+    out.putalpha(m.point(lambda v: int(v * alpha / 255)))
+    return out
+
+
 def _medallon(R: int, arco: bool = True) -> Image.Image:
     """El medallón a 4× y reducido: aro, doble filete, fresa y los dos arcos de texto."""
     med = Image.new("RGBA", (2 * R * SS, 2 * R * SS), (0, 0, 0, 0))
@@ -599,6 +608,118 @@ def carrusel() -> list[str]:
     return hechas
 
 
+# ─────────────────────────────────────────────────────────── tarjeta de precios (d14)
+def _musica(dur: float) -> str:
+    """Marimba del taller para `dur` segundos, normalizada a −14 LUFS (dos pasadas)."""
+    mus = f"{BUILD}/musica.wav"
+    if not os.path.exists(mus) or M._duracion(mus) < dur + 1:
+        MU.generar(dur + 3, mus)
+    crudo = f"{BUILD}/_mus_crudo.wav"
+    subprocess.run([M.ffmpeg(), "-y", "-loglevel", "error", "-i", mus, "-t", f"{dur:.2f}",
+                    "-af", "afade=t=out:st=%.2f:d=%.2f" % (dur - 1.0, 1.0),
+                    "-ar", "48000", "-ac", "2", crudo], check=True)
+    pista = f"{BUILD}/_mus_final.wav"
+    M.normalizar(crudo, pista, dur)
+    os.remove(crudo)
+    return pista
+
+
+def _zoom_rect(rect, W, H, esc):
+    """Rect declarado al auditor tras el zoom: se expande sobre el centro del cuadro."""
+    cx, cy = W / 2, H / 2
+    x0, y0, x1, y1 = rect
+    return [int(cx + (x0 - cx) * esc) - 4, int(cy + (y0 - cy) * esc) - 4,
+            int(cx + (x1 - cx) * esc) + 4, int(cy + (y1 - cy) * esc) + 4]
+
+
+def tarjeta_precios(dur: float = 10.0, pista: str | None = None) -> str:
+    """d14 · Stories 10 s «precios de hoy».
+
+    La tarjeta de cierre del taller (`montar.tarjeta`) es una pieza de archivo que sangra
+    hasta el borde: su tipo arranca en x=72 y no respeta la zona segura del 9:16. Para
+    Stories —donde el pulgar tapa y la interfaz come— se maqueta aquí, con todo el tipo
+    dentro de la zona y un push-in lentísimo para que no parezca una foto fija.
+    """
+    W, H = 1080, 1920
+    Z = rotular.ZONA["9x16"]
+    x0, x1 = Z["left"] + 20, Z["right"] - 120          # 140 … 760
+    filas = [("FRESA CONGELADA · PACK 5 KG", "₡14.500"),
+             ("PULPA NATURAL · BOLSA 1 KG", "₡13.000"),
+             ("MERMELADA · CUBETA 2 KG", "₡7.800")]
+
+    im = _fondo(W, H)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 250), fill=VERDE)
+    boxes = []
+    # ornamentos: van FUERA de la zona segura a propósito — no son texto, son marca
+    mk = _marca(150, MIEL, 230)
+    im.paste(mk, (W // 2 - 75, 42), mk)
+    agua = _marca(560, (36, 82, 63), 255)
+    im.paste(agua, (W // 2 - 280, 1300), agua)
+    d = ImageDraw.Draw(im)
+    txt(d, (x0, 322), "PRECIOS HOY", 96, TINTA, track=0.01)
+    boxes.append(dict(plano="titular", estilo="caja", px=96, lineas=["PRECIOS HOY"],
+                      rect=[x0, 322, x0 + 640, 322 + 118]))
+    txt(d, (x0, 452), "BASE + IVA · TARIFA PLANA POR ZONA", 30, (108, 100, 88), track=0.06)
+    boxes.append(dict(plano="bajada", estilo="pie", px=30, pie=True,
+                      lineas=["BASE + IVA · TARIFA PLANA POR ZONA"],
+                      rect=[x0, 446, x1 + 40, 496]))
+    d.line([(x0, 512), (x1, 512)], fill=VERDE, width=4)
+    y = 540
+    for k, (nombre, precio) in enumerate(filas):
+        if k:
+            d.line([(x0, y - 18), (x1 - 40, y - 18)], fill=(222, 214, 202), width=2)
+        txt(d, (x0, y), nombre, 32, (108, 100, 88), track=0.04)
+        boxes.append(dict(plano=f"nombre{k + 1}", estilo="pie", px=32, pie=True,
+                          lineas=[nombre], rect=[x0, y - 4, x0 + 540, y + 40]))
+        txt(d, (x0, y + 44), precio, 88, ROJO, track=0.01, alt=True)
+        boxes.append(dict(plano=f"precio{k + 1}", estilo="caja", px=88, lineas=[precio],
+                          rect=[x0, y + 40, x0 + 400, y + 152]))
+        y += 158
+    # el bloque de contacto se apila DE ARRIBA hacia abajo: con el push-in del 3,5 % todo
+    # lo que se declare tiene que quedar por encima de y=1248 (pie de la zona del 9:16)
+    d.rectangle((0, 1020, W, H), fill=VERDE)
+    txt(d, (x0, 1042), "PEDÍ POR WHATSAPP · SIN CHECKOUT", 34, MIEL, track=0.05)
+    boxes.append(dict(plano="pie_contacto", estilo="pie", px=34, pie=True,
+                      lineas=["PEDÍ POR WHATSAPP · SIN CHECKOUT"],
+                      rect=[x0, 1036, x0 + 600, 1086]))
+    txt(d, (x0, 1092), "6065 1612", 92, CREMA, track=0.02, alt=True)
+    boxes.append(dict(plano="telefono", estilo="caja", px=92, lineas=["6065 1612"],
+                      rect=[x0, 1086, x0 + 560, 1086 + 112]))
+
+    ff = M.ffmpeg()
+    mudo = f"{BUILD}/d14_mudo.mp4"
+    proc = subprocess.Popen([ff, "-y", "-v", "error", "-f", "rawvideo", "-pixel_format", "rgb24",
+                             "-video_size", f"{W}x{H}", "-framerate", str(FPS), "-i", "-",
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                             "-threads", "2", "-pix_fmt", "yuv420p", mudo],
+                            stdin=subprocess.PIPE)
+    n, ESC = int(dur * FPS), 1.035
+    for i in range(n):
+        esc = 1 + (ESC - 1) * (i / max(1, n - 1))
+        g = im.resize((int(W * esc), int(H * esc)), Image.BICUBIC)
+        ox, oy = (g.width - W) // 2, (g.height - H) // 2
+        proc.stdin.write(g.crop((ox, oy, ox + W, oy + H)).tobytes())
+    proc.stdin.close()
+    proc.wait()
+
+    if pista is None:
+        pista = _musica(dur)
+    fin = f"{SAL}/FRESAS_d14_10s_9x16.mp4"
+    subprocess.run([ff, "-y", "-loglevel", "error", "-i", mudo, "-i", pista,
+                    "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "192k", "-shortest", "-movflags", "+faststart", fin], check=True)
+    for b in boxes:
+        b["rect"] = _zoom_rect(b["rect"], W, H, ESC)
+        b["t0"], b["t1"] = 0.0, dur
+    json.dump(dict(formato="9x16", zona=Z, cajas=boxes),
+              open(f"{BUILD}/d14_rotulos.json", "w"), ensure_ascii=False, indent=1)
+    os.remove(mudo)
+    print(f"  ✓ {os.path.basename(fin)}: {M._duracion(fin):.2f} s · "
+          f"{os.path.getsize(fin)/1e6:.2f} MB · push-in 3,5 %")
+    return fin
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     todo = not args or "--todo" in args
@@ -606,3 +727,5 @@ if __name__ == "__main__":
         sello_todos()
     if todo or "--carrusel" in args:
         carrusel()
+    if todo or "--precios" in args:
+        tarjeta_precios()

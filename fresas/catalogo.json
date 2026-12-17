@@ -1,5 +1,5 @@
 {
- "total": 93,
+ "total": 96,
  "actualizado": "2026-12-17",
  "piezas": [
   {
@@ -100,10 +100,34 @@
   },
   {
    "archivo": "FRESAS_d05_34s_9x16",
-   "drive": "Drive 1dGEW0rwP64KwAxYvolzHrua5LZM2mZIy",
+   "drive": "Drive 1g_zxQ8FxYgbevNdp7wWrNxyBuJ98Ujet (v2 PASS)",
    "bytes": null,
    "formato": "9:16",
    "segundos": 34.0,
+   "lufs": null,
+   "audit": null,
+   "guion": null,
+   "nota": null,
+   "fecha": null
+  },
+  {
+   "archivo": "FRESAS_d06_15s_9x16",
+   "drive": "Drive 1hqIXGnbRvHqAG9mtors7RBC7dFyQ1oNb",
+   "bytes": null,
+   "formato": "9:16",
+   "segundos": 15.0,
+   "lufs": null,
+   "audit": null,
+   "guion": null,
+   "nota": null,
+   "fecha": null
+  },
+  {
+   "archivo": "FRESAS_d08_45s_9x16",
+   "drive": "Drive 1mz_wksiLugybt8bFAJKAeBVIWrGOdjOj",
+   "bytes": null,
+   "formato": "9:16",
+   "segundos": 45.0,
    "lufs": null,
    "audit": null,
    "guion": null,
@@ -148,7 +172,7 @@
   },
   {
    "archivo": "FRESAS_d13a_7s_9x16",
-   "drive": "Drive 1EGHTA5O1x0s5n-fDWcjkD5DqBKQVnPM4",
+   "drive": "Drive 1TwQJuIoASZzb0DKVgj5Tg9dA0rDL85SK (v2 PASS)",
    "bytes": null,
    "formato": "9:16",
    "segundos": 7.0,
@@ -160,7 +184,7 @@
   },
   {
    "archivo": "FRESAS_d13b_7s_9x16",
-   "drive": "Drive 13u5vPDsIQUUwuqqxElVj4Bbq8AT6ERSs",
+   "drive": "Drive 1KbZbGvfGg02m-HR70SDZUdqSXsiqVFfY (v2 PASS)",
    "bytes": null,
    "formato": "9:16",
    "segundos": 7.0,
@@ -176,6 +200,18 @@
    "bytes": null,
    "formato": "9:16",
    "segundos": 7.0,
+   "lufs": null,
+   "audit": null,
+   "guion": null,
+   "nota": null,
+   "fecha": null
+  },
+  {
+   "archivo": "FRESAS_d14_10s_9x16",
+   "drive": "Drive 1MmJR_WyODupeV4Q_b--wRsMGsDlC0A5t",
+   "bytes": null,
+   "formato": "9:16",
+   "segundos": 10.0,
    "lufs": null,
    "audit": null,
    "guion": null,

@@ -17,11 +17,11 @@
  },
  "FRESAS_d05_34s_9x16.mp4": {
   "formato": "9:16",
-  "segundos": 32.4,
+  "segundos": 32.38,
   "lufs": -14.21,
-  "audit": "WARN: rótulo mermelada 79 px = 4,1 % (suelo 4,5 %)",
+  "audit": "PASS (v2: rótulo «PULPA NO ES MERMELADA»)",
   "guion": 5,
-  "nota": "3 errores al comprar"
+  "nota": "3 errores al comprar; menos texto subió el cuerpo al suelo"
  },
  "FRESAS_d09_30s_9x16.mp4": {
   "formato": "9:16",
@@ -51,7 +51,7 @@
   "formato": "9:16",
   "segundos": 7.0,
   "lufs": -14.07,
-  "audit": "WARN: rótulo macro 71 px = 3,7 %",
+  "audit": "PASS (v2: «¿A CÓMO EL KILO?»)",
   "guion": 13,
   "nota": "Stories encuesta A"
  },
@@ -59,7 +59,7 @@
   "formato": "9:16",
   "segundos": 7.0,
   "lufs": -14.07,
-  "audit": "WARN: rótulo campo 83 px = 4,3 %",
+  "audit": "PASS (v2: «TARIFA PLANA POR ZONA»)",
   "guion": 13,
   "nota": "Stories encuesta B"
  },
@@ -180,5 +180,29 @@
   "audit": "fija",
   "guion": 18,
   "nota": "Placa 6: tarjeta WhatsApp 6065 1612"
+ },
+ "FRESAS_d06_15s_9x16.mp4": {
+  "formato": "9:16",
+  "segundos": 15.5,
+  "lufs": -14.24,
+  "audit": "PASS",
+  "guion": 6,
+  "nota": "POV soda VERSIÓN B (barra + batido), sin locución; falta rodaje de barra con gente para la versión A"
+ },
+ "FRESAS_d08_45s_9x16.mp4": {
+  "formato": "9:16",
+  "segundos": 43.33,
+  "lufs": -14.14,
+  "audit": "PASS",
+  "guion": 8,
+  "nota": "Cuánto rinde un pack; tono de manual"
+ },
+ "FRESAS_d14_10s_9x16.mp4": {
+  "formato": "9:16",
+  "segundos": 10.0,
+  "lufs": -14.08,
+  "audit": "PASS",
+  "guion": 14,
+  "nota": "Precios de hoy con push-in del 3,5 %; tarjeta propia en zona segura"
  }
 }

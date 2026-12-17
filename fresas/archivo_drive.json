@@ -619,9 +619,9 @@
   "dur": 32.4,
   "w": 1080,
   "h": 1920,
-  "mb": 11.49,
+  "mb": 11.47,
   "formato": "9:16",
-  "drive": "Drive 1dGEW0rwP64KwAxYvolzHrua5LZM2mZIy"
+  "drive": "Drive 1g_zxQ8FxYgbevNdp7wWrNxyBuJ98Ujet (v2 PASS)"
  },
  "FRESAS_d09_30s_9x16": {
   "poster": "poster/FRESAS_d09_30s_9x16.jpg",
@@ -646,9 +646,9 @@
   "dur": 7.0,
   "w": 1080,
   "h": 1920,
-  "mb": 2.05,
+  "mb": 2.04,
   "formato": "9:16",
-  "drive": "Drive 1EGHTA5O1x0s5n-fDWcjkD5DqBKQVnPM4"
+  "drive": "Drive 1TwQJuIoASZzb0DKVgj5Tg9dA0rDL85SK (v2 PASS)"
  },
  "FRESAS_d13b_7s_9x16": {
   "poster": "poster/FRESAS_d13b_7s_9x16.jpg",
@@ -657,7 +657,7 @@
   "h": 1920,
   "mb": 2.2,
   "formato": "9:16",
-  "drive": "Drive 13u5vPDsIQUUwuqqxElVj4Bbq8AT6ERSs"
+  "drive": "Drive 1KbZbGvfGg02m-HR70SDZUdqSXsiqVFfY (v2 PASS)"
  },
  "FRESAS_d13c_7s_9x16": {
   "poster": "poster/FRESAS_d13c_7s_9x16.jpg",
@@ -791,5 +791,32 @@
   "drive": "1Qg7SCkjtfT-iZN5SuwOBMHcJHdnUtWNU",
   "bytes": 191611,
   "fecha": "2026-12-17"
+ },
+ "FRESAS_d06_15s_9x16": {
+  "poster": "poster/FRESAS_d06_15s_9x16.jpg",
+  "dur": 15.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 6.45,
+  "formato": "9:16",
+  "drive": "Drive 1hqIXGnbRvHqAG9mtors7RBC7dFyQ1oNb"
+ },
+ "FRESAS_d08_45s_9x16": {
+  "poster": "poster/FRESAS_d08_45s_9x16.jpg",
+  "dur": 43.3,
+  "w": 1080,
+  "h": 1920,
+  "mb": 15.37,
+  "formato": "9:16",
+  "drive": "Drive 1mz_wksiLugybt8bFAJKAeBVIWrGOdjOj"
+ },
+ "FRESAS_d14_10s_9x16": {
+  "poster": "poster/FRESAS_d14_10s_9x16.jpg",
+  "dur": 10.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 1.95,
+  "formato": "9:16",
+  "drive": "Drive 1MmJR_WyODupeV4Q_b--wRsMGsDlC0A5t"
  }
 }

@@ -137,7 +137,7 @@ sitio: por eso se dice como pregunta, no como cifra de la empresa).
 
 ---
 
-## 5 · TikTok 34 s — «3 errores al comprar fresa congelada» (**hecho** · 32,4 s · 9:16 · WARN rótulo)
+## 5 · TikTok 34 s — «3 errores al comprar fresa congelada» (**hecho** · 32,4 s · 9:16 · PASS)
 
 **Objetivo:** retención. Formato de lista: cada error es un corte, y el rótulo numerado
 mantiene el ojo. **Gancho:** «3 errores» dicho en el rótulo, no en la voz (en TikTok el
@@ -155,12 +155,12 @@ primer segundo se ve, no se escucha).
 
 ---
 
-## 6 · TikTok 15 s — POV soda en hora pico
+## 6 · TikTok 15 s — POV soda en hora pico (**hecho** · versión B, 15,5 s · 9:16 · PASS)
 
 **Objetivo:** identificación. «POV: son las 6 de la tarde y hay ocho batidos en la comanda».
-**Falta placa nueva:** hace falta una toma de barra con prisa real (manos, tickets, vasos).
-Con lo que hay se puede hacer una versión B usando `barra` + `batido`, pero el POV pide gesto
-humano y eso no está en la biblioteca. Se pide rodaje o se genera la placa.
+**Estado:** se produjo la **versión B** que el propio guion autoriza —`barra` + `batido`, sin
+locución— y está entregada. Sigue faltando el rodaje de barra con gente y prisa real para la
+versión A; no se inventa una comanda ni un cliente.
 
 | t | plano | rótulo | voz |
 |---|---|---|---|
@@ -193,7 +193,7 @@ caben: factor máximo 0,99 · QA 0 defectos).
 
 ---
 
-## 8 · Shorts 45 s — «Cuánto rinde un pack»
+## 8 · Shorts 45 s — «Cuánto rinde un pack» (**hecho** · 43,3 s · 9:16 · PASS)
 
 **Objetivo:** suscripciones y búsqueda. Los Shorts aguantan 45 s cuando el contenido es
 instructivo. Tono de manual, no de anuncio: qué entra, qué rinde, qué se guarda.
@@ -264,7 +264,7 @@ Entra antes de un vídeo largo o como anuncio no saltable.
 
 ---
 
-## 13 · Stories 3 × 7 s — encuesta (**hecho** · 3×7 s · 9:16 · PASS y 2 WARN de cuerpo)
+## 13 · Stories 3 × 7 s — encuesta (**hecho** · 3×7 s · 9:16 · 3 PASS)
 
 **Objetivo:** interacción (la encuesta es el único formato de Stories que sube alcance).
 Las tres placas se publican seguidas, con sticker de encuesta en la primera y de enlace en la
@@ -278,7 +278,7 @@ tercera. **Nada de cifras inventadas:** la pregunta no afirma un precio, pregunt
 
 ---
 
-## 14 · Stories 10 s — precios de hoy
+## 14 · Stories 10 s — precios de hoy (**hecho** · 10 s · 9:16 · PASS)
 
 **Objetivo:** clics a WhatsApp. Tarjeta animada (zoom lentísimo sobre la lista) para que no
 parezca una foto fija. Es el único formato que se puede publicar tres veces por semana sin
