@@ -104,7 +104,9 @@ def _fichas_carteles() -> None:
         n = int(re.sub(r"\D", "", m["pieza"])[:2])
         s = specs.get(n)
         arch = os.path.basename(m["archivo"]).replace(".mp4", "")
-        if not s or not os.path.exists(m["archivo"]):
+        # no se exige que el archivo esté en el taller: las piezas archivadas en Drive
+        # desaparecían del panel al borrar el MP4 (pasó con 35, 38 y 41)
+        if not s:
             continue
         FICHAS[arch] = dict(
             titulo=f"{'RAZÓN' if s.get('serie', 'razon') == 'razon' else 'ENCUENTRO'} "
@@ -115,7 +117,36 @@ def _fichas_carteles() -> None:
             drive=drive.get(arch, ""))
 
 
+
+def _fichas_pov() -> None:
+    """El corto «POV: hay fresa en enero» en sus cuatro formatos (serie «Del congelador»)."""
+    drive = {"FRESAS_pov_congelador_18s_9x16": "1v6qyaGuZgEet4-ewbXRu90RQZJhozLyQ",
+             "FRESAS_pov_congelador_18s_16x9": "1c-XD_VVJJ2Kf_m-YdSoMo9fJF2K599iN",
+             "FRESAS_pov_congelador_18s_1x1": "1AuWMJ3QVcufcjbCXWfB9KsWVdEi4WG9Z",
+             "FRESAS_pov_congelador_18s_4x5": "1b8vV0t63vNz7sx5123uIy2KbcJeaTHdk"}
+    tipo = {"9x16": "Corto 9:16 (nativo)", "16x9": "Corto 16:9 (web)",
+            "1x1": "Corto 1:1 (feed)", "4x5": "Corto 4:5 (feed vertical)"}
+    try:
+        montajes = json.load(open(f"{RAIZ}/fresas/build/montaje.json"))
+    except Exception:
+        return
+    for m in montajes:
+        if not m["pieza"].startswith("pov"):
+            continue
+        arch = os.path.basename(m["archivo"]).replace(".mp4", "")
+        fmt = m["formato"]
+        FICHAS[arch] = dict(
+            titulo=f"POV: hay fresa en enero · {tipo.get(fmt, fmt)}",
+            marca="Fresas de Costa Rica", tipo=tipo.get(fmt, fmt), estado="Entregado",
+            nota=("Serie «Del congelador» (1/6). 18,7 s · sin caras · silent-first · "
+                  "gancho en el fotograma 1 · cierre que pide guardar · −14,9 LUFS · "
+                  "rótulos en zona segura."),
+            drive=drive.get(arch, ""))
+
+
 _fichas_carteles()
+_fichas_pov()
+
 
 BITACORA = [
     ("Cortometraje", "15 → 2 defectos", "autopsia de 11 normas; nitidez 148→401, temblor 0,008 px, foco inestable 21,8 %→10,4 %"),

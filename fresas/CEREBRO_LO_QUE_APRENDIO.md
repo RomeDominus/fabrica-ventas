@@ -157,3 +157,29 @@ hipótesis, no como verdad.
 10. ¿Hay algo que no esté en el sitio? Entonces se borra.
 11. ¿La pieza se sostiene sola si se ve sin las otras nueve?
 12. ¿Cabe en el presupuesto de espacio y de máquina? (Sí: 2,4-3,5 MB por pieza de 8 s.)
+
+
+---
+
+## Lección 11 · La caché de profundidad vive en `/tmp`, no en el taller
+`cortometraje/profundidad.py` guardaba un `.npy` de **3,7 MB por placa** dentro de
+`cortometraje/profundidad/`. Cada tanda de rodaje lo repoblaba y el taller se iba a
+**133 MB** (techo 128) sin que ningún registro lo avisara: parecía «un demonio», y era el
+propio `rodar_fresas.py` escribiendo su caché. Ahora va a `/tmp/fresas_profundidad/`.
+*Regla:* todo lo que sea caché se escribe fuera del taller; dentro solo quedan entregables.
+
+## Lección 12 · Si se borra el MP4, la pieza desaparece del panel
+`panel.py` montaba la ficha solo si el archivo existía en disco. Al archivar en Drive y borrar
+para liberar espacio, **35, 38 y 41 se cayeron de la vitrina** (30 → 27 piezas) aunque sus
+datos seguían en `archivo_drive.json`. Ahora la ficha se crea desde `montaje.json` sin exigir
+el MP4, y las archivadas salen con su póster y su enlace de Drive.
+*Regla:* el registro manda sobre el archivo; borrar un intermedio no puede borrar una pieza.
+
+## Lección 13 · Los formatos de feed se montan, no se recortan del máster
+El pipeline solo sabía 9:16 y 16:9. Para 1:1 y 4:5 se añadieron tres cosas: `crop` centrado
+desde el máster 720p (`720×720` y `576×720`), `ZONA` propia en `rotular.py` (margen del 8 %,
+sin barra de iconos) y una tarjeta de cierre nueva (`tarjeta_feed`) con todo por fracción del
+alto — la primera versión dejaba el 40 % inferior vacío y parecía un banner sin terminar.
+*Regla:* cada formato tiene su zona segura y su tarjeta; el texto nunca se hereda de otro
+encuadre. Y el QA de la casa **todavía no mide 1:1 ni 4:5**: ahí se comprueba la geometría
+(`*_rotulos.json` contra `ZONA`) y se mira a ojo.
