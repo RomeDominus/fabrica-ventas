@@ -464,3 +464,15 @@ que puede sangrar. Dos detalles que costaron un render cada uno:
 auditor se calcula **ya zoomeado** (`_zoom_rect`), no con las coordenadas del diseño;
 · el bloque de contacto se apila **de arriba abajo**: se declara el alto real y se comprueba
 contra el pie antes de renderizar, no después.
+
+## 36 · Galería web: cuatro cosas que costaron tiempo
+
+- **El índice de piezas va al final del documento.** Si el `<script>` principal corre antes,
+  `window.__PIEZAS__` llega vacío y el visor abre en blanco. Se lee al usarlo, no al cargar.
+- **No duplicar el base64.** Meter el póster en las tarjetas y otra vez en el JSON del visor
+  costaba 1,5 MB de más; el visor toma la imagen del `<img>` de su propia tarjeta.
+- **Un póster plano no es un póster.** Desviación < 20 sobre gris = el rótulo no se dibujó
+  (pasó en razon05-10 y nos43-45: texto a 10 px). Se filtran: mejor 82 piezas buenas que
+  91 con nueve cuadros vacíos. La causa está en el cuerpo de letra del cartel, pendiente.
+- **La duración del nombre miente.** `d04_30s` dura 26,4 s. En la vitrina manda la duración
+  medida (`dur` de `archivo_drive.json`), no la etiqueta de diseño.
