@@ -183,3 +183,48 @@ alto — la primera versión dejaba el 40 % inferior vacío y parecía un banner
 *Regla:* cada formato tiene su zona segura y su tarjeta; el texto nunca se hereda de otro
 encuadre. Y el QA de la casa **todavía no mide 1:1 ni 4:5**: ahí se comprueba la geometría
 (`*_rotulos.json` contra `ZONA`) y se mira a ojo.
+
+
+---
+
+## Lección 14 · Las puertas de calidad que no teníamos (investigación 18-dic-2026)
+Buscando en GitHub aparecieron tres pipelines que publican a diario y que codifican lo que a
+este taller le faltaba. Se adoptaron **todas** en `fresas/auditar.py`:
+
+| De dónde | Puerta | Qué caza |
+|---|---|---|
+| `DangTruong96/shorts-qc` | probe con aspect obligatorio | una pieza exportada al formato equivocado |
+| | banda de loudness | piezas 1,5 dB abajo («suena bajito») |
+| | **dead-air** (silencio > 2,5 s) | el hueco de música que tenían los POV |
+| | borde casi-blanco (15 % exterior) | bordes quemados que se ven sucios |
+| `kajisho5/ffmpeg-skill` | suelo de legibilidad **4,5 % del alto** | subtítulos de 56 px en 1080×1920 (2,9 %) |
+| | negro / congelado / destello | planos muertos y fades mal puestos |
+| `skeptical-agency/shorts-factory` | safezone del pulgar | el gancho que no se ve en la rejilla |
+| `jasoncookdesign/video-pipeline` | QC de zona contra polígono, no intuición | rótulos en la interfaz de la app |
+| **de la casa** | **contraste medido sobre el píxel** | crema sobre crema (pieza 36) y números ilegibles |
+
+Resultado de la primera pasada honesta: **19 piezas, 19 PASS**, y tres defectos reales que el
+QA viejo no veía (abajo).
+
+## Lección 15 · La música no cubría la pieza
+`musica.wav` medía **12,5 s** y se reutilizaba en piezas de 18,7 y de 26,8 s: la cola quedaba
+muda. En la versión larga eran **4,3 s de silencio** entre 14,0 y 18,3 s, justo donde va el
+cierre. Lo cazó la puerta de dead-air, no el oído. Ahora `montar_fresas.py` mide la pista y
+**la regenera si es más corta que la pieza**.
+
+## Lección 16 · `alimiter` con `level=true` sube la señal (y el lazo de ganancia no se rinde)
+Dos fallos encadenados en el mismo sitio:
+1. Con la música continua, el pico quedaba pegado al techo y el lazo de normalización hacía
+   `g = min(falta, margen)`: con margen negativo **se rendía** y la pieza salía a −15,5 LUFS.
+   Ahora, si el pico bloquea la ganancia, se **comprime y se limita** en vez de renunciar.
+2. `alimiter` trae `level=true` por defecto, que **compensa el nivel y sube todo**: la
+   corrección dejó las piezas a −11,6 LUFS con true peak +1,1 dBTP. Ahora va `level=false`.
+   *Regla:* al limitar, `level=false`; y el pico se mide **en el MP4 ya codificado**, porque
+   el AAC y los picos inter-muestra suben lo que el WAV daba por bueno.
+
+## Lección 17 · El contraste se mide, no se declara
+`_dibujar_sub` pintaba un velo fijo al 132/255. Sobre el macro de fresa escarchada eso daba
+**1,96:1** (mínimo legible 3:1) y el gancho no se leía. Ahora el velo se calcula con la
+**luminancia media de la franja** y el tamaño mínimo sube al 4,5 % del alto (86 px en 1080×1920,
+antes 56). El auditor mide el cociente WCAG sobre el fotograma real: hoy las 19 piezas están
+entre **9:1 y 19:1**.

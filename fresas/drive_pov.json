@@ -35,5 +35,32 @@
   "mb": 5.44,
   "uso": "feed vertical IG"
  },
- "_serie": "POV congelador · 17-dic-2026 · −14,9 LUFS · 24 cajas de rótulo en zona segura · 0 defectos"
+ "_serie": "POV congelador v2 · 18-dic-2026 · −14,0 LUFS · TP ≤ −1,4 · música continua · subtítulo ≥4,5 % del alto · auditoría 6/6 PASS",
+ "1Z0qh7_KuY4YTrwJpoTBoXbbqd8x8tPAU": {
+  "archivo": "FRESAS_pov_congelador_26s_9x16.mp4",
+  "formato": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "dur": 26.75,
+  "mb": 10.31,
+  "uso": "version larga nativa"
+ },
+ "1S5yHvy5Lk6GBzqbOYK6pzqT21lqeadte": {
+  "archivo": "FRESAS_pov_congelador_26s_16x9.mp4",
+  "formato": "16:9",
+  "w": 1280,
+  "h": 720,
+  "dur": 26.54,
+  "mb": 6.27,
+  "uso": "version larga web"
+ },
+ "1nQxPqY4DqrGFg8RIck0QIbEvNHRYzdjb": {
+  "archivo": "FRESAS_pov_carrusel_6placas.pdf",
+  "formato": "4:5",
+  "w": 1080,
+  "h": 1350,
+  "dur": 0,
+  "mb": 0.86,
+  "uso": "carrusel 6 placas para guardar"
+ }
 }

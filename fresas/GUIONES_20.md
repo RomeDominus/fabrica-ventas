@@ -389,6 +389,30 @@ Texto por plano (locución = subtítulo, palabra por palabra): ver la escaleta. 
 día · llega a la soda, a la mesa, a la panadería, a la heladería · que no falte.*
 
 ---
+## 22-31 · Serie «RAZÓN» — diez carteles (**hecho**)
+
+Diez piezas de 8,4 s, un plano cada una, producidas y medidas. No son una variación de los 20
+guiones: son otro sistema —**cartel suizo en movimiento**— y responden, una por una, las
+objeciones reales del cliente. Cada pieza es un diálogo de dos voces es-CR: la pregunta la hace
+el cliente (mujer), la contesta la marca (hombre), y las dos están escritas en pantalla.
+
+| # | Objeción | Respuesta | Plano |
+|---|---|---|---|
+| 22 | ¿Y si no es temporada? | SE CONGELA EL MISMO DÍA | congelada |
+| 23 | ¿Cuánto cuesta un batido? | ₡414 POR BATIDO | batido |
+| 24 | ¿Y lo que se me madura? | LA MERMA NO SE SIRVE | barra |
+| 25 | ¿Cuánto tiempo pierdo limpiando? | LLEGA LISTA | pulpa |
+| 26 | ¿Cuánta le echo al vaso? | 14 ONZAS SIN ADIVINAR | macro |
+| 27 | ¿Y para el pan? | MERMELADA DE TROZOS | mermelada |
+| 28 | ¿De dónde viene? | DE POÁS CON NEBLINA | manos |
+| 29 | ¿Cuánto es el envío? | TARIFA PLANA POR ZONA | entrega |
+| 30 | ¿Cómo lo pido? | SIN CHECKOUT | heladeria |
+| 31 | ¿Por qué fresas? | QUE NO FALTE | campo |
+
+Escaleta, sistema de diseño, guiones con diálogo y ficha técnica: `fresas/SERIE_RAZON.md`.
+Las diez llevan el bloque de contacto (WhatsApp 6065 1612 · sin checkout) en la zona segura.
+
+---
 ## Qué falta para producirlos
 
 | Pieza | Necesita | Se resuelve con |

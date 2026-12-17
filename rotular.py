@@ -115,6 +115,9 @@ def _maquetar(dib, texto, W, H, formato, estilo="caja"):
     if estilo == "sub":
         # subtítulo de historia: sin caja, más grande que un rótulo de dato y con sombra
         base = 56 if vertical else (52 if ancho_fmt >= 1000 else 44)
+        # SUELO DE LEGIBILIDAD: 4,5 % del alto del cuadro (norma de ffmpeg-skill/`check.py`).
+        # A 56 px en 1080x1920 el subtítulo quedaba en 2,9 % y se leía mal en el móvil.
+        base = max(base, int(H * 0.045))
         limite = 3
     else:
         base = 62 if vertical else (52 if ancho_fmt >= 1000 else 38)
@@ -182,9 +185,20 @@ def _dibujar_sub(im, m):
     from PIL import ImageFilter
     x0, y0, x1, y1 = m["rect"]
     pad = 26
+    # VELO MEDIDO, no fijo: se mira la luminancia media de la franja y se calcula el negro
+    # necesario para que el crema quede por encima de 3:1. Con 132 fijo, el macro de fresa
+    # escarchada daba 1,96:1 y el gancho no se leía.
+    gris = im.convert("L").crop((max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1)))
+    hist = gris.histogram()
+    tot = max(1, sum(hist))
+    media = sum(i * c for i, c in enumerate(hist)) / tot
+    # objetivo: dejar la franja por debajo de ~78 de luminancia media
+    alpha = 132
+    if media > 78:
+        alpha = int(min(215, 132 + (media - 78) * 1.35))
     velo = Image.new("L", im.size, 0)
     ImageDraw.Draw(velo).rounded_rectangle(
-        [x0 - pad, y0 - pad, x1 + pad, y1 + pad], radius=18, fill=132)
+        [x0 - pad, y0 - pad, x1 + pad, y1 + pad], radius=18, fill=alpha)
     velo = velo.filter(ImageFilter.GaussianBlur(16))
     negro = Image.new("RGB", im.size, (0, 0, 0))
     im = Image.composite(negro, im, velo)

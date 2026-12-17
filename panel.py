@@ -123,7 +123,9 @@ def _fichas_pov() -> None:
     drive = {"FRESAS_pov_congelador_18s_9x16": "1v6qyaGuZgEet4-ewbXRu90RQZJhozLyQ",
              "FRESAS_pov_congelador_18s_16x9": "1c-XD_VVJJ2Kf_m-YdSoMo9fJF2K599iN",
              "FRESAS_pov_congelador_18s_1x1": "1AuWMJ3QVcufcjbCXWfB9KsWVdEi4WG9Z",
-             "FRESAS_pov_congelador_18s_4x5": "1b8vV0t63vNz7sx5123uIy2KbcJeaTHdk"}
+             "FRESAS_pov_congelador_18s_4x5": "1b8vV0t63vNz7sx5123uIy2KbcJeaTHdk",
+             "FRESAS_pov_congelador_26s_9x16": "1Z0qh7_KuY4YTrwJpoTBoXbbqd8x8tPAU",
+             "FRESAS_pov_congelador_26s_16x9": "1S5yHvy5Lk6GBzqbOYK6pzqT21lqeadte"}
     tipo = {"9x16": "Corto 9:16 (nativo)", "16x9": "Corto 16:9 (web)",
             "1x1": "Corto 1:1 (feed)", "4x5": "Corto 4:5 (feed vertical)"}
     try:

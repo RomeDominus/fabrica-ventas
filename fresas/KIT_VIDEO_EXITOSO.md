@@ -40,6 +40,9 @@
 - [ ] Audio a **−14 LUFS**, pico ≤ **−1,5 dBTP**.
 
 ### Antes de exportar
+- [ ] Pasar **`python3 fresas/auditar.py`**: aspect, LUFS, pico real, dead-air, negro,
+      congelado, borde claro, zona segura, contraste medido y suelo de legibilidad.
+      Código 1 = no se publica.
 - [ ] Ver el vídeo **en mute**, entero, en el teléfono.
 - [ ] Ver el vídeo **con el brillo al 50 %** al sol: ¿se lee el dato?
 - [ ] Mirar la **hoja de contacto** de los cuatro formatos (el QA automático no ve contraste).
@@ -86,8 +89,9 @@
 | 1:1 | recorte centrado 720×720 → 1080×1080 | ✅ hecho |
 | 4:5 | recorte centrado 576×720 → 1080×1350 | ✅ hecho |
 | Loop de 7 s | 2 planos sin cierre | pendiente (pieza `loop7` del taller) |
-| Versión 30 s | añadir el plano de la cuenta (₡14.500 ÷ 35) | pendiente |
-| Carrusel 6 placas | Parte 4 | pendiente de exportar |
+
+| Carrusel 6 placas | Parte 4 | ✅ hecho (`salidas/fresas/carrusel/`) |
+| Versión 26 s | remates «para quién» y «cómo llega» | ✅ hecha (`..._26s_9x16` / `_16x9`) |
 
 ---
 

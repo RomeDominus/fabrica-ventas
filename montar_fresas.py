@@ -142,6 +142,18 @@ PIEZAS["pov_11"] = dict(formato="1x1", nombre="FRESAS_pov_congelador_18s_1x1",
 PIEZAS["pov_45"] = dict(formato="4x5", nombre="FRESAS_pov_congelador_18s_4x5",
                         lineas=POV_LINEAS, estilo="sub")
 
+# versión larga del mismo corto: para donde se puede ver entero (web, WhatsApp, YouTube).
+# Añade dos remates —para quién es y cómo llega— y cierra igual, pidiendo guardar.
+POV_LARGO = POV_LINEAS[:6] + [
+    ("barra", 0.3, 2.8, "PARA SODAS, CAFETERÍAS, HELADERÍAS", ""),
+    ("entrega", 0.3, 2.8, "TARIFA PLANA POR ZONA · MÍNIMO 5 KG", "Pedidos por WhatsApp."),
+    ("macro", 0.8, 2.4, "5 KG = ≈35 VASOS DE 14 OZ", "Rinde treinta y cinco vasos."),
+]
+PIEZAS["pov26"] = dict(formato="9x16", nombre="FRESAS_pov_congelador_26s_9x16",
+                       lineas=POV_LARGO, estilo="sub")
+PIEZAS["pov26_16"] = dict(formato="16x9", nombre="FRESAS_pov_congelador_26s_16x9",
+                          lineas=POV_LARGO, estilo="sub")
+
 DUR_TARJETA = {"9x16": 3.2, "16x9": 3.0, "1x1": 3.2, "4x5": 3.2, "historia": 6.5}
 LEGAL = "Precios base; se agrega el IVA según factura electrónica."
 
@@ -440,6 +452,59 @@ def partir_rotulo(texto: str, ancho: int) -> str:
     return "\n".join(lineas)
 
 
+def ajustar_mp4(path: str, objetivo: float = -14.0, tp_max: float = -1.4,
+                vueltas: int = 3) -> dict:
+    """Lazo cerrado sobre el ARCHIVO FINAL: loudness y pico reales, no los del wav.
+
+    El limitador del wav deja el pico de muestra a −1,5 dBFS, pero el AAC y los picos
+    inter-muestra lo suben: tres piezas quedaron con true peak +0,2 / +0,7 dBTP, o sea
+    clip en el teléfono. Aquí se mide el MP4 ya codificado y se corrige solo el audio,
+    con `-c:v copy` (no se vuelve a tocar la imagen).
+    """
+    import json as _json
+    import re
+    for n in range(vueltas):
+        r = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", path, "-af",
+                            "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        m = re.search(r"\{[^{}]*input_i[^{}]*\}", r.stderr, re.S)
+        if not m:
+            return dict(ok=False, nota="no se pudo medir")
+        d = _json.loads(m.group(0))
+        i, tp = float(d["input_i"]), float(d["input_tp"])
+        falta = objetivo - i
+        if abs(falta) <= 0.3 and tp <= tp_max:
+            return dict(ok=True, i=round(i, 2), tp=round(tp, 2), vueltas=n)
+        g = max(-3.0, min(falta, 3.0))
+        # el limitador trabaja 2,5 dB por debajo del techo: lo que sube el AAC se descuenta
+        lim = 10 ** ((tp_max - 1.0) / 20)
+        tmp = path.replace(".mp4", "_a.mp4")
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", path, "-c:v", "copy",
+                        "-af", f"volume={g:.2f}dB,alimiter=limit={lim:.4f}:"
+                               f"attack=3:release=40:level=false,aresample=48000",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                        "-movflags", "+faststart", tmp], check=True)
+        os.replace(tmp, path)
+    r = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", path, "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*input_i[^{}]*\}", r.stderr, re.S)
+    d = _json.loads(m.group(0)) if m else {}
+    return dict(ok=False, i=float(d.get("input_i", 0)), tp=float(d.get("input_tp", 0)),
+                vueltas=vueltas)
+
+
+def _duracion(path: str) -> float:
+    """Duración en segundos leída de la cabecera (sin ffprobe: no está en esta máquina)."""
+    import re
+    r = subprocess.run([ffmpeg(), "-hide_banner", "-i", path],
+                       capture_output=True, text=True).stderr
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r)
+    if not m:
+        return 0.0
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+
 def _medir(path: str) -> dict:
     import json as _json
     import re
@@ -479,17 +544,21 @@ def normalizar(origen: str, destino: str, dur: float, objetivo: float = -14.0) -
     # segunda pasada: se vuelve a medir el resultado y se aplica la ganancia que quedó
     # pendiente, sin pasarse del techo de pico. Sin esto las piezas cortas se quedaban
     # 1,5 dB abajo y el juego completo no sonaba parejo.
-    for _ in range(2):
+    for _ in range(3):
         d2 = _medir(destino)
         falta = objetivo - d2["i"]
-        margen = -1.5 - d2["tp"]
-        g = min(falta, margen - 0.1)
-        if g < 0.3:
+        if abs(falta) < 0.35:
             break
+        # si el pico ya está pegado al techo, NO se renuncia a la ganancia: se limita.
+        # Antes se hacía `g = min(falta, margen)` y con la música continua el margen salía
+        # negativo, así que la pieza se quedaba 1,5 dB abajo (−15,5 LUFS) sin avisar.
+        g = max(-3.0, min(falta, 6.0))
         tmp = destino.replace(".wav", "_tmp.wav")
         subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", destino,
-                        "-af", f"volume={g:.2f}dB,alimiter=limit=0.841:"
-                               f"attack=5:release=50,aresample=48000",
+                        "-af", f"volume={g:.2f}dB,"
+                               f"acompressor=threshold=0.25:ratio=3:attack=5:release=120,"
+                               f"alimiter=limit=0.841:attack=3:release=40:level=false,"
+                               f"aresample=48000",
                         "-ar", "48000", "-ac", "2", tmp], check=True)
         os.replace(tmp, destino)
     return dict(objetivo=objetivo, medido_antes=float(d["input_i"]),
@@ -575,7 +644,10 @@ def montar(clave: str) -> dict:
     n = len(wavs)
     pista_mus = (f"{BUILD}/musica_historia.wav" if pieza.get("musica") == "historia"
                  else f"{BUILD}/musica.wav")
-    if not os.path.exists(pista_mus):
+    # la música tiene que cubrir TODA la pieza. `musica.wav` se generó para 8,4 s (12,5 s de
+    # pista) y las piezas de 18 y 26 s se quedaban con 4 s de silencio al final: lo cazó la
+    # puerta de dead-air de `fresas/auditar.py`, no el oído.
+    if not os.path.exists(pista_mus) or _duracion(pista_mus) < dur_total + 1.0:
         import musica_fresas as _mf
         if pieza.get("musica") == "historia":
             _mf.generar_historia(max(66.0, dur_total + 4), pista_mus)
@@ -605,7 +677,8 @@ def montar(clave: str) -> dict:
     final = f"{SALIDAS}/{pieza['nombre']}.mp4"
     rotular.quemar(mudo, final, info, formato, marca_fin=dur_total_cuerpo, audio=pista,
                    geo_out=f"{BUILD}/{clave}_rotulos.json")
-    d = dict(pieza=clave, archivo=final, formato=formato,
+    cierre = ajustar_mp4(final)
+    d = dict(pieza=clave, archivo=final, formato=formato, audio=cierre,
              duracion=round(dur_total, 2), info=info, voz=ajustes,
              mb=round(os.path.getsize(final) / 1048576, 2))
     print(f"  ✓ {pieza['nombre']}: {dur_total:.1f} s · {formato} · {d['mb']} MB · "
