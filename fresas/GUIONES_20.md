@@ -103,7 +103,7 @@ de precios. Aquí queda escrito para no volver a decidirlo.
 
 ---
 
-## 3 · Reels 22 s — «La merma»
+## 3 · Reels 22 s — «La merma» (**hecho** · 23,3 s · 9:16 · PASS)
 
 **Objetivo:** que un dueño de soda escriba. El enemigo no es otra marca: es la fresa fresca
 que se le pudre el jueves. **Gancho:** «La fresa fresca dura 3 días» (dato de oficio, no del
@@ -120,7 +120,7 @@ sitio: por eso se dice como pregunta, no como cifra de la empresa).
 
 ---
 
-## 4 · Reels 30 s — «Del campo al pack»
+## 4 · Reels 30 s — «Del campo al pack» (**hecho** · 26,4 s · 9:16 · PASS)
 
 **Objetivo:** confianza en el proceso (lo que ninguna foto de producto cuenta).
 **Gancho:** amanecer en Poás, 1,5 s de campo sin texto.
@@ -137,7 +137,7 @@ sitio: por eso se dice como pregunta, no como cifra de la empresa).
 
 ---
 
-## 5 · TikTok 34 s — «3 errores al comprar fresa congelada»
+## 5 · TikTok 34 s — «3 errores al comprar fresa congelada» (**hecho** · 32,4 s · 9:16 · WARN rótulo)
 
 **Objetivo:** retención. Formato de lista: cada error es un corte, y el rótulo numerado
 mantiene el ojo. **Gancho:** «3 errores» dicho en el rótulo, no en la voz (en TikTok el
@@ -211,7 +211,7 @@ instructivo. Tono de manual, no de anuncio: qué entra, qué rinde, qué se guar
 
 ---
 
-## 9 · Shorts 30 s — «Por qué se congela el mismo día»
+## 9 · Shorts 30 s — «Por qué se congela el mismo día» (**hecho** · 29,8 s · 9:16 · PASS)
 
 **Objetivo:** aparecer en búsquedas de «fresa congelada Costa Rica». Contenido explicativo
 corto, sin venta hasta el final.
@@ -227,7 +227,7 @@ corto, sin venta hasta el final.
 
 ---
 
-## 10 · YouTube 90 s — institucional B2B
+## 10 · YouTube 90 s — institucional B2B (**hecho** · 83,13 s · 16:9 · PASS)
 
 **Objetivo:** el vídeo que se manda por correo cuando alguien pregunta «¿ustedes qué hacen?».
 Ritmo más lento que TikTok: el espectador aquí sí escucha. Voz a ritmo normal (no +10 %).
@@ -246,7 +246,7 @@ Ritmo más lento que TikTok: el espectador aquí sí escucha. Voz a ritmo normal
 
 ---
 
-## 11 · YouTube 6 s — bumper
+## 11 · YouTube 6 s — bumper (**hecho** · 5,5 s · 16:9 · PASS)
 
 **Objetivo:** recordación. Seis segundos, sin voz, con un solo mensaje: marca + precio.
 Entra antes de un vídeo largo o como anuncio no saltable.
@@ -264,7 +264,7 @@ Entra antes de un vídeo largo o como anuncio no saltable.
 
 ---
 
-## 13 · Stories 3 × 7 s — encuesta
+## 13 · Stories 3 × 7 s — encuesta (**hecho** · 3×7 s · 9:16 · PASS y 2 WARN de cuerpo)
 
 **Objetivo:** interacción (la encuesta es el único formato de Stories que sube alcance).
 Las tres placas se publican seguidas, con sticker de encuesta en la primera y de enlace en la
@@ -290,7 +290,7 @@ gastar el feed.
 
 ---
 
-## 15 · Feed 4:5 12 s — congelada
+## 15 · Feed 4:5 12 s — congelada (**hecho** · 11,58 s · 4:5 · PASS)
 
 **Objetivo:** guardados en feed. 1080×1350, **sin voz** (el feed se ve mudo): el dato va en
 rótulo a 4,5:1 de contraste mínimo.
@@ -302,7 +302,7 @@ rótulo a 4,5:1 de contraste mínimo.
 
 ---
 
-## 16 · Feed 4:5 12 s — pulpa
+## 16 · Feed 4:5 12 s — pulpa (**hecho** · 11,58 s · 4:5 · PASS)
 
 | t | plano | rótulo | voz |
 |---|---|---|---|
@@ -311,7 +311,7 @@ rótulo a 4,5:1 de contraste mínimo.
 
 ---
 
-## 17 · Feed 1:1 8 s — sello de marca
+## 17 · Feed 1:1 8 s — sello de marca (**hecho** · 8 s · 1:1, 9:16, 16:9, 4:5 y 2:3 · 5 PASS)
 
 **Objetivo:** marca. 1080×1080, sin producto: solo el sello sobre crema con marimba. Sirve
 para cerrar cualquier carrusel y para el avatar del perfil.
@@ -322,7 +322,7 @@ para cerrar cualquier carrusel y para el avatar del perfil.
 
 ---
 
-## 18 · Carrusel 4:5 × 6 — guía de rendimiento
+## 18 · Carrusel 4:5 × 6 — guía de rendimiento (**hecho** · placa 1 vídeo 6 s + 5 placas fijas)
 
 **Objetivo:** guardados y compartidos (el carrusel es el formato que más se guarda).
 Placa 1 es vídeo (6 s, el único que se mueve), las otras cinco son fijas: así pesa poco y se
@@ -339,7 +339,7 @@ desliza.
 
 ---
 
-## 19 · LinkedIn 45 s — abastecimiento estable
+## 19 · LinkedIn 45 s — abastecimiento estable (**hecho** · 47,13 s · 16:9 · PASS)
 
 **Objetivo:** contacto comercial (no likes). Aquí el argumento no es el sabor, es la
 previsibilidad: mismo producto en marzo y en agosto, factura electrónica, tarifa plana. Tono
@@ -356,7 +356,7 @@ sobrio, sin música de TikTok.
 
 ---
 
-## 20 · WhatsApp Status 10 s — pedido directo
+## 20 · WhatsApp Status 10 s — pedido directo (**hecho** · 9,63 s · 9:16 · PASS)
 
 **Objetivo:** pedido. Se ve en la lista de chats, en pantalla pequeña y con el pulgar encima:
 tipografía grande, tres precios, el teléfono enorme. Sin voz.
@@ -418,8 +418,8 @@ Las diez llevan el bloque de contacto (WhatsApp 6065 1612 · sin checkout) en la
 | Pieza | Necesita | Se resuelve con |
 |---|---|---|
 | 6 (POV soda) | placa de barra con gente y prisa real | rodaje propio o placa nueva generada |
-| 17 (sello) | gráfico de marca animado | PIL + marimba (`musica_fresas.py`) |
-| 18 placa 5 | mapa de tarifas por zona | dibujo vectorial con los datos del sitio |
+| 7 y 8 | montaje de la cuenta en pantalla y del rendimiento | EDL nuevo con los planos que ya existen |
+| 12 y 14 | spot 28,8 s y Stories de precios | ya hay placa y precios; falta montar |
 | 10 (institucional) | un plano de voz de la empresa | rodaje: no se puede inventar |
 | 21 (historia) | versiones de 15 s y 30 s para pauta | cortar de la propia escaleta: los planos 1+2 (15 s) y 1-4 (30 s) ya existen |
 | Todos | aprobación de precios vigentes | revisar el 1-ene-2027 (cambia el frecuente de la pulpa) |

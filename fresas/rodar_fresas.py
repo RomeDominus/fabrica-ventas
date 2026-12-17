@@ -118,6 +118,16 @@ def main() -> None:
             if nombre in quiero:
                 rodar(nombre, placa, 8.5, mov, cx, inten * 3.4, sufijo="_cartel")
         return
+    seg = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--seg=")), None)
+    if seg:
+        # planos largos para las piezas que piden cortes de 8 a 12 s (institucional, LinkedIn).
+        # Todos con el mismo sufijo `_seg`: el montador elige uno solo y no hay que adivinar
+        # qué versión larga corresponde a cada pieza.
+        for (nombre, placa, dur, mov, cx, inten) in SHOTS:
+            if not pedidos or nombre in pedidos:
+                rodar(nombre, placa, float(seg), mov, cx, inten * (float(seg) / 4.0) * 0.86,
+                      sufijo="_seg")
+        return
     if "--largos" in sys.argv:
         quiero_l = pedidos or LARGOS      # con nombres, se ruedan ESOS a 7 s
         for (nombre, placa, dur, mov, cx, inten) in SHOTS:

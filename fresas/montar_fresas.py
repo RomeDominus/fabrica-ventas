@@ -208,6 +208,118 @@ PIEZAS["d56"] = dict(formato="9x16", nombre="FRESAS_d56_30s_9x16", lineas=D56, e
 PIEZAS["d60"] = dict(formato="9x16", nombre="FRESAS_d60_15s_9x16", lineas=D60, estilo="sub")
 PIEZAS["d61"] = dict(formato="9x16", nombre="FRESAS_d61_15s_9x16", lineas=D61, estilo="sub")
 
+# ══════════════════════════════════════════════════════════════════════════════════════
+# PRIMER LOTE (guiones 3-20 de GUIONES_20.md). Se rodaron al final, con el motor ya
+# probado: cada uno es una entrada de EDL y nada más. Los que el guion pide sin voz van
+# sin voz (el feed se ve mudo); los de Stories van de una sola placa.
+# ══════════════════════════════════════════════════════════════════════════════════════
+
+# 3 · «La merma» — el enemigo es la fresa fresca del jueves
+D03 = [
+    ("barra", 0.0, 3.4, "LA FRESA\nFRESCA DURA\nPOCO", "La fresa fresca no aguanta la semana.", "sub"),
+    ("macro", 0.3, 3.2, "CONGELADA\nDURA MESES", "Congelada dura meses.", "sub"),
+    ("pulpa", 0.3, 3.6, "PULPA 1 KG\n₡13.000 BASE", "Pulpa en bolsa de un kilo.", "sub"),
+    ("batido", 0.3, 3.8, "35 BATIDOS\nDE 14 OZ", "Rinde unos treinta y cinco batidos.", "sub"),
+    ("entrega", 0.3, 3.4, "TARIFA PLANA\nPOR ZONA", "Le llega con tarifa plana.", "sub"),
+    ("barra", 0.3, 2.6, "5 KG\n₡14.500 BASE", "", "sub", CTA),
+]
+# 4 · «Del campo al pack» — el proceso, que ninguna foto de producto cuenta
+D04 = [
+    ("campo", 0.0, 4.0, "POÁS,\nCOSTA RICA", "En Poás, la fresa se recoge temprano.", "sub"),
+    ("manos", 0.3, 3.4, "SE CONGELA\nEL MISMO DÍA", "Y se congela el mismo día.", "sub"),
+    ("macro", 0.3, 3.2, "PACK 5 KG", "Pack de cinco kilos.", "sub"),
+    ("congelada", 0.3, 3.2, "₡14.500 BASE", "Base catorce mil quinientos.", "sub"),
+    ("mermelada", 0.3, 3.4, "MERMELADA\n2 KG · ₡7.800", "Y mermelada con trozos.", "sub"),
+    ("entrega", 0.3, 3.2, "TARIFA PLANA\nPOR ZONA", "Entrega con tarifa plana por zona.", "sub"),
+    ("barra", 0.3, 2.6, "5 KG\n₡14.500 BASE", "", "sub", CTA),
+]
+# 5 · «3 errores» — lista numerada: el rótulo sostiene el ojo, no la voz
+D05 = [
+    ("macro", 0.0, 3.0, "3 ERRORES\nAL COMPRAR", "Tres errores al comprar fresa.", "sub"),
+    ("congelada", 0.3, 5.8, "1 · COMPRAR\nPOR PESO", "Uno: comprar por peso sin saber qué rinde.", "sub"),
+    ("batido", 0.3, 5.6, "≈35 BATIDOS\nDE 14 OZ", "Un pack rinde treinta y cinco batidos.", "sub"),
+    ("pulpa", 0.3, 5.6, "2 · PULPA\nNO ES MERMELADA", "Dos: creer que la pulpa es mermelada.", "sub"),
+    ("mermelada", 0.3, 5.6, "PULPA ₡13.000\nMERMELADA\n₡7.800", "Son cosas distintas y precios distintos.", "sub"),
+    ("barra", 0.3, 3.0, "3 · PREGUNTE\nLA RUTA", "Tres: no preguntar por la ruta.", "sub"),
+    ("entrega", 0.3, 4.0, "TARIFA PLANA\nPOR ZONA", "Hay tarifa plana por zona.", "sub", CTA),
+]
+# 9 · «Por qué se congela el mismo día» — la pieza de búsqueda
+D09 = [
+    ("campo", 0.0, 4.5, "POÁS\nFRESA DE ALTURA", "En Poás la fresa madura despacio.", "sub"),
+    ("manos", 0.3, 4.5, "SE RECOGE\nTEMPRANO", "Se recoge temprano.", "sub"),
+    ("congelada", 0.3, 4.8, "SE CONGELA\nEL MISMO DÍA", "Y se congela el mismo día.", "sub"),
+    ("macro", 0.3, 4.8, "SIN ROMPER\nLA CADENA\nDE FRÍO", "Sin romper la cadena de frío.", "sub"),
+    ("pulpa", 0.3, 4.2, "PULPA 1 KG\n₡13.000 BASE", "Pulpa natural en bolsa de un kilo.", "sub"),
+    ("entrega", 0.3, 3.6, "WHATSAPP\n6065 1612", "", "sub", CTA),
+]
+# 10 · institucional B2B (16:9) — el que se manda por correo
+D10 = [
+    ("campo", 0.0, 10.0, "", "", "sub"),
+    ("campo", 0.3, 10.0, "FRESAS DE\nCOSTA RICA\nPOÁS", "Somos fresa de Poás, congelada para que dure.", "sub"),
+    ("manos", 0.3, 10.0, "RECOGIDA Y\nCONGELADA\nEL MISMO DÍA", "Recogemos y congelamos el mismo día.", "sub"),
+    ("macro", 0.3, 10.0, "PACK 5 KG\n₡14.500 BASE", "Fresa congelada en pack de cinco kilos.", "sub"),
+    ("pulpa", 0.3, 10.0, "PULPA NATURAL\n1 KG · ₡13.000", "Pulpa natural, bolsa de un kilo, trece mil.", "sub"),
+    ("mermelada", 0.3, 10.0, "MERMELADA\nCON TROZOS\n2 KG · ₡7.800", "Mermelada con trozos, cubeta de dos kilos.", "sub"),
+    ("barra", 0.3, 10.0, "SODAS · CAFETERÍAS\nHELADERÍAS", "Trabajamos con sodas, cafeterías y heladerías.", "sub"),
+    ("entrega", 0.3, 10.0, "TARIFA PLANA\nMÍNIMO 5 KG", "Entregamos con tarifa plana por zona.", "sub", CTA),
+]
+# 11 · bumper de 6 s (16:9, sin voz): marca y precio, nada más
+D11 = [
+    ("macro", 0.0, 2.5, "FRESAS DE\nCOSTA RICA", "", "sub"),
+    ("barra", 0.4, 3.0, "5 KG · ₡14.500\n6065 1612", "", "sub"),
+]
+# 15 y 16 · feed 4:5 sin voz (el feed se ve mudo)
+D15 = [
+    ("macro", 0.0, 5.0, "FRESA\nCONGELADA", "", "sub"),
+    ("congelada", 0.4, 7.0, "PACK 5 KG\n₡14.500 BASE", "", "sub", CTA),
+]
+D16 = [
+    ("pulpa", 0.0, 5.0, "PULPA\n100 % NATURAL", "", "sub"),
+    ("batido", 0.4, 7.0, "1 KG · ₡13.000\n≈35 BATIDOS", "", "sub", CTA),
+]
+# 19 · LinkedIn 45 s (16:9): previsibilidad, factura, tarifa plana
+D19 = [
+    ("campo", 0.0, 7.5, "ABASTECIMIENTO\nESTABLE", "", "sub"),
+    ("congelada", 0.3, 7.5, "CONGELADO\nEL MISMO DÍA", "Congelamos el mismo día de la recolección.", "sub"),
+    ("macro", 0.3, 7.5, "MARZO Y AGOSTO\nIGUAL", "El producto es el mismo en marzo y en agosto.", "sub"),
+    ("pulpa", 0.3, 7.5, "PULPA Y\nMERMELADA", "También pulpa y mermelada, a precio base.", "sub"),
+    ("entrega", 0.3, 7.5, "TARIFA PLANA\nCON FACTURA", "Con tarifa plana por zona y factura electrónica.", "sub"),
+    ("barra", 0.3, 6.5, "WHATSAPP\n6065 1612", "Se pide por WhatsApp: atención humana.", "sub", CTA),
+]
+# 20 · WhatsApp Status 10 s: tres precios y el teléfono, sin voz
+D20 = [
+    ("macro", 0.0, 3.0, "PRECIOS\nDE HOY", "", "sub"),
+    ("barra", 0.3, 3.2, "5 KG ₡14.500\n1 KG ₡13.000", "", "sub"),
+    ("pulpa", 0.3, 3.4, "MERMELADA\n2 KG · ₡7.800", "", "sub", CTA),
+]
+# 13 · encuesta de Stories, tres placas de 7 s (sin voz; el sticker se pone al publicar)
+D13A = [("macro", 0.0, 7.0, "¿CUÁNTO\nPAGÁS EL\nKILO?", "", "sub")]
+D13B = [("campo", 0.0, 7.0, "DESDE POÁS\nTARIFA\nPLANA POR ZONA", "", "sub")]
+D13C = [("entrega", 0.0, 7.0, "PACK 5 KG\n₡14.500 BASE", "", "sub", CTA)]
+# 18 · la placa que se mueve del carrusel (las otras cinco son fijas)
+D18 = [("batido", 0.0, 6.0, "≈35 BATIDOS\nDE 14 OZ", "", "sub")]
+
+def _pieza(clave, nombre, lineas, formato="9x16", tarjeta=True):
+    d = dict(formato=formato, nombre=nombre, lineas=lineas, estilo="sub")
+    if not tarjeta:
+        d["sin_tarjeta"] = True
+    PIEZAS[clave] = d
+
+_pieza("d03", "FRESAS_d03_23s_9x16", D03)
+_pieza("d04", "FRESAS_d04_30s_9x16", D04)
+_pieza("d05", "FRESAS_d05_34s_9x16", D05, tarjeta=False)
+_pieza("d09", "FRESAS_d09_30s_9x16", D09)
+_pieza("d10", "FRESAS_d10_90s_16x9", D10, formato="16x9")
+_pieza("d11", "FRESAS_d11_6s_16x9", D11, formato="16x9", tarjeta=False)
+_pieza("d15", "FRESAS_d15_12s_4x5", D15, formato="4x5", tarjeta=False)
+_pieza("d16", "FRESAS_d16_12s_4x5", D16, formato="4x5", tarjeta=False)
+_pieza("d19", "FRESAS_d19_45s_16x9", D19, formato="16x9")
+_pieza("d20", "FRESAS_d20_10s_9x16", D20, tarjeta=False)
+_pieza("d13a", "FRESAS_d13a_7s_9x16", D13A, tarjeta=False)
+_pieza("d13b", "FRESAS_d13b_7s_9x16", D13B, tarjeta=False)
+_pieza("d13c", "FRESAS_d13c_7s_9x16", D13C, tarjeta=False)
+_pieza("d18", "FRESAS_d18_6s_4x5", D18, formato="4x5", tarjeta=False)
+
 PIEZAS["d47"] = dict(formato="9x16", nombre="FRESAS_d47_15s_9x16", lineas=D47, estilo="sub")
 PIEZAS["d50"] = dict(formato="9x16", nombre="FRESAS_d50_15s_9x16", lineas=D50, estilo="sub")
 
@@ -459,6 +571,10 @@ def _corte(plano: str, entrada: float, dur: float, formato: str, idx: int) -> st
     out = f"{BUILD}/corte_{idx:02d}_{formato}.mp4"
     # si el plano pedido es más largo que el rodaje de 4 s, se usa la versión larga
     src = f"{BUILD}/shot_{plano}_largo.mp4"
+    if dur > 7.05:                       # cortes de 8 a 12 s: el plano largo de 12,5 s
+        seg = f"{BUILD}/shot_{plano}_seg.mp4"
+        if os.path.exists(seg):
+            src = seg
     if not (dur > 4.05 and os.path.exists(src)):
         src = f"{BUILD}/shot_{plano}.mp4"
     if formato == "9x16":

@@ -347,8 +347,11 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
     with Image.new("RGB", (W, H)) as lienzo:
         d = ImageDraw.Draw(lienzo)
         for i, ln in enumerate(info):
-            maquetas[i] = _maquetar(d, ln["rotulo"], W, H, formato,
-                                    ln.get("estilo", "caja"), ln.get("pie"))
+            # un bloque SIN rótulo es legítimo (plano de apertura a negro, respiro mudo):
+            # se maqueta a None y no se dibuja nada; antes reventaba en max() con lista vacía
+            maquetas[i] = (None if not (ln.get("rotulo") or "").strip()
+                           else _maquetar(d, ln["rotulo"], W, H, formato,
+                                          ln.get("estilo", "caja"), ln.get("pie")))
 
     if geo_out:
         # geometría de cada caja: el QA comprueba con esto que nadie quedó bajo la interfaz
@@ -359,12 +362,12 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
                                     estilo=ln.get("estilo", "caja"),
                                     px=maquetas[i]["px"], lineas=maquetas[i]["lineas"],
                                     rect=maquetas[i]["rect"])
-                               for i, ln in enumerate(info)]
+                               for i, ln in enumerate(info) if maquetas[i]]
                         + [dict(plano=ln["plano"], t0=ln["t0"], t1=ln["t1"], estilo="pie",
                                 px=maquetas[i]["pie"]["px"],
                                 lineas=maquetas[i]["pie"]["lineas"],
                                 rect=maquetas[i]["pie"]["rect"], pie=True)
-                           for i, ln in enumerate(info) if maquetas[i].get("pie")]),
+                           for i, ln in enumerate(info) if maquetas[i] and maquetas[i].get("pie")]),
                    open(geo_out, "w"), ensure_ascii=False, indent=1)
     n = 0
     tam = W * H * 3
@@ -376,6 +379,8 @@ def quemar(entrada: str, salida: str, info: list[dict], formato: str,
         im = Image.frombytes("RGB", (W, H), buf)
         for i, ln in enumerate(info):
             ini, fin = ln["t0"] + 0.30, max(ln["t0"] + 0.35, ln["t1"] - 0.15)
+            if maquetas[i] is None:
+                continue
             if ini <= t < fin:
                 im = (_dibujar_sub if ln.get("estilo") == "sub" else _dibujar_caja)(
                     im, maquetas[i])

@@ -70,5 +70,726 @@
   "h": 1920,
   "mb": 2.8,
   "formato": "9:16"
+ },
+ "FRESAS_nos35_8s_9x16": {
+  "poster": "poster/FRESAS_nos35_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.3,
+  "formato": "9:16"
+ },
+ "FRESAS_nos38_8s_9x16": {
+  "poster": "poster/FRESAS_nos38_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.8,
+  "formato": "9:16"
+ },
+ "FRESAS_nos41_8s_9x16": {
+  "poster": "poster/FRESAS_nos41_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.8,
+  "formato": "9:16"
+ },
+ "FRESAS_pov_congelador_18s_9x16": {
+  "poster": "poster/FRESAS_pov_congelador_18s_9x16.jpg",
+  "dur": 18.7,
+  "w": 1080,
+  "h": 1920,
+  "mb": 7.02,
+  "formato": "9:16",
+  "drive": "Drive 1v6qyaGuZgEet4-ewbXRu90RQZJhozLyQ"
+ },
+ "FRESAS_pov_congelador_18s_16x9": {
+  "poster": "poster/FRESAS_pov_congelador_18s_16x9.jpg",
+  "dur": 18.5,
+  "w": 1280,
+  "h": 720,
+  "mb": 4.13,
+  "formato": "16:9",
+  "drive": "Drive 1c-XD_VVJJ2Kf_m-YdSoMo9fJF2K599iN"
+ },
+ "FRESAS_pov_congelador_18s_1x1": {
+  "poster": "poster/FRESAS_pov_congelador_18s_1x1.jpg",
+  "dur": 18.7,
+  "w": 1080,
+  "h": 1080,
+  "mb": 4.57,
+  "formato": "1:1",
+  "drive": "Drive 1AuWMJ3QVcufcjbCXWfB9KsWVdEi4WG9Z"
+ },
+ "FRESAS_pov_congelador_18s_4x5": {
+  "poster": "poster/FRESAS_pov_congelador_18s_4x5.jpg",
+  "dur": 18.7,
+  "w": 1080,
+  "h": 1350,
+  "mb": 5.42,
+  "formato": "4:5",
+  "drive": "Drive 1b8vV0t63vNz7sx5123uIy2KbcJeaTHdk"
+ },
+ "FRESAS_nos32_8s_9x16": {
+  "poster": "poster/FRESAS_nos32_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.9,
+  "formato": "9:16"
+ },
+ "FRESAS_nos34_8s_9x16": {
+  "poster": "poster/FRESAS_nos34_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.9,
+  "formato": "9:16"
+ },
+ "FRESAS_nos37_8s_9x16": {
+  "poster": "poster/FRESAS_nos37_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.9,
+  "formato": "9:16"
+ },
+ "FRESAS_nos33_8s_9x16": {
+  "poster": "poster/FRESAS_nos33_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.3,
+  "formato": "9:16"
+ },
+ "FRESAS_nos39_8s_9x16": {
+  "poster": "poster/FRESAS_nos39_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.0,
+  "formato": "9:16"
+ },
+ "FRESAS_nos36_8s_9x16": {
+  "poster": "poster/FRESAS_nos36_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.9,
+  "formato": "9:16"
+ },
+ "FRESAS_nos40_8s_9x16": {
+  "poster": "poster/FRESAS_nos40_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.7,
+  "formato": "9:16"
+ },
+ "FRESAS_nos42_8s_9x16": {
+  "poster": "poster/FRESAS_nos42_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.5,
+  "formato": "9:16"
+ },
+ "FRESAS_razon01_8s_9x16": {
+  "poster": "poster/FRESAS_razon01_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.0,
+  "formato": "9:16"
+ },
+ "FRESAS_razon02_8s_9x16": {
+  "poster": "poster/FRESAS_razon02_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.5,
+  "formato": "9:16"
+ },
+ "FRESAS_razon03_8s_9x16": {
+  "poster": "poster/FRESAS_razon03_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.3,
+  "formato": "9:16"
+ },
+ "FRESAS_razon04_8s_9x16": {
+  "poster": "poster/FRESAS_razon04_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.2,
+  "formato": "9:16"
+ },
+ "FRESAS_razon05_8s_9x16": {
+  "poster": "poster/FRESAS_razon05_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "Drive 1zndr_g4yDdfuRASMLr_JN3VlmMSqshu4"
+ },
+ "FRESAS_razon06_8s_9x16": {
+  "poster": "poster/FRESAS_razon06_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "Drive 1E8ysPOXivCQi85SuZOR9nytmmfoCnpq9"
+ },
+ "FRESAS_razon07_8s_9x16": {
+  "poster": "poster/FRESAS_razon07_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "Drive 1ag1jeoha1yngfEZHgXGLQjvTXNB9uJkp"
+ },
+ "FRESAS_razon08_8s_9x16": {
+  "poster": "poster/FRESAS_razon08_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "Drive 1PhaYiyeK1BmgJaObmuDhy6JAvoUGOdCH"
+ },
+ "FRESAS_razon09_8s_9x16": {
+  "poster": "poster/FRESAS_razon09_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "Drive 1JCtQ9qHmJ12WUIe6rDZIb__s-zEGHSUP"
+ },
+ "FRESAS_razon10_8s_9x16": {
+  "poster": "poster/FRESAS_razon10_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "Drive 1uOogqFf1GH0NBMm_I_RF7P7Lw-GEYbib"
+ },
+ "FRESAS_nos43_8s_9x16": {
+  "poster": "poster/FRESAS_nos43_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "11fylFjj8XM0yhmMCQbzxH16Hqf6FYm8t"
+ },
+ "FRESAS_nos44_8s_9x16": {
+  "poster": "poster/FRESAS_nos44_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "1Lj-_5Rbp64akFxZ8Uuu_8NnLBmczq0Aa"
+ },
+ "FRESAS_nos45_8s_9x16": {
+  "poster": "poster/FRESAS_nos45_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.0,
+  "formato": "9:16",
+  "drive": "1lcJu2asHIgeS3gQpzDj7tchClhxOXOh4"
+ },
+ "FRESAS_nos46_8s_9x16": {
+  "poster": "poster/FRESAS_nos46_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.61,
+  "formato": "9:16",
+  "drive": "Drive 1gL6vB7VL0SME_TJPoGiTKCwNvn45YRVN"
+ },
+ "FRESAS_pov_congelador_26s_9x16": {
+  "poster": "poster/FRESAS_pov_congelador_26s_9x16.jpg",
+  "dur": 26.8,
+  "w": 1080,
+  "h": 1920,
+  "mb": 10.31,
+  "formato": "9:16",
+  "drive": "Drive 1Z0qh7_KuY4YTrwJpoTBoXbbqd8x8tPAU"
+ },
+ "FRESAS_pov_congelador_26s_16x9": {
+  "poster": "poster/FRESAS_pov_congelador_26s_16x9.jpg",
+  "dur": 26.5,
+  "w": 1280,
+  "h": 720,
+  "mb": 6.27,
+  "formato": "16:9",
+  "drive": "Drive 1S5yHvy5Lk6GBzqbOYK6pzqT21lqeadte"
+ },
+ "FRESAS_nos49_8s_9x16": {
+  "poster": "poster/FRESAS_nos49_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.01,
+  "formato": "9:16",
+  "drive": "Drive 1dc1l1N_P7SiAHbnsIpA1f6vlfSE9j-hF"
+ },
+ "FRESAS_d50_15s_9x16": {
+  "poster": "poster/FRESAS_d50_15s_9x16.jpg",
+  "dur": 15.3,
+  "w": 1080,
+  "h": 1920,
+  "mb": 5.64,
+  "formato": "9:16",
+  "drive": "Drive 1PKAPkwnvUcciOfctk0OaLE9MNkMsEiJ1"
+ },
+ "FRESAS_nos51_8s_9x16": {
+  "poster": "poster/FRESAS_nos51_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.06,
+  "formato": "9:16",
+  "drive": "Drive 11diWHLmb9efJk0gK8ij5ezLxn2vG8dwB"
+ },
+ "FRESAS_nos52_8s_9x16": {
+  "poster": "poster/FRESAS_nos52_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.0,
+  "formato": "9:16",
+  "drive": "Drive 1nniA_H06tDaOyUpkBrUVfRnKRTEK2YN5"
+ },
+ "FRESAS_nos53_8s_9x16": {
+  "poster": "poster/FRESAS_nos53_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 3.3,
+  "formato": "9:16",
+  "drive": "Drive 1zo2rrfsy82b3T5HZ2NEH8-ZGrhuFU-7C"
+ },
+ "FRESAS_nos54_8s_9x16": {
+  "poster": "poster/FRESAS_nos54_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.91,
+  "formato": "9:16",
+  "drive": "Drive 1d4SUtuxpXkd-baXvL1PSCIoUJeW_TBuR"
+ },
+ "FRESAS_nos55_8s_9x16": {
+  "poster": "poster/FRESAS_nos55_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.46,
+  "formato": "9:16",
+  "drive": "Drive 1SvW6RQUMo2U3OZ3GZsw_qEP4mVTmEMPy"
+ },
+ "FRESAS_nos57_8s_9x16": {
+  "poster": "poster/FRESAS_nos57_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.39,
+  "formato": "9:16",
+  "drive": "Drive 1Uw9PbZ8OmdsjZYwh_c7y0-daClqzf3kU"
+ },
+ "FRESAS_nos58_8s_9x16": {
+  "poster": "poster/FRESAS_nos58_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.91,
+  "formato": "9:16",
+  "drive": "Drive 1jZnsnYHZR4CaRgSFzx8NQ9mDlrFGP2U2"
+ },
+ "FRESAS_nos59_8s_9x16": {
+  "poster": "poster/FRESAS_nos59_8s_9x16.jpg",
+  "dur": 8.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.71,
+  "formato": "9:16",
+  "drive": "Drive 10DXBwP7AexjZxsJ5ddNlYoyOrLyG4N3j"
+ },
+ "FRESAS_d56_30s_9x16": {
+  "poster": "poster/FRESAS_d56_30s_9x16.jpg",
+  "dur": 29.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 10.61,
+  "formato": "9:16",
+  "drive": "Drive 186kVGSM2tlbEB1P5UPO_CrPVnMvx_UYy"
+ },
+ "FRESAS_d60_15s_9x16": {
+  "poster": "poster/FRESAS_d60_15s_9x16.jpg",
+  "dur": 15.2,
+  "w": 1080,
+  "h": 1920,
+  "mb": 5.12,
+  "formato": "9:16",
+  "drive": "Drive 16B_Kg2ugOYjO9_iCAxnBV62u8v9U9TV2"
+ },
+ "FRESAS_d61_15s_9x16": {
+  "poster": "poster/FRESAS_d61_15s_9x16.jpg",
+  "dur": 15.2,
+  "w": 1080,
+  "h": 1920,
+  "mb": 5.34,
+  "formato": "9:16",
+  "drive": "Drive 1RG0EWsK3Ds24AEWbs9dHExx83WyEe4t9"
+ },
+ "FRESAS_d47_15s_9x16": {
+  "poster": "poster/FRESAS_d47_15s_9x16.jpg",
+  "dur": 15.5,
+  "w": 1080,
+  "h": 1920,
+  "mb": 5.77,
+  "formato": "9:16",
+  "drive": "Drive 11K8MNbV5OlY8xaYukxqEITfZAddONKO6"
+ },
+ "FRESAS_d48_15s_9x16": {
+  "poster": "poster/FRESAS_d48_15s_9x16.jpg",
+  "dur": 15.1,
+  "w": 1080,
+  "h": 1920,
+  "mb": 5.93,
+  "formato": "9:16",
+  "drive": "Drive 1ygWxv0JU1aq0d7MwYDWUY0eFx6C-MenZ"
+ },
+ "FRESAS_d47_15s_16x9": {
+  "poster": "poster/FRESAS_d47_15s_16x9.jpg",
+  "dur": 15.3,
+  "w": 1280,
+  "h": 720,
+  "mb": 3.19,
+  "formato": "16:9",
+  "drive": "Drive 1H_ebd16Dk1GozxM2bcRdWfunJFgIbYPU"
+ },
+ "FRESAS_d47_15s_1x1": {
+  "poster": "poster/FRESAS_d47_15s_1x1.jpg",
+  "dur": 15.5,
+  "w": 1080,
+  "h": 1080,
+  "mb": 3.59,
+  "formato": "1:1",
+  "drive": "Drive 1UB8Zz7PemXSTOc8qmmfzxjsCmCex6Bnv"
+ },
+ "FRESAS_d47_15s_4x5": {
+  "poster": "poster/FRESAS_d47_15s_4x5.jpg",
+  "dur": 15.5,
+  "w": 1080,
+  "h": 1350,
+  "mb": 4.33,
+  "formato": "4:5",
+  "drive": "Drive 1_8nH1xvysoIrusTDatBlY0idb1cMMO7M"
+ },
+ "FRESAS_d47_15s_2x3": {
+  "poster": "poster/FRESAS_d47_15s_2x3.jpg",
+  "dur": 15.5,
+  "w": 1080,
+  "h": 1620,
+  "mb": 4.86,
+  "formato": "9:16",
+  "drive": "Drive 1FrU9ithq7V2Onc1ljdO44zmNVk7k-pY0"
+ },
+ "FRESAS_d56_30s_16x9": {
+  "poster": "poster/FRESAS_d56_30s_16x9.jpg",
+  "dur": 28.8,
+  "w": 1280,
+  "h": 720,
+  "mb": 5.68,
+  "formato": "16:9",
+  "drive": "Drive 1i63R1hWSovCUSTN2FUgnGosxebcYvTpS"
+ },
+ "FRESAS_d56_30s_1x1": {
+  "poster": "poster/FRESAS_d56_30s_1x1.jpg",
+  "dur": 29.0,
+  "w": 1080,
+  "h": 1080,
+  "mb": 6.69,
+  "formato": "1:1",
+  "drive": "Drive 1rub7IlHQrFERUgEjBG4-LMhi4-rjb_FZ"
+ },
+ "FRESAS_d56_30s_4x5": {
+  "poster": "poster/FRESAS_d56_30s_4x5.jpg",
+  "dur": 29.0,
+  "w": 1080,
+  "h": 1350,
+  "mb": 8.07,
+  "formato": "4:5",
+  "drive": "Drive 14ZpzJpvzFaTqNXqgKVKUyeVNSQM3ASyQ"
+ },
+ "FRESAS_d56_30s_2x3": {
+  "poster": "poster/FRESAS_d56_30s_2x3.jpg",
+  "dur": 29.0,
+  "w": 1080,
+  "h": 1620,
+  "mb": 9.09,
+  "formato": "9:16",
+  "drive": "Drive 1ICPqVbWrTJrIMiwam0xZOfvHDM8ItU-o"
+ },
+ "FRESAS_d60_15s_16x9": {
+  "poster": "poster/FRESAS_d60_15s_16x9.jpg",
+  "dur": 14.5,
+  "w": 1280,
+  "h": 720,
+  "mb": 3.37,
+  "formato": "16:9",
+  "drive": "Drive 1TN-7OiLzi1JsOll_ghsogGz_WyRG3z6b"
+ },
+ "FRESAS_d60_15s_1x1": {
+  "poster": "poster/FRESAS_d60_15s_1x1.jpg",
+  "dur": 14.7,
+  "w": 1080,
+  "h": 1080,
+  "mb": 3.49,
+  "formato": "1:1",
+  "drive": "Drive 1Ynmq8_8jW6rKDXXQubLz4i94Gb99-0Ed"
+ },
+ "FRESAS_d60_15s_4x5": {
+  "poster": "poster/FRESAS_d60_15s_4x5.jpg",
+  "dur": 14.7,
+  "w": 1080,
+  "h": 1350,
+  "mb": 4.0,
+  "formato": "4:5",
+  "drive": "Drive 1b5Ws9BsEgu0rhO_d5vTaCmeYPFw63E5N"
+ },
+ "FRESAS_d60_15s_2x3": {
+  "poster": "poster/FRESAS_d60_15s_2x3.jpg",
+  "dur": 14.7,
+  "w": 1080,
+  "h": 1620,
+  "mb": 4.38,
+  "formato": "9:16",
+  "drive": "Drive 1MsF62-8ooLm-oGJzJdlQXZJvmxq_EzQN"
+ },
+ "FRESAS_nos51_8s_16x9": {
+  "poster": "poster/FRESAS_nos51_8s_16x9.jpg",
+  "dur": 8.5,
+  "w": 1280,
+  "h": 720,
+  "mb": 1.34,
+  "formato": "16:9",
+  "drive": "Drive 1en-qub0Nlsc2RYjQoLwNHpLS6a7DJwhu"
+ },
+ "FRESAS_nos52_8s_16x9": {
+  "poster": "poster/FRESAS_nos52_8s_16x9.jpg",
+  "dur": 8.5,
+  "w": 1280,
+  "h": 720,
+  "mb": 1.61,
+  "formato": "16:9",
+  "drive": "Drive 1cB0Z21KDdIphnQw_wwmVXCLBEP4Yb7k0"
+ },
+ "FRESAS_d03_23s_9x16": {
+  "poster": "poster/FRESAS_d03_23s_9x16.jpg",
+  "dur": 23.3,
+  "w": 1080,
+  "h": 1920,
+  "mb": 8.91,
+  "formato": "9:16",
+  "drive": "Drive 1QPMhDeRqlXKmiQjCldrLAZ7bdcwfsCu9"
+ },
+ "FRESAS_d04_30s_9x16": {
+  "poster": "poster/FRESAS_d04_30s_9x16.jpg",
+  "dur": 26.4,
+  "w": 1080,
+  "h": 1920,
+  "mb": 9.83,
+  "formato": "9:16",
+  "drive": "Drive 1umQYj9pip5Xc0iYmm3NSechzKHdMGqgA"
+ },
+ "FRESAS_d05_34s_9x16": {
+  "poster": "poster/FRESAS_d05_34s_9x16.jpg",
+  "dur": 32.4,
+  "w": 1080,
+  "h": 1920,
+  "mb": 11.49,
+  "formato": "9:16",
+  "drive": "Drive 1dGEW0rwP64KwAxYvolzHrua5LZM2mZIy"
+ },
+ "FRESAS_d09_30s_9x16": {
+  "poster": "poster/FRESAS_d09_30s_9x16.jpg",
+  "dur": 29.8,
+  "w": 1080,
+  "h": 1920,
+  "mb": 10.06,
+  "formato": "9:16",
+  "drive": "Drive 1kbHw7vB7TZqAlqaAv-c3d2QpEyjF45Kn"
+ },
+ "FRESAS_d11_6s_16x9": {
+  "poster": "poster/FRESAS_d11_6s_16x9.jpg",
+  "dur": 5.5,
+  "w": 1280,
+  "h": 720,
+  "mb": 1.44,
+  "formato": "16:9",
+  "drive": "Drive 1z3s7-54xf4l-QKfHJJ7EC8XJV8QZXOG6"
+ },
+ "FRESAS_d13a_7s_9x16": {
+  "poster": "poster/FRESAS_d13a_7s_9x16.jpg",
+  "dur": 7.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.05,
+  "formato": "9:16",
+  "drive": "Drive 1EGHTA5O1x0s5n-fDWcjkD5DqBKQVnPM4"
+ },
+ "FRESAS_d13b_7s_9x16": {
+  "poster": "poster/FRESAS_d13b_7s_9x16.jpg",
+  "dur": 7.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.2,
+  "formato": "9:16",
+  "drive": "Drive 13u5vPDsIQUUwuqqxElVj4Bbq8AT6ERSs"
+ },
+ "FRESAS_d13c_7s_9x16": {
+  "poster": "poster/FRESAS_d13c_7s_9x16.jpg",
+  "dur": 7.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 2.65,
+  "formato": "9:16",
+  "drive": "Drive 1lYDJpRHP59g241ptS7pq48oeLQVNI_6t"
+ },
+ "FRESAS_d15_12s_4x5": {
+  "poster": "poster/FRESAS_d15_12s_4x5.jpg",
+  "dur": 11.6,
+  "w": 1080,
+  "h": 1350,
+  "mb": 3.0,
+  "formato": "4:5",
+  "drive": "Drive 1HkTbfbLkRtulmKJrEE4fbzTMG6ssYIfz"
+ },
+ "FRESAS_d16_12s_4x5": {
+  "poster": "poster/FRESAS_d16_12s_4x5.jpg",
+  "dur": 11.6,
+  "w": 1080,
+  "h": 1350,
+  "mb": 3.0,
+  "formato": "4:5",
+  "drive": "Drive 1JUHFPFdj54W9APydBUET6D6nZdn_jjy4"
+ },
+ "FRESAS_d18_6s_4x5": {
+  "poster": "poster/FRESAS_d18_6s_4x5.jpg",
+  "dur": 6.0,
+  "w": 1080,
+  "h": 1350,
+  "mb": 1.51,
+  "formato": "4:5",
+  "drive": "Drive 10xAYN6ycDSRVewV9QzH7-qpYEKVzk9bQ"
+ },
+ "FRESAS_d20_10s_9x16": {
+  "poster": "poster/FRESAS_d20_10s_9x16.jpg",
+  "dur": 9.6,
+  "w": 1080,
+  "h": 1920,
+  "mb": 4.0,
+  "formato": "9:16",
+  "drive": "Drive 1ycoer3WBhebL4Oh3b3Dej9jXlGqjtDfX"
+ },
+ "FRESAS_d10_90s_16x9": {
+  "poster": "poster/FRESAS_d10_90s_16x9.jpg",
+  "dur": 83.1,
+  "w": 1280,
+  "h": 720,
+  "mb": 15.1,
+  "formato": "16:9",
+  "drive": "Drive 1PrTxVA6a1XwB4fhnFQLV7d8INEsNmNvc"
+ },
+ "FRESAS_d19_45s_16x9": {
+  "poster": "poster/FRESAS_d19_45s_16x9.jpg",
+  "dur": 47.1,
+  "w": 1280,
+  "h": 720,
+  "mb": 9.33,
+  "formato": "16:9",
+  "drive": "Drive 1UsAlkiisJieVguFE5W682pfVa8y1ROqj"
+ },
+ "FRESAS_d17_8s_1x1": {
+  "poster": "poster/FRESAS_d17_8s_1x1.jpg",
+  "dur": 8.0,
+  "w": 1080,
+  "h": 1080,
+  "mb": 0.7,
+  "formato": "1:1",
+  "drive": "Drive 1odhPwITUIQIvMW4iL1paqYTCcPviFeX-"
+ },
+ "FRESAS_d17_8s_9x16": {
+  "poster": "poster/FRESAS_d17_8s_9x16.jpg",
+  "dur": 8.0,
+  "w": 1080,
+  "h": 1920,
+  "mb": 0.9,
+  "formato": "9:16",
+  "drive": "Drive 1JcWOtzml3Kj904fuLunwiZ8mnRzKjt-i"
+ },
+ "FRESAS_d17_8s_16x9": {
+  "poster": "poster/FRESAS_d17_8s_16x9.jpg",
+  "dur": 8.0,
+  "w": 1280,
+  "h": 720,
+  "mb": 0.65,
+  "formato": "16:9",
+  "drive": "Drive 1taffRodbRnjoM1wSmKu9Z6UnHfuSAeMD"
+ },
+ "FRESAS_d17_8s_4x5": {
+  "poster": "poster/FRESAS_d17_8s_4x5.jpg",
+  "dur": 8.0,
+  "w": 1080,
+  "h": 1350,
+  "mb": 0.8,
+  "formato": "4:5",
+  "drive": "Drive 1oVzMbRkZELR-tErvU8j-OToiWyJq3jVf"
+ },
+ "FRESAS_d17_8s_2x3": {
+  "poster": "poster/FRESAS_d17_8s_2x3.jpg",
+  "dur": 8.0,
+  "w": 1080,
+  "h": 1620,
+  "mb": 0.87,
+  "formato": "9:16",
+  "drive": "Drive 1fwNx6X1bX9daKwzHWdkGQ63uFH6BdjuZ"
+ },
+ "d18_placa2_macro.jpg": {
+  "drive": "1JTInYsmpz637rbBCqL_oqAADfh1pjHDZ",
+  "bytes": 361180,
+  "fecha": "2026-12-17"
+ },
+ "d18_placa3_pulpa.jpg": {
+  "drive": "1gDZMWRdkLSNDAX9Wc1yYsYXrWR0WnXkS",
+  "bytes": 349509,
+  "fecha": "2026-12-17"
+ },
+ "d18_placa4_mermelada.jpg": {
+  "drive": "1ZG_ldBN6HDEO8oWspdql8ZSqGMF9rr4S",
+  "bytes": 340390,
+  "fecha": "2026-12-17"
+ },
+ "d18_placa5_tarifas.jpg": {
+  "drive": "1mWbSOAXpuIY_Z2pE1aOyVK8kC2AR5KBY",
+  "bytes": 207053,
+  "fecha": "2026-12-17"
+ },
+ "d18_placa6_whatsapp.jpg": {
+  "drive": "1Qg7SCkjtfT-iZN5SuwOBMHcJHdnUtWNU",
+  "bytes": 191611,
+  "fecha": "2026-12-17"
  }
 }

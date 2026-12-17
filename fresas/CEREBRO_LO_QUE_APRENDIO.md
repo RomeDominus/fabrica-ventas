@@ -397,3 +397,52 @@ cosas quedan:
 2. **Los parches se verifican**: cuando un `str.replace` no encuentra su ancla no falla —
    calla. Ahora cada parche de este taller lleva `assert s != antes` y `py_compile`. Tres
    veces hoy el parche «entró» sin entrar.
+
+## Lección 28 · Un rótulo VACÍO es un rótulo: el plano de apertura no se maqueta
+El institucional de 90 s abre con un plano a negro sin texto. `rotular.quemar` pasó la cadena
+vacía a `_maquetar`, `partir("")` devolvió una lista vacía y `max()` reventó con
+`ValueError: max() iterable argument is empty` — a los dos minutos de render, cuando ya había
+gastado el montaje entero. **Arreglo:** un rótulo vacío se maqueta a `None`, no se dibuja, y
+la geometría lo omite (`if maquetas[i]`). Cualquier lista de bloques puede traer un respiro
+mudo: el rotulador tiene que aceptarlo, no suponer que todos los bloques hablan.
+
+## Lección 29 · El mismo rótulo no vuelve a entrar por segundo intento (y está bien)
+Los tres WARN de cuerpo (79 px = 4,1 %, 71 px = 3,7 %, 83 px = 4,3 %) se re-parchearon
+partiendo el texto en tres líneas y **volvieron exactamente iguales**: el autoajuste del
+rotulador ya había agotado el sitio de la zona segura. La conclusión que queda escrita:
+**partir el texto no sube el cuerpo**. Para subirlo hay que cambiar el guion (menos texto) o
+el formato de la pieza; el número no se negocia con un `replace`.
+
+## Lección 30 · La zona segura del 9:16 NO está centrada en el cuadro
+`ZONA["9x16"]` va de x=120 a x=880 (el raíl de iconos corre la caja 40 px a la izquierda del
+centro geométrico 540). El sello se maquetó centrado en `W//2` y el auditor lo cazó al primer
+render: `rótulo fuera de zona segura [160, 462, 920, 733]`. **Regla:** el centro de la caja es
+`(zona.left + zona.right) // 2`, nunca `ancho // 2`. Vale para todo lo que se componga a mano,
+no solo para lo que pasa por `_maquetar`.
+
+## Lección 31 · El interletraje cuenta en la medición, no solo en el dibujo
+El titular del cierre en 16:9 se dio por bueno a 55 px y salió **cortado** contra el borde: la
+medición era con `textlength()` y el dibujo con +6 % de tracking. Cuando `fit` y `draw` no
+usan el mismo ancho, el que manda es el que se ve. **Arreglo:** `_fit(..., track=)` suma el
+interletraje a la medida antes de aceptar el cuerpo.
+
+## Lección 32 · Un cierre de marca no se estira: se compone por formato
+El primer intento escaló el sello del 1:1 a los cinco formatos y el resultado fue malo por los
+dos lados: en 9:16 el titular quedaba al 3,4 % del alto (el auditor avisó, y tenía razón) y en
+16:9 quedaban dos franjas muertas. Lo que sí funciona:
+1. **Horizontal**: medallón a la izquierda, tipo a la derecha (lockup), no centrado.
+2. **Vertical con la banda de 550 px de Stories**: no cabe un cierre completo con tipo
+   legible. Ahí el sello va sin arco, el nombre en **dos líneas** y **sin pie de contacto**:
+   el número va en el post, no en el vídeo. Decidirlo es dirección de arte, no un `if` de
+   último minuto.
+3. El arco del medallón solo se dibuja si el radio da para leerlo (R ≥ 150 px); por debajo es
+   una mancha y se quita.
+
+## Lección 33 · `registrar.py --prune` no es un catálogo
+Podar el registro de las piezas ya archivadas deja `montaje.json` en 4 fichas y **pierde
+duración, loudness y auditoría** de las 80 que viven en Drive. El id de Drive sobrevive en
+`archivo_drive.json`, la ficha técnica no. **Arreglo:** `catalogo.py` cruza
+`archivo_drive.json` (la verdad del archivo) + `montaje.json` (voz y rótulos de lo que está en
+disco) + `catalogo_fichas.json` (lo medido a mano) y emite `build/catalogo.json` y
+`salidas/fresas/CATALOGO.md`. El registro del taller es para montar; el catálogo es para
+entregar.
