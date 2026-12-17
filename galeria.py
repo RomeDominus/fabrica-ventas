@@ -81,7 +81,12 @@ def piezas() -> list[dict]:
              "FRESAS_spot_30s_16x9", "FRESAS_spot_30s_9x16",
              "FRESAS_cuenta_21s_9x16", "FRESAS_hero_15s_9x16",
              "FRESAS_teaser_9s_9x16", "FRESAS_loop_7s_9x16", "TANDA1_v11"]
-    out.sort(key=lambda d: orden.index(d["nombre"]) if d["nombre"] in orden else 99)
+    # primero la serie viva, después lo local y al final lo archivado en Drive
+    def _peso(d):
+        vivo = 0 if d["nombre"].startswith("FRESAS_razon") else 1
+        return (0 if d.get("rel") else 1, vivo,
+                orden.index(d["nombre"]) if d["nombre"] in orden else 99)
+    out.sort(key=_peso)
     return out
 
 
@@ -130,7 +135,7 @@ padding:20px 22px;margin:0 0 24px}
 .contacto .sitio{color:#AFC4BA;font-size:12.5px;margin-top:6px}
 .contacto .sitio a{color:#CFE0D8}
 .btn.grande{padding:14px 20px;font-size:16px}
-.grid{display:grid;gap:22px;grid-template-columns:1fr}
+.grid{display:grid;gap:22px;grid-template-columns:1fr;align-items:start}
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:#fff;border:1px solid var(--hueso);border-radius:16px;overflow:hidden;
 display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,63,48,.05)}
@@ -149,6 +154,7 @@ padding-left:4px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
 .tag{position:absolute;top:10px;left:10px;background:rgba(23,63,48,.92);color:var(--crema);
 font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 9px;border-radius:6px}
 .tag.dur{left:auto;right:10px;background:rgba(0,0,0,.72)}
+.tag.arch{top:auto;bottom:10px;left:10px;background:rgba(189,45,66,.94)}
 .cuerpo{padding:16px 17px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .cuerpo h2{margin:0;font-size:18.5px;line-height:1.2;letter-spacing:-.01em}
 .cuerpo .nota{margin:0;color:var(--gris);font-size:14px}
@@ -250,7 +256,7 @@ def _card(p: dict) -> str:
             enlaces += (f'<a class="btn linea" target="_blank" rel="noopener" '
                         f'href="https://drive.google.com/file/d/{ident}/view">{etq}</a>')
     audio = (f'−{abs(p["loud"]["i"]):.1f} LUFS · pico {p["loud"]["tp"]:.1f}' if p["loud"]
-             else ("en Drive" if not p["rel"] else "sin audio"))
+             else ("—" if not p["rel"] else "sin audio"))
     if p["rel"]:
         medio = (f'<div class="media" data-src="{p["rel"]}">'
                  f'<button class="play" aria-label="Reproducir {H.escape(f["titulo"])}">'
@@ -268,7 +274,7 @@ def _card(p: dict) -> str:
     <img loading="lazy" alt="Miniatura de {H.escape(f["titulo"])}" src="{p["poster"]}">
     <span class="tag">{p["formato"]} · {p["nombre"].split("_")[0] if p["nombre"].startswith("TANDA1") else "FRESAS"}</span>
     <span class="tag dur">{sp["dur"]:.1f} s</span>
-    {"<span class=\"tag\">en Drive</span>" if not p["rel"] else ""}
+    {"<span class=\"tag arch\">archivada en Drive</span>" if not p["rel"] else ""}
   </div>
   <div class="cuerpo">
     <h2>{H.escape(f["titulo"])}</h2>
@@ -280,6 +286,7 @@ def _card(p: dict) -> str:
       {_dato("peso", f'{sp["mb"]:.1f} MB')}
       {_dato("audio", audio)}
       {_dato("QA", qa_txt, (qa.get("defectos", 1) == 0) if qa else False)}
+      {"" if p["rel"] else _dato("copia", "Drive")}
     </div>
     <details>
       <summary>Ficha completa y lo que dice</summary>
@@ -334,7 +341,7 @@ def guiones() -> str:
 
 def html(piezas_: list[dict]) -> str:
     total_s = sum(p["specs"]["dur"] for p in piezas_)
-    total_mb = sum(p["specs"]["mb"] for p in piezas_)
+    total_mb = sum(p["specs"]["mb"] for p in piezas_ if p.get("rel"))
     hechos = sum(1 for x in json.load(open(f"{RAIZ}/fresas/guiones20.json"))
                  if str(x.get("estado", "")).lower().startswith("hecho"))
     tapa = f"""
@@ -347,7 +354,7 @@ def html(piezas_: list[dict]) -> str:
   <div class="cifras">
     <div class="cifra"><b>{len(piezas_)}</b>piezas</div>
     <div class="cifra"><b>{total_s / 60:.1f} min</b>de vídeo</div>
-    <div class="cifra"><b>{total_mb:.0f} MB</b>en total</div>
+    <div class="cifra"><b>{total_mb:.0f} MB</b>en el taller</div>
     <div class="cifra"><b>{hechos}</b>guiones ya hechos</div>
     <div class="cifra"><b>0</b>defectos de QA</div>
   </div>

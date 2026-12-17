@@ -28,3 +28,20 @@
 
 Consecuencia directa del informe: fundido del parche de 41 → 75 px, inyección de detalle
 1,0 → 1,10 y unsharp 1,10 dentro del parche.
+
+---
+
+## Regla de casa: el taller no pasa de 128 MB
+
+La copia de la sesión tiene techo: 128 MB y 10.000 archivos. El 17-dic-2026 el taller llegó a
+233 MB y **21 archivos se quedaron sin guardar** — se descubrió al ver el aviso de «workspace
+over budget», no antes. Desde entonces:
+
+1. **Medir antes de rodar**: `python3 fresas/presupuesto.py --detalle`. Si pasa de 115 MB, no
+   cabe una tanda nueva.
+2. **Lo entregado y pesado vive en Drive**, con miniatura local y enlace en la vitrina. Pasos en
+   `ARCHIVO_DRIVE.md`; el registro está en `fresas/archivo_drive.json`.
+3. **Los intermedios no se guardan**: `*_fondo.mp4`, `*_mudo.mp4`, `shot_*.mp4`, los WAV de
+   mezcla y `placa_*.png` se regeneran con el pipeline en minutos.
+4. La vitrina sabe enseñar una pieza que no está: tarjeta con miniatura, etiqueta «archivada en
+   Drive» y botón a Drive, sin reproductor. Nada se cae de la página.
