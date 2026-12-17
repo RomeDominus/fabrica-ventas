@@ -64,7 +64,8 @@ def _nitidez(g) -> float:
     return float(cv2.Laplacian(g8, cv2.CV_64F).var())
 
 
-def medir_tramo(fr, t0: float, t1: float, ancho: int, recorte: tuple | None = None) -> dict:
+def medir_tramo(fr, t0: float, t1: float, ancho: int, recorte: tuple | None = None,
+                recorte_negros: tuple | None = None) -> dict:
     """Mide un tramo del montaje como si fuera un plano.
 
     `recorte` (y0, y1) deja fuera la franja del subtítulo: el subtítulo y la marca son
@@ -80,6 +81,11 @@ def medir_tramo(fr, t0: float, t1: float, ancho: int, recorte: tuple | None = No
     tramo = fr[i0:i1]
     if recorte:
         tramo = tramo[:, int(recorte[0]):int(recorte[1])]
+    # los negros se miden en otra franja cuando el diseño trae velo degradado: el velo es
+    # decisión gráfica, no grado, y contarlo como «negros tapados» sería medir el póster
+    tramo_negros = tramo
+    if recorte_negros:
+        tramo_negros = fr[i0:i1][:, int(recorte_negros[0]):int(recorte_negros[1])]
     if len(tramo) < 6:
         return dict(error="tramo corto")
     # ORB trabaja con BGR de 8 bits (en gris revienta); la luma y la nitidez se miden
@@ -99,8 +105,8 @@ def medir_tramo(fr, t0: float, t1: float, ancho: int, recorte: tuple | None = No
             continue
         movs.append(m["tras"] + m["zoom_px"])
     n = max(1, len(tramo) - 1)
-    negro = float((tramo.max(axis=3) <= 8).mean())
-    quemado = float((tramo.min(axis=3) >= 250).mean())
+    negro = float((tramo_negros.max(axis=3) <= 8).mean())
+    quemado = float((tramo_negros.min(axis=3) >= 250).mean())
     med_nit = float(np.median(nit))
     return dict(
         fotogramas=len(tramo),
@@ -243,6 +249,7 @@ def ref_banda(plano: str, formato: str, frac: float) -> dict:
         subprocess.run([__import__("imageio_ffmpeg").get_ffmpeg_exe(), "-y", "-v", "error",
                         "-i", f"{RAIZ}/fresas/plates/{plano}.jpg",
                         "-vf", R.grado_fresas(), png], check=True)
+    # (los carteles no pasan por aquí: usan su propio fondo renderizado sin gráficos)
     im = _placa_de(plano, png)
     if formato == "9x16":
         x = recortes.get(plano, 437)
@@ -289,7 +296,9 @@ def base_plano(plano: str) -> str:
 
 
 def revisar(clave: str, datos: dict) -> dict:
-    pieza = M.PIEZAS[clave]
+    # las piezas del montaje salen de PIEZAS; los carteles no están ahí (tienen su propio
+    # sistema de composición), así que el formato se toma del propio registro
+    pieza = M.PIEZAS.get(clave, dict(formato=datos.get("formato", "9x16")))
     formato = pieza["formato"]
     video = datos["archivo"]
     fr, ancho = frames(video)
@@ -305,13 +314,19 @@ def revisar(clave: str, datos: dict) -> dict:
     for i, ln in enumerate(datos["info"]):
         lug = f"{clave}/{ln['plano']} @{ln['t0']:.1f}-{ln['t1']:.1f}s"
         rec = None
-        if ln.get("estilo") == "sub" and rects.get(i):
+        if ln.get("estilo") in ("sub", "banda") and rects.get(i):
             rec = (0, max(0, int(rects[i][1]) - 8))
-        m = medir_tramo(fr, ln["t0"], ln["t1"], ancho, recorte=rec)
+        negros = None
+        if ln.get("estilo") == "banda" and rects.get(i):
+            # en un cartel el tipo ocupa el centro del cuadro: el movimiento se mide en la
+            # franja de foto que queda DEBAJO del bloque de contacto, limpia de gráficos
+            rec = (min(fr.shape[1] - 40, int(rects[i][3]) + 10), fr.shape[1])
+            negros = (0, int(fr.shape[1] * 0.26))   # arriba no llega el velo
+        m = medir_tramo(fr, ln["t0"], ln["t1"], ancho, recorte=rec, recorte_negros=negros)
         if "error" in m:
             defectos.append(dict(defecto="MEDICIÓN IMPOSIBLE", donde=lug, detalle=m["error"]))
             continue
-        if ln.get("estilo") == "sub" and rects.get(i):
+        if ln.get("estilo") in ("sub", "banda") and rects.get(i):
             c = contraste_sub(fr, ln["t0"] + 0.2, ln["t1"] - 0.2, rects[i])
         else:
             c = contraste_rotulo(fr, ln["t0"] + 0.2, ln["t1"] - 0.2, formato)
@@ -331,7 +346,19 @@ def revisar(clave: str, datos: dict) -> dict:
         if m["dup"] / max(m["fotogramas"], 1) > 0.05:
             defectos.append(dict(defecto="CUADRO DUPLICADO", donde=lug,
                                  valor=round(m["dup"] / m["fotogramas"], 3), norma=0.05))
-        if rec is not None:
+        if negros is not None:
+            frac = 0.26
+            fondo = f"{RAIZ}/fresas/build/{clave}_fondo.mp4"
+            if os.path.exists(fondo):
+                # el cartel se compara contra SU PROPIO fondo (mismo plano, mismo
+                # pipeline, sin gráficos): es la única comparación justa para el grado
+                ff, _ = frames(fondo)
+                t = ff[:, :max(8, int(round(frac * ff.shape[1])))]
+                ref = dict(negro=float((t.max(axis=3) <= 8).mean()),
+                           quemado=float((t.min(axis=3) >= 250).mean()))
+            else:
+                ref = ref_banda(os.path.basename(base_plano(ln["plano"])), formato, frac)
+        elif rec is not None:
             frac = rec[1] / float(fr.shape[1])
             ref = ref_banda(os.path.basename(base_plano(ln["plano"])), formato, frac)
         else:
@@ -356,8 +383,13 @@ def revisar(clave: str, datos: dict) -> dict:
         z = geometria["zona"]
         for c in geometria["cajas"]:
             x0, y0, x1, y1 = c["rect"]
+            # los iconos de TikTok viven en una COLUMNA (x≈780-960 desde y=840), no en una
+            # banda de borde a borde: si el rectángulo se queda a la izquierda de esa
+            # columna, el límite que manda es el pie de Meta (z["bottom"]).
+            columna_iconos = 780
+            limite_y = z["bottom"] if x1 < columna_iconos else min(z["bottom"], z["iconos_y"])
             dentro = (x0 >= z["left"] and x1 <= z["right"] and y0 >= z["top"]
-                      and y1 <= min(z["bottom"], z["iconos_y"]))
+                      and y1 <= limite_y)
             if not dentro:
                 defectos.append(dict(defecto="RÓTULO FUERA DE ZONA SEGURA",
                                      donde=f"{clave}/{c['plano']}", valor=c["rect"],
@@ -375,10 +407,13 @@ def revisar(clave: str, datos: dict) -> dict:
                 geometria=geometria, defectos=defectos)
 
 
-def main() -> None:
+def main(only=None, salida_json="qa_fresas.json", informe=True) -> None:
+    """`only`: lista de claves a medir (para ir por tandas si la máquina anda corta de RAM)."""
     global REF
     REF = referencia_placas()
     montajes = json.load(open(f"{RAIZ}/fresas/build/montaje.json"))
+    if only:
+        montajes = [d for d in montajes if d["pieza"] in only]
     salida, todo = [], []
     for d in montajes:
         r = revisar(d["pieza"], d)
@@ -387,8 +422,11 @@ def main() -> None:
         print(f"  · {d['pieza']}: {len(r['defectos'])} defectos · "
               f"recorrido medio {np.mean([m['recorrido'] for m in r['medidas']]):.3f} · "
               f"nitidez {np.median([m['nitidez'] for m in r['medidas']]):.0f}")
-    json.dump(dict(normas=NORMAS, piezas=salida), 
-              open(f"{RAIZ}/fresas/build/qa_fresas.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(normas=NORMAS, piezas=salida),
+              open(f"{RAIZ}/fresas/build/{salida_json}", "w"), ensure_ascii=False, indent=1)
+    if not informe:
+        print(f"tanda de {len(salida)}: {len(todo)} defectos")
+        return
 
     # informe
     os.makedirs(f"{RAIZ}/salidas/fresas", exist_ok=True)
@@ -424,5 +462,29 @@ def main() -> None:
     print(f"total defectos: {len(todo)}")
 
 
+def juntar():
+    """Une las tandas y escribe el informe de una vez."""
+    import glob
+    piezas = []
+    for f in sorted(glob.glob(f"{RAIZ}/fresas/build/qa_tanda*.json")):
+        piezas += json.load(open(f))["piezas"]
+    json.dump(dict(normas=NORMAS, piezas=piezas),
+              open(f"{RAIZ}/fresas/build/qa_fresas.json", "w"), ensure_ascii=False, indent=1)
+    todo = [d for p in piezas for d in p["defectos"]]
+    print(f"piezas: {len(piezas)} · total defectos: {len(todo)}")
+    for d in todo:
+        print("  -", d["defecto"], "·", d["donde"], d.get("valor"))
+    return piezas, todo
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    args = sys.argv[1:]
+    if args and args[0] == "--juntar":
+        juntar()
+    elif args and args[0] == "--tanda":
+        i, n = int(args[1]), int(args[2])
+        claves = [d["pieza"] for d in json.load(open(f"{RAIZ}/fresas/build/montaje.json"))]
+        main(only=claves[i:i + n], salida_json=f"qa_tanda{i // n:02d}.json", informe=False)
+    else:
+        main()

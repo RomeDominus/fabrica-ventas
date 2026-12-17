@@ -1,0 +1,237 @@
+[
+ {
+  "n": 1,
+  "plano": "congelada",
+  "color": [
+   23,
+   63,
+   48
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Y si no es temporada?",
+  "titulo": [
+   "SE CONGELA",
+   "EL MISMO DÍA"
+  ],
+  "dato": "Del campo al congelador el mismo día. Por eso hay fresa todo el año.",
+  "voz_p": "¿Y si no es temporada?",
+  "voz_r": "Se congela el mismo día. Por eso hay fresa todo el año.",
+  "nota": "La objeción número uno del negocio: la fruta es de temporada."
+ },
+ {
+  "n": 2,
+  "plano": "batido",
+  "color": [
+   189,
+   45,
+   66
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Cuánto cuesta un batido?",
+  "titulo": [
+   "₡414",
+   "POR BATIDO"
+  ],
+  "dato": "₡14.500 ÷ 35 batidos de 14 oz ≈ ₡414. Precio base, más IVA, solo fruta.",
+  "voz_p": "¿Cuánto cuesta un batido?",
+  "voz_r": "Cuatrocientos catorce colones: catorce mil quinientos entre treinta y cinco.",
+  "nota": "La cuenta a la vista: el precio por vaso, no el precio del pack."
+ },
+ {
+  "n": 3,
+  "plano": "barra",
+  "color": [
+   34,
+   32,
+   30
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Y lo que se me madura?",
+  "titulo": [
+   "LA MERMA",
+   "NO SE SIRVE"
+  ],
+  "dato": "Una fresa que se pasa es un batido que no se vende. Congelada, no se pasa.",
+  "voz_p": "¿Y lo que se me madura?",
+  "voz_r": "La merma no se sirve. Congelada, la fresa no se pasa.",
+  "nota": "Habla del dinero que se pierde, no de la fruta que se compra."
+ },
+ {
+  "n": 4,
+  "plano": "pulpa",
+  "color": [
+   23,
+   63,
+   48
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Cuánto tiempo pierdo limpiando?",
+  "titulo": [
+   "LLEGA",
+   "LISTA"
+  ],
+  "dato": "Pulpa y congelada: sin limpiar, sin cortar, sin hielo. Se abre y se sirve.",
+  "voz_p": "¿Cuánto tiempo pierdo limpiando?",
+  "voz_r": "Llega lista. Sin limpiar, sin cortar, sin hielo.",
+  "nota": "Para la soda en hora pico: el tiempo del que atiende es el costo real."
+ },
+ {
+  "n": 5,
+  "plano": "macro",
+  "color": [
+   189,
+   45,
+   66
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Cuánta le echo al vaso?",
+  "titulo": [
+   "14 ONZAS",
+   "SIN ADIVINAR"
+  ],
+  "dato": "Un vaso de 14 oz por batido, siempre igual. La porción deja de ser un criterio.",
+  "voz_p": "¿Cuánta le echo al vaso?",
+  "voz_r": "Catorce onzas por batido. Siempre igual.",
+  "nota": "Estandarizar la porción es lo que hace que el cliente vuelva."
+ },
+ {
+  "n": 6,
+  "plano": "mermelada",
+  "color": [
+   23,
+   63,
+   48
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Y para el pan?",
+  "titulo": [
+   "MERMELADA",
+   "DE TROZOS"
+  ],
+  "dato": "2 kg a ₡7.800 base. Trozos, no jalea: se ve la fruta en el pan.",
+  "voz_p": "¿Y para el pan?",
+  "voz_r": "Mermelada de trozos, dos kilos. Se ve la fruta.",
+  "nota": "El segundo producto: la panadería compra dos cosas, no una."
+ },
+ {
+  "n": 7,
+  "plano": "manos",
+  "color": [
+   255,
+   250,
+   243
+  ],
+  "acento": [
+   189,
+   45,
+   66
+  ],
+  "tip": [
+   34,
+   32,
+   30
+  ],
+  "pregunta": "¿De dónde viene?",
+  "titulo": [
+   "DE POÁS",
+   "CON NEBLINA"
+  ],
+  "dato": "Se recoge temprano en Poás y se congela el mismo día. Sin intermediarios.",
+  "voz_p": "¿De dónde viene?",
+  "voz_r": "De Poás. Se recoge temprano, cuando todavía hay neblina.",
+  "nota": "Origen con nombre propio: es lo único que un competidor no puede copiar."
+ },
+ {
+  "n": 8,
+  "plano": "entrega",
+  "color": [
+   189,
+   45,
+   66
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Cuánto es el envío?",
+  "titulo": [
+   "TARIFA PLANA",
+   "POR ZONA"
+  ],
+  "dato": "Tarifa plana por zona · mínimo 5 kg en Poás · se pide por WhatsApp.",
+  "voz_p": "¿Cuánto es el envío?",
+  "voz_r": "Tarifa plana por zona. Y en Poás, desde cinco kilos.",
+  "nota": "La duda que frena la compra: el costo escondido del envío."
+ },
+ {
+  "n": 9,
+  "plano": "heladeria",
+  "color": [
+   23,
+   63,
+   48
+  ],
+  "acento": [
+   255,
+   250,
+   243
+  ],
+  "pregunta": "¿Cómo lo pido?",
+  "titulo": [
+   "SIN",
+   "CHECKOUT"
+  ],
+  "dato": "Se pide por WhatsApp 6065 1612, con factura electrónica. Nadie le pide tarjeta.",
+  "voz_p": "¿Cómo lo pido?",
+  "voz_r": "Por WhatsApp, con factura electrónica. Sin checkout.",
+  "nota": "Contacto explícito: la pieza no manda a un formulario, manda a un chat."
+ },
+ {
+  "n": 10,
+  "plano": "campo",
+  "color": [
+   34,
+   32,
+   30
+  ],
+  "acento": [
+   244,
+   215,
+   134
+  ],
+  "pregunta": "¿Por qué fresas?",
+  "titulo": [
+   "QUE NO",
+   "FALTE"
+  ],
+  "dato": "Soda, panadería y heladería compran lo mismo: un pack que rinde y no se pasa.",
+  "voz_p": "¿Por qué fresas?",
+  "voz_r": "Porque no pueden faltar. Y porque un pack rinde y no se pasa.",
+  "nota": "Cierre de la serie: la tesis de la marca, en dos palabras."
+ }
+]

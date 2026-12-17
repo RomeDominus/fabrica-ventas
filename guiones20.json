@@ -1,0 +1,303 @@
+[
+ {
+  "id": 1,
+  "plataforma": "Instagram Reels",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "7 s",
+  "objetivo": "alcance (loop)",
+  "gancho": "Macro cerrándose sobre la fresa congelada",
+  "estado": "hecho"
+ },
+ {
+  "id": 2,
+  "plataforma": "Instagram Reels",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "15 s",
+  "objetivo": "guardados",
+  "gancho": "«Fresa todo el año» a 1 s",
+  "estado": "hecho"
+ },
+ {
+  "id": 3,
+  "plataforma": "Instagram Reels",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "22 s",
+  "objetivo": "consultas por WhatsApp",
+  "gancho": "«La fresa fresca dura 3 días»",
+  "estado": "guion listo"
+ },
+ {
+  "id": 4,
+  "plataforma": "Instagram Reels",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "30 s",
+  "objetivo": "confianza (proceso)",
+  "gancho": "Amanecer en el campo de Poás",
+  "estado": "guion listo"
+ },
+ {
+  "id": 5,
+  "plataforma": "TikTok",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "34 s",
+  "objetivo": "retención media",
+  "gancho": "«3 errores al comprar fresa congelada»",
+  "estado": "guion listo"
+ },
+ {
+  "id": 6,
+  "plataforma": "TikTok",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "15 s",
+  "objetivo": "identificación (POV)",
+  "gancho": "«Hora pico en la soda»",
+  "estado": "falta placa nueva"
+ },
+ {
+  "id": 7,
+  "plataforma": "TikTok",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "21 s",
+  "objetivo": "guardados",
+  "gancho": "«₡14.500 ÷ 35 batidos = ?»",
+  "estado": "hecho"
+ },
+ {
+  "id": 8,
+  "plataforma": "YouTube Shorts",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "45 s",
+  "objetivo": "suscripciones",
+  "gancho": "«Cuánto rinde un pack de 5 kg»",
+  "estado": "guion listo"
+ },
+ {
+  "id": 9,
+  "plataforma": "YouTube Shorts",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "30 s",
+  "objetivo": "búsqueda «fresa congelada CR»",
+  "gancho": "«Por qué se congela el mismo día»",
+  "estado": "guion listo"
+ },
+ {
+  "id": 10,
+  "plataforma": "YouTube",
+  "formato": "16:9 · 1920×1080",
+  "duracion": "90 s",
+  "objetivo": "presentación B2B",
+  "gancho": "Campo al amanecer, sin voz 2 s",
+  "estado": "guion listo"
+ },
+ {
+  "id": 11,
+  "plataforma": "YouTube (bumper)",
+  "formato": "16:9 · 1280×720",
+  "duracion": "6 s",
+  "objetivo": "recordación de marca",
+  "gancho": "Corte seco a logo + precio",
+  "estado": "guion listo"
+ },
+ {
+  "id": 12,
+  "plataforma": "YouTube / web",
+  "formato": "16:9 · 1280×720",
+  "duracion": "28,8 s",
+  "objetivo": "cabecera del sitio",
+  "gancho": "Ruta de Poás al amanecer",
+  "estado": "hecho"
+ },
+ {
+  "id": 13,
+  "plataforma": "Instagram Stories",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "3 × 7 s",
+  "objetivo": "interacción (encuesta)",
+  "gancho": "«¿Cuánto pagás por kilo en enero?»",
+  "estado": "guion listo"
+ },
+ {
+  "id": 14,
+  "plataforma": "Instagram Stories",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "10 s",
+  "objetivo": "clics a WhatsApp",
+  "gancho": "«Precios de hoy» a 0,5 s",
+  "estado": "guion listo"
+ },
+ {
+  "id": 15,
+  "plataforma": "Feed Instagram",
+  "formato": "4:5 · 1080×1350",
+  "duracion": "12 s",
+  "objetivo": "guardados",
+  "gancho": "Macro de escarcha",
+  "estado": "guion listo"
+ },
+ {
+  "id": 16,
+  "plataforma": "Feed Instagram",
+  "formato": "4:5 · 1080×1350",
+  "duracion": "12 s",
+  "objetivo": "venta de pulpa",
+  "gancho": "Cuchara entrando en la pulpa",
+  "estado": "guion listo"
+ },
+ {
+  "id": 17,
+  "plataforma": "Feed Instagram",
+  "formato": "1:1 · 1080×1080",
+  "duracion": "8 s",
+  "objetivo": "marca (sello)",
+  "gancho": "Sello de marca con marimba",
+  "estado": "guion listo"
+ },
+ {
+  "id": 18,
+  "plataforma": "Carrusel Instagram",
+  "formato": "4:5 · 1080×1350 × 6",
+  "duracion": "6 s + 5 placas",
+  "objetivo": "guardados y compartidos",
+  "gancho": "Batido terminado, primer plano",
+  "estado": "guion listo"
+ },
+ {
+  "id": 19,
+  "plataforma": "LinkedIn",
+  "formato": "16:9 · 1920×1280",
+  "duracion": "45 s",
+  "objetivo": "contacto comercial",
+  "gancho": "«Abastecimiento que no depende de la temporada»",
+  "estado": "guion listo"
+ },
+ {
+  "id": 20,
+  "plataforma": "WhatsApp Status",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "10 s",
+  "objetivo": "pedido directo",
+  "gancho": "«Precios de hoy» + teléfono grande",
+  "estado": "guion listo"
+ },
+ {
+  "id": 21,
+  "plataforma": "YouTube + Reels/TikTok",
+  "formato": "16:9 y 9:16 · 1080p",
+  "duracion": "62,1 s",
+  "objetivo": "marca / tesis de producto",
+  "gancho": "mesa vacía con las sillas encima",
+  "estado": "hecho",
+  "archivo": "FRESAS_historia_60s_16x9.mp4 · FRESAS_historia_60s_9x16.mp4",
+  "documento": "fresas/ESCALETA_HISTORIA.md"
+ },
+ {
+  "id": 22,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Y si no es temporada?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon01_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 23,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Cuánto cuesta un batido?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon02_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 24,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Y lo que se me madura?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon03_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 25,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Cuánto tiempo pierdo limpiando?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon04_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 26,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Cuánta le echo al vaso?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon05_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 27,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Y para el pan?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon06_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 28,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿De dónde viene?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon07_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 29,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Cuánto es el envío?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon08_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 30,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Cómo lo pido?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon09_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ },
+ {
+  "id": 31,
+  "plataforma": "Reels / TikTok 9:16",
+  "formato": "9:16 · 1080×1920",
+  "duracion": "8,4 s",
+  "objetivo": "objeción → respuesta → contacto",
+  "gancho": "«¿Por qué fresas?»",
+  "estado": "hecho",
+  "archivo": "FRESAS_razon10_8s_9x16.mp4",
+  "documento": "fresas/SERIE_RAZON.md"
+ }
+]
