@@ -30,6 +30,9 @@ from PIL import Image, ImageStat
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = f"{RAIZ}/fresas/build"
 POSTER = f"{RAIZ}/salidas/poster"
+SALIDA = f"{RAIZ}/salidas/web"
+# si algún día se dejan los MP4 en `videos/`, esa fuente va primero (más rápida que Drive)
+HAY_VIDEOS = os.path.isdir(f"{SALIDA}/videos")
 WEB = f"{RAIZ}/salidas/web"
 
 DATOS = json.load(open(f"{RAIZ}/fresas/galeria_datos.json"))
@@ -37,8 +40,10 @@ ARCH = json.load(open(f"{BUILD}/archivo_drive.json"))
 M = json.load(open(f"{RAIZ}/fresas/galeria_datos.json"))      # alias corto
 
 FMT_TXT = {"9x16": "9:16", "16x9": "16:9", "4x5": "4:5", "1x1": "1:1", "2x3": "2:3"}
-DESCARGA_DRIVE = "https://drive.google.com/uc?export=download&id="
-VER_DRIVE = "https://drive.google.com/file/d/"
+# Drive sirve el MP4 con `accept-ranges` y `access-control-allow-origin: *`, así que el vídeo
+# se reproduce EN LA PÁGINA con un <video> normal: no hace falta copiar 400 MB a ningún hosting.
+STREAM_DRIVE = "https://drive.usercontent.google.com/download?id=%s&export=download"
+VER_DRIVE = "https://drive.google.com/file/d/%s/view"
 CARPETA_DRIVE = "https://drive.google.com/drive/folders/1go093nIMe2b3dhvBCFtZiS0g6aCKq13r"
 
 
@@ -153,7 +158,7 @@ def archivo_resto(usadas: set[str]) -> list[dict]:
         base = nombre.replace(".mp4", "")
         if base in usadas or nombre.lower().endswith((".jpg", ".pdf")):
             continue
-        if not poster_util(f"{POSTER}/{base}.jpg"):
+        if not poster_util(f"{POSTER}/{base}.jpg") or not id_drive(meta):
             continue
         etiqueta = next((a for a in M["archivo"] if base.startswith(a["prefijo"])), None)
         col = etiqueta["coleccion"] if etiqueta else "serie"
@@ -511,8 +516,13 @@ dialog#visor::backdrop{background:rgba(4,8,7,.9);backdrop-filter:blur(6px)}
 .visor__in{display:grid;grid-template-columns:1.35fr .65fr}
 @media (max-width:800px){.visor__in{grid-template-columns:1fr}}
 .visor__media{position:relative;background:#000;display:grid;place-items:center;min-height:280px}
-.visor__media video,.visor__media img{width:100%;height:100%;max-height:74vh;object-fit:contain}
-.visor__aviso{position:absolute;top:12px;left:12px;right:12px;padding:8px 14px;font-size:11.5px;
+.visor__media video,.visor__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.aviso__btn{display:inline-block;margin-left:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--miel);
+  background:transparent;color:var(--miel);font:inherit;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;cursor:pointer}
+.aviso__btn:hover{background:var(--miel);color:var(--verde2)}
+.visor__media img{width:100%;height:100%;max-height:74vh;object-fit:contain}
+.visor__aviso{position:absolute;top:12px;left:12px;right:12px;padding:8px 14px;font-size:11.5px;line-height:1.6;
   background:rgba(11,21,18,.82);border:1px solid var(--linea);border-radius:999px;
   color:rgba(255,250,243,.72);backdrop-filter:blur(8px);text-align:center}
 .visor__lado{padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;overflow:auto}
@@ -636,7 +646,7 @@ dialog#visor::backdrop{background:rgba(4,8,7,.9);backdrop-filter:blur(6px)}
 __CARDS__
     </div>
     <p class="nada" id="nada" hidden>Ninguna pieza de la selección coincide. Probá con <em>fresa</em>, <em>pulpa</em> o <em>precio</em> — o mirá el <a href="#archivo">archivo completo</a>.</p>
-    <p class="aviso">Los pósters son fotogramas reales de cada pieza. La duración, el formato y el loudness están medidos sobre el máster, no estimados.</p>
+    <p class="aviso">Los pósters son fotogramas reales de cada pieza. La duración, el formato y el loudness están medidos sobre el máster, no estimados. Los vídeos se reproducen aquí mismo y se descargan con un clic: sin registro y sin letra pequeña.</p>
   </section>
 
   <section class="formatos" id="formatos">
@@ -706,7 +716,7 @@ __TIRAS__
       <div class="visor__tags" id="vtags"></div>
       <div class="visor__acc">
         <a class="btn btn--oro" id="vdescargar" href="#" download>Descargar el máster</a>
-        <a class="btn btn--fantasma" id="vdrive" href="#" target="_blank" rel="noopener">Abrir en Drive</a>
+        <a class="btn btn--fantasma" id="vdrive" href="#" target="_blank" rel="noopener">Ver la ficha en Drive</a>
       </div>
     </div>
   </div>
@@ -851,29 +861,47 @@ __TIRAS__
     document.getElementById("vmeta").innerHTML =
       '<span class="b b--fmt">' + p.fmt + "</span>" +
       '<span class="b">' + Math.round(p.seg) + " s</span>" +
-      '<span class="b">−14 LUFS</span><span class="b">descarga libre</span>';
+      '<span class="b">−14 LUFS</span><span class="b">se reproduce aquí</span><span class="b">descarga libre</span>';
     document.getElementById("vtags").innerHTML = p.tags.map(function(t){
       return '<span class="tag">#' + t.replace(/ /g, "") + "</span>";
     }).join("");
     var d = document.getElementById("vdescargar"), dr = document.getElementById("vdrive");
-    d.href = p.local; d.setAttribute("download", p.mp4);
-    if (p.drive){ dr.href = p.drive; dr.style.display = ""; } else { dr.style.display = "none"; }
-    /* El vídeo se intenta reproducir desde `videos/`. Si el archivo no está en el hosting,
-       se queda el póster con el aviso: nunca un reproductor roto en blanco. */
+    d.href = p.dl; d.setAttribute("download", p.mp4);
+    dr.href = p.ver;
     /* el póster NO se repite en el índice: se toma del <img> de la propia tarjeta.
        Duplicar el base64 en el JSON costaba un megabyte y medio. */
     var origen = document.querySelector('[data-idx="' + i + '"] img');
     var poster = origen ? origen.currentSrc || origen.src : "";
-    media.innerHTML = '<video controls playsinline preload="none" poster="' + poster + '">' +
-      '<source src="' + p.local + '" type="video/mp4"></video>' +
-      '<span class="visor__aviso">Máster por formato: si no carga aquí, está en Drive.</span>';
-    /* Si el MP4 no está en el hosting (lo normal hasta que se suban los 91 archivos), no se
-       deja un reproductor roto: queda el póster y el aviso, con los dos botones a la mano. */
-    var fuente = media.querySelector("source");
-    if (fuente){ fuente.addEventListener("error", function(){
+    /* Dos fuentes: primero `videos/` (si algún día se suben los MP4 al hosting, carga en
+       local y rapidísimo) y después el enlace directo de Drive, que sirve el MP4 con
+       soporte de rangos. El navegador pasa solo a la segunda si la primera falla. */
+    var fuentes = (p.local ? '<source src="' + p.local + '" type="video/mp4">' : "") +
+                  (p.src ? '<source src="' + p.src + '" type="video/mp4">' : "");
+    media.innerHTML = '<video controls playsinline preload="metadata" poster="' + poster + '">' +
+      fuentes + "</video>";
+    var vid = media.querySelector("video");
+    /* Se abre con clic, así que el navegador deja arrancar con sonido; si lo bloquea,
+       arranca en silencio en vez de quedarse quieto. */
+    var intento = vid.play();
+    if (intento && intento.catch){ intento.catch(function(){ vid.muted = true; vid.play().catch(function(){}); }); }
+    /* El respaldo tiene que ser del <video>, NO del <source>: con captura se disparaba al
+       primer source que falla y tiraba abajo el reproductor bueno. Y si no llega a cargar
+       nada en 9 s (red mala, archivo movido), queda el póster con los dos botones. */
+    var cayo = function(){
+      /* Última red: póster + botón que abre el reproductor de Drive dentro del mismo cuadro.
+         Se abre a pedido del usuario, así nunca queda un iframe en blanco. */
       media.innerHTML = '<img src="' + poster + '" alt="' + p.titulo + '">' +
-        '<span class="visor__aviso">Este póster es el fotograma real. El vídeo se abre o se descarga desde Drive.</span>';
-    }, true); }
+        '<span class="visor__aviso">Este póster es el fotograma real. ' +
+        (p.id ? '<button type="button" class="aviso__btn" id="vreplay">Reproducir aquí</button>' : "") +
+        '</span>';
+      var btn = document.getElementById("vreplay");
+      if (btn) btn.addEventListener("click", function(){
+        media.innerHTML = '<iframe src="https://drive.google.com/file/d/' + p.id +
+          '/preview" allow="autoplay; fullscreen" allowfullscreen title="' + p.titulo + '"></iframe>';
+      });
+    };
+    vid.addEventListener("error", cayo);
+    setTimeout(function(){ if (vid.isConnected && (!vid.readyState || vid.error)) cayo(); }, 9000);
   }
   function abrir(i){
     ultimoFoco = document.activeElement;
@@ -935,8 +963,12 @@ def main() -> None:
     fichas = [dict(base=p["base"], mp4=p["mp4"], titulo=p["titulo"], desc=p["desc"],
                    col=p["col_nombre"] if "col_nombre" in p else "Archivo",
                    fmt=p["fmt_txt"], seg=p["seg"], tags=p["tags"],
-                   local=f"videos/{p['base']}.mp4",
-                   drive=(VER_DRIVE + p["drive"]) if p["drive"] else "")
+                   local=(f"videos/{p['base']}.mp4" if HAY_VIDEOS else ""),
+                   id=p["drive"] or "",
+                   src=(STREAM_DRIVE % p["drive"]) if p["drive"] else "",
+                   ver=(VER_DRIVE % p["drive"]) if p["drive"] else CARPETA,
+                   dl=(STREAM_DRIVE % p["drive"]) if p["drive"] else CARPETA,
+                   )
               for p in todas]
     hashtags = "".join(
         f"<span>#{t.replace(' ', '')}</span>" for t in

@@ -1,19 +1,19 @@
 # ALTURA FILMS · cómo se publica
 
-Un solo archivo (`index.html`, 1.53 MB) con el CSS, el JS y
+Un solo archivo (`index.html`, 1.54 MB) con el CSS, el JS y
 los pósters dentro. No hay dependencias: se sube y funciona.
 
 ## Carpetas que espera el HTML
 ```
 index.html          ← la galería
-thumbs/<archivo>.jpg ← pósters (ya generados, 82)
+thumbs/<archivo>.jpg ← pósters (ya generados, 81)
 videos/<archivo>.mp4 ← los másters (descargar de Drive)
 robots.txt  sitemap.xml
 ```
 
 ## 1 · Bajar los másters de Drive
 Carpeta: https://drive.google.com/drive/folders/1go093nIMe2b3dhvBCFtZiS0g6aCKq13r
-Descargar los 82 MP4 y ponerlos en `videos/` con el mismo nombre que el archivo de Drive
+Descargar los 81 MP4 y ponerlos en `videos/` con el mismo nombre que el archivo de Drive
 (p. ej. `FRESAS_d03_23s_9x16.mp4`). Si falta uno, el visor lo dice y ofrece Drive: no se rompe.
 
 ## 2 · Compartir la carpeta de Drive (opcional, para la descarga de respaldo)

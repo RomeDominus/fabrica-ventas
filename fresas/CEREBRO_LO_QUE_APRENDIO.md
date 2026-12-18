@@ -476,3 +476,22 @@ contra el pie antes de renderizar, no después.
   91 con nueve cuadros vacíos. La causa está en el cuerpo de letra del cartel, pendiente.
 - **La duración del nombre miente.** `d04_30s` dura 26,4 s. En la vitrina manda la duración
   medida (`dur` de `archivo_drive.json`), no la etiqueta de diseño.
+
+## 37 · Los MP4 que no hacen falta copiar
+
+- **Drive sirve el MP4 directo.** `https://drive.usercontent.google.com/download?id=<id>&export=download`
+  responde `206 · video/mp4`, con `accept-ranges: bytes`, `access-control-allow-origin: *` y
+  `content-disposition: attachment; filename="…"`. Con eso el navegador reproduce en la
+  página con un `<video>` normal **y** descarga con el nombre bueno. 411 MB que no hay que
+  subir a ningún hosting.
+- **La carpeta tiene que estar pública**: `make_public` con rol `reader` sobre la carpeta
+  alcanza para los 96 archivos de adentro.
+- **`archivo_drive.json` mentía a medias**: 24 fichas no tenían id y otras lo guardaban como
+  `"Drive 1QPM…"`. El id se peluza con regex `[A-Za-z0-9_-]{20,}` y los que faltaban se
+  recuperan listando la carpeta y cruzando por nombre.
+- **`<source>` vs `<video>`**: el respaldo por error **con captura** se disparaba al primer
+  source que falla y tiraba abajo el reproductor bueno. Escuchar `error` en el `<video>` y
+  además dejar un temporizador de 9 s.
+- **El navegador del sandbox no tiene internet** (solo `bash`/curl). Para probar
+  reproducción: página de prueba con un MP4 local (dio `readyState 4`, 8,5 s, 1080×1920);
+  y las URLs reales se verifican con `curl` (206 + rangos), no con Playwright.
