@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://estudioejemplo.cr/sitemap.xml
