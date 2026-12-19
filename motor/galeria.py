@@ -1,39 +1,64 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Galeria web cinematografica — motor del kit.
+"""Galeria web cinematografica — motor del kit (v2).
 
 No sabe de ninguna marca: todo lo que aparece en la pagina entra por dos archivos
 (marca.json y piezas.json). El mismo comando sirve para cualquier cliente o producto.
 
-Un solo comando convierte un JSON de marca y un JSON de piezas en un sitio
-completo: `index.html` autocontenido (posters en base64, cero dependencias),
-`robots.txt`, `sitemap.xml` y la carpeta `thumbs/`.
+Qué escribe, además del sitio:
 
-    python3 galeria.py --config config/marca.json \
-                           --piezas datos/piezas.json \
-                           --salida sitio/
+    index.html                     la galería completa (autocontenida)
+    pieza/<slug>/index.html        una página por pieza, con VideoObject y migas
+    categoria/<slug>/index.html    una página por colección, con ItemList
+    assets/t/*.jpg                 miniaturas compartidas (360 y 152 px)
+    assets/og/*.jpg                1000x525 para og:image y thumbnailUrl
+    robots.txt · sitemap.xml       URLs reales, sin almohadillas
+    _informe.json                  versión, hash de entradas, modo y avisos
 
-El porque de cada decision esta en CEREBRO_MAESTRO.md; aqui solo se aplica.
+Comando:
+
+    python3 galeria.py --config clientes/<c>/marca.json \
+                       --piezas clientes/<c>/piezas.json \
+                       --salida salidas/<c> [--estricto] [--imagenes auto|inline|archivos]
+
+Dos decisiones que cuestan una línea y evitan clases enteras de error:
+  · todo dato del cliente pasa por `esc()` antes de tocar el HTML;
+  · el índice `__PIEZAS__` se serializa con `<` escapado, así un título no puede cerrar
+    el `<script>` que lo contiene.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
+import html as HTML
 import io
 import json
 import os
 import re
 import sys
+import unicodedata
+from datetime import date
 
 from PIL import Image, ImageStat
+
+VERSION = "motor 2.0.0 (2026-12-18)"
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PLANTILLA = os.path.join(AQUI, "plantilla.html")
 
 FMT_TXT = {"9x16": "9:16", "16x9": "16:9", "4x5": "4:5", "1x1": "1:1", "2x3": "2:3"}
 ANCHOS = {"9x16": 420, "16x9": 420, "4x5": 400, "1x1": 360, "2x3": 300}
+
+# por encima de este peso de miniaturas el índice deja de inlinearlas y usa archivos:
+# se conserva «cero peticiones» para catálogos chicos y se mueve el techo para los grandes
+LIMITE_INLINE = 1_800_000
+
+# campos obligatorios del contrato: si faltan, el sitio sale con copy neutro y hay que saberlo
+TEXTOS_MINIMOS = ("kicker", "h1", "h1em", "hero_p", "pie_txt", "manif_h2", "manif_p1",
+                  "gal_kicker", "gal_tit", "gal_nota", "vacio", "aviso", "legal",
+                  "btn_desc", "btn_ficha")
 
 # ── valores por defecto: si el config no trae un campo, el sitio no truena ──
 DEFECTOS = {
@@ -60,6 +85,7 @@ DEFECTOS = {
 }
 
 
+# ═══════════════════════════════════════════════════════ básicos
 def leer_json(ruta: str) -> dict:
     if not os.path.exists(ruta):
         sys.exit(f"✗ no existe {ruta}")
@@ -78,36 +104,163 @@ def fundir(base: dict, encima: dict) -> dict:
     return out
 
 
-# ───────────────────────────────────────────────────── imágenes
-def thumb(ruta: str, ancho: int, calidad: int = 50) -> str:
-    """JPEG en base64. Se recorta a lo ancho pedido y se comprime: 82 posters
-    dentro del HTML tienen que pesar menos de 1,5 MB en total."""
-    if not ruta or not os.path.exists(ruta):
-        return ""
-    im = Image.open(ruta).convert("RGB")
+def esc(v) -> str:
+    """Un solo punto de escape para todo lo que viene del cliente.
+
+    Sin esto, un título con comillas rompe el atributo y un `<img onerror>` se ejecuta:
+    se comprobó el 18-dic con 6 inyecciones dentro de un HTML que la auditoría daba por
+    bueno. Escapar en el borde es más barato que auditar después.
+    """
+    return HTML.escape(str(v if v is not None else ""), quote=True)
+
+
+def slug(v: str) -> str:
+    """Identificador estable para URLs: sin tildes, sin espacios, sin mayúsculas."""
+    s = unicodedata.normalize("NFD", str(v))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
+    return re.sub(r"-{2,}", "-", s)
+
+
+def hash_archivo(ruta: str) -> str:
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()[:12]
+
+
+# ═══════════════════════════════════════════════════════ contrato
+URL_OK = re.compile(r"^https://[^\s\"'<>]+$")
+MALO = re.compile(r"(javascript:|data:text/html|<script|\son\w+\s*=)", re.I)
+
+
+def validar(cfg: dict, piezas: list[dict]) -> tuple:
+    """Devuelve (errores, avisos). Con --estricto, un error detiene la compilación.
+
+    Esto es el borde de entrada: aquí se atajan los datos que después no se pueden
+    distinguir de un sitio bueno (un texto genérico, una URL que no es una URL).
+    """
+    errores, avisos = [], []
+    m = cfg.get("marca", {})
+    for campo in ("nombre", "dominio", "descripcion", "locale"):
+        if not str(m.get(campo) or "").strip():
+            errores.append(f"marca.json: falta marca.{campo}")
+    if m.get("dominio") and not re.match(r"^[a-z0-9.-]+\.[a-z]{2,}$", str(m["dominio"])):
+        errores.append(f"marca.json: marca.dominio no parece un dominio · {m['dominio']!r}")
+    for campo in TEXTOS_MINIMOS:
+        if not str(cfg.get("textos", {}).get(campo) or "").strip():
+            avisos.append(f"marca.json: falta textos.{campo} (sale el texto por defecto)")
+    if not cfg.get("colores", {}).get("acento"):
+        errores.append("marca.json: falta colores.acento")
+
+    vistos = {}
+    for p in piezas:
+        pid = str(p.get("id") or "").strip()
+        nombre = pid or "(sin id)"
+        if not pid:
+            errores.append("piezas.json: hay una pieza sin id")
+        elif not re.match(r"^[A-Za-z0-9_.-]+$", pid):
+            errores.append(f"piezas.json: id con caracteres raros · {pid!r}")
+        if pid in vistos:
+            errores.append(f"piezas.json: id repetido · {pid}")
+        vistos[pid] = True
+
+        fmt = str(p.get("formato") or "").replace(":", "x").replace("/", "x")
+        if fmt not in FMT_TXT:
+            errores.append(f"{nombre}: formato inválido {p.get('formato')!r} (9:16 16:9 4:5 1:1 2:3)")
+        if not str(p.get("titulo") or "").strip():
+            errores.append(f"{nombre}: falta titulo")
+        if len(str(p.get("desc") or "").strip()) < 25:
+            errores.append(f"{nombre}: desc de menos de 25 caracteres (la ficha no cuenta nada)")
+        if not str(p.get("coleccion") or p.get("cola") or "").strip():
+            avisos.append(f"{nombre}: sin coleccion (cae en «Piezas»)")
+        try:
+            if float(p.get("segundos") or 0) <= 0:
+                errores.append(f"{nombre}: segundos debe ser > 0")
+        except (TypeError, ValueError):
+            errores.append(f"{nombre}: segundos no es un número")
+        if len([t for t in (p.get("tags") or []) if str(t).strip()]) < 2:
+            avisos.append(f"{nombre}: menos de 2 etiquetas")
+        for campo in ("stream", "descarga", "ficha"):
+            v = str(p.get(campo) or "")
+            if v and not URL_OK.match(v):
+                errores.append(f"{nombre}: {campo} no es una URL https · {v[:40]!r}")
+        for campo in ("titulo", "desc", "coleccion"):
+            if MALO.search(str(p.get(campo) or "")):
+                errores.append(f"{nombre}: {campo} trae marcado o script")
+        if p.get("poster") and not os.path.exists(p["poster"]):
+            errores.append(f"{nombre}: el póster no existe · {p['poster']}")
+    return errores, avisos
+
+
+# ═══════════════════════════════════════════════════════ imágenes
+def _jpeg(im: Image.Image, ancho: int, calidad: int) -> bytes:
     if im.width > ancho:
         im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
     b = io.BytesIO()
-    im.save(b, "JPEG", quality=calidad, optimize=True, progressive=True)
-    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+    im.convert("RGB").save(b, "JPEG", quality=calidad, optimize=True, progressive=True)
+    return b.getvalue()
+
+
+def thumb(ruta: str, ancho: int, calidad: int = 50) -> str:
+    """JPEG en base64. Se recorta a lo ancho pedido y se comprime."""
+    if not ruta or not os.path.exists(ruta):
+        return ""
+    return "data:image/jpeg;base64," + base64.b64encode(
+        _jpeg(Image.open(ruta), ancho, calidad)).decode()
+
+
+def escribir_thumb(ruta: str, destino: str, ancho: int, calidad: int) -> bool:
+    if not ruta or not os.path.exists(ruta):
+        return False
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with open(destino, "wb") as f:
+        f.write(_jpeg(Image.open(ruta), ancho, calidad))
+    return True
+
+
+def escribir_og(ruta: str, destino: str) -> bool:
+    """1200x630 recortado del centro (4:2,1): la medida que piden las redes al compartir."""
+    if not ruta or not os.path.exists(ruta):
+        return False
+    im = Image.open(ruta).convert("RGB")
+    objetivo = 1200 / 630        # la proporción sí es la de las redes; el tamaño, el que pesa menos
+    if im.width / im.height > objetivo:
+        alto = im.height
+        ancho = round(alto * objetivo)
+        caja = ((im.width - ancho) // 2, 0, (im.width + ancho) // 2, alto)
+    else:
+        ancho = im.width
+        alto = round(ancho / objetivo)
+        centro = int(im.height * 0.42)          # el rótulo suele vivir en el tercio alto
+        top = max(0, min(im.height - alto, centro - alto // 2))
+        caja = (0, top, ancho, top + alto)
+    im = im.crop(caja).resize((900, 473), Image.LANCZOS)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=68, optimize=True, progressive=True)
+    with open(destino, "wb") as f:
+        f.write(b.getvalue())
+    return True
 
 
 def poster_util(ruta: str, piso: float = 20.0) -> bool:
-    """Un poster plano (desviación < 20 sobre gris) es un rótulo que no se dibujó:
-    se ve como un rectángulo vacío. Mejor fuera de la vitrina que un cuadro en blanco."""
+    """Un poster plano (desviación < 20 sobre gris) es un rótulo que no se dibujó."""
     if not ruta or not os.path.exists(ruta):
         return False
     im = Image.open(ruta).convert("L").resize((160, 160))
     return ImageStat.Stat(im).stddev[0] >= piso
 
 
-# ───────────────────────────────────────────────────── piezas
+# ═══════════════════════════════════════════════════════ piezas
 def normalizar(p: dict) -> dict:
     fmt = (p.get("formato") or "9x16").replace(":", "x").replace("/", "x")
     if fmt not in FMT_TXT:
         fmt = "9x16"
     return {
         "id": p.get("id") or "",
+        "slug": slug(p.get("id") or p.get("titulo") or "pieza"),
         "titulo": p.get("titulo") or "Sin título",
         "desc": p.get("desc") or "",
         "cola": p.get("coleccion") or p.get("cola") or "Piezas",
@@ -121,6 +274,7 @@ def normalizar(p: dict) -> dict:
         "descarga": p.get("descarga") or p.get("stream") or "",
         "ficha": p.get("ficha") or "",
         "destacada": bool(p.get("destacada", True)),
+        "fecha": p.get("fecha") or "",
     }
 
 
@@ -128,18 +282,19 @@ def tarjeta(p: dict, i: int) -> str:
     buscar = " ".join([p["titulo"], p["desc"], p["cola"], " ".join(p["tags"])]).lower()
     ancho = ANCHOS.get(p["fmt"], 420)
     alto = round(ancho * (1920 / 1080)) if p["fmt"] in ("9x16", "4x5", "2x3") else ancho
-    return f"""<article class="card" data-fmt="{p['fmt']}" data-cola="{p['cola']}" data-buscar="{buscar}" data-idx="{i}" style="--i:{min(i, 12)}">
-  <button class="card__hit" type="button" aria-label="Abrir {p['titulo']}">
+    tags = "".join(f'<span class="tag">#{esc(t).replace(" ", "")}</span>' for t in p["tags"][:4])
+    return f"""<article class="card" data-fmt="{esc(p['fmt'])}" data-cola="{esc(p['cola'])}" data-buscar="{esc(buscar)}" data-idx="{i}" style="--i:{min(i, 12)}">
+  <button class="card__hit" type="button" aria-label="Abrir {esc(p['titulo'])}">
     <span class="card__marco">
-      <img class="card__img" src="{p['img']}" alt="{p['titulo']} — pieza de {p['seg']:.0f} segundos en {p['fmt_txt']}" loading="lazy" decoding="async" width="{ancho}" height="{alto}">
-      <span class="card__b"><span class="b b--fmt">{p['fmt_txt']}</span><span class="b">{p['seg']:.0f}&#8239;s</span></span>
+      <img class="card__img" src="{p['img']}" alt="{esc(p['titulo'])} — pieza de {p['seg']:.0f} segundos en {esc(p['fmt_txt'])}" loading="lazy" decoding="async" width="{ancho}" height="{alto}">
+      <span class="card__b"><span class="b b--fmt">{esc(p['fmt_txt'])}</span><span class="b">{p['seg']:.0f}&#8239;s</span></span>
       <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
     </span>
     <span class="card__cuerpo">
-      <span class="card__cola">{p['cola']}</span>
-      <span class="card__t">{p['titulo']}</span>
-      <span class="card__d">{p['desc']}</span>
-      <span class="card__tags">{''.join(f'<span class="tag">#{t.replace(" ", "")}</span>' for t in p['tags'][:4])}</span>
+      <span class="card__cola">{esc(p['cola'])}</span>
+      <span class="card__t">{esc(p['titulo'])}</span>
+      <span class="card__d">{esc(p['desc'])}</span>
+      <span class="card__tags">{tags}</span>
     </span>
   </button>
 </article>"""
@@ -148,8 +303,14 @@ def tarjeta(p: dict, i: int) -> str:
 def tira(p: dict) -> str:
     return f"""<li class="ti"><button class="ti__hit" type="button" data-idx="{p['idx']}">
   <img src="{p['img']}" alt="" loading="lazy" decoding="async" width="152" height="270">
-  <span class="ti__t">{p['titulo']}</span><span class="ti__m">{p['fmt_txt']} · {p['seg']:.0f}&#8239;s</span>
+  <span class="ti__t">{esc(p['titulo'])}</span><span class="ti__m">{esc(p['fmt_txt'])} · {p['seg']:.0f}&#8239;s</span>
 </button></li>"""
+
+
+def _json_seguro(obj) -> str:
+    """JSON que no puede cerrar el <script> que lo contiene."""
+    s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    return s.replace("</", "<\\/").replace("<", "\\u003c").replace(">", "\\u003e")
 
 
 def indice(piezas: list[dict]) -> str:
@@ -158,8 +319,9 @@ def indice(piezas: list[dict]) -> str:
         "titulo": p["titulo"], "desc": p["desc"], "col": p["cola"], "fmt": p["fmt_txt"],
         "seg": p["seg"], "tags": p["tags"], "local": p["video"], "src": p["stream"],
         "id": p["id_drive"], "ver": p["ficha"], "dl": p["descarga"],
+        "url": "pieza/" + p["slug"] + "/",
     } for p in piezas]
-    return json.dumps(ligero, ensure_ascii=False, separators=(",", ":"))
+    return _json_seguro(ligero)
 
 
 def jsonld(piezas: list[dict], m: dict) -> str:
@@ -170,13 +332,14 @@ def jsonld(piezas: list[dict], m: dict) -> str:
             "@type": "VideoObject",
             "name": p["titulo"],
             "description": p["desc"] or p["titulo"],
-            "thumbnailUrl": [f"{base}/thumbs/{p['id']}.jpg"],
-            "uploadDate": p.get("fecha") or "2026-01-01",
+            "thumbnailUrl": [f"{base}/assets/og/{p['slug']}.jpg"],
+            "uploadDate": p.get("fecha") or "2026-12-18",
             "duration": "PT" + str(max(1, round(p["seg"]))) + "S",
             "inLanguage": m["marca"]["locale"],
             "isFamilyFriendly": True,
             "contentUrl": p["stream"] or p["video"],
-            "embedUrl": p["ficha"] or (base + "/#v-" + p["id"]),
+            "embedUrl": p["ficha"] or (base + "/pieza/" + p["slug"] + "/"),
+            "url": base + "/pieza/" + p["slug"] + "/",
             "keywords": ", ".join(p["tags"]),
             "publisher": {"@type": "Organization", "name": m["marca"]["nombre"]},
         })
@@ -185,16 +348,160 @@ def jsonld(piezas: list[dict], m: dict) -> str:
         "@graph": [
             {"@type": "WebSite", "name": m["marca"]["nombre"], "url": base,
              "inLanguage": m["marca"]["locale"], "description": m["marca"]["descripcion"]},
-            {"@type": "Organization", "name": m["marca"]["nombre"], "url": base},
-            {"@type": "ItemList", "name": "Piezas de video", "itemListElement":
-                [{"@type": "ListItem", "position": i + 1, "item": it} for i, it in enumerate(items)]},
+            {"@type": "Organization", "name": m["marca"]["nombre"], "url": base,
+             "description": m["marca"]["sector"]},
+            {"@type": "ItemList", "name": "Piezas de video", "numberOfItems": len(items),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                                  "url": base + "/pieza/" + p["slug"] + "/",
+                                  "item": it} for i, (p, it) in enumerate(zip(piezas, items))]},
         ],
     }
-    return json.dumps(grafo, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return _json_seguro(grafo)
 
 
-# ───────────────────────────────────────────────────── ensamblado
-def tokens(m: dict, piezas: list[dict]) -> dict:
+# ═══════════════════════════════════════════════════════ páginas hijas
+CSS_HIJA = """
+:root{--fondo:%FONDO%;--crema:%CREMA%;--acento:%ACENTO%;--gris:%GRIS%;--linea:%LINEA%}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--crema);
+font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acento)}.env{max-width:1000px;margin:0 auto;padding:28px 22px 64px}
+nav.migas{font-size:13px;color:var(--gris);margin-bottom:26px}
+nav.migas a{color:var(--gris);text-decoration:none}nav.migas a:hover{color:var(--acento)}
+h1{font-size:clamp(26px,4vw,44px);line-height:1.1;margin:.2em 0 .5em}
+.medios{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
+@media(max-width:760px){.medios{grid-template-columns:1fr}}
+.marco{border:1px solid var(--linea);border-radius:16px;overflow:hidden;background:#0a1210}
+.marco img,.marco video{display:block;width:100%;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+.b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);
+border:1px solid var(--linea);border-radius:999px;padding:5px 11px}
+.b--f{color:#0b1512;background:var(--acento);border-color:var(--acento);font-weight:600}
+p.d{font-size:17px;color:#e7ded2;max-width:62ch}
+.acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;text-decoration:none;
+font-weight:600;font-size:15px;border:1px solid var(--acento);color:#0b1512;background:var(--acento)}
+.btn--g{background:transparent;color:var(--acento)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.tags li{font-size:13px;color:var(--gris);border:1px solid var(--linea);border-radius:999px;padding:4px 10px}
+.sig{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:20px;
+border-top:1px solid var(--linea);font-size:14px}
+footer{margin-top:52px;font-size:13px;color:var(--gris)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;
+padding:0;margin:26px 0 0;list-style:none}
+.rejilla a{display:block;text-decoration:none;color:var(--crema);font-size:13px}
+.rejilla img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;
+border:1px solid var(--linea);display:block;background:#0a1210}
+.rejilla span{display:block;margin-top:6px;color:var(--gris);font-size:11.5px}
+"""
+
+
+def _css(cfg: dict) -> str:
+    c = cfg["colores"]
+    return (CSS_HIJA.replace("%FONDO%", c["fondo"]).replace("%CREMA%", c["crema"])
+            .replace("%ACENTO%", c["acento"]).replace("%GRIS%", c["gris"])
+            .replace("%LINEA%", c["linea"]))
+
+
+def _cabeza(cfg: dict, titulo: str, desc: str, url: str, og: str, ld: dict) -> str:
+    m = cfg["marca"]
+    return f"""<!doctype html><html lang="{esc(m['locale'])}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(titulo)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="generator" content="{esc(VERSION)} · {cfg['__hash__']}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="{esc(m['nombre'])}">
+<meta property="og:title" content="{esc(titulo)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(url)}">
+<meta property="og:image" content="{esc(og)}">
+<meta property="og:image:width" content="900"><meta property="og:image:height" content="473">
+<meta property="og:locale" content="{esc(m['locale_og'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(titulo)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{esc(og)}">
+<meta name="theme-color" content="{esc(cfg['colores']['fondo'])}">
+<script type="application/ld+json">{_json_seguro(ld)}</script>
+<style>{_css(cfg)}</style></head><body><div class="env">"""
+
+
+def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, cats: dict) -> str:
+    m, base = cfg["marca"], "https://" + cfg["marca"]["dominio"]
+    url = f"{base}/pieza/{p['slug']}/"
+    og = f"{base}/assets/og/{p['slug']}.jpg"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "VideoObject", "name": p["titulo"], "description": p["desc"],
+         "thumbnailUrl": [og], "uploadDate": p.get("fecha") or "2026-12-18",
+         "duration": "PT" + str(max(1, round(p["seg"]))) + "S",
+         "inLanguage": m["locale"], "isFamilyFriendly": True,
+         "contentUrl": p["stream"] or p["stream"], "embedUrl": url, "url": url,
+         "keywords": ", ".join(p["tags"]), "width": 1080, "height": 1920,
+         "publisher": {"@type": "Organization", "name": m["nombre"], "url": base}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": m["nombre"], "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": p["cola"],
+             "item": f"{base}/categoria/{slug(p['cola'])}/"},
+            {"@type": "ListItem", "position": 3, "name": p["titulo"], "item": url}]},
+    ]}
+    tags = "".join(f"<li>#{esc(t)}</li>" for t in p["tags"])
+    return _cabeza(cfg, f"{p['titulo']} · {m['nombre']}", p["desc"], url, og, ld) + f"""
+<nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › <a href="../../categoria/{slug(p['cola'])}/">{esc(p['cola'])}</a> › {esc(p['titulo'])}</nav>
+<h1>{esc(p['titulo'])}</h1>
+<ul class="meta"><li class="b b--f">{esc(p['fmt_txt'])}</li><li class="b">{p['seg']:.0f}&#8239;s</li><li class="b">{esc(p['cola'])}</li><li class="b">descarga libre</li></ul>
+<div class="medios">
+  <div class="marco">{"<video controls playsinline preload=\"none\" poster=\"../../assets/t/" + esc(p['slug']) + ".jpg\" width=\"360\" height=\"640\"><source src=\"" + esc(p['stream']) + "\" type=\"video/mp4\"></video>" if p['stream'] else "<img src=\"../../assets/t/" + esc(p['slug']) + ".jpg\" alt=\"" + esc(p['titulo']) + "\" width=\"360\" height=\"640\">"}</div>
+  <div>
+    <p class="d">{esc(p['desc'])}</p>
+    <div class="acc">
+      <a class="btn" href="{esc(p['descarga'])}" target="_blank" rel="noopener" download>Descargar el máster</a>
+      <a class="btn btn--g" href="../../">Ver la galería completa</a>
+    </div>
+    <ul class="tags">{tags}</ul>
+  </div>
+</div>
+<div class="sig">
+  <a href="../../pieza/{esc(prev['slug'])}/">‹ {esc(prev['titulo'])}</a>
+  <a href="../../pieza/{esc(nex['slug'])}/">{esc(nex['titulo'])} ›</a>
+</div>
+<footer>© {date.today().year} {esc(m['nombre'])} · {esc(m['sector'])} · {esc(cfg['textos'].get('legal') or '')}</footer>
+</div></body></html>"""
+
+
+def pagina_categoria(cfg: dict, cola: str, piezas: list[dict], todas: list[dict],
+                     descripcion: str) -> str:
+    m, base = cfg["marca"], "https://" + cfg["marca"]["dominio"]
+    s = slug(cola)
+    url = f"{base}/categoria/{s}/"
+    og = f"{base}/assets/og/{piezas[0]['slug']}.jpg" if piezas else f"{base}/assets/og/portada.jpg"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": f"{cola} · {m['nombre']}", "url": url,
+         "description": descripcion, "inLanguage": m["locale"],
+         "isPartOf": {"@type": "WebSite", "name": m["nombre"], "url": base + "/"}},
+        {"@type": "ItemList", "numberOfItems": len(piezas), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": p["titulo"],
+             "url": f"{base}/pieza/{p['slug']}/"} for i, p in enumerate(piezas)]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": m["nombre"], "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": cola, "item": url}]},
+    ]}
+    items = "".join(f"""<li><a href="../../pieza/{esc(p['slug'])}/">
+<img src="../../assets/t/{esc(p['slug'])}_mini.jpg" alt="{esc(p['titulo'])}" loading="lazy" width="152" height="270">
+{esc(p['titulo'])}<span>{esc(p['fmt_txt'])} · {p['seg']:.0f}&#8239;s</span></a></li>""" for p in piezas)
+    return _cabeza(cfg, f"{cola} · {m['nombre']}", descripcion, url, og, ld) + f"""
+<nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › {esc(cola)}</nav>
+<h1>{esc(cola)}</h1>
+<p class="d">{esc(descripcion)}</p>
+<p class="meta"><span class="b b--f">{len(piezas)} piezas</span><span class="b">{esc(m['sector'])}</span></p>
+<ul class="rejilla">{items}</ul>
+<footer>© {date.today().year} {esc(m['nombre'])} · <a href="../../">la galería completa</a></footer>
+</div></body></html>"""
+
+
+# ═══════════════════════════════════════════════════════ tokens
+def tokens(m: dict, piezas: list[dict], usados: list) -> dict:
     t = m["textos"]
     c, k = m["colores"], m["contacto"]
     dest = [p for p in piezas if p["destacada"]]
@@ -205,16 +512,28 @@ def tokens(m: dict, piezas: list[dict]) -> dict:
         "Máster por formato, sin recortes ni reescalados.",
     ]
     hashtags = m["hashtags"] or ["#video", "#contenido"]
+
+    def txt(clave: str, por_defecto: str) -> str:
+        """Texto del cliente; si no vino, se usa el defecto y queda anotado en el informe."""
+        v = t.get(clave)
+        if v is None or not str(v).strip():
+            if clave in TEXTOS_MINIMOS:       # solo los esenciales: si falta uno, el sitio no es del cliente
+                usados.append(f"textos.{clave}")
+            return por_defecto
+        return v
+
     return {
-        "__DOMINIO__": m["marca"]["dominio"],
-        "__DESC__": m["marca"]["descripcion"],
-        "{{MARCA}}": m["marca"]["nombre"],
-        "{{CLAIM}}": m["marca"]["claim"],
-        "{{SECTOR}}": m["marca"]["sector"],
-        "{{KEYWORDS}}": m["marca"]["keywords"],
-        "{{AUTOR}}": m["marca"]["autor"],
-        "{{LOCALE}}": m["marca"]["locale"],
-        "{{LOCALE_OG}}": m["marca"]["locale_og"],
+        "__DOMINIO__": esc(m["marca"]["dominio"]),
+        "__DESC__": esc(m["marca"]["descripcion"]),
+        "__VERSION__": esc(VERSION),
+        "__HASH__": esc(m.get("__hash__", "")),
+        "{{MARCA}}": esc(m["marca"]["nombre"]),
+        "{{CLAIM}}": esc(m["marca"]["claim"]),
+        "{{SECTOR}}": esc(m["marca"]["sector"]),
+        "{{KEYWORDS}}": esc(m["marca"]["keywords"]),
+        "{{AUTOR}}": esc(m["marca"]["autor"]),
+        "{{LOCALE}}": esc(m["marca"]["locale"]),
+        "{{LOCALE_OG}}": esc(m["marca"]["locale_og"]),
         "{{C_VERDE}}": c["verde"], "{{C_FONDO}}": c["fondo"], "{{C_CREMA}}": c["crema"],
         "{{C_ACENTO}}": c["acento"], "{{C_ALERTA}}": c["alerta"], "{{C_HUESO}}": c["hueso"],
         "{{C_GRIS}}": c["gris"], "{{C_LINEA}}": c["linea"],
@@ -224,113 +543,185 @@ def tokens(m: dict, piezas: list[dict]) -> dict:
         "{{FAVICON}}": m.get("favicon") or (
             "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
             "%3Crect width='32' height='32' rx='8' fill='%230B1512'/%3E%3Cpath d='M13 9l10 7-10 7z' fill='%23F4D786'/%3E%3C/svg%3E"),
-        "{{OGIMG}}": "https://" + m["marca"]["dominio"] + "/thumbs/" + (dest[0]["id"] if dest else "poster") + ".jpg",
-        "{{LUGAR_CORTO}}": m["lugar"]["corto"],
-        "{{KICKER}}": t.get("kicker", f"{m['marca']['sector']} · {m['lugar']['largo']}"),
-        "{{H1}}": t.get("h1", m["marca"]["claim"]),
-        "{{H1EM}}": t.get("h1em", "Galería de piezas"),
-        "__HEROP__": t.get("hero_p", m["marca"]["descripcion"]),
-        "{{CTA2}}": t.get("cta2", "Ver todas las piezas"),
-        "{{PIE_TXT}}": t.get("pie_txt", "másters por formato"),
-        "{{MANIF_H2}}": t.get("manif_h2", "Lo que hacemos.<br><em>Y cómo se ve.</em>"),
-        "{{MANIF_P1}}": t.get("manif_p1", ""),
-        "{{MANIF_P2}}": t.get("manif_p2", ""),
-        "{{CIFRA1_TXT}}": t.get("cifra1", "piezas en la galería"),
-        "{{CIFRA2_TXT}}": t.get("cifra2", "formatos por pieza"),
-        "{{CIFRA3_TXT}}": t.get("cifra3", "piezas descargables"),
-        "{{FICHA_ALT}}": t.get("ficha_alt", "Fotograma de una de las piezas"),
-        "{{FICHA_PIE}}": t.get("ficha_pie", m["lugar"]["largo"]),
-        "{{GAL_KICKER}}": t.get("gal_kicker", "La galería"),
-        "{{GAL_TIT}}": t.get("gal_tit", "Selección"),
-        "{{GAL_NOTA}}": t.get("gal_nota", "piezas · todas se pueden ver y descargar"),
-        "{{VACIO}}": t.get("vacio", "Ninguna pieza coincide con la búsqueda. Probá con otra palabra o mirá el archivo completo."),
-        "{{AVISO}}": t.get("aviso", "Los pósters son fotogramas reales de cada pieza. La duración y el formato están medidos sobre el máster, no estimados."),
-        "{{FMT_TIT}}": t.get("fmt_tit", "Un rodaje, cinco formatos"),
-        "{{FMT_INTRO}}": t.get("fmt_intro", "Cada proporción se compone aparte y se audita con su propia zona segura: nada se estira."),
-        "{{ARCH_TIT}}": t.get("arch_tit", "Archivo completo"),
-        "{{ARCH_INTRO}}": t.get("arch_intro", "piezas más del taller, todas descargables. Se abren en el mismo visor."),
-        "{{PIE_DESC}}": t.get("pie_desc", m["marca"]["descripcion"]),
-        "{{WA_URL}}": k.get("whatsapp_url") or "#contacto",
-        "{{WA_TXT}}": k.get("whatsapp_texto") or "Escribinos",
-        "{{PIE_USO}}": "\n        ".join(f"<li>{x}</li>" for x in uso),
-        "{{PIE_TAGS_TIT}}": t.get("pie_tags_tit", "Etiquetas"),
-        "{{HASHTAGS_PIE}}": " ".join(hashtags),
-        "{{LEGAL}}": t.get("legal", ""),
-        "{{BTN_DESC}}": t.get("btn_desc", "Descargar el máster"),
-        "{{BTN_FICHA}}": t.get("btn_ficha", "Ver la ficha"),
-        "__CARPETA__": k.get("carpeta") or "#galeria",
+        "{{OGIMG}}": "https://" + m["marca"]["dominio"] + "/assets/og/" + (dest[0]["slug"] if dest else "portada") + ".jpg",
+        "{{LUGAR_CORTO}}": esc(m["lugar"]["corto"]),
+        "{{KICKER}}": esc(txt("kicker", f"{m['marca']['sector']} · {m['lugar']['largo']}")),
+        "{{H1}}": esc(txt("h1", m["marca"]["claim"])),
+        "{{H1EM}}": esc(txt("h1em", "Galería de piezas")),
+        "__HEROP__": esc(txt("hero_p", m["marca"]["descripcion"])),
+        "{{CTA2}}": esc(txt("cta2", "Ver todas las piezas")),
+        "{{PIE_TXT}}": esc(txt("pie_txt", "másters por formato")),
+        "{{MANIF_H2}}": txt("manif_h2", "Lo que hacemos.<br><em>Y cómo se ve.</em>"),
+        "{{MANIF_P1}}": esc(txt("manif_p1", "")),
+        "{{MANIF_P2}}": esc(txt("manif_p2", "")),
+        "{{CIFRA1_TXT}}": esc(txt("cifra1", "piezas en la galería")),
+        "{{CIFRA2_TXT}}": esc(txt("cifra2", "formatos por pieza")),
+        "{{CIFRA3_TXT}}": esc(txt("cifra3", "piezas descargables")),
+        "{{FICHA_ALT}}": esc(txt("ficha_alt", "Fotograma de una de las piezas")),
+        "{{FICHA_PIE}}": esc(txt("ficha_pie", m["lugar"]["largo"])),
+        "{{GAL_KICKER}}": esc(txt("gal_kicker", "La galería")),
+        "{{GAL_TIT}}": esc(txt("gal_tit", "Selección")),
+        "{{GAL_NOTA}}": esc(txt("gal_nota", "piezas · todas se pueden ver y descargar")),
+        "{{VACIO}}": esc(txt("vacio", "Ninguna pieza coincide con la búsqueda.")),
+        "{{AVISO}}": esc(txt("aviso", "Los pósters son fotogramas reales de cada pieza.")),
+        "{{FMT_TIT}}": esc(txt("fmt_tit", "Un rodaje, cinco formatos")),
+        "{{FMT_INTRO}}": esc(txt("fmt_intro", "Cada proporción se compone aparte y se audita con su propia zona segura.")),
+        "{{ARCH_TIT}}": esc(txt("arch_tit", "Archivo completo")),
+        "{{ARCH_INTRO}}": esc(txt("arch_intro", "piezas más del taller, todas descargables.")),
+        "{{PIE_DESC}}": esc(txt("pie_desc", m["marca"]["descripcion"])),
+        "{{WA_URL}}": esc(k.get("whatsapp_url") or "#contacto"),
+        "{{WA_TXT}}": esc(k.get("whatsapp_texto") or "Escribinos"),
+        "{{PIE_USO}}": "\n        ".join(f"<li>{esc(x)}</li>" for x in uso),
+        "{{PIE_TAGS_TIT}}": esc(txt("pie_tags_tit", "Etiquetas")),
+        "{{HASHTAGS_PIE}}": esc(" ".join(hashtags)),
+        "{{LEGAL}}": esc(txt("legal", "")),
+        "{{BTN_DESC}}": esc(txt("btn_desc", "Descargar el máster")),
+        "{{BTN_FICHA}}": esc(txt("btn_ficha", "Ver la ficha")),
+        "{{BTN_PIEZA}}": esc(txt("btn_pieza", "Ver esta pieza")),
+        "__CARPETA__": esc(k.get("carpeta") or "#galeria"),
         "__JSONLD__": jsonld(piezas, m),
         "__N__": str(len(dest)),
         "__TOTAL__": str(len(piezas)),
         "__REST__": str(len(resto)),
-        "__HASHTAGS__": "".join(f"<span>{h}</span>" for h in hashtags) * 2,
-
+        "__HASHTAGS__": "".join(f"<span>{esc(h)}</span>" for h in hashtags) * 2,
+        "__CATEGORIAS__": "".join(
+            f'<a class="chip chip--cat" href="categoria/{slug(c2)}/">{esc(c2)} <span>{n}</span></a>'
+            for c2, n in categorias_de(piezas)),
     }
 
 
-def generar(cfg: dict, piezas_crudas: list[dict], salida: str) -> dict:
+def categorias_de(piezas: list[dict]) -> list[tuple]:
+    """Colecciones en orden de aparición, con su número de piezas."""
+    orden, cuenta = [], {}
+    for p in piezas:
+        if p["cola"] not in cuenta:
+            orden.append(p["cola"])
+            cuenta[p["cola"]] = 0
+        cuenta[p["cola"]] += 1
+    return [(c, cuenta[c]) for c in orden]
+
+
+# ═══════════════════════════════════════════════════════ ensamblado
+def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
+            modo_imagenes: str = "auto") -> dict:
     os.makedirs(salida, exist_ok=True)
-    os.makedirs(os.path.join(salida, "thumbs"), exist_ok=True)
+    # la salida es un producto: lo que sobra de una corrida anterior no se queda
+    for viejo in ("thumbs",):
+        if os.path.isdir(os.path.join(salida, viejo)):
+            import shutil as _sh
+            _sh.rmtree(os.path.join(salida, viejo))
+    informe = {"version": VERSION, "fecha": date.today().isoformat(),
+               "hash_entradas": cfg.get("__hash__", ""), "piezas": 0,
+               "descartadas": [], "textos_por_defecto": [], "paginas": {},
+               "modo_imagenes": modo_imagenes}
 
     piezas = []
     for crudo in piezas_crudas:
         p = normalizar(crudo)
-        ancho = 360 if p["destacada"] else 152
-        calidad = 50 if p["destacada"] else 44
         if not poster_util(p["poster"]):
             print(f"  · fuera: {p['id']} (póster ausente o plano)")
+            informe["descartadas"].append({"id": p["id"], "motivo": "póster ausente o plano"})
             continue
-        p["img"] = thumb(p["poster"], ancho, calidad)
-        p["img_og"] = thumb(p["poster"], 240, 55)
-        # el id de la carpeta de Drive se usa para el reproductor de respaldo
         m = re.search(r"(?:id=)?([A-Za-z0-9_-]{25,})", p["stream"] or "")
         p["id_drive"] = m.group(1) if m else ""
         piezas.append(p)
 
+    if not piezas:
+        sys.exit("✗ no quedó ninguna pieza con póster válido")
     for i, p in enumerate(piezas):
         p["idx"] = i
-
     dest = [p for p in piezas if p["destacada"]]
     resto = [p for p in piezas if not p["destacada"]]
     if not dest:
         sys.exit("✗ no quedó ninguna pieza destacada con póster válido")
 
-    for p in dest:
-        with open(os.path.join(salida, "thumbs", p["id"] + ".jpg"), "wb") as f:
-            f.write(base64.b64decode(p["img_og"].split(",", 1)[1]))
+    # ── imágenes: siempre a disco (las usan las páginas hijas y el og:image) ──
+    total_inline = 0
+    for p in piezas:
+        escribir_thumb(p["poster"], os.path.join(salida, "assets/t", p["slug"] + ".jpg"), 360, 50)
+        escribir_thumb(p["poster"], os.path.join(salida, "assets/t", p["slug"] + "_mini.jpg"), 152, 44)
+        escribir_og(p["poster"], os.path.join(salida, "assets/og", p["slug"] + ".jpg"))
+        p["img"] = thumb(p["poster"], 360 if p["destacada"] else 152, 50 if p["destacada"] else 44)
+        total_inline += len(p["img"])
 
-    t = tokens(cfg, piezas)
+    modo = modo_imagenes
+    if modo == "auto":
+        modo = "inline" if total_inline <= LIMITE_INLINE else "archivos"
+    informe["modo_imagenes"] = modo
+    informe["kb_inline"] = round(total_inline / 1e3)
+    if modo == "archivos":                        # el catálogo grande no inlinea
+        for p in piezas:
+            p["img"] = f"assets/t/{p['slug']}.jpg"
+
+    informe["piezas"] = len(piezas)
+    t = tokens(cfg, piezas, informe["textos_por_defecto"])
     t["__CARDS__"] = "\n".join(tarjeta(p, p["idx"]) for p in dest)
     t["__TIRAS__"] = "\n".join(tira(p) for p in resto)
     t["__FICHA__"] = cfg.get("ficha_img") and thumb(cfg["ficha_img"], 460, 62) or dest[0]["img"]
     for k, v in (("f916", "9x16"), ("f169", "16x9"), ("f45", "4x5"), ("f11", "1x1"), ("f23", "2x3")):
         muestra = next((p for p in piezas if p["fmt"] == v), None)
-        t["{" + k + "}"] = f'<img src="{muestra["img"]}" alt="">' if muestra else ""
+        t["{" + k + "}"] = f'<img src="{muestra["img"]}" alt="{esc(muestra["titulo"])}">' if muestra else ""
 
     html = open(PLANTILLA, encoding="utf-8").read()
     for k, v in t.items():
         html = html.replace(k, v)
-    # El índice de piezas se inyecta AL FINAL, en su propio <script>. Si se reemplazara como
-    # token, también pisaría el `window.__PIEZAS__` que lee el visor y lo dejaría en blanco.
+    # El índice se inyecta AL FINAL, en su propio <script>: tokenizado pisaba el
+    # `window.__PIEZAS__` que lee el visor y lo dejaba en blanco.
     html = html.replace("</body>", "<script>window.__PIEZAS__=" + indice(piezas) + ";</script>\n</body>")
-    sobran = sorted(set(re.findall(r"\{\{[A-Z0-9_]+\}\}|__[A-Z]+__|\{[a-z0-9]+\}", html)) - {"__PIEZAS__"})
+    sobran = sorted(set(re.findall(r"__[A-Z][A-Z0-9]+__", html)) - {"__PIEZAS__"})
     if sobran:
         print("  ⚠ tokens sin reemplazar:", " ".join(sobran))
 
-    destino = os.path.join(salida, "index.html")
-    with open(destino, "w", encoding="utf-8") as f:
+    with open(os.path.join(salida, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
+    # ── páginas por pieza y por colección: el SEO real ──
+    cats = {c: n for c, n in categorias_de(piezas)}
+    textos_cat = cfg["textos"].get("categorias") or {}
+    for i, p in enumerate(piezas):
+        prev, nex = piezas[i - 1], piezas[(i + 1) % len(piezas)]
+        d = os.path.join(salida, "pieza", p["slug"])
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(pagina_pieza(cfg, p, prev, nex, cats))
+    for cola, n in cats.items():
+        grupo = [p for p in piezas if p["cola"] == cola]
+        d = os.path.join(salida, "categoria", slug(cola))
+        os.makedirs(d, exist_ok=True)
+        desc = (textos_cat.get(cola) if isinstance(textos_cat, dict) and textos_cat.get(cola)
+                else f"{cola}: {n} piezas de {cfg['marca']['sector']} en {cfg['lugar']['largo']}. "
+                     f"Se ven, se descargan y se pueden publicar.")
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(pagina_categoria(cfg, cola, grupo, piezas, desc))
+    informe["paginas"] = {"portada": 1, "piezas": len(piezas), "categorias": len(cats)}
+    informe["categorias"] = [{"nombre": c, "slug": slug(c), "piezas": n} for c, n in cats.items()]
+
+    # ── robots y sitemap con URLs de verdad (el fragmento # no se indexa) ──
     dom = cfg["marca"]["dominio"]
     with open(os.path.join(salida, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: https://{dom}/sitemap.xml\n")
-    urls = "".join(f"  <url><loc>https://{dom}/#v-{p['id']}</loc></url>\n" for p in piezas)
+    hoy = date.today().isoformat()
+    urls = [f"  <url><loc>https://{dom}/</loc><lastmod>{hoy}</lastmod><priority>1.0</priority></url>"]
+    urls += [f'  <url><loc>https://{dom}/categoria/{slug(c)}/</loc><lastmod>{hoy}</lastmod><priority>0.8</priority></url>'
+             for c in cats]
+    urls += [f'  <url><loc>https://{dom}/pieza/{p["slug"]}/</loc><lastmod>{hoy}</lastmod><priority>0.6</priority>'
+             f'<video:video><video:thumbnail_loc>https://{dom}/assets/og/{p["slug"]}.jpg</video:thumbnail_loc>'
+             f'<video:title>{HTML.escape(p["titulo"])}</video:title>'
+             f'<video:description>{HTML.escape(p["desc"][:200])}</video:description>'
+             f'<video:duration>{max(1, round(p["seg"]))}</video:duration></video:video></url>' for p in piezas]
     with open(os.path.join(salida, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                f'  <url><loc>https://{dom}/</loc><priority>1.0</priority></url>\n{urls}</urlset>\n')
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+                '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
+                + "\n".join(urls) + "\n</urlset>\n")
 
-    return {"html": destino, "kb": round(os.path.getsize(destino) / 1e6, 2),
-            "destacadas": len(dest), "archivo": len(resto), "total": len(piezas)}
+    with open(os.path.join(salida, "_informe.json"), "w", encoding="utf-8") as f:
+        json.dump(informe, f, ensure_ascii=False, indent=1)
+
+    return {"html": os.path.join(salida, "index.html"),
+            "kb": round(os.path.getsize(os.path.join(salida, "index.html")) / 1e6, 2),
+            "destacadas": len(dest), "archivo": len(resto), "total": len(piezas),
+            "paginas": 1 + len(piezas) + len(cats), "modo": modo}
 
 
 def main() -> None:
@@ -338,13 +729,16 @@ def main() -> None:
     ap.add_argument("--config", required=True, help="marca.json del cliente")
     ap.add_argument("--piezas", required=True, help="piezas.json del cliente")
     ap.add_argument("--salida", required=True, help="carpeta donde se escribe el sitio")
+    ap.add_argument("--estricto", action="store_true",
+                    help="un dato inválido detiene la compilación (código 2)")
+    ap.add_argument("--imagenes", choices=("auto", "inline", "archivos"), default="auto",
+                    help="auto: inlinea si el catálogo es chico, archivos si no")
     a = ap.parse_args()
 
     cfg = fundir(DEFECTOS, leer_json(a.config))
     crudas = leer_json(a.piezas)
     if isinstance(crudas, dict):
         crudas = crudas.get("piezas", [])
-    # las rutas de póster son relativas a la carpeta del JSON de piezas
     raiz = os.path.dirname(os.path.abspath(a.piezas))
     for c in crudas:
         if c.get("poster") and not os.path.isabs(c["poster"]):
@@ -352,9 +746,24 @@ def main() -> None:
     if cfg.get("ficha_img") and not os.path.isabs(cfg["ficha_img"]):
         cfg["ficha_img"] = os.path.join(os.path.dirname(os.path.abspath(a.config)), cfg["ficha_img"])
 
-    r = generar(cfg, crudas, a.salida)
+    # sello de entradas «marca-piezas»: dos compilaciones de los mismos datos dan lo mismo,
+    # y el auditor puede decir si el sitio corresponde al piezas.json que le pasaron
+    cfg["__hash__"] = hash_archivo(a.config)[:6] + "-" + hash_archivo(a.piezas)[:6]
+
+    errores, avisos = validar(cfg, crudas)
+    for av in avisos:
+        print(f"  · aviso: {av}")
+    if errores:
+        print(f"\n  ✗ {len(errores)} errores de datos:")
+        for e in errores:
+            print("    -", e)
+        if a.estricto:
+            sys.exit(2)
+        print("  (se compila igual; usá --estricto para que esto detenga la salida)\n")
+
+    r = generar(cfg, crudas, a.salida, a.imagenes)
     print(f"  ✓ {r['html']} · {r['kb']} MB · {r['destacadas']} destacadas + {r['archivo']} de archivo")
-    print(f"  ✓ thumbs/ · robots.txt · sitemap.xml · {r['total']} piezas")
+    print(f"  ✓ {r['paginas']} páginas · assets/t · assets/og · robots · sitemap · modo {r['modo']}")
 
 
 if __name__ == "__main__":

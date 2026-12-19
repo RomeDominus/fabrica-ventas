@@ -35,6 +35,17 @@ HISTORIAL = os.path.join(MEM, "historial.json")
 
 OK, AVISO, FALLA = "OK", "AVISO", "FALLA"
 
+sys.path.insert(0, AQUI)
+try:                                     # el slug lo define el motor, no el auditor
+    from galeria import slug as _slug
+except Exception:                        # pragma: no cover
+    def _slug(v):                        # copia mínima si el motor no está al lado
+        import unicodedata
+        t = unicodedata.normalize("NFD", str(v))
+        t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+        t = re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
+        return re.sub(r"-{2,}", "-", t)
+
 # ── reglas de fábrica: salen de las 37 lecciones del taller ---------------
 # Cada una recibe (html, piezas, rutas) y devuelve (estado, detalle).
 def _lee(html: str) -> str:
@@ -57,8 +68,9 @@ def r_indice(html, piezas, _):
 
 
 def r_video(html, piezas, _):
+    """Una galería de vídeo con una pieza sin vídeo no es una galería: es una tarjeta rota."""
     sin = [p["id"] for p in piezas if not (p.get("stream") or p.get("video"))]
-    return (AVISO, "sin fuente de vídeo: " + ", ".join(sin[:6])) if sin else (OK, "todas con fuente de vídeo")
+    return (FALLA, "sin fuente de vídeo: " + ", ".join(sin[:6])) if sin else (OK, "todas con fuente de vídeo")
 
 
 def r_descarga(html, piezas, _):
@@ -155,11 +167,31 @@ def r_seo(html, piezas, rutas):
 
 
 def r_sitemap(html, piezas, rutas):
-    r = os.path.join(rutas.get("sitio", ""), "sitemap.xml")
+    """Un sitemap de almohadillas (#v-id) no se indexa: cada pieza tiene que ser una URL.
+
+    Además se comprueba que cada URL del sitemap exista como archivo en disco: un sitemap
+    que apunta a 404 es peor que no tener sitemap.
+    """
+    sitio = rutas.get("sitio", "")
+    r = os.path.join(sitio, "sitemap.xml")
     if not os.path.exists(r):
         return FALLA, "no hay sitemap.xml"
-    n = open(r, encoding="utf-8").read().count("<url>")
-    return (AVISO, f"sitemap con {n} URLs para {len(piezas)} piezas") if n < len(piezas) else (OK, f"{n} URLs")
+    xml = open(r, encoding="utf-8").read()
+    locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+    if any("#" in l for l in locs):
+        return FALLA, "el sitemap usa almohadillas (#): Google no indexa fragmentos"
+    faltan = []
+    for l in locs:
+        ruta = re.sub(r"^https?://[^/]+", "", l).strip("/")
+        f = os.path.join(sitio, ruta, "index.html") if ruta else os.path.join(sitio, "index.html")
+        if not os.path.exists(f):
+            faltan.append(ruta or "/")
+    if faltan:
+        return FALLA, f"{len(faltan)} URLs del sitemap sin archivo: " + ", ".join(faltan[:3])
+    minimo = 1 + len(piezas) + len({p.get("coleccion") or p.get("cola") for p in piezas})
+    if len(locs) < len(piezas):
+        return AVISO, f"{len(locs)} URLs para {len(piezas)} piezas"
+    return OK, f"{len(locs)} URLs resueltas ({minimo} mínimas)"
 
 
 def r_movil(html, piezas, _):
@@ -201,6 +233,165 @@ def r_plantilla(html, piezas, _):
     return OK, "todo el texto es del cliente"
 
 
+def on_atributos(html: str) -> list:
+    """Atributos `on*=` de verdad, ignorando el texto que está DENTRO de un valor.
+
+    Sin esto, un título escapado (`&lt;img src=x onerror=…&gt;` dentro de un `data-buscar`)
+    hace saltar la puerta y bloquea un sitio sano: se comprobó con el título de prueba.
+    Se recorre etiqueta por etiqueta respetando comillas.
+    """
+    hallados, i, n = [], 0, len(html)
+    while i < n:
+        if html[i] != "<":
+            i += 1
+            continue
+        j, comilla = i + 1, None
+        while j < n:
+            c = html[j]
+            if comilla:
+                if c == comilla:
+                    comilla = None
+            elif c in "\"'":
+                comilla = c
+            elif c == ">":
+                break
+            else:
+                if c in " \t\n\r" and j + 2 < n:
+                    k = j + 1
+                    while k < n and html[k].isalpha():
+                        k += 1
+                    nombre = html[j + 1:k].lower()
+                    if nombre.startswith("on") and k < n and html[k] == "=":
+                        hallados.append(nombre)
+            j += 1
+        i = j + 1
+    return hallados
+
+
+def r_inyeccion(html, piezas, _):
+    """La puerta que faltaba: un dato del cliente no puede volverse código.
+
+    Se probó el 18-dic: un título con comillas y un `<img onerror>` metía 6 inyecciones y
+    las otras 17 puertas decían OK. Aquí se mide el HTML ya escapado.
+    """
+    malos = []
+    eventos = [e for e in on_atributos(html) if e in
+               ("onclick", "onerror", "onload", "onmouseover", "onfocus", "onblur",
+                "oninput", "onsubmit", "ontoggle", "onanimationstart", "ontransitionend")]
+    if eventos:
+        malos.append("atributos " + ", ".join(sorted(set(eventos))))
+    if re.search(r'(?:href|src)\s*=\s*["\']\s*javascript:', html, re.I):
+        malos.append("URL javascript:")
+    guiones = len(re.findall(r"<script", html))
+    if guiones != 3:
+        malos.append(f"{guiones} <script> (se esperan 3: JSON-LD, app e índice)")
+    m = re.search(r"window\.__PIEZAS__=(.*?);</script>", html, re.S)
+    if m and "<" in m.group(1):
+        malos.append("el índice lleva «<» sin escapar (puede cerrar el script)")
+    if m:
+        try:
+            json.loads(m.group(1).replace("\\u003c", "<").replace("\\u003e", ">").replace("<\\/", "</"))
+        except Exception:
+            malos.append("el índice no es JSON válido")
+    return (FALLA, "; ".join(malos)) if malos else (OK, "3 scripts, sin on*, sin javascript:, índice escapado")
+
+
+def r_textos(html, piezas, ctx):
+    """Si algún texto salió del DEFECTOS, el sitio no es del cliente: es del motor."""
+    f = os.path.join(ctx.get("sitio", ""), "_informe.json")
+    if not os.path.exists(f):
+        return AVISO, "no hay _informe.json (compilado con una versión anterior)"
+    inf = json.load(open(f, encoding="utf-8"))
+    usados = inf.get("textos_por_defecto") or []
+    if usados:
+        return FALLA, "textos por defecto en " + ", ".join(usados[:6])
+    return OK, "todos los textos son del cliente"
+
+
+def r_paginas(html, piezas, ctx):
+    """Una página por pieza: es la URL que indexa el buscador y la que se comparte."""
+    sitio = ctx.get("sitio", "")
+    faltan, sin_canonical = [], []
+    for p in piezas:
+        s = _slug(p.get("id") or p.get("titulo") or "")
+        f = os.path.join(sitio, "pieza", s, "index.html")
+        if not os.path.exists(f):
+            faltan.append(s)
+            continue
+        cuerpo = open(f, encoding="utf-8").read()
+        if 'rel="canonical"' not in cuerpo or f"/pieza/{s}/" not in cuerpo:
+            sin_canonical.append(s)
+    if faltan:
+        return FALLA, f"{len(faltan)} piezas sin página: " + ", ".join(faltan[:3])
+    if sin_canonical:
+        return FALLA, f"{len(sin_canonical)} páginas sin canonical propio"
+    return OK, f"{len(piezas)} páginas de pieza con canonical"
+
+
+def r_schema(html, piezas, ctx):
+    """Datos estructurados: WebSite + ItemList + VideoObject en la portada, y por pieza."""
+    sitio = ctx.get("sitio", "")
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    if not m:
+        return FALLA, "la portada no trae JSON-LD"
+    try:
+        tipos = json.dumps(json.loads(m.group(1)))
+    except Exception:
+        return FALLA, "el JSON-LD de la portada no parsea"
+    falta = [t for t in ("WebSite", "Organization", "ItemList", "VideoObject") if t not in tipos]
+    if falta:
+        return FALLA, "a la portada le falta " + ", ".join(falta)
+    s0 = _slug(piezas[0].get("id") or "") if piezas else ""
+    pagina = os.path.join(sitio, "pieza", s0, "index.html")
+    if os.path.exists(pagina):
+        mp = re.search(r'<script type="application/ld\+json">(.*?)</script>',
+                       open(pagina, encoding="utf-8").read(), re.S)
+        if not mp:
+            return FALLA, "la página de pieza no trae JSON-LD"
+        try:
+            tp = json.loads(mp.group(1))
+        except Exception:
+            return FALLA, "el JSON-LD de la página de pieza no parsea"
+        ttp = json.dumps(tp)
+        if "VideoObject" not in ttp or "BreadcrumbList" not in ttp:
+            return FALLA, "la página de pieza no trae VideoObject + BreadcrumbList"
+    return OK, "WebSite, Organization, ItemList, VideoObject y migas"
+
+
+def r_categorias(html, piezas, ctx):
+    """Cada colección tiene su página; las categorías también son navegación indexable."""
+    sitio = ctx.get("sitio", "")
+    cols = []
+    for p in piezas:
+        c = p.get("coleccion") or p.get("cola")
+        if c and c not in cols:
+            cols.append(c)
+    faltan = [c for c in cols if not os.path.exists(
+        os.path.join(sitio, "categoria", _slug(c), "index.html"))]
+    if faltan:
+        return FALLA, "sin página de categoría: " + ", ".join(faltan[:4])
+    if not cols:
+        return AVISO, "el catálogo no declara colecciones"
+    return OK, f"{len(cols)} categorías con página propia"
+
+
+def r_version(html, piezas, ctx):
+    """Saber con qué motor y con qué datos se compiló: sin esto no hay forma de reproducir."""
+    m = re.search(r'<meta name="generator" content="([^"]+)"', html)
+    if not m:
+        return FALLA, "el HTML no dice con qué versión se generó"
+    f = os.path.join(ctx.get("sitio", ""), "_informe.json")
+    if os.path.exists(f):
+        inf = json.load(open(f, encoding="utf-8"))
+        datos = ctx.get("json", "")
+        # el hash del informe tiene que corresponder a los datos que se auditan
+        if datos and os.path.exists(datos) and inf.get("hash_entradas"):
+            h = hashlib.sha256(open(datos, "rb").read()).hexdigest()[:6]
+            if h != str(inf["hash_entradas"]).split("-")[-1]:
+                return AVISO, "el informe no corresponde a este piezas.json (¿se compiló con otro?)"
+    return OK, m.group(1)
+
+
 CHECKS = [
     ("tokens", "No quedan tokens sin reemplazar", r_tokens),
     ("indice", "El índice de piezas existe y coincide", r_indice),
@@ -219,6 +410,12 @@ CHECKS = [
     ("accesible", "Accesibilidad mínima", r_accesible),
     ("secretos", "Sin llaves en el HTML", r_secretos),
     ("plantilla", "Sin texto de plantilla", r_plantilla),
+    ("inyeccion", "Ningún dato se vuelve código", r_inyeccion),
+    ("textos", "Los textos son del cliente", r_textos),
+    ("paginas", "Una página por pieza", r_paginas),
+    ("categorias", "Categorías con página propia", r_categorias),
+    ("schema", "Datos estructurados completos", r_schema),
+    ("version", "Versión y hash de entradas", r_version),
 ]
 
 
@@ -265,7 +462,8 @@ def main() -> None:
     html = open(idx, encoding="utf-8").read()
     crudas = cargar(a.piezas, [])
     piezas = crudas.get("piezas", []) if isinstance(crudas, dict) else crudas
-    ctx = {"sitio": os.path.abspath(a.sitio), "datos": os.path.dirname(os.path.abspath(a.piezas))}
+    ctx = {"sitio": os.path.abspath(a.sitio), "datos": os.path.dirname(os.path.abspath(a.piezas)),
+           "json": os.path.abspath(a.piezas)}
 
     print(f"\n  AUDITORÍA · {a.sitio}")
     print("  " + "─" * 66)

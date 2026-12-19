@@ -1,6 +1,6 @@
 {
- "version": 2,
- "actualizado": "2026-12-18",
+ "version": 3,
+ "actualizado": "2026-12-19",
  "origen": "checkpoint_v1/CEREBRO_MAESTRO.md · las 37 lecciones del taller, clasificadas por quién las aplica",
  "quien": {
   "motor": "el motor lo aplica solo, sin que nadie se acuerde",
@@ -25,7 +25,13 @@
   "movil": "sin desborde horizontal ni anclas rotas",
   "accesible": "teclado, dialog y prefers-reduced-motion",
   "secretos": "sin llaves, ids ni rutas locales en el HTML",
-  "plantilla": "no queda texto del esqueleto en el sitio"
+  "plantilla": "no queda texto del esqueleto en el sitio",
+  "inyeccion": "ningún dato del cliente se vuelve código",
+  "textos": "los textos son del cliente, no del motor",
+  "paginas": "una página por pieza con canonical",
+  "categorias": "cada colección tiene su página",
+  "schema": "WebSite, Organization, ItemList, VideoObject y migas",
+  "version": "versión del motor y hash de entradas"
  },
  "lecciones": [
   {
@@ -301,6 +307,27 @@
    "quien": "auditor",
    "aplica": "auditor",
    "por_que": "r_plantilla busca las marcas de agua del esqueleto (NOMBRE DE LA MARCA, ejemplo.cr, <ID>): nada de la plantilla puede llegar a un cliente."
+  },
+  {
+   "n": 40,
+   "titulo": "El dato se escapa en el borde, no se audita después",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Todo lo que viene del cliente pasa por esc() antes de tocar el HTML. El 18-dic un título con comillas metió 6 onerror y las 17 puertas dijeron OK: auditar no sustituye a escapar."
+  },
+  {
+   "n": 41,
+   "titulo": "Un sitemap de almohadillas no se indexa",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "Cada pieza es una URL propia (/pieza/<slug>/) y el sitemap se comprueba contra el disco: una URL que apunta a 404 es peor que no tener sitemap."
+  },
+  {
+   "n": 42,
+   "titulo": "Una puerta con falso positivo bloquea sitios sanos",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_inyeccion marcaba como roto un título bien escapado porque buscaba substrings dentro de un atributo. Ahora recorre etiquetas respetando comillas."
   }
  ]
 }

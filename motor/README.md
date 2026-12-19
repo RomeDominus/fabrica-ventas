@@ -1,17 +1,19 @@
-# El motor
+# El motor (v2)
 
-Un generador de galerías de vídeo y una memoria que crece. **No sabe de ninguna marca.**
-Todo lo que aparece en la página entra por dos archivos JSON que pone el cliente; el mismo
-comando sirve para fresas, para una cafetería o para el catálogo de una mueblería.
+Un compilador de catálogos y una memoria que crece. **No sabe de ninguna marca.**
+Entran dos archivos JSON y una carpeta de pósters; sale un sitio estático con 89 páginas
+que reproduce, filtra, descarga y **se indexa**.
 
 ```
 motor/
-├── galeria.py         el generador (no se toca para cambiar de cliente)
-├── plantilla.html     el diseño, con 50 huecos {{ASI}}
-├── aprende.py         el auditor + la memoria
-└── aprendizaje/
-    ├── reglas.json    las 39 lecciones, clasificadas por quién las aplica
-    └── historial.json cada corrida, con lo que salió bien y lo que salió mal
+├── galeria.py            el generador (770 líneas)
+├── plantilla.html        el diseño, con 51 huecos {{ASI}}
+├── aprende.py            el auditor (23 puertas) + la memoria
+├── aprendizaje/
+│   ├── reglas.json       42 lecciones clasificadas por quién las aplica
+│   └── historial.json    cada corrida, con sus 23 resultados
+└── tests/
+    └── test_puertas.py   23 roturas a propósito: cada puerta tiene que ver la suya
 ```
 
 ## Uso
@@ -19,36 +21,41 @@ motor/
 ```bash
 cd /home/user
 
-# 1. generar el sitio del cliente
-python3 motor/galeria.py \
-  --config  clientes/<cliente>/marca.json \
-  --piezas  clientes/<cliente>/piezas.json \
-  --salida  salidas/<cliente>/
+python3 motor/galeria.py --config clientes/<c>/marca.json \
+                         --piezas clientes/<c>/piezas.json \
+                         --salida salidas/<c>/ --estricto
 
-# 2. auditarlo (sale 1 si hay fallas: no se publica con fallas abiertas)
-python3 motor/aprende.py --sitio salidas/<cliente> --piezas clientes/<cliente>/piezas.json
-
-# 3. enseñarle algo
-python3 motor/aprende.py --aprender "La lección, en una frase que se entienda sola."
+python3 motor/aprende.py --sitio salidas/<c> --piezas clientes/<c>/piezas.json
+python3 motor/tests/test_puertas.py          # las puertas se prueban rompiendo el sitio
+python3 motor/aprende.py --aprender "una lección nueva"
 ```
 
-Los tres argumentos de `galeria.py` son obligatorios a propósito: si falta uno, el motor no
-adivina. Adivinar es cómo un kit termina con la marca del cliente anterior.
+`--estricto` hace que un dato inválido **detenga** la compilación con código 2. Sin él, el
+motor avisa y compila igual: sirve para migrar un cliente viejo, no para publicarlo.
 
-Para ver el resultado: `cd salidas/<cliente> && python3 -m http.server 8040 --bind 0.0.0.0`
-(la galería también funciona abriendo el `index.html` sin servidor, salvo el vídeo de Drive).
+`--imagenes auto|inline|archivos` decide qué hacer con las miniaturas:
+
+| Modo | Qué hace | Cuándo |
+|---|---|---|
+| `inline` | base64 dentro del HTML: cero peticiones | catálogos chicos, vista previa sin red |
+| `archivos` | `assets/t/*.jpg` con `loading=lazy` | catálogos grandes: el HTML baja a ~200 KB |
+| `auto` (defecto) | inlinea si el total es ≤ 1,8 MB; si no, archivos | siempre |
 
 ## Lo que escribe
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | el sitio entero: CSS, JS, miniaturas en base64. Sin red, sin CDN, sin fuentes remotas |
-| `thumbs/` | las miniaturas de respaldo, por si el navegador no acepta base64 |
-| `robots.txt` | `Allow: /` + la línea del sitemap con el dominio del cliente |
-| `sitemap.xml` | la portada + una URL por pieza (`#v-<id>`) |
+| `index.html` | la galería completa, autocontenida, con categorías y buscador |
+| `pieza/<slug>/index.html` | **una página por pieza**: vídeo, ficha, migas, `VideoObject` |
+| `categoria/<slug>/index.html` | **una página por colección**: `CollectionPage` + `ItemList` |
+| `assets/t/*.jpg` | miniaturas 360 px y 152 px que comparten todas las páginas |
+| `assets/og/*.jpg` | 900×473 para `og:image` y `video:thumbnail_loc` |
+| `robots.txt` | `Allow: /` + la línea del sitemap |
+| `sitemap.xml` | URLs **reales** (portada + categorías + piezas) con `video:*` |
+| `_informe.json` | versión, hash de entradas, modo, textos por defecto, categorías |
 
-Peso de referencia: 81 piezas → 1,63 MB de HTML. El techo es 2,5 MB (regla 10, lección del
-taller que llegó a 233 MB y perdió 21 archivos).
+Antes del 19-dic el sitemap apuntaba a `/#v-ID`: Google no indexa fragmentos, así que el
+sitio no tenía ni una URL indexable más allá de la portada. Hoy tiene 89.
 
 ## El contrato de los datos
 
@@ -56,20 +63,25 @@ taller que llegó a 233 MB y perdió 21 archivos).
 
 | Campo | Para qué |
 |---|---|
-| `marca.nombre` | el nombre en el `<title>`, el JSON-LD y la cabecera |
-| `marca.claim` | la línea corta bajo el nombre |
-| `marca.sector`, `marca.descripcion` | SEO; la descripción va a OG y al JSON-LD |
-| `marca.dominio` | canonical, sitemap y robots |
-| `marca.keywords`, `marca.locale`, `marca.locale_og`, `marca.autor` | metaetiquetas |
-| `colores` | `verde, fondo, crema, acento, alerta, hueso, gris, linea` (hex; `linea` puede ser rgba) |
+| `marca.nombre` | título, JSON-LD, cabecera, `<title>` de cada página |
+| `marca.claim`, `marca.sector` | cabecera y `Organization` |
+| `marca.descripcion` | meta description, OG y JSON-LD |
+| `marca.dominio` | canonical, sitemap y robots (**se valida como dominio**) |
+| `marca.keywords`, `locale`, `locale_og`, `autor` | metaetiquetas |
+| `colores` | `verde, fondo, crema, acento, alerta, hueso, gris, linea` |
 | `lugar.corto`, `lugar.largo` | dónde está la marca |
-| `contacto.whatsapp_url`, `contacto.whatsapp_texto` | el botón de pedido |
-| `textos` | los 25 textos de la página (kicker, h1, hero_p, gal_tit, vacio, aviso, legal…) |
+| `contacto.whatsapp_url`, `whatsapp_texto`, `carpeta` | el botón de pedido |
+| `textos` | 15 esenciales + los opcionales de adorno (ver abajo) |
+| `textos.categorias` | descripción propia por colección, si el cliente la tiene |
 | `hashtags` | lista; el pie y cada ficha toman de ahí |
 | `ficha_img` | fotograma de la sección de ficha, relativo a la carpeta del cliente |
 
-Los 25 textos de `textos` son la razón por la que el motor no inventa copy: si un texto falta,
-`DEFECTOS` lo rellena con una frase neutra y genérica, y la auditoría lo delata.
+**Textos esenciales** (si falta uno, la puerta `textos` falla y no se publica): `kicker, h1,
+h1em, hero_p, pie_txt, manif_h2, manif_p1, gal_kicker, gal_tit, gal_nota, vacio, aviso,
+legal, btn_desc, btn_ficha`.
+
+Los demás (`cifra1..3`, `pie_tags_tit`, `btn_pieza`, `fmt_*`, `arch_*`…) tienen un defecto
+razonable y no bloquean.
 
 ### `piezas.json`
 
@@ -77,8 +89,8 @@ Los 25 textos de `textos` son la razón por la que el motor no inventa copy: si 
 {"piezas": [{
   "id": "FRESAS_d04_30s_9x16",
   "titulo": "La merma",
-  "desc": "Lo que se pierde cuando la fresa se madura en la gaveta. (≥ 25 caracteres: cuenta de qué trata)",
-  "coleccion": "RAZÓN",
+  "desc": "Lo que se pierde cuando la fresa no se congela a tiempo. (≥ 25 caracteres)",
+  "coleccion": "El oficio",
   "formato": "9:16",
   "segundos": 30.0,
   "tags": ["merma", "desperdicio", "fresa"],
@@ -90,13 +102,28 @@ Los 25 textos de `textos` son la razón por la que el motor no inventa copy: si 
 }]}
 ```
 
-- `poster` y demás rutas son **relativas a la carpeta del JSON de piezas** (no a la del motor).
-- `destacada: true` la pone arriba; el resto cae al archivo. Sin `destacada`, todo va al archivo.
+Validaciones que hace `--estricto`: `id` único y sin caracteres raros · `formato` del catálogo
+(`9:16 16:9 4:5 1:1 2:3`) · `desc` ≥ 25 caracteres · `segundos` > 0 · `stream/descarga/ficha`
+en **https** (una `javascript:` se rechaza) · nada de marcado ni `on*=` en los textos · el
+póster tiene que existir. Los avisos (menos de 2 etiquetas, sin colección) no detienen.
+
+- Las rutas son **relativas a la carpeta del JSON de piezas**, no al motor.
 - `formato` decide el ancho de la miniatura: `9:16 → 420`, `16:9 → 420`, `4:5 → 400`, `1:1 → 360`, `2:3 → 300`.
-- `segundos` es la duración **medida**. Copiarla del nombre del archivo es lo que la regla
-  `duracion` caza (lección 26).
-- Un póster plano (desviación de luminancia < 20) se descarta y la pieza toma la miniatura de
-  otra: no se publica una tarjeta negra. Lección 17.
+- `segundos` es la duración **medida**: copiarla del nombre del archivo es lo que caza
+  `duracion` (lección 26).
+- Un póster plano (desviación < 20) se descarta y la pieza sale del sitio: mejor sin tarjeta
+  que con un rectángulo negro (lección 17). Queda anotado en `_informe.json`.
+
+## El escape: la regla que no se negocia
+
+Todo dato del cliente pasa por `esc()` — un solo punto, `html.escape(..., quote=True)`.
+El índice `__PIEZAS__` se serializa con `<` >` y `</` escapados, así un título no puede
+cerrar el `<script>` que lo contiene. En la plantilla, el visor escapa con `esc()` en JS y
+valida URLs con `tel()`.
+
+El 18-dic un título `Fresa "premium" <img src=x onerror=alert(1)>` producía 6 inyecciones
+dentro de un HTML que la auditoría daba por bueno. Hoy ese caso está en los tests: se escapa
+y la puerta `inyeccion` confirma que no quedó ninguna etiqueta ejecutable.
 
 ## Cómo se sirve el vídeo
 
@@ -109,38 +136,26 @@ VER_DRIVE    = "https://drive.google.com/file/d/%s/view"
 
 Ese endpoint responde `video/mp4` con `Access-Control-Allow-Origin: *` y `accept-ranges: bytes`
 (206 con `Range`), que es lo que el `<video>` necesita para buscar dentro del archivo. El
-`/uc?export=download` de siempre redirige con 303 y rompe la reproducción; el `/preview` mete un
-iframe que no se puede controlar. Lección 37: los MP4 no se copian, se sirven.
+`/uc?export=download` redirige 303 y rompe la reproducción; `/preview` mete un iframe que no
+se puede controlar. Lección 37: los MP4 no se copian, se sirven.
 
-## La auditoría
-
-17 reglas, cada una con su porqué en `aprendizaje/reglas.json`. Se corre **después** de generar,
-sobre el HTML real, no sobre los datos de entrada: auditar el JSON no dice si el sitio salió bien.
+## Las 23 puertas
 
 ```
-✓ No quedan tokens sin reemplazar
-✓ El índice de piezas existe y coincide
-✓ Cada pieza tiene fuente de vídeo
-✓ Cada pieza se puede descargar
-✓ Cada pieza cuenta de qué trata
-✓ Etiquetas para buscar
-✓ Títulos distintos
-✓ Duración medida, no de diseño
-✓ Pósters con contraste
-✓ El sitio pesa menos de 2,5 MB
-✓ Sin imágenes duplicadas
-✓ SEO completo
-✓ Sitemap con todas las piezas
-✓ Móvil sin desborde
-✓ Accesibilidad mínima
-✓ Sin llaves en el HTML
-✓ Sin texto de plantilla
+✓ No quedan tokens sin reemplazar      ✓ SEO completo                    ✓ Sin texto de plantilla
+✓ El índice coincide                  ✓ Sitemap con todas las piezas     ✓ Ningún dato se vuelve código
+✓ Cada pieza tiene fuente de vídeo     ✓ Móvil sin desborde              ✓ Los textos son del cliente
+✓ Cada pieza se puede descargar        ✓ Accesibilidad mínima            ✓ Una página por pieza
+✓ Cada pieza cuenta de qué trata       ✓ Sin llaves en el HTML           ✓ Categorías con página propia
+✓ Etiquetas para buscar                ✓ El sitio pesa menos de 2,5 MB   ✓ Datos estructurados completos
+✓ Títulos distintos                    ✓ Sin imágenes duplicadas         ✓ Versión y hash de entradas
+✓ Duración medida · Pósters con contraste
 ```
 
-Sale por el código 1 si hay alguna FALLA, para que se pueda encadenar en un `&&`. Un AVISO no
-bloquea; una FALLA sí.
+Sale con código 1 si hay FALLA, para poder encadenar con `&&`. Un AVISO no bloquea.
 
 ## Estado de hoy
 
-Fresas de Costa Rica, 81 piezas (29 destacadas + 52 de archivo), `salidas/altura_motor/`,
-1,63 MB, 17 OK · 0 AVISO · 0 FALLA, 39 lecciones en memoria.
+Fresas de Costa Rica · 81 piezas · **89 páginas** (1 portada + 7 categorías + 81 piezas) ·
+`index.html` 1,65 MB en modo inline · 8,3 MB de salida total · **23 OK · 0 AVISO · 0 FALLA** ·
+42 lecciones · 2.227 líneas de código probadas por `tests/test_puertas.py`.

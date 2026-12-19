@@ -6,8 +6,8 @@ sumar una lección que no se pierda.
 
 ```
 motor/aprendizaje/
-├── reglas.json      QUÉ sabemos: las 39 lecciones, cada una con quién la aplica
-└── historial.json   QUÉ PASÓ: las últimas 50 corridas, con sus 17 resultados
+├── reglas.json      QUÉ sabemos: las 42 lecciones, cada una con quién la aplica
+└── historial.json   QUÉ PASÓ: las últimas 50 corridas, con sus 23 resultados
 ```
 
 ## Las cuatro formas de cumplir una lección
@@ -17,15 +17,16 @@ fingir que sí es peor que admitirlo.
 
 | `quien` | Qué significa | Cuántas |
 |---|---|---|
-| `motor` | el generador lo hace solo, sin que nadie se acuerde | 8 |
-| `auditor` | `aprende.py` lo verifica después de generar | 7 |
+| `motor` | el generador lo hace solo, sin que nadie se acuerde | 9 |
+| `auditor` | `aprende.py` lo verifica después de generar | 9 |
 | `humano` | es criterio de persona; ninguna máquina lo decide | 6 |
 | `video` | es del taller de vídeo: se guarda para cuando el motor haga vídeo | 18 |
 
 Ejemplos de cada una:
 
-- **motor** — «los MP4 no se copian, se sirven» (37): el generador escribe la URL de Drive y no
-  hay ningún paso que copie nada. La lección dejó de ser una advertencia y pasó a ser el diseño.
+- **motor** — «el dato se escapa en el borde» (40): `esc()` es una línea en el generador y
+  ninguna pieza de cliente puede volverse código. Una lección que se cumple sola es la que
+  no hay que recordar.
 - **auditor** — «el contraste se mide, no se declara» (17): `r_posters` calcula la desviación de
   luminancia de cada póster y descarta los planos.
 - **humano** — «una puerta que nunca ha fallado no es una puerta» (18): hay que provocar la falla
@@ -35,6 +36,21 @@ Ejemplos de cada una:
 
 Las 18 de vídeo están guardadas a propósito aunque hoy no se apliquen. Un motor que solo recuerda
 lo que ya sabe hacer nunca crece.
+
+## Las puertas se prueban rompiendo el sitio
+
+Una puerta que nunca ha fallado no es una puerta (lección 18). `tests/test_puertas.py`
+construye un cliente sintético —otra paleta, otra tipografía de datos, **sin fresas y sin
+Drive**—, compila el sitio y después rompe una cosa por vez: token, índice, vídeo, descarga,
+título repetido, póster inexistente, `onerror` inyectado, JSON-LD roto, página de pieza
+borrada…
+
+```bash
+python3 motor/tests/test_puertas.py     # 23 roturas, 6 casos de esquema, 1 de escape
+```
+
+Si una regla no ve su rotura, el test se cae. Y como el cliente de prueba no es fresas, el
+mismo archivo demuestra que el motor no memorizó ningún cliente (criterio P1 del blueprint).
 
 ## Sumar una lección
 
@@ -74,7 +90,7 @@ Tres reglas de higiene para escribir una regla:
 
 ## El historial
 
-Cada corrida guarda fecha, sitio, número de piezas, peso del HTML, los 17 resultados y el
+Cada corrida guarda fecha, sitio, número de piezas, peso del HTML, los 23 resultados y el
 detalle de cada uno. Se recortan a las últimas 50: **la memoria crece, el archivo no**.
 
 Eso permite preguntas que antes había que contestar de memoria:

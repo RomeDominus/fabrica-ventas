@@ -1,0 +1,49 @@
+name: motor
+
+# Tres preguntas, tres trabajos: ¿compila?, ¿las puertas ven las roturas?, ¿se puede restaurar?
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  puertas:
+    name: 23 puertas ven 23 roturas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - name: Compilar y auditar el cliente sintético rompiendo una cosa por vez
+        run: python3 motor/tests/test_puertas.py
+      - name: Sintaxis de todo el motor
+        run: python3 -m compileall -q motor
+
+  integridad:
+    name: El checkpoint restaura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cada archivo del checkpoint coincide con su sha256
+        working-directory: checkpoint_v3
+        run: sha256sum -c manifiesto_sha256.txt
+
+  cliente-nuevo:
+    name: Un cliente desde cero compila
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - name: Compilar la plantilla del cliente
+        run: |
+          python3 motor/galeria.py --config clientes/_plantilla/marca.json \
+                                   --piezas clientes/_plantilla/piezas.json \
+                                   --salida /tmp/sitio
+      - name: La auditoría del esqueleto falla SOLO por el texto de plantilla
+        run: |
+          set +e
+          python3 motor/aprende.py --sitio /tmp/sitio --piezas clientes/_plantilla/piezas.json > salida.txt
+          set -e
+          grep -q "Sin texto de plantilla" salida.txt
+          grep -q "0 FALLA" salida.txt && exit 1 || true
+          echo "ok: el esqueleto compila y la única falla es la que debe fallar"

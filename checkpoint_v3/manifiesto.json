@@ -1,0 +1,98 @@
+{
+ "checkpoint": "v3",
+ "fecha": "2026-12-19",
+ "archivos": 18,
+ "bytes": 286284,
+ "detalle": [
+  {
+   "ruta": "ARQUITECTURA.md",
+   "bytes": 24714,
+   "sha256": "60f9a54a0e306a91704f7490ddf199c695164477afd0edb173193cfb552cdccc"
+  },
+  {
+   "ruta": "README.md",
+   "bytes": 1970,
+   "sha256": "2a91eaf24a6c0a3216a1827d79ff1d612ffb2c581202b1bb056870946497a203"
+  },
+  {
+   "ruta": "SALIDAS.md",
+   "bytes": 1705,
+   "sha256": "d7f39dd0f4082c990fbfa5308f8095580a1fc20db25a95e1bd1f28c04ed2b522"
+  },
+  {
+   "ruta": "arquitectura.svg",
+   "bytes": 12109,
+   "sha256": "75bf7bd7c1824df8c13769ea48d8e5f67cd2cff1f3e8bd5d3d26cd4079ea626f"
+  },
+  {
+   "ruta": "checkpoint_v2_constructor.py",
+   "bytes": 7491,
+   "sha256": "9e9c4affb5ec84998b082d11829cc9f411be6442a029b0a1c22b16ab0dd99b10"
+  },
+  {
+   "ruta": "clientes/README.md",
+   "bytes": 3950,
+   "sha256": "dc5d236329860de17f07b8e50673c6356c5f2daf4ff700a8bd37822a8e0f5a38"
+  },
+  {
+   "ruta": "clientes/_plantilla/marca.json",
+   "bytes": 2043,
+   "sha256": "497b53ec22b8256b8cb3f933e3ff58cf328e45480d75da2bd7d7627fa6afba51"
+  },
+  {
+   "ruta": "clientes/_plantilla/piezas.json",
+   "bytes": 675,
+   "sha256": "a0502e350922afcdf7079ebed5db4549df2e40662980b87b5c28e759bf8bf15c"
+  },
+  {
+   "ruta": "clientes/_plantilla/posters/ejemplo.jpg",
+   "bytes": 48251,
+   "sha256": "1d6d952cc04c445f7f5175a6d3c0056fa5d1235dc8f709c8d856787f5f3dce06"
+  },
+  {
+   "ruta": "limpieza_workspace.py",
+   "bytes": 4023,
+   "sha256": "b443fe8e242b94a6c80e4170f48e7007318347aafe77348b282c8c8372bc8aae"
+  },
+  {
+   "ruta": "motor/COMO_APRENDE.md",
+   "bytes": 5620,
+   "sha256": "d96ebc0d1990e1fbaa79e136c6c6ed990ecfc535af04fed84f09ce0c82f802e0"
+  },
+  {
+   "ruta": "motor/README.md",
+   "bytes": 7747,
+   "sha256": "c104f7e7ae02c24680b1597d23b1a187fced338a0d6fb8fbea0593cdb243be88"
+  },
+  {
+   "ruta": "motor/aprende.py",
+   "bytes": 21636,
+   "sha256": "02365908e83fa8acabf5cc3e0670ae27a80378c004e5b5b0cdfd749bf7b32996"
+  },
+  {
+   "ruta": "motor/aprendizaje/historial.json",
+   "bytes": 39509,
+   "sha256": "e65bc22274c0c834149efd187edd97371ea093e1569b76d3f0ed2c434d82d64d"
+  },
+  {
+   "ruta": "motor/aprendizaje/reglas.json",
+   "bytes": 11235,
+   "sha256": "f02a0a9b1b221c066459058380d30f166dc3f54b501fcfae2d2bceb0edf90f1f"
+  },
+  {
+   "ruta": "motor/galeria.py",
+   "bytes": 39693,
+   "sha256": "c6fec2acdaf1530b0da6fb21892bd173eead24d3795cb292e740e85e0d55a776"
+  },
+  {
+   "ruta": "motor/plantilla.html",
+   "bytes": 41489,
+   "sha256": "105259680833a0d8c44639bb09705e8fabab84024b5b40df0cb3187719204972"
+  },
+  {
+   "ruta": "motor/tests/test_puertas.py",
+   "bytes": 12424,
+   "sha256": "a6f490adfced9cee4315dc038bf51540ae82a31ba4993d69f9d03d334c579a08"
+  }
+ ]
+}

@@ -43,9 +43,31 @@ si falta un texto pone uno neutro y la auditoría lo cobra.
 > Caso concreto y ya pagado: 41 frases se descartaron en el taller de fresas por no estar en el
 > sitio de la marca. La marca gana más callando un dato que inventándolo.
 
+## Categorías: la navegación que se indexa
+
+`coleccion` no es una etiqueta decorativa: el motor genera **una página por colección**
+(`categoria/<slug>/`) con `CollectionPage`, `ItemList` y migas, y la barra de la portada
+enlaza a ellas. Filtros y buscador siguen ahí para el visitante, pero lo que indexa el
+buscador son URLs de verdad.
+
+Si el cliente tiene su propia descripción de cada colección, se pone en
+`marca.json → textos.categorias = {"El oficio": "…"}`. Si no, el motor escribe una neutral
+con el nombre, el número de piezas y el lugar — nunca inventa.
+
+## Probar que sirve para otro cliente
+
+```bash
+python3 motor/tests/test_puertas.py
+```
+
+Ese archivo compila un cliente **que no es fresas** (mueblería, otra paleta, otras
+colecciones, títulos con comillas y `&`) y comprueba las 23 puertas + 6 casos de esquema.
+Es la prueba de que el motor no memorizó este cliente.
+
 ## El caso fresas, para mirarlo como ejemplo
 
-- **81 piezas**, 29 destacadas y 52 de archivo. Colecciones: RAZÓN, HISTORIA, SPOT, POV, PRODUCTO.
+- **81 piezas**, 29 destacadas y 52 de archivo. **7 colecciones**: El oficio, El producto,
+  La marca, La entrega, El precio, Series, Archivo.
 - **Cinco formatos por pieza** cuando la pieza lo permite: `9:16`, `16:9`, `4:5`, `1:1`, `2:3`.
   Un mismo título en cinco formatos es **una** pieza (lección 38), no cinco.
 - **Los MP4 no están aquí**: viven en Drive y se sirven por URL (`STREAM_DRIVE`). Los pósters sí,

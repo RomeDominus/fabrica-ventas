@@ -1,0 +1,497 @@
+{
+ "fecha": "2026-12-18",
+ "motivo": "workspace sobre presupuesto (149 MB / 128 MB)",
+ "bytes_liberados": 57997931,
+ "partidas": [
+  {
+   "ruta": "CHECKPOINT_v2_PRIVADO.zip",
+   "bytes": 13538948,
+   "vive_en": "regenerable: python3 checkpoint_v2_constructor.py"
+  },
+  {
+   "ruta": "checkpoint_v2/",
+   "bytes": 14366281,
+   "vive_en": "regenerable: python3 checkpoint_v2_constructor.py (130 archivos)"
+  },
+  {
+   "ruta": "salidas/web/",
+   "bytes": 7781383,
+   "vive_en": "checkpoint_v1/web/ (index.html idéntico, sha1 6d476e49…) (96 archivos)"
+  },
+  {
+   "ruta": "salidas/GALERIA.html",
+   "bytes": 5574108,
+   "vive_en": "git fabrica_ventas (GALERIA.html) · sustituido por salidas/altura_motor"
+  },
+  {
+   "ruta": "salidas/PANEL_VIDEOS.html",
+   "bytes": 5533519,
+   "vive_en": "git fabrica_ventas (PANEL_VIDEOS.html) · sustituido por salidas/altura_motor"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_cuenta_21s_9x16.jpg",
+   "bytes": 44918,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d03_23s_9x16.jpg",
+   "bytes": 203972,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d04_30s_9x16.jpg",
+   "bytes": 234351,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d05_34s_9x16.jpg",
+   "bytes": 185221,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d06_15s_9x16.jpg",
+   "bytes": 201896,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d08_45s_9x16.jpg",
+   "bytes": 243517,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d09_30s_9x16.jpg",
+   "bytes": 239386,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d10_90s_16x9.jpg",
+   "bytes": 193728,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d11_6s_16x9.jpg",
+   "bytes": 142492,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d13a_7s_9x16.jpg",
+   "bytes": 180409,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d13b_7s_9x16.jpg",
+   "bytes": 239714,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d13c_7s_9x16.jpg",
+   "bytes": 165979,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d14_10s_9x16.jpg",
+   "bytes": 106176,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d15_12s_4x5.jpg",
+   "bytes": 164730,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d16_12s_4x5.jpg",
+   "bytes": 191003,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d17_8s_16x9.jpg",
+   "bytes": 77525,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d17_8s_1x1.jpg",
+   "bytes": 95967,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d17_8s_2x3.jpg",
+   "bytes": 97513,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d17_8s_4x5.jpg",
+   "bytes": 99729,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d17_8s_9x16.jpg",
+   "bytes": 70588,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d18_6s_4x5.jpg",
+   "bytes": 138956,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d19_45s_16x9.jpg",
+   "bytes": 182256,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d20_10s_9x16.jpg",
+   "bytes": 178266,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d47_15s_16x9.jpg",
+   "bytes": 136868,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d47_15s_1x1.jpg",
+   "bytes": 156470,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d47_15s_2x3.jpg",
+   "bytes": 206601,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d47_15s_4x5.jpg",
+   "bytes": 179709,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d47_15s_9x16.jpg",
+   "bytes": 226685,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d48_15s_9x16.jpg",
+   "bytes": 199270,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d50_15s_9x16.jpg",
+   "bytes": 188029,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d56_30s_16x9.jpg",
+   "bytes": 155151,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d56_30s_1x1.jpg",
+   "bytes": 173635,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d56_30s_2x3.jpg",
+   "bytes": 190030,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d56_30s_4x5.jpg",
+   "bytes": 183383,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d56_30s_9x16.jpg",
+   "bytes": 205863,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d60_15s_16x9.jpg",
+   "bytes": 136902,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d60_15s_1x1.jpg",
+   "bytes": 136011,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d60_15s_2x3.jpg",
+   "bytes": 149464,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d60_15s_4x5.jpg",
+   "bytes": 144936,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d60_15s_9x16.jpg",
+   "bytes": 149508,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_d61_15s_9x16.jpg",
+   "bytes": 230908,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_hero_15s_9x16.jpg",
+   "bytes": 53688,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_historia_60s_16x9.jpg",
+   "bytes": 28206,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_historia_60s_9x16.jpg",
+   "bytes": 50729,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_loop_7s_9x16.jpg",
+   "bytes": 54850,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos32_8s_9x16.jpg",
+   "bytes": 47152,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos33_8s_9x16.jpg",
+   "bytes": 52623,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos34_8s_9x16.jpg",
+   "bytes": 42517,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos35_8s_9x16.jpg",
+   "bytes": 58897,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos36_8s_9x16.jpg",
+   "bytes": 56672,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos37_8s_9x16.jpg",
+   "bytes": 57392,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos38_8s_9x16.jpg",
+   "bytes": 46720,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos39_8s_9x16.jpg",
+   "bytes": 60032,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos40_8s_9x16.jpg",
+   "bytes": 46685,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos41_8s_9x16.jpg",
+   "bytes": 38970,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos42_8s_9x16.jpg",
+   "bytes": 41594,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos43_8s_9x16.jpg",
+   "bytes": 53055,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos44_8s_9x16.jpg",
+   "bytes": 52912,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos45_8s_9x16.jpg",
+   "bytes": 53051,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos46_8s_9x16.jpg",
+   "bytes": 142999,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos49_8s_9x16.jpg",
+   "bytes": 142062,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos51_8s_16x9.jpg",
+   "bytes": 94077,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos51_8s_9x16.jpg",
+   "bytes": 168848,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos52_8s_16x9.jpg",
+   "bytes": 117029,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos52_8s_9x16.jpg",
+   "bytes": 176541,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos53_8s_9x16.jpg",
+   "bytes": 162402,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos54_8s_9x16.jpg",
+   "bytes": 165131,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos55_8s_9x16.jpg",
+   "bytes": 127298,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos57_8s_9x16.jpg",
+   "bytes": 135315,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos58_8s_9x16.jpg",
+   "bytes": 171508,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_nos59_8s_9x16.jpg",
+   "bytes": 122353,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_pov_congelador_18s_16x9.jpg",
+   "bytes": 141061,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_pov_congelador_18s_1x1.jpg",
+   "bytes": 148927,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_pov_congelador_18s_4x5.jpg",
+   "bytes": 164927,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_pov_congelador_18s_9x16.jpg",
+   "bytes": 185798,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_pov_congelador_26s_16x9.jpg",
+   "bytes": 141061,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_pov_congelador_26s_9x16.jpg",
+   "bytes": 185798,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon01_8s_9x16.jpg",
+   "bytes": 61021,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon02_8s_9x16.jpg",
+   "bytes": 42737,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon03_8s_9x16.jpg",
+   "bytes": 52313,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon04_8s_9x16.jpg",
+   "bytes": 57933,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon05_8s_9x16.jpg",
+   "bytes": 54133,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon06_8s_9x16.jpg",
+   "bytes": 54214,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon07_8s_9x16.jpg",
+   "bytes": 53976,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon08_8s_9x16.jpg",
+   "bytes": 54308,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon09_8s_9x16.jpg",
+   "bytes": 54249,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_razon10_8s_9x16.jpg",
+   "bytes": 53954,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_spot_30s_16x9.jpg",
+   "bytes": 37257,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_spot_30s_9x16.jpg",
+   "bytes": 72615,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/FRESAS_teaser_9s_9x16.jpg",
+   "bytes": 54198,
+   "vive_en": "clientes/fresas/posters/ (idéntico, sha256 comprobado)"
+  },
+  {
+   "ruta": "salidas/poster/TANDA1_v11.jpg",
+   "bytes": 19836,
+   "vive_en": "movido a clientes/fresas/posters/_no_publicados/"
+  },
+  {
+   "ruta": "__pycache__/",
+   "bytes": 13334,
+   "vive_en": "bytecode: se regenera al ejecutar"
+  },
+  {
+   "ruta": "motor/__pycache__/",
+   "bytes": 51019,
+   "vive_en": "bytecode: se regenera al ejecutar"
+  }
+ ]
+}
