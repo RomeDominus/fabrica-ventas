@@ -453,7 +453,5 @@ proyecto) y cada pieza hereda el proyecto de su carpeta. La puerta `categorias` 
 `proyectos`: falla si una pieza no declara proyecto, si falta la página del proyecto o si la
 portada no lo enlaza. 83 páginas, 23 OK · 0 AVISO · 0 FALLA.
 
-**Lo que queda para que la casa esté llena:** cargar el proyecto #2 con material real (Café de
-Finca tiene guion y portada en `salidas/kit_caf-de-finca-de-liberia/`, pero **no** tiene ids de
-Drive, así que no hay vídeo que publicar todavía). La estructura ya soporta N proyectos: el
-coste de sumar uno es una carpeta y una línea en `proyectos.json`.
+**Sumar un proyecto es un trámite, no un desarrollo.** La casa aguanta N proyectos: cada uno es una carpeta con sus pósters y su `piezas.json`, una línea en `proyectos.json` y un comando (`python3 motor/alta.py nuevo <slug>`). Si los datos del proyecto cumplen el contrato, compila y audita sin que se toque una línea del motor.
+

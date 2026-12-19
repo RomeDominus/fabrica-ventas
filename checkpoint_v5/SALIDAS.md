@@ -4,7 +4,6 @@
 |---|---|---|
 | `altura_motor/` | **la entrega** | la compila `motor/galeria.py`: **83 páginas** (portada de la casa + 1 proyecto + 81 piezas), `assets/`, `robots.txt`, `sitemap.xml`, `_informe.json` |
 | `fresas/` | taller | guiones y los 2 MP4 que quedan en disco (no se borran a mano: `archivar.py`) |
-| `kit_caf-de-finca-de-liberia/` | material | kit de otro proyecto |
 
 ## Dentro de la entrega
 
