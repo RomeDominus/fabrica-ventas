@@ -1,0 +1,70 @@
+{
+ "_leeme": "La casa. Todo lo que está aquí es de ALTURA FILMS; lo de cada cliente vive en proyectos/ y proyectos.json.",
+ "marca": {
+  "nombre": "ALTURA FILMS",
+  "claim": "cine de origen",
+  "sector": "Casa productora de vídeo para redes sociales",
+  "dominio": "alturafilms.cr",
+  "descripcion": "Catálogo público de ALTURA FILMS: los proyectos que produce la casa, sus piezas de vídeo por formato y su descarga libre. Se ven, se reproducen y se descargan sin registro.",
+  "keywords": "casa productora Costa Rica, vídeo para redes, reels, catálogo de vídeo, ALTURA FILMS, producción audiovisual, contenido para marcas, descarga libre",
+  "locale": "es-CR",
+  "locale_og": "es_CR",
+  "autor": "ALTURA FILMS"
+ },
+ "colores": {
+  "verde": "#173F30",
+  "fondo": "#0B1512",
+  "crema": "#FFFAF3",
+  "acento": "#F4D786",
+  "alerta": "#BD2D42",
+  "hueso": "#E9DECF",
+  "gris": "#9AA79F",
+  "linea": "rgba(244,215,134,.20)"
+ },
+ "lugar": {
+  "corto": "Costa Rica",
+  "largo": "Costa Rica"
+ },
+ "contacto": {
+  "whatsapp_url": "https://wa.me/50660651612",
+  "whatsapp_texto": "ALTURA FILMS · WhatsApp 6065 1612",
+  "carpeta": "https://drive.google.com/drive/folders/1go093nIMe2b3dhvBCFtZiS0g6aCKq13r"
+ },
+ "textos": {
+  "kicker": "ALTURA FILMS · catálogo de la casa",
+  "h1": "Cine de origen",
+  "h1em": "para el feed",
+  "hero_p": "Una casa produce, monta y entrega vídeo. Aquí está el catálogo completo: cada proyecto con sus piezas, sus formatos y su descarga, sin registro y sin letra pequeña.",
+  "cta2": "Ver los proyectos",
+  "pie_txt": "másters por formato",
+  "manif_h2": "La casa hace el vídeo.<br><em>El proyecto lo firma.</em>",
+  "manif_p1": "ALTURA FILMS produce y monta. Cada proyecto que aparece abajo es un cliente con su propio nombre, su lugar y su contacto: la casa pone el oficio, el proyecto pone la historia.",
+  "manif_p2": "Las piezas salen medidas y auditadas una por una: duración real, formato real, sonido a −14 LUFS y descarga directa del máster. Lo que se ve aquí se puede publicar.",
+  "ficha_pie": "producido por ALTURA FILMS",
+  "ficha_alt": "Fotograma de una de las piezas del catálogo",
+  "gal_kicker": "EL CATÁLOGO",
+  "gal_tit": "Todas las piezas",
+  "gal_nota": "piezas · todas se pueden ver y descargar",
+  "vacio": "Ninguna pieza de la selección coincide. Probá con otra palabra, elegí otro formato o mirá el archivo completo.",
+  "aviso": "Los pósters son fotogramas reales de cada pieza. La duración y el formato están medidos sobre el máster, no estimados.",
+  "fmt_tit": "Un rodaje, cinco formatos",
+  "fmt_intro": "Cada proporción se compone aparte y se audita con su propia zona segura: nada se estira.",
+  "arch_tit": "Archivo completo",
+  "arch_intro": "piezas más del catálogo, todas descargables. Se abren en el mismo visor.",
+  "pie_desc": "ALTURA FILMS produce y monta el catálogo; cada proyecto conserva su marca y su contacto.",
+  "legal": "Las piezas son de dominio público para su publicación. Los másters se descargan desde Drive; los pedidos de cada proyecto van a su proyecto.",
+  "btn_desc": "Descargar el máster",
+  "btn_ficha": "Ver en Drive",
+  "btn_pieza": "Ver esta pieza",
+  "proy_tit": "Los proyectos",
+  "proy_intro": "Cada proyecto es un cliente de la casa: su nombre, su lugar y su contacto."
+ },
+ "hashtags": [
+  "#alturafilms",
+  "#cinedeorigen",
+  "#videopararedes",
+  "#reels",
+  "#costarica"
+ ],
+ "ficha_img": "proyectos/fresas/posters/FRESAS_d04_30s_9x16.jpg"
+}

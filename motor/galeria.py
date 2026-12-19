@@ -154,6 +154,7 @@ def validar(cfg: dict, piezas: list[dict]) -> tuple:
     if not cfg.get("colores", {}).get("acento"):
         errores.append("marca.json: falta colores.acento")
 
+    conocidos = {x.get("slug") for x in (cfg.get("__proyectos__") or [])}
     vistos = {}
     for p in piezas:
         pid = str(p.get("id") or "").strip()
@@ -186,6 +187,8 @@ def validar(cfg: dict, piezas: list[dict]) -> tuple:
             v = str(p.get(campo) or "")
             if v and not URL_OK.match(v):
                 errores.append(f"{nombre}: {campo} no es una URL https · {v[:40]!r}")
+        if conocidos and (p.get("proyecto") or "") not in conocidos:
+            errores.append(f"{nombre}: proyecto {(p.get('proyecto') or '(vacío)')!r} no está en proyectos.json")
         for campo in ("titulo", "desc", "coleccion"):
             if MALO.search(str(p.get(campo) or "")):
                 errores.append(f"{nombre}: {campo} trae marcado o script")
@@ -274,6 +277,7 @@ def normalizar(p: dict) -> dict:
         "descarga": p.get("descarga") or p.get("stream") or "",
         "ficha": p.get("ficha") or "",
         "destacada": bool(p.get("destacada", True)),
+        "proyecto": p.get("proyecto") or "",
         "fecha": p.get("fecha") or "",
     }
 
@@ -392,6 +396,9 @@ padding:0;margin:26px 0 0;list-style:none}
 .rejilla img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;
 border:1px solid var(--linea);display:block;background:#0a1210}
 .rejilla span{display:block;margin-top:6px;color:var(--gris);font-size:11.5px}
+.kicker{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--acento);margin:0}
+h2.sub{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin:34px 0 0}
+.cuenta{font-size:13.5px;color:var(--gris);margin-top:16px}
 """
 
 
@@ -428,37 +435,54 @@ def _cabeza(cfg: dict, titulo: str, desc: str, url: str, og: str, ld: dict) -> s
 <style>{_css(cfg)}</style></head><body><div class="env">"""
 
 
-def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, cats: dict) -> str:
+def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, proy: dict) -> str:
+    """La pieza. Dos contactos: el del proyecto (que vende) y el de la casa (que produce)."""
     m, base = cfg["marca"], "https://" + cfg["marca"]["dominio"]
     url = f"{base}/pieza/{p['slug']}/"
     og = f"{base}/assets/og/{p['slug']}.jpg"
+    pk, pc = proy.get("contacto") or {}, cfg["contacto"]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "VideoObject", "name": p["titulo"], "description": p["desc"],
          "thumbnailUrl": [og], "uploadDate": p.get("fecha") or "2026-12-18",
          "duration": "PT" + str(max(1, round(p["seg"]))) + "S",
          "inLanguage": m["locale"], "isFamilyFriendly": True,
-         "contentUrl": p["stream"] or p["stream"], "embedUrl": url, "url": url,
+         "contentUrl": p["stream"] or p["video"], "embedUrl": url, "url": url,
          "keywords": ", ".join(p["tags"]), "width": 1080, "height": 1920,
+         "creator": {"@type": "Organization", "name": m["nombre"], "url": base},
          "publisher": {"@type": "Organization", "name": m["nombre"], "url": base}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": m["nombre"], "item": base + "/"},
-            {"@type": "ListItem", "position": 2, "name": p["cola"],
-             "item": f"{base}/categoria/{slug(p['cola'])}/"},
+            {"@type": "ListItem", "position": 2, "name": proy["nombre"],
+             "item": f"{base}/proyecto/{proy['slug']}/"},
             {"@type": "ListItem", "position": 3, "name": p["titulo"], "item": url}]},
     ]}
     tags = "".join(f"<li>#{esc(t)}</li>" for t in p["tags"])
-    return _cabeza(cfg, f"{p['titulo']} · {m['nombre']}", p["desc"], url, og, ld) + f"""
-<nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › <a href="../../categoria/{slug(p['cola'])}/">{esc(p['cola'])}</a> › {esc(p['titulo'])}</nav>
+    video = (f'<video controls playsinline preload="none" poster="../../assets/t/{esc(p["slug"])}.jpg" '
+             f'width="360" height="640"><source src="{esc(p["stream"])}" type="video/mp4"></video>'
+             if p["stream"] else
+             f'<img src="../../assets/t/{esc(p["slug"])}.jpg" alt="{esc(p["titulo"])}" width="360" height="640">')
+    botones = ""
+    if pk.get("whatsapp_url"):
+        botones += (f'<a class="btn" href="{esc(pk["whatsapp_url"])}" target="_blank" rel="noopener">'
+                    f'{esc(pk.get("whatsapp_texto") or "Escribir al proyecto")}</a>')
+    if pc.get("whatsapp_url"):
+        botones += (f'<a class="btn btn--g" href="{esc(pc["whatsapp_url"])}" target="_blank" rel="noopener">'
+                    f'{esc("Produce: " + m["nombre"])}</a>')
+    botones += ('<a class="btn btn--g" href="../../">Ver el catálogo completo</a>')
+    return _cabeza(cfg, f"{p['titulo']} · {proy['nombre']} · {m['nombre']}", p["desc"], url, og, ld) + f"""
+<nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › <a href="../../proyecto/{esc(proy['slug'])}/">{esc(proy['nombre'])}</a> › {esc(p['titulo'])}</nav>
 <h1>{esc(p['titulo'])}</h1>
-<ul class="meta"><li class="b b--f">{esc(p['fmt_txt'])}</li><li class="b">{p['seg']:.0f}&#8239;s</li><li class="b">{esc(p['cola'])}</li><li class="b">descarga libre</li></ul>
+<ul class="meta"><li class="b b--f">{esc(p['fmt_txt'])}</li><li class="b">{p['seg']:.0f}&#8239;s</li><li class="b">{esc(proy['nombre'])}</li><li class="b">descarga libre</li></ul>
 <div class="medios">
-  <div class="marco">{"<video controls playsinline preload=\"none\" poster=\"../../assets/t/" + esc(p['slug']) + ".jpg\" width=\"360\" height=\"640\"><source src=\"" + esc(p['stream']) + "\" type=\"video/mp4\"></video>" if p['stream'] else "<img src=\"../../assets/t/" + esc(p['slug']) + ".jpg\" alt=\"" + esc(p['titulo']) + "\" width=\"360\" height=\"640\">"}</div>
+  <div class="marco">{video}</div>
   <div>
     <p class="d">{esc(p['desc'])}</p>
+    <p class="cuenta">Proyecto <a href="../../proyecto/{esc(proy['slug'])}/">{esc(proy['nombre'])}</a>{esc(" · " + proy["lugar"] if proy.get("lugar") else "")} · produce {esc(m['nombre'])}</p>
     <div class="acc">
       <a class="btn" href="{esc(p['descarga'])}" target="_blank" rel="noopener" download>Descargar el máster</a>
-      <a class="btn btn--g" href="../../">Ver la galería completa</a>
+      {botones.replace('<a class="btn"', '<a class="btn btn--g"', 1) if False else ""}
     </div>
+    <div class="acc">{botones}</div>
     <ul class="tags">{tags}</ul>
   </div>
 </div>
@@ -470,37 +494,89 @@ def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, cats: dict) -> str:
 </div></body></html>"""
 
 
-def pagina_categoria(cfg: dict, cola: str, piezas: list[dict], todas: list[dict],
-                     descripcion: str) -> str:
+def pagina_proyecto(cfg: dict, proy: dict, piezas: list[dict]) -> str:
+    """El proyecto = el «artista» del sello. Su página lleva su marca y su contacto."""
     m, base = cfg["marca"], "https://" + cfg["marca"]["dominio"]
-    s = slug(cola)
-    url = f"{base}/categoria/{s}/"
-    og = f"{base}/assets/og/{piezas[0]['slug']}.jpg" if piezas else f"{base}/assets/og/portada.jpg"
+    sl = proy["slug"]
+    url = f"{base}/proyecto/{sl}/"
+    portada = proy.get("portada") or (f"assets/og/{piezas[0]['slug']}.jpg" if piezas else "")
+    og = portada if str(portada).startswith("http") else f"{base}/{portada}"
+    cols = {}
+    for p in piezas:
+        cols[p["cola"]] = cols.get(p["cola"], 0) + 1
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "name": f"{cola} · {m['nombre']}", "url": url,
-         "description": descripcion, "inLanguage": m["locale"],
-         "isPartOf": {"@type": "WebSite", "name": m["nombre"], "url": base + "/"}},
+        {"@type": "CollectionPage", "name": f"{proy['nombre']} · {m['nombre']}", "url": url,
+         "description": proy.get("resumen") or "", "inLanguage": m["locale"],
+         "isPartOf": {"@type": "WebSite", "name": m["nombre"], "url": base + "/"},
+         "about": {"@type": "Organization", "name": proy["nombre"]}},
         {"@type": "ItemList", "numberOfItems": len(piezas), "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": p["titulo"],
              "url": f"{base}/pieza/{p['slug']}/"} for i, p in enumerate(piezas)]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": m["nombre"], "item": base + "/"},
-            {"@type": "ListItem", "position": 2, "name": cola, "item": url}]},
+            {"@type": "ListItem", "position": 2, "name": proy["nombre"], "item": url}]},
     ]}
     items = "".join(f"""<li><a href="../../pieza/{esc(p['slug'])}/">
 <img src="../../assets/t/{esc(p['slug'])}_mini.jpg" alt="{esc(p['titulo'])}" loading="lazy" width="152" height="270">
 {esc(p['titulo'])}<span>{esc(p['fmt_txt'])} · {p['seg']:.0f}&#8239;s</span></a></li>""" for p in piezas)
-    return _cabeza(cfg, f"{cola} · {m['nombre']}", descripcion, url, og, ld) + f"""
-<nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › {esc(cola)}</nav>
-<h1>{esc(cola)}</h1>
-<p class="d">{esc(descripcion)}</p>
-<p class="meta"><span class="b b--f">{len(piezas)} piezas</span><span class="b">{esc(m['sector'])}</span></p>
+    chips = "".join(f'<li class="b">{esc(c)} · {n}</li>' for c, n in cols.items())
+    pk = proy.get("contacto") or {}
+    boton = (f'<a class="btn" href="{esc(pk["whatsapp_url"])}" target="_blank" rel="noopener">'
+             f'{esc(pk.get("whatsapp_texto") or "Escribir al proyecto")}</a>' if pk.get("whatsapp_url") else "")
+    anio = f" · {proy['anio']}" if proy.get("anio") else ""
+    return _cabeza(cfg, f"{proy['nombre']} · {m['nombre']}",
+                   proy.get("resumen") or proy["nombre"], url, og, ld) + f"""
+<nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › {esc(proy['nombre'])}</nav>
+<p class="kicker">{esc("PROYECTO" + anio)}</p>
+<h1>{esc(proy['nombre'])}</h1>
+<p class="d">{esc(proy.get('resumen') or '')}</p>
+<ul class="meta"><li class="b b--f">{len(piezas)} piezas</li>{f'<li class="b">{esc(proy["lugar"])}</li>' if proy.get('lugar') else ''}<li class="b">produce {esc(m['nombre'])}</li></ul>
+{f'<div class="acc">{boton}</div>' if boton else ''}
+<h2 class="sub">Colecciones</h2>
+<ul class="meta">{chips}</ul>
 <ul class="rejilla">{items}</ul>
-<footer>© {date.today().year} {esc(m['nombre'])} · <a href="../../">la galería completa</a></footer>
+<footer>© {date.today().year} {esc(m['nombre'])} · <a href="../../">el catálogo completo</a></footer>
 </div></body></html>"""
 
 
 # ═══════════════════════════════════════════════════════ tokens
+def rejilla_proyectos(proyectos: list[dict], piezas: list[dict]) -> str:
+    """La portada del sello son sus proyectos, no las piezas sueltas."""
+    salida = []
+    for p in proyectos:
+        suyas = [x for x in piezas if x["proyecto"] == p["slug"]]
+        if not suyas:
+            continue
+        portada = p.get("portada") or ""
+        img = f'assets/t/{suyas[0]["slug"]}.jpg'
+        portada_web = (portada.split("proyectos/", 1)[-1] if portada else "")
+        if portada_web and os.path.exists(os.path.join(p.get("__raiz__", ""), portada_web)):
+            # la portada del proyecto es su mejor fotograma: se copia a assets
+            img = f'assets/t/proyecto-{p["slug"]}.jpg'
+        cols = {}
+        for x in suyas:
+            cols[x["cola"]] = cols.get(x["cola"], 0) + 1
+        chips = "".join(f'<span class="tag">{esc(c)} {n}</span>' for c, n in list(cols.items())[:4])
+        salida.append(f"""<a class="proy" href="proyecto/{esc(p['slug'])}/">
+  <span class="proy__marco"><img src="{img}" alt="{esc(p['nombre'])}" loading="lazy" decoding="async" width="360" height="270"></span>
+  <span class="proy__cuerpo">
+    <span class="proy__meta">{esc(str(p.get('anio') or ''))}{' · ' if p.get('anio') else ''}{esc(p.get('lugar') or '')}</span>
+    <span class="proy__t">{esc(p['nombre'])}</span>
+    <span class="proy__d">{esc((p.get('resumen') or '')[:150])}</span>
+    <span class="proy__pie">{len(suyas)} piezas</span>
+    <span class="proy__tags">{chips}</span>
+  </span>
+</a>""")
+    return "\n".join(salida)
+
+
+def clase_rejilla(proyectos: list[dict], piezas: list[dict]) -> str:
+    """Con un solo proyecto, la tarjeta ocupa el ancho: una tarjeta suelta en una rejilla de tres
+    huecos se lee como un error de maquetación."""
+    n = sum(1 for p in proyectos if any(x["proyecto"] == p["slug"] for x in piezas))
+    return "rejilla-proy rejilla-proy--una" if n == 1 else "rejilla-proy"
+
+
 def tokens(m: dict, piezas: list[dict], usados: list) -> dict:
     t = m["textos"]
     c, k = m["colores"], m["contacto"]
@@ -584,6 +660,10 @@ def tokens(m: dict, piezas: list[dict], usados: list) -> dict:
         "__TOTAL__": str(len(piezas)),
         "__REST__": str(len(resto)),
         "__HASHTAGS__": "".join(f"<span>{esc(h)}</span>" for h in hashtags) * 2,
+        "{{PROY_TIT}}": esc(txt("proy_tit", "Los proyectos")),
+        "{{PROY_INTRO}}": esc(txt("proy_intro", "Cada proyecto es un cliente de la casa.")),
+        "__PROYECTOS__": rejilla_proyectos(m.get("__proyectos__") or [], piezas),
+        "__CLASE_REJILLA__": clase_rejilla(m.get("__proyectos__") or [], piezas),
         "__CATEGORIAS__": "".join(
             f'<a class="chip chip--cat" href="categoria/{slug(c2)}/">{esc(c2)} <span>{n}</span></a>'
             for c2, n in categorias_de(piezas)),
@@ -603,15 +683,16 @@ def categorias_de(piezas: list[dict]) -> list[tuple]:
 
 # ═══════════════════════════════════════════════════════ ensamblado
 def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
-            modo_imagenes: str = "auto") -> dict:
+            modo_imagenes: str = "auto", proyectos: list[dict] | None = None) -> dict:
     os.makedirs(salida, exist_ok=True)
     # la salida es un producto: lo que sobra de una corrida anterior no se queda
-    for viejo in ("thumbs",):
+    for viejo in ("thumbs", "categoria"):   # restos de la v1/v2: la salida es un producto
         if os.path.isdir(os.path.join(salida, viejo)):
             import shutil as _sh
             _sh.rmtree(os.path.join(salida, viejo))
     informe = {"version": VERSION, "fecha": date.today().isoformat(),
-               "hash_entradas": cfg.get("__hash__", ""), "piezas": 0,
+               "hash_entradas": cfg.get("__hash__", ""),
+               "hash_piezas": cfg.get("__hash_piezas__", []), "piezas": 0,
                "descartadas": [], "textos_por_defecto": [], "paginas": {},
                "modo_imagenes": modo_imagenes}
 
@@ -676,25 +757,33 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
         f.write(html)
 
     # ── páginas por pieza y por colección: el SEO real ──
-    cats = {c: n for c, n in categorias_de(piezas)}
-    textos_cat = cfg["textos"].get("categorias") or {}
+    # ── proyectos: el nivel que faltaba (la casa → sus proyectos → sus piezas) ──
+    props = [x for x in (proyectos or []) if any(p["proyecto"] == x["slug"] for p in piezas)]
+    for pr in props:
+        suyas = [p for p in piezas if p["proyecto"] == pr["slug"]]
+        # portada del proyecto a assets (la usa la rejilla y el og:image de su página)
+        if pr.get("portada"):
+            ruta = pr["portada"]
+            if not os.path.isabs(ruta):
+                ruta = os.path.join(pr.get("__raiz__", ""), ruta)
+            escribir_og(ruta, os.path.join(salida, "assets/t", "proyecto-" + pr["slug"] + ".jpg"))
+        d = os.path.join(salida, "proyecto", pr["slug"])
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(pagina_proyecto(cfg, pr, suyas))
+
     for i, p in enumerate(piezas):
         prev, nex = piezas[i - 1], piezas[(i + 1) % len(piezas)]
+        proy = next((x for x in props if x["slug"] == p["proyecto"]), {"slug": "", "nombre": ""})
         d = os.path.join(salida, "pieza", p["slug"])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(pagina_pieza(cfg, p, prev, nex, cats))
-    for cola, n in cats.items():
-        grupo = [p for p in piezas if p["cola"] == cola]
-        d = os.path.join(salida, "categoria", slug(cola))
-        os.makedirs(d, exist_ok=True)
-        desc = (textos_cat.get(cola) if isinstance(textos_cat, dict) and textos_cat.get(cola)
-                else f"{cola}: {n} piezas de {cfg['marca']['sector']} en {cfg['lugar']['largo']}. "
-                     f"Se ven, se descargan y se pueden publicar.")
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(pagina_categoria(cfg, cola, grupo, piezas, desc))
-    informe["paginas"] = {"portada": 1, "piezas": len(piezas), "categorias": len(cats)}
-    informe["categorias"] = [{"nombre": c, "slug": slug(c), "piezas": n} for c, n in cats.items()]
+            f.write(pagina_pieza(cfg, p, prev, nex, proy))
+    cats = {c: n for c, n in categorias_de(piezas)}
+    informe["paginas"] = {"portada": 1, "piezas": len(piezas), "proyectos": len(props)}
+    informe["proyectos"] = [{"slug": x["slug"], "nombre": x["nombre"],
+                             "piezas": sum(1 for p in piezas if p["proyecto"] == x["slug"])} for x in props]
+    informe["colecciones"] = [{"nombre": c, "piezas": n} for c, n in cats.items()]
 
     # ── robots y sitemap con URLs de verdad (el fragmento # no se indexa) ──
     dom = cfg["marca"]["dominio"]
@@ -702,8 +791,8 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
         f.write(f"User-agent: *\nAllow: /\nSitemap: https://{dom}/sitemap.xml\n")
     hoy = date.today().isoformat()
     urls = [f"  <url><loc>https://{dom}/</loc><lastmod>{hoy}</lastmod><priority>1.0</priority></url>"]
-    urls += [f'  <url><loc>https://{dom}/categoria/{slug(c)}/</loc><lastmod>{hoy}</lastmod><priority>0.8</priority></url>'
-             for c in cats]
+    urls += [f'  <url><loc>https://{dom}/proyecto/{x["slug"]}/</loc><lastmod>{hoy}</lastmod><priority>0.9</priority></url>'
+             for x in props]
     urls += [f'  <url><loc>https://{dom}/pieza/{p["slug"]}/</loc><lastmod>{hoy}</lastmod><priority>0.6</priority>'
              f'<video:video><video:thumbnail_loc>https://{dom}/assets/og/{p["slug"]}.jpg</video:thumbnail_loc>'
              f'<video:title>{HTML.escape(p["titulo"])}</video:title>'
@@ -721,13 +810,32 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
     return {"html": os.path.join(salida, "index.html"),
             "kb": round(os.path.getsize(os.path.join(salida, "index.html")) / 1e6, 2),
             "destacadas": len(dest), "archivo": len(resto), "total": len(piezas),
-            "paginas": 1 + len(piezas) + len(cats), "modo": modo}
+            "paginas": 1 + len(piezas) + len(props), "modo": modo}
+
+
+def cargar_piezas(rutas: list) -> list:
+    """Junta las piezas de todos los proyectos. Cada pieza hereda el proyecto de su carpeta
+    si no lo trae escrito, así que un proyecto nuevo es una carpeta más y nada más."""
+    todas = []
+    for r in rutas:
+        crudo = leer_json(r)
+        lista = crudo.get("piezas", []) if isinstance(crudo, dict) else crudo
+        raiz = os.path.dirname(os.path.abspath(r))
+        heredado = os.path.basename(raiz)          # proyectos/<slug>/piezas.json
+        for c in lista:
+            if not c.get("proyecto"):
+                c["proyecto"] = heredado
+            if c.get("poster") and not os.path.isabs(c["poster"]):
+                c["poster"] = os.path.join(raiz, c["poster"])
+            todas.append(c)
+    return todas
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Genera la galería de un cliente desde su marca.json y su piezas.json")
     ap.add_argument("--config", required=True, help="marca.json del cliente")
-    ap.add_argument("--piezas", required=True, help="piezas.json del cliente")
+    ap.add_argument("--piezas", required=True, nargs="+", help="uno o más piezas.json (uno por proyecto)")
+    ap.add_argument("--proyectos", help="proyectos.json de la casa")
     ap.add_argument("--salida", required=True, help="carpeta donde se escribe el sitio")
     ap.add_argument("--estricto", action="store_true",
                     help="un dato inválido detiene la compilación (código 2)")
@@ -736,19 +844,25 @@ def main() -> None:
     a = ap.parse_args()
 
     cfg = fundir(DEFECTOS, leer_json(a.config))
-    crudas = leer_json(a.piezas)
-    if isinstance(crudas, dict):
-        crudas = crudas.get("piezas", [])
-    raiz = os.path.dirname(os.path.abspath(a.piezas))
-    for c in crudas:
-        if c.get("poster") and not os.path.isabs(c["poster"]):
-            c["poster"] = os.path.join(raiz, c["poster"])
+    crudas = cargar_piezas(a.piezas)
+    proyectos = []
+    if a.proyectos:
+        crudo = leer_json(a.proyectos)
+        proyectos = crudo.get("proyectos", crudo) if isinstance(crudo, dict) else crudo
+        raiz_p = os.path.dirname(os.path.abspath(a.proyectos))
+        for pr in proyectos:
+            pr["__raiz__"] = raiz_p
+            pr["__raiz__"] = raiz_p
+        cfg["__proyectos__"] = proyectos
     if cfg.get("ficha_img") and not os.path.isabs(cfg["ficha_img"]):
         cfg["ficha_img"] = os.path.join(os.path.dirname(os.path.abspath(a.config)), cfg["ficha_img"])
 
     # sello de entradas «marca-piezas»: dos compilaciones de los mismos datos dan lo mismo,
     # y el auditor puede decir si el sitio corresponde al piezas.json que le pasaron
-    cfg["__hash__"] = hash_archivo(a.config)[:6] + "-" + hash_archivo(a.piezas)[:6]
+    sueltos = [hash_archivo(x) for x in a.piezas]          # uno por archivo de piezas
+    cfg["__hash_piezas__"] = [h[:6] for h in sueltos]
+    h_piezas = hashlib.sha256("".join(sorted(sueltos)).encode()).hexdigest()
+    cfg["__hash__"] = hash_archivo(a.config)[:6] + "-" + h_piezas[:6]
 
     errores, avisos = validar(cfg, crudas)
     for av in avisos:
@@ -761,9 +875,9 @@ def main() -> None:
             sys.exit(2)
         print("  (se compila igual; usá --estricto para que esto detenga la salida)\n")
 
-    r = generar(cfg, crudas, a.salida, a.imagenes)
+    r = generar(cfg, crudas, a.salida, a.imagenes, proyectos)
     print(f"  ✓ {r['html']} · {r['kb']} MB · {r['destacadas']} destacadas + {r['archivo']} de archivo")
-    print(f"  ✓ {r['paginas']} páginas · assets/t · assets/og · robots · sitemap · modo {r['modo']}")
+    print(f"  ✓ {r['paginas']} páginas · {len(proyectos)} proyectos · assets · robots · sitemap · modo {r['modo']}")
 
 
 if __name__ == "__main__":

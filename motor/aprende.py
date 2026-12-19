@@ -188,7 +188,7 @@ def r_sitemap(html, piezas, rutas):
             faltan.append(ruta or "/")
     if faltan:
         return FALLA, f"{len(faltan)} URLs del sitemap sin archivo: " + ", ".join(faltan[:3])
-    minimo = 1 + len(piezas) + len({p.get("coleccion") or p.get("cola") for p in piezas})
+    minimo = 1 + len(piezas) + len({p.get("proyecto") for p in piezas if p.get("proyecto")})
     if len(locs) < len(piezas):
         return AVISO, f"{len(locs)} URLs para {len(piezas)} piezas"
     return OK, f"{len(locs)} URLs resueltas ({minimo} mínimas)"
@@ -358,21 +358,27 @@ def r_schema(html, piezas, ctx):
     return OK, "WebSite, Organization, ItemList, VideoObject y migas"
 
 
-def r_categorias(html, piezas, ctx):
-    """Cada colección tiene su página; las categorías también son navegación indexable."""
+def r_proyectos(html, piezas, ctx):
+    """La casa se navega por proyectos: cada uno con su página y enlazado desde la portada.
+
+    Si una pieza no dice a qué proyecto pertenece, la casa no puede contarla: eso es FALLA,
+    porque un catálogo sin proyecto es exactamente el error del 19-dic (todo era un cliente).
+    """
     sitio = ctx.get("sitio", "")
-    cols = []
+    slugs = []
     for p in piezas:
-        c = p.get("coleccion") or p.get("cola")
-        if c and c not in cols:
-            cols.append(c)
-    faltan = [c for c in cols if not os.path.exists(
-        os.path.join(sitio, "categoria", _slug(c), "index.html"))]
+        pr = p.get("proyecto") or ctx.get("proyecto_por_defecto") or ""
+        if not pr:
+            return FALLA, f"pieza sin proyecto: {p.get('id')}"
+        if pr not in slugs:
+            slugs.append(pr)
+    faltan = [s for s in slugs if not os.path.exists(os.path.join(sitio, "proyecto", s, "index.html"))]
     if faltan:
-        return FALLA, "sin página de categoría: " + ", ".join(faltan[:4])
-    if not cols:
-        return AVISO, "el catálogo no declara colecciones"
-    return OK, f"{len(cols)} categorías con página propia"
+        return FALLA, "sin página de proyecto: " + ", ".join(faltan[:4])
+    sin_enlace = [s for s in slugs if f"proyecto/{s}/" not in html]
+    if sin_enlace:
+        return FALLA, "la portada no enlaza: " + ", ".join(sin_enlace[:4])
+    return OK, f"{len(slugs)} proyecto(s) con página y enlace desde la portada"
 
 
 def r_version(html, piezas, ctx):
@@ -385,9 +391,9 @@ def r_version(html, piezas, ctx):
         inf = json.load(open(f, encoding="utf-8"))
         datos = ctx.get("json", "")
         # el hash del informe tiene que corresponder a los datos que se auditan
-        if datos and os.path.exists(datos) and inf.get("hash_entradas"):
+        if datos and os.path.exists(datos) and inf.get("hash_piezas"):
             h = hashlib.sha256(open(datos, "rb").read()).hexdigest()[:6]
-            if h != str(inf["hash_entradas"]).split("-")[-1]:
+            if h not in inf["hash_piezas"]:
                 return AVISO, "el informe no corresponde a este piezas.json (¿se compiló con otro?)"
     return OK, m.group(1)
 
@@ -413,7 +419,7 @@ CHECKS = [
     ("inyeccion", "Ningún dato se vuelve código", r_inyeccion),
     ("textos", "Los textos son del cliente", r_textos),
     ("paginas", "Una página por pieza", r_paginas),
-    ("categorias", "Categorías con página propia", r_categorias),
+    ("proyectos", "La casa se navega por proyectos", r_proyectos),
     ("schema", "Datos estructurados completos", r_schema),
     ("version", "Versión y hash de entradas", r_version),
 ]

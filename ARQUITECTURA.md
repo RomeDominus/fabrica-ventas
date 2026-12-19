@@ -415,3 +415,45 @@ El peso sigue siendo el riesgo: 81 piezas = 8,3 MB de salida, de los cuales 3,6 
 `og:image`. Si el catálogo crece, lo primero que hay que tocar es la generación de OG (hoy
 una por pieza, 45 KB): con `og` por categoría y `og` por pieza solo en las destacadas, el
 mismo sitio baja a la mitad sin perder una sola etiqueta.
+
+---
+
+## 12 · El nivel que faltaba (19-dic, segunda pasada)
+
+El sitio se presentaba como *Fresas de Costa Rica* con el nombre de ALTURA FILMS encima:
+`marca.sector`, `lugar`, `contacto`, 12 textos y los hashtags eran del cliente. Faltaba un
+nivel de datos, no un ajuste de copy.
+
+**Modelo actual — tres niveles:**
+
+```
+casa.json (ALTURA FILMS)      proyectos.json             piezas.json (por proyecto)
+   nombre · claim   ─────▶    slug · nombre · lugar  ─────▶   id · titulo · desc
+   manifiesto                año · resumen                 formato · segundos
+   contacto de la casa        contacto del proyecto        stream · descarga
+   colores                   portada                       proyecto: <slug>
+```
+
+| Nivel | Página | Schema | Qué lleva |
+|---|---|---|---|
+| Casa | `/` | WebSite + Organization + ItemList + VideoObject | hero, manifiesto, **rejilla de proyectos**, catálogo completo |
+| Proyecto | `/proyecto/<slug>/` | CollectionPage + ItemList + BreadcrumbList | su nombre, lugar, año, resumen, contacto, colecciones y piezas |
+| Pieza | `/pieza/<slug>/` | VideoObject + BreadcrumbList | vídeo, ficha, descarga y **dos contactos** (proyecto y casa) |
+
+**Decisiones del usuario que quedaron implementadas:**
+
+1. Las categorías principales son **proyectos** (el «artista» del sello), no tipos de contenido.
+2. El contacto de la casa es el mismo 6065 1612.
+3. La ficha muestra **los dos**: «Pedidos · WhatsApp 6065 1612» del proyecto y «Produce:
+   ALTURA FILMS» de la casa.
+4. La portada muestra **los proyectos primero**; el catálogo de piezas va debajo.
+
+**Efecto en el código:** `--proyectos` nuevo, `--piezas` acepta varios archivos (uno por
+proyecto) y cada pieza hereda el proyecto de su carpeta. La puerta `categorias` pasó a
+`proyectos`: falla si una pieza no declara proyecto, si falta la página del proyecto o si la
+portada no lo enlaza. 83 páginas, 23 OK · 0 AVISO · 0 FALLA.
+
+**Lo que queda para que la casa esté llena:** cargar el proyecto #2 con material real (Café de
+Finca tiene guion y portada en `salidas/kit_caf-de-finca-de-liberia/`, pero **no** tiene ids de
+Drive, así que no hay vídeo que publicar todavía). La estructura ya soporta N proyectos: el
+coste de sumar uno es una carpeta y una línea en `proyectos.json`.

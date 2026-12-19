@@ -1,0 +1,1556 @@
+{
+ "piezas": [
+  {
+   "id": "FRESAS_d03_23s_9x16",
+   "titulo": "La merma",
+   "desc": "Lo que se pierde cuando la fresa no se congela a tiempo. La pieza abre con la fruta que ya no sirve y cierra con la que sí.",
+   "coleccion": "El oficio",
+   "formato": "9:16",
+   "segundos": 23.3,
+   "tags": [
+    "fresa congelada",
+    "merma",
+    "Poás",
+    "fresas Costa Rica",
+    "B2B"
+   ],
+   "poster": "posters/FRESAS_d03_23s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1QPMhDeRqlXKmiQjCldrLAZ7bdcwfsCu9&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1QPMhDeRqlXKmiQjCldrLAZ7bdcwfsCu9&export=download",
+   "ficha": "https://drive.google.com/file/d/1QPMhDeRqlXKmiQjCldrLAZ7bdcwfsCu9/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d04_30s_9x16",
+   "titulo": "Del campo al pack",
+   "desc": "Del surco al pack de 5 kg sin romper la cadena de frío. Reels de 26 segundos pensado para el que compra por primera vez.",
+   "coleccion": "El oficio",
+   "formato": "9:16",
+   "segundos": 26.4,
+   "tags": [
+    "del campo al pack",
+    "cadena de frío",
+    "fresa congelada Costa Rica",
+    "Poás"
+   ],
+   "poster": "posters/FRESAS_d04_30s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1umQYj9pip5Xc0iYmm3NSechzKHdMGqgA&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1umQYj9pip5Xc0iYmm3NSechzKHdMGqgA&export=download",
+   "ficha": "https://drive.google.com/file/d/1umQYj9pip5Xc0iYmm3NSechzKHdMGqgA/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d05_34s_9x16",
+   "titulo": "3 errores al comprar fresa congelada",
+   "desc": "Comprar por peso sin saber qué rinde, confundir pulpa con mermelada y no preguntar la ruta. Tres errores, tres respuestas.",
+   "coleccion": "El producto",
+   "formato": "9:16",
+   "segundos": 32.4,
+   "tags": [
+    "errores al comprar",
+    "pulpa de fresa",
+    "mermelada",
+    "fresa congelada",
+    "TikTok CR"
+   ],
+   "poster": "posters/FRESAS_d05_34s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1g_zxQ8FxYgbevNdp7wWrNxyBuJ98Ujet&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1g_zxQ8FxYgbevNdp7wWrNxyBuJ98Ujet&export=download",
+   "ficha": "https://drive.google.com/file/d/1g_zxQ8FxYgbevNdp7wWrNxyBuJ98Ujet/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d06_15s_9x16",
+   "titulo": "POV: 6 pm, ocho batidos",
+   "desc": "La hora pico de una soda contada desde la barra. Sin locución: el POV se lee. Versión B, montada con los planos de barra y batido.",
+   "coleccion": "El oficio",
+   "formato": "9:16",
+   "segundos": 15.5,
+   "tags": [
+    "POV soda",
+    "hora pico",
+    "batidos de fresa",
+    "TikTok",
+    "sodas CR"
+   ],
+   "poster": "posters/FRESAS_d06_15s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1hqIXGnbRvHqAG9mtors7RBC7dFyQ1oNb&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1hqIXGnbRvHqAG9mtors7RBC7dFyQ1oNb&export=download",
+   "ficha": "https://drive.google.com/file/d/1hqIXGnbRvHqAG9mtors7RBC7dFyQ1oNb/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d08_45s_9x16",
+   "titulo": "Cuánto rinde un pack",
+   "desc": "Manual de 43 segundos: qué entra, qué rinde y qué se guarda. ≈35 batidos de 14 oz por pack de 5 kg, con la cuenta a la vista.",
+   "coleccion": "El producto",
+   "formato": "9:16",
+   "segundos": 43.3,
+   "tags": [
+    "cuánto rinde",
+    "35 batidos",
+    "pack 5 kg",
+    "Shorts",
+    "rendimiento"
+   ],
+   "poster": "posters/FRESAS_d08_45s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1mz_wksiLugybt8bFAJKAeBVIWrGOdjOj&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1mz_wksiLugybt8bFAJKAeBVIWrGOdjOj&export=download",
+   "ficha": "https://drive.google.com/file/d/1mz_wksiLugybt8bFAJKAeBVIWrGOdjOj/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d09_30s_9x16",
+   "titulo": "Por qué se congela el mismo día",
+   "desc": "En Poás la fresa madura despacio: se recoge temprano y se congela el mismo día. Sin descongelar y volver a congelar.",
+   "coleccion": "El oficio",
+   "formato": "9:16",
+   "segundos": 29.8,
+   "tags": [
+    "fresa de altura",
+    "Poás",
+    "congelado el mismo día",
+    "fresas congeladas Costa Rica"
+   ],
+   "poster": "posters/FRESAS_d09_30s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1kbHw7vB7TZqAlqaAv-c3d2QpEyjF45Kn&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1kbHw7vB7TZqAlqaAv-c3d2QpEyjF45Kn&export=download",
+   "ficha": "https://drive.google.com/file/d/1kbHw7vB7TZqAlqaAv-c3d2QpEyjF45Kn/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d10_90s_16x9",
+   "titulo": "Institucional B2B",
+   "desc": "La empresa en 83 segundos: origen, producto, precios base y logística. El máster horizontal que se manda por correo o se proyecta.",
+   "coleccion": "El oficio",
+   "formato": "16:9",
+   "segundos": 83.1,
+   "tags": [
+    "institucional",
+    "B2B",
+    "fresa congelada",
+    "proveedor",
+    "Costa Rica"
+   ],
+   "poster": "posters/FRESAS_d10_90s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1PrTxVA6a1XwB4fhnFQLV7d8INEsNmNvc&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1PrTxVA6a1XwB4fhnFQLV7d8INEsNmNvc&export=download",
+   "ficha": "https://drive.google.com/file/d/1PrTxVA6a1XwB4fhnFQLV7d8INEsNmNvc/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d11_6s_16x9",
+   "titulo": "Bumper de 5 segundos",
+   "desc": "Cortinilla para abrir o cerrar vídeos de YouTube. Sin locución, con el producto en cuadro.",
+   "coleccion": "La marca",
+   "formato": "16:9",
+   "segundos": 5.5,
+   "tags": [
+    "bumper",
+    "YouTube",
+    "cortinilla",
+    "marca"
+   ],
+   "poster": "posters/FRESAS_d11_6s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1z3s7-54xf4l-QKfHJJ7EC8XJV8QZXOG6&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1z3s7-54xf4l-QKfHJJ7EC8XJV8QZXOG6&export=download",
+   "ficha": "https://drive.google.com/file/d/1z3s7-54xf4l-QKfHJJ7EC8XJV8QZXOG6/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d19_45s_16x9",
+   "titulo": "Abastecimiento estable",
+   "desc": "Para LinkedIn: el argumento no es el sabor, es la previsibilidad. Mismo producto en marzo y en agosto, factura electrónica y tarifa plana.",
+   "coleccion": "La entrega",
+   "formato": "16:9",
+   "segundos": 47.1,
+   "tags": [
+    "abastecimiento",
+    "LinkedIn",
+    "previsibilidad",
+    "factura electrónica",
+    "B2B"
+   ],
+   "poster": "posters/FRESAS_d19_45s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1UsAlkiisJieVguFE5W682pfVa8y1ROqj&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1UsAlkiisJieVguFE5W682pfVa8y1ROqj&export=download",
+   "ficha": "https://drive.google.com/file/d/1UsAlkiisJieVguFE5W682pfVa8y1ROqj/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d13a_7s_9x16",
+   "titulo": "¿A cómo el kilo?",
+   "desc": "Stories de encuesta: la pregunta en pantalla grande, sin afirmar ningún precio. Sube alcance y abre conversación.",
+   "coleccion": "El precio",
+   "formato": "9:16",
+   "segundos": 7.0,
+   "tags": [
+    "encuesta",
+    "Stories",
+    "precio del kilo",
+    "fresa"
+   ],
+   "poster": "posters/FRESAS_d13a_7s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1TwQJuIoASZzb0DKVgj5Tg9dA0rDL85SK&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1TwQJuIoASZzb0DKVgj5Tg9dA0rDL85SK&export=download",
+   "ficha": "https://drive.google.com/file/d/1TwQJuIoASZzb0DKVgj5Tg9dA0rDL85SK/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d13b_7s_9x16",
+   "titulo": "Tarifa plana por zona",
+   "desc": "Segunda placa de la encuesta: desde Poás se entrega con tarifa plana por zona.",
+   "coleccion": "La entrega",
+   "formato": "9:16",
+   "segundos": 7.0,
+   "tags": [
+    "tarifa plana",
+    "entrega",
+    "Poás",
+    "Stories"
+   ],
+   "poster": "posters/FRESAS_d13b_7s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1KbZbGvfGg02m-HR70SDZUdqSXsiqVFfY&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1KbZbGvfGg02m-HR70SDZUdqSXsiqVFfY&export=download",
+   "ficha": "https://drive.google.com/file/d/1KbZbGvfGg02m-HR70SDZUdqSXsiqVFfY/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d13c_7s_9x16",
+   "titulo": "Pack 5 kg · ₡14.500 base",
+   "desc": "Tercera placa: el precio base en pantalla y el enlace a WhatsApp. El sticker se coloca al publicar.",
+   "coleccion": "El precio",
+   "formato": "9:16",
+   "segundos": 7.0,
+   "tags": [
+    "pack 5 kg",
+    "precio base",
+    "WhatsApp",
+    "Stories"
+   ],
+   "poster": "posters/FRESAS_d13c_7s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1lYDJpRHP59g241ptS7pq48oeLQVNI_6t&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1lYDJpRHP59g241ptS7pq48oeLQVNI_6t&export=download",
+   "ficha": "https://drive.google.com/file/d/1lYDJpRHP59g241ptS7pq48oeLQVNI_6t/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d14_10s_9x16",
+   "titulo": "Precios de hoy",
+   "desc": "Tarjeta animada con los tres precios base y el teléfono. El único formato que se puede publicar tres veces por semana sin gastar el feed.",
+   "coleccion": "El precio",
+   "formato": "9:16",
+   "segundos": 10.0,
+   "tags": [
+    "precios",
+    "lista de precios",
+    "Stories",
+    "fresa congelada",
+    "pulpa"
+   ],
+   "poster": "posters/FRESAS_d14_10s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1MmJR_WyODupeV4Q_b--wRsMGsDlC0A5t&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1MmJR_WyODupeV4Q_b--wRsMGsDlC0A5t&export=download",
+   "ficha": "https://drive.google.com/file/d/1MmJR_WyODupeV4Q_b--wRsMGsDlC0A5t/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d15_12s_4x5",
+   "titulo": "Congelada · feed",
+   "desc": "Plano macro de fresa congelada para el feed, sin voz: el dato va en rótulo grande.",
+   "coleccion": "El producto",
+   "formato": "4:5",
+   "segundos": 11.6,
+   "tags": [
+    "fresa congelada",
+    "macro",
+    "feed",
+    "Instagram"
+   ],
+   "poster": "posters/FRESAS_d15_12s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1HkTbfbLkRtulmKJrEE4fbzTMG6ssYIfz&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1HkTbfbLkRtulmKJrEE4fbzTMG6ssYIfz&export=download",
+   "ficha": "https://drive.google.com/file/d/1HkTbfbLkRtulmKJrEE4fbzTMG6ssYIfz/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d16_12s_4x5",
+   "titulo": "Pulpa · feed",
+   "desc": "La pulpa natural en bolsa de un kilo, servida con cuchara. Para feed y carruseles.",
+   "coleccion": "El producto",
+   "formato": "4:5",
+   "segundos": 11.6,
+   "tags": [
+    "pulpa natural",
+    "1 kg",
+    "feed",
+    "repostería"
+   ],
+   "poster": "posters/FRESAS_d16_12s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1JUHFPFdj54W9APydBUET6D6nZdn_jjy4&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1JUHFPFdj54W9APydBUET6D6nZdn_jjy4&export=download",
+   "ficha": "https://drive.google.com/file/d/1JUHFPFdj54W9APydBUET6D6nZdn_jjy4/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d17_8s_1x1",
+   "titulo": "Sello de marca",
+   "desc": "El medallón de la marca animado como un tampón de tinta, sobre crema y con marimba. Cierra cualquier carrusel y sirve de avatar.",
+   "coleccion": "La marca",
+   "formato": "1:1",
+   "segundos": 8.0,
+   "tags": [
+    "sello",
+    "marca",
+    "logo animado",
+    "avatar"
+   ],
+   "poster": "posters/FRESAS_d17_8s_1x1.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1odhPwITUIQIvMW4iL1paqYTCcPviFeX-&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1odhPwITUIQIvMW4iL1paqYTCcPviFeX-&export=download",
+   "ficha": "https://drive.google.com/file/d/1odhPwITUIQIvMW4iL1paqYTCcPviFeX-/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d17_8s_9x16",
+   "titulo": "Sello · cierre vertical",
+   "desc": "El mismo sello compuesto para Stories: medallón, nombre en dos líneas y nada más, porque la banda segura no da para más.",
+   "coleccion": "La marca",
+   "formato": "9:16",
+   "segundos": 8.0,
+   "tags": [
+    "sello",
+    "Stories",
+    "cierre",
+    "marca"
+   ],
+   "poster": "posters/FRESAS_d17_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1JcWOtzml3Kj904fuLunwiZ8mnRzKjt-i&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1JcWOtzml3Kj904fuLunwiZ8mnRzKjt-i&export=download",
+   "ficha": "https://drive.google.com/file/d/1JcWOtzml3Kj904fuLunwiZ8mnRzKjt-i/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d17_8s_16x9",
+   "titulo": "Sello · cierre horizontal",
+   "desc": "Cierre para YouTube y web: medallón a la izquierda y el nombre a la derecha, sin franjas muertas.",
+   "coleccion": "La marca",
+   "formato": "16:9",
+   "segundos": 8.0,
+   "tags": [
+    "sello",
+    "YouTube",
+    "cierre",
+    "marca"
+   ],
+   "poster": "posters/FRESAS_d17_8s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1taffRodbRnjoM1wSmKu9Z6UnHfuSAeMD&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1taffRodbRnjoM1wSmKu9Z6UnHfuSAeMD&export=download",
+   "ficha": "https://drive.google.com/file/d/1taffRodbRnjoM1wSmKu9Z6UnHfuSAeMD/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d17_8s_4x5",
+   "titulo": "Sello · feed",
+   "desc": "Cierre de feed en 4:5, con el pie de contacto dentro de la zona segura.",
+   "coleccion": "La marca",
+   "formato": "4:5",
+   "segundos": 8.0,
+   "tags": [
+    "sello",
+    "feed",
+    "marca",
+    "4:5"
+   ],
+   "poster": "posters/FRESAS_d17_8s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1oVzMbRkZELR-tErvU8j-OToiWyJq3jVf&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1oVzMbRkZELR-tErvU8j-OToiWyJq3jVf&export=download",
+   "ficha": "https://drive.google.com/file/d/1oVzMbRkZELR-tErvU8j-OToiWyJq3jVf/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d17_8s_2x3",
+   "titulo": "Sello · Pinterest",
+   "desc": "Cierre para tableros: el pin de vídeo pide 2:3 y ahí va el sello, con el nombre en dos líneas.",
+   "coleccion": "La marca",
+   "formato": "2:3",
+   "segundos": 8.0,
+   "tags": [
+    "sello",
+    "Pinterest",
+    "tablero",
+    "marca"
+   ],
+   "poster": "posters/FRESAS_d17_8s_2x3.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1fwNx6X1bX9daKwzHWdkGQ63uFH6BdjuZ&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1fwNx6X1bX9daKwzHWdkGQ63uFH6BdjuZ&export=download",
+   "ficha": "https://drive.google.com/file/d/1fwNx6X1bX9daKwzHWdkGQ63uFH6BdjuZ/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d18_6s_4x5",
+   "titulo": "≈35 batidos · placa 1 del carrusel",
+   "desc": "La única placa que se mueve del carrusel de rendimiento: batido terminado y el dato del pack.",
+   "coleccion": "El producto",
+   "formato": "4:5",
+   "segundos": 6.0,
+   "tags": [
+    "carrusel",
+    "35 batidos",
+    "batido de fresa",
+    "Instagram"
+   ],
+   "poster": "posters/FRESAS_d18_6s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=10xAYN6ycDSRVewV9QzH7-qpYEKVzk9bQ&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=10xAYN6ycDSRVewV9QzH7-qpYEKVzk9bQ&export=download",
+   "ficha": "https://drive.google.com/file/d/10xAYN6ycDSRVewV9QzH7-qpYEKVzk9bQ/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d20_10s_9x16",
+   "titulo": "Pedido directo · Status",
+   "desc": "WhatsApp Status de 9 segundos: pedido directo, atención humana y el número en cuadro.",
+   "coleccion": "La entrega",
+   "formato": "9:16",
+   "segundos": 9.6,
+   "tags": [
+    "WhatsApp Status",
+    "pedidos",
+    "atención humana",
+    "fresa"
+   ],
+   "poster": "posters/FRESAS_d20_10s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1ycoer3WBhebL4Oh3b3Dej9jXlGqjtDfX&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1ycoer3WBhebL4Oh3b3Dej9jXlGqjtDfX&export=download",
+   "ficha": "https://drive.google.com/file/d/1ycoer3WBhebL4Oh3b3Dej9jXlGqjtDfX/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_spot_30s_16x9",
+   "titulo": "Spot 30 s",
+   "desc": "Siete planos y tarjeta final con la lista de precios. El spot madre del que salieron las versiones de redes.",
+   "coleccion": "La marca",
+   "formato": "16:9",
+   "segundos": 28.8,
+   "tags": [
+    "spot",
+    "30 segundos",
+    "fresa congelada",
+    "Costa Rica"
+   ],
+   "poster": "posters/FRESAS_spot_30s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1jBNS2qmx4reyTsqK83FVYy7xgYHQ-Yka&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1jBNS2qmx4reyTsqK83FVYy7xgYHQ-Yka&export=download",
+   "ficha": "https://drive.google.com/file/d/1jBNS2qmx4reyTsqK83FVYy7xgYHQ-Yka/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_cuenta_21s_9x16",
+   "titulo": "La cuenta del batido",
+   "desc": "₡14.500 ÷ 35 = ₡414. La cuenta se muestra en pantalla, paso a paso, sin redondear a favor.",
+   "coleccion": "El precio",
+   "formato": "9:16",
+   "segundos": 21.0,
+   "tags": [
+    "cuánto cuesta un batido",
+    "₡414",
+    "cuenta",
+    "TikTok"
+   ],
+   "poster": "posters/FRESAS_cuenta_21s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1QDKz1asnEzxcrbaE0Dr92hpYB_o5jVDn&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1QDKz1asnEzxcrbaE0Dr92hpYB_o5jVDn&export=download",
+   "ficha": "https://drive.google.com/file/d/1QDKz1asnEzxcrbaE0Dr92hpYB_o5jVDn/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_historia_60s_9x16",
+   "titulo": "Que no falte",
+   "desc": "Pieza narrativa de 60 segundos con personajes y conflicto: la mesa de una familia que vive de una soda. Ficción declarada.",
+   "coleccion": "Series",
+   "formato": "9:16",
+   "segundos": 62.1,
+   "tags": [
+    "historia",
+    "cortometraje",
+    "soda",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_historia_60s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1e8DequC7ZwXn3gZSU8CcWDeFwly8XPBH&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1e8DequC7ZwXn3gZSU8CcWDeFwly8XPBH&export=download",
+   "ficha": "https://drive.google.com/file/d/1e8DequC7ZwXn3gZSU8CcWDeFwly8XPBH/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_pov_congelador_26s_9x16",
+   "titulo": "POV congelador 26 s",
+   "desc": "El congelador abierto en primera persona: lo que ve el que cocina cuando la fruta ya está lista.",
+   "coleccion": "El oficio",
+   "formato": "9:16",
+   "segundos": 26.8,
+   "tags": [
+    "POV",
+    "congelador",
+    "fresa congelada",
+    "cocina"
+   ],
+   "poster": "posters/FRESAS_pov_congelador_26s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1Z0qh7_KuY4YTrwJpoTBoXbbqd8x8tPAU&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1Z0qh7_KuY4YTrwJpoTBoXbbqd8x8tPAU&export=download",
+   "ficha": "https://drive.google.com/file/d/1Z0qh7_KuY4YTrwJpoTBoXbbqd8x8tPAU/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_hero_15s_9x16",
+   "titulo": "Hero 15 s",
+   "desc": "Pieza de apertura de perfil: el campo, el producto y el nombre, en quince segundos.",
+   "coleccion": "La marca",
+   "formato": "9:16",
+   "segundos": 15.5,
+   "tags": [
+    "hero",
+    "portada",
+    "fresa de altura"
+   ],
+   "poster": "posters/FRESAS_hero_15s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1XHgDuwLYfJDfkKvzSET3rnBDRCqIcpoC&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1XHgDuwLYfJDfkKvzSET3rnBDRCqIcpoC&export=download",
+   "ficha": "https://drive.google.com/file/d/1XHgDuwLYfJDfkKvzSET3rnBDRCqIcpoC/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_teaser_9s_9x16",
+   "titulo": "Teaser 9 s",
+   "desc": "Nueve segundos para anunciar que algo viene. Sin prometer fechas ni precios que no estén.",
+   "coleccion": "La marca",
+   "formato": "9:16",
+   "segundos": 9.8,
+   "tags": [
+    "teaser",
+    "anuncio",
+    "fresa"
+   ],
+   "poster": "posters/FRESAS_teaser_9s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1IE9jFbWyX1sT0xNxBm7ntEB90ea_TEId&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1IE9jFbWyX1sT0xNxBm7ntEB90ea_TEId&export=download",
+   "ficha": "https://drive.google.com/file/d/1IE9jFbWyX1sT0xNxBm7ntEB90ea_TEId/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_loop_7s_9x16",
+   "titulo": "Fuera de temporada · loop",
+   "desc": "Siete segundos que se repiten sin costura: la fresa está cuando no hay temporada.",
+   "coleccion": "El producto",
+   "formato": "9:16",
+   "segundos": 7.0,
+   "tags": [
+    "loop",
+    "fuera de temporada",
+    "Reels",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_loop_7s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1WWPAMIVzmAEzJADew9MBK3Te1TTqGVF3&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1WWPAMIVzmAEzJADew9MBK3Te1TTqGVF3&export=download",
+   "ficha": "https://drive.google.com/file/d/1WWPAMIVzmAEzJADew9MBK3Te1TTqGVF3/view",
+   "destacada": true,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d47_15s_16x9",
+   "titulo": "Tres ingredientes · 47",
+   "desc": "Pieza de producto en cinco formatos, con la cuenta del vaso en pantalla.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 15.3,
+   "tags": [
+    "tres ingredientes",
+    "₡414 el vaso"
+   ],
+   "poster": "posters/FRESAS_d47_15s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1H_ebd16Dk1GozxM2bcRdWfunJFgIbYPU&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1H_ebd16Dk1GozxM2bcRdWfunJFgIbYPU&export=download",
+   "ficha": "https://drive.google.com/file/d/1H_ebd16Dk1GozxM2bcRdWfunJFgIbYPU/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d47_15s_1x1",
+   "titulo": "Tres ingredientes · 47",
+   "desc": "Pieza de producto en cinco formatos, con la cuenta del vaso en pantalla.",
+   "coleccion": "Archivo",
+   "formato": "1:1",
+   "segundos": 15.5,
+   "tags": [
+    "tres ingredientes",
+    "₡414 el vaso"
+   ],
+   "poster": "posters/FRESAS_d47_15s_1x1.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1UB8Zz7PemXSTOc8qmmfzxjsCmCex6Bnv&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1UB8Zz7PemXSTOc8qmmfzxjsCmCex6Bnv&export=download",
+   "ficha": "https://drive.google.com/file/d/1UB8Zz7PemXSTOc8qmmfzxjsCmCex6Bnv/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d47_15s_2x3",
+   "titulo": "Tres ingredientes · 47",
+   "desc": "Pieza de producto en cinco formatos, con la cuenta del vaso en pantalla.",
+   "coleccion": "Archivo",
+   "formato": "2:3",
+   "segundos": 15.5,
+   "tags": [
+    "tres ingredientes",
+    "₡414 el vaso"
+   ],
+   "poster": "posters/FRESAS_d47_15s_2x3.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1FrU9ithq7V2Onc1ljdO44zmNVk7k-pY0&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1FrU9ithq7V2Onc1ljdO44zmNVk7k-pY0&export=download",
+   "ficha": "https://drive.google.com/file/d/1FrU9ithq7V2Onc1ljdO44zmNVk7k-pY0/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d47_15s_4x5",
+   "titulo": "Tres ingredientes · 47",
+   "desc": "Pieza de producto en cinco formatos, con la cuenta del vaso en pantalla.",
+   "coleccion": "Archivo",
+   "formato": "4:5",
+   "segundos": 15.5,
+   "tags": [
+    "tres ingredientes",
+    "₡414 el vaso"
+   ],
+   "poster": "posters/FRESAS_d47_15s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1_8nH1xvysoIrusTDatBlY0idb1cMMO7M&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1_8nH1xvysoIrusTDatBlY0idb1cMMO7M&export=download",
+   "ficha": "https://drive.google.com/file/d/1_8nH1xvysoIrusTDatBlY0idb1cMMO7M/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d47_15s_9x16",
+   "titulo": "Tres ingredientes · 47",
+   "desc": "Pieza de producto en cinco formatos, con la cuenta del vaso en pantalla.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 15.5,
+   "tags": [
+    "tres ingredientes",
+    "₡414 el vaso"
+   ],
+   "poster": "posters/FRESAS_d47_15s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=11K8MNbV5OlY8xaYukxqEITfZAddONKO6&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=11K8MNbV5OlY8xaYukxqEITfZAddONKO6&export=download",
+   "ficha": "https://drive.google.com/file/d/11K8MNbV5OlY8xaYukxqEITfZAddONKO6/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d48_15s_9x16",
+   "titulo": "Pieza 48 de la serie",
+   "desc": "Del archivo del taller: 9:16, 15 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 15.1,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_d48_15s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1ygWxv0JU1aq0d7MwYDWUY0eFx6C-MenZ&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1ygWxv0JU1aq0d7MwYDWUY0eFx6C-MenZ&export=download",
+   "ficha": "https://drive.google.com/file/d/1ygWxv0JU1aq0d7MwYDWUY0eFx6C-MenZ/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d50_15s_9x16",
+   "titulo": "Pieza 50 de la serie",
+   "desc": "Del archivo del taller: 9:16, 15 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 15.3,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_d50_15s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1PKAPkwnvUcciOfctk0OaLE9MNkMsEiJ1&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1PKAPkwnvUcciOfctk0OaLE9MNkMsEiJ1&export=download",
+   "ficha": "https://drive.google.com/file/d/1PKAPkwnvUcciOfctk0OaLE9MNkMsEiJ1/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d56_30s_16x9",
+   "titulo": "Bloque E · 56",
+   "desc": "Pieza del bloque E de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 28.8,
+   "tags": [
+    "bloque E",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d56_30s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1i63R1hWSovCUSTN2FUgnGosxebcYvTpS&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1i63R1hWSovCUSTN2FUgnGosxebcYvTpS&export=download",
+   "ficha": "https://drive.google.com/file/d/1i63R1hWSovCUSTN2FUgnGosxebcYvTpS/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d56_30s_1x1",
+   "titulo": "Bloque E · 56",
+   "desc": "Pieza del bloque E de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "1:1",
+   "segundos": 29.0,
+   "tags": [
+    "bloque E",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d56_30s_1x1.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1rub7IlHQrFERUgEjBG4-LMhi4-rjb_FZ&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1rub7IlHQrFERUgEjBG4-LMhi4-rjb_FZ&export=download",
+   "ficha": "https://drive.google.com/file/d/1rub7IlHQrFERUgEjBG4-LMhi4-rjb_FZ/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d56_30s_2x3",
+   "titulo": "Bloque E · 56",
+   "desc": "Pieza del bloque E de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "2:3",
+   "segundos": 29.0,
+   "tags": [
+    "bloque E",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d56_30s_2x3.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1ICPqVbWrTJrIMiwam0xZOfvHDM8ItU-o&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1ICPqVbWrTJrIMiwam0xZOfvHDM8ItU-o&export=download",
+   "ficha": "https://drive.google.com/file/d/1ICPqVbWrTJrIMiwam0xZOfvHDM8ItU-o/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d56_30s_4x5",
+   "titulo": "Bloque E · 56",
+   "desc": "Pieza del bloque E de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "4:5",
+   "segundos": 29.0,
+   "tags": [
+    "bloque E",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d56_30s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=14ZpzJpvzFaTqNXqgKVKUyeVNSQM3ASyQ&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=14ZpzJpvzFaTqNXqgKVKUyeVNSQM3ASyQ&export=download",
+   "ficha": "https://drive.google.com/file/d/14ZpzJpvzFaTqNXqgKVKUyeVNSQM3ASyQ/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d56_30s_9x16",
+   "titulo": "Bloque E · 56",
+   "desc": "Pieza del bloque E de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 29.0,
+   "tags": [
+    "bloque E",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d56_30s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=186kVGSM2tlbEB1P5UPO_CrPVnMvx_UYy&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=186kVGSM2tlbEB1P5UPO_CrPVnMvx_UYy&export=download",
+   "ficha": "https://drive.google.com/file/d/186kVGSM2tlbEB1P5UPO_CrPVnMvx_UYy/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d60_15s_16x9",
+   "titulo": "Bloque F · 60",
+   "desc": "Pieza del bloque F de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 14.5,
+   "tags": [
+    "bloque F",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d60_15s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1TN-7OiLzi1JsOll_ghsogGz_WyRG3z6b&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1TN-7OiLzi1JsOll_ghsogGz_WyRG3z6b&export=download",
+   "ficha": "https://drive.google.com/file/d/1TN-7OiLzi1JsOll_ghsogGz_WyRG3z6b/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d60_15s_1x1",
+   "titulo": "Bloque F · 60",
+   "desc": "Pieza del bloque F de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "1:1",
+   "segundos": 14.7,
+   "tags": [
+    "bloque F",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d60_15s_1x1.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1Ynmq8_8jW6rKDXXQubLz4i94Gb99-0Ed&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1Ynmq8_8jW6rKDXXQubLz4i94Gb99-0Ed&export=download",
+   "ficha": "https://drive.google.com/file/d/1Ynmq8_8jW6rKDXXQubLz4i94Gb99-0Ed/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d60_15s_2x3",
+   "titulo": "Bloque F · 60",
+   "desc": "Pieza del bloque F de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "2:3",
+   "segundos": 14.7,
+   "tags": [
+    "bloque F",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d60_15s_2x3.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1MsF62-8ooLm-oGJzJdlQXZJvmxq_EzQN&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1MsF62-8ooLm-oGJzJdlQXZJvmxq_EzQN&export=download",
+   "ficha": "https://drive.google.com/file/d/1MsF62-8ooLm-oGJzJdlQXZJvmxq_EzQN/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d60_15s_4x5",
+   "titulo": "Bloque F · 60",
+   "desc": "Pieza del bloque F de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "4:5",
+   "segundos": 14.7,
+   "tags": [
+    "bloque F",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d60_15s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1b5Ws9BsEgu0rhO_d5vTaCmeYPFw63E5N&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1b5Ws9BsEgu0rhO_d5vTaCmeYPFw63E5N&export=download",
+   "ficha": "https://drive.google.com/file/d/1b5Ws9BsEgu0rhO_d5vTaCmeYPFw63E5N/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d60_15s_9x16",
+   "titulo": "Bloque F · 60",
+   "desc": "Pieza del bloque F de la serie, en los cinco formatos.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 15.2,
+   "tags": [
+    "bloque F",
+    "serie"
+   ],
+   "poster": "posters/FRESAS_d60_15s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=16B_Kg2ugOYjO9_iCAxnBV62u8v9U9TV2&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=16B_Kg2ugOYjO9_iCAxnBV62u8v9U9TV2&export=download",
+   "ficha": "https://drive.google.com/file/d/16B_Kg2ugOYjO9_iCAxnBV62u8v9U9TV2/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_d61_15s_9x16",
+   "titulo": "Pieza 61 de la serie",
+   "desc": "Del archivo del taller: 9:16, 15 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 15.2,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_d61_15s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1RG0EWsK3Ds24AEWbs9dHExx83WyEe4t9&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1RG0EWsK3Ds24AEWbs9dHExx83WyEe4t9&export=download",
+   "ficha": "https://drive.google.com/file/d/1RG0EWsK3Ds24AEWbs9dHExx83WyEe4t9/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_historia_60s_16x9",
+   "titulo": "La historia (60 s) · 16:9",
+   "desc": "Del archivo del taller: 16:9, 62 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 62.1,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_historia_60s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1UfgTg1OoMamnouvV6NTDC6PRJn_W8Cz-&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1UfgTg1OoMamnouvV6NTDC6PRJn_W8Cz-&export=download",
+   "ficha": "https://drive.google.com/file/d/1UfgTg1OoMamnouvV6NTDC6PRJn_W8Cz-/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos32_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 32",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos32_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1XWgjCQgtppuY2Vjmt1FRwwMeXoR6CazO&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1XWgjCQgtppuY2Vjmt1FRwwMeXoR6CazO&export=download",
+   "ficha": "https://drive.google.com/file/d/1XWgjCQgtppuY2Vjmt1FRwwMeXoR6CazO/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos33_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 33",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos33_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=16j-D9CcVUSfjNCB3CnDWYN0aGxJu4xMM&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=16j-D9CcVUSfjNCB3CnDWYN0aGxJu4xMM&export=download",
+   "ficha": "https://drive.google.com/file/d/16j-D9CcVUSfjNCB3CnDWYN0aGxJu4xMM/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos34_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 34",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos34_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=17IWTtaxVXosqgrzm83ajSlxJ70CeIp3-&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=17IWTtaxVXosqgrzm83ajSlxJ70CeIp3-&export=download",
+   "ficha": "https://drive.google.com/file/d/17IWTtaxVXosqgrzm83ajSlxJ70CeIp3-/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos35_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 35",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos35_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1EyRSYOq8O4iJGe8DhJ4fs7rp4ESBFxiD&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1EyRSYOq8O4iJGe8DhJ4fs7rp4ESBFxiD&export=download",
+   "ficha": "https://drive.google.com/file/d/1EyRSYOq8O4iJGe8DhJ4fs7rp4ESBFxiD/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos36_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 36",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos36_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1ZlYCE7_2Wd09NAjnPhttReZDw3IfFzL4&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1ZlYCE7_2Wd09NAjnPhttReZDw3IfFzL4&export=download",
+   "ficha": "https://drive.google.com/file/d/1ZlYCE7_2Wd09NAjnPhttReZDw3IfFzL4/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos37_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 37",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos37_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1QNtO0_V9HiexHFYMAY0BJmO5DbcZYxkJ&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1QNtO0_V9HiexHFYMAY0BJmO5DbcZYxkJ&export=download",
+   "ficha": "https://drive.google.com/file/d/1QNtO0_V9HiexHFYMAY0BJmO5DbcZYxkJ/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos38_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 38",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos38_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1JCHapCjQZJOWmjhC80gG4R889LT-eJyy&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1JCHapCjQZJOWmjhC80gG4R889LT-eJyy&export=download",
+   "ficha": "https://drive.google.com/file/d/1JCHapCjQZJOWmjhC80gG4R889LT-eJyy/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos39_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 39",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos39_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1PN7ITmt22NpRKiEkqbmpwU4iDLOPQvpE&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1PN7ITmt22NpRKiEkqbmpwU4iDLOPQvpE&export=download",
+   "ficha": "https://drive.google.com/file/d/1PN7ITmt22NpRKiEkqbmpwU4iDLOPQvpE/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos40_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 40",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos40_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=15S_MtrEKQ3zbpiLNxE86VETqaYFvAvhP&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=15S_MtrEKQ3zbpiLNxE86VETqaYFvAvhP&export=download",
+   "ficha": "https://drive.google.com/file/d/15S_MtrEKQ3zbpiLNxE86VETqaYFvAvhP/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos41_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 41",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos41_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1hVvrj_0seBV5afgXLWY_50_v7w8XphFK&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1hVvrj_0seBV5afgXLWY_50_v7w8XphFK&export=download",
+   "ficha": "https://drive.google.com/file/d/1hVvrj_0seBV5afgXLWY_50_v7w8XphFK/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos42_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 42",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos42_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1U8V_98k4KvCrsTMGKQ-c0tjaH92sg3LO&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1U8V_98k4KvCrsTMGKQ-c0tjaH92sg3LO&export=download",
+   "ficha": "https://drive.google.com/file/d/1U8V_98k4KvCrsTMGKQ-c0tjaH92sg3LO/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos46_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 46",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos46_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1gL6vB7VL0SME_TJPoGiTKCwNvn45YRVN&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1gL6vB7VL0SME_TJPoGiTKCwNvn45YRVN&export=download",
+   "ficha": "https://drive.google.com/file/d/1gL6vB7VL0SME_TJPoGiTKCwNvn45YRVN/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos49_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 49",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos49_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1dc1l1N_P7SiAHbnsIpA1f6vlfSE9j-hF&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1dc1l1N_P7SiAHbnsIpA1f6vlfSE9j-hF&export=download",
+   "ficha": "https://drive.google.com/file/d/1dc1l1N_P7SiAHbnsIpA1f6vlfSE9j-hF/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos51_8s_16x9",
+   "titulo": "Serie ENCUENTRO · 51",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos51_8s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1en-qub0Nlsc2RYjQoLwNHpLS6a7DJwhu&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1en-qub0Nlsc2RYjQoLwNHpLS6a7DJwhu&export=download",
+   "ficha": "https://drive.google.com/file/d/1en-qub0Nlsc2RYjQoLwNHpLS6a7DJwhu/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos51_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 51",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos51_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=11diWHLmb9efJk0gK8ij5ezLxn2vG8dwB&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=11diWHLmb9efJk0gK8ij5ezLxn2vG8dwB&export=download",
+   "ficha": "https://drive.google.com/file/d/11diWHLmb9efJk0gK8ij5ezLxn2vG8dwB/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos52_8s_16x9",
+   "titulo": "Serie ENCUENTRO · 52",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos52_8s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1cB0Z21KDdIphnQw_wwmVXCLBEP4Yb7k0&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1cB0Z21KDdIphnQw_wwmVXCLBEP4Yb7k0&export=download",
+   "ficha": "https://drive.google.com/file/d/1cB0Z21KDdIphnQw_wwmVXCLBEP4Yb7k0/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos52_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 52",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos52_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1nniA_H06tDaOyUpkBrUVfRnKRTEK2YN5&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1nniA_H06tDaOyUpkBrUVfRnKRTEK2YN5&export=download",
+   "ficha": "https://drive.google.com/file/d/1nniA_H06tDaOyUpkBrUVfRnKRTEK2YN5/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos53_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 53",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos53_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1zo2rrfsy82b3T5HZ2NEH8-ZGrhuFU-7C&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1zo2rrfsy82b3T5HZ2NEH8-ZGrhuFU-7C&export=download",
+   "ficha": "https://drive.google.com/file/d/1zo2rrfsy82b3T5HZ2NEH8-ZGrhuFU-7C/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos54_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 54",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos54_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1d4SUtuxpXkd-baXvL1PSCIoUJeW_TBuR&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1d4SUtuxpXkd-baXvL1PSCIoUJeW_TBuR&export=download",
+   "ficha": "https://drive.google.com/file/d/1d4SUtuxpXkd-baXvL1PSCIoUJeW_TBuR/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos55_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 55",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos55_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1SvW6RQUMo2U3OZ3GZsw_qEP4mVTmEMPy&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1SvW6RQUMo2U3OZ3GZsw_qEP4mVTmEMPy&export=download",
+   "ficha": "https://drive.google.com/file/d/1SvW6RQUMo2U3OZ3GZsw_qEP4mVTmEMPy/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos57_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 57",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos57_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1Uw9PbZ8OmdsjZYwh_c7y0-daClqzf3kU&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1Uw9PbZ8OmdsjZYwh_c7y0-daClqzf3kU&export=download",
+   "ficha": "https://drive.google.com/file/d/1Uw9PbZ8OmdsjZYwh_c7y0-daClqzf3kU/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos58_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 58",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos58_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1jZnsnYHZR4CaRgSFzx8NQ9mDlrFGP2U2&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1jZnsnYHZR4CaRgSFzx8NQ9mDlrFGP2U2&export=download",
+   "ficha": "https://drive.google.com/file/d/1jZnsnYHZR4CaRgSFzx8NQ9mDlrFGP2U2/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_nos59_8s_9x16",
+   "titulo": "Serie ENCUENTRO · 59",
+   "desc": "Carteles de la serie ENCUENTRO: una frase, un dato del negocio y el número dentro del cuadro.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "encuentro",
+    "carteles",
+    "fresa congelada"
+   ],
+   "poster": "posters/FRESAS_nos59_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=10DXBwP7AexjZxsJ5ddNlYoyOrLyG4N3j&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=10DXBwP7AexjZxsJ5ddNlYoyOrLyG4N3j&export=download",
+   "ficha": "https://drive.google.com/file/d/10DXBwP7AexjZxsJ5ddNlYoyOrLyG4N3j/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_pov_congelador_18s_16x9",
+   "titulo": "POV del congelador",
+   "desc": "Del archivo del taller: 16:9, 18 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 18.5,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_pov_congelador_18s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1c-XD_VVJJ2Kf_m-YdSoMo9fJF2K599iN&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1c-XD_VVJJ2Kf_m-YdSoMo9fJF2K599iN&export=download",
+   "ficha": "https://drive.google.com/file/d/1c-XD_VVJJ2Kf_m-YdSoMo9fJF2K599iN/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_pov_congelador_18s_1x1",
+   "titulo": "POV del congelador",
+   "desc": "Del archivo del taller: 1:1, 19 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "1:1",
+   "segundos": 18.7,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_pov_congelador_18s_1x1.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1AuWMJ3QVcufcjbCXWfB9KsWVdEi4WG9Z&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1AuWMJ3QVcufcjbCXWfB9KsWVdEi4WG9Z&export=download",
+   "ficha": "https://drive.google.com/file/d/1AuWMJ3QVcufcjbCXWfB9KsWVdEi4WG9Z/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_pov_congelador_18s_4x5",
+   "titulo": "POV del congelador",
+   "desc": "Del archivo del taller: 4:5, 19 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "4:5",
+   "segundos": 18.7,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_pov_congelador_18s_4x5.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1b8vV0t63vNz7sx5123uIy2KbcJeaTHdk&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1b8vV0t63vNz7sx5123uIy2KbcJeaTHdk&export=download",
+   "ficha": "https://drive.google.com/file/d/1b8vV0t63vNz7sx5123uIy2KbcJeaTHdk/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_pov_congelador_18s_9x16",
+   "titulo": "POV del congelador",
+   "desc": "Del archivo del taller: 9:16, 19 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 18.7,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_pov_congelador_18s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1v6qyaGuZgEet4-ewbXRu90RQZJhozLyQ&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1v6qyaGuZgEet4-ewbXRu90RQZJhozLyQ&export=download",
+   "ficha": "https://drive.google.com/file/d/1v6qyaGuZgEet4-ewbXRu90RQZJhozLyQ/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_pov_congelador_26s_16x9",
+   "titulo": "POV del congelador · versión 26 s",
+   "desc": "Del archivo del taller: 16:9, 26 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "16:9",
+   "segundos": 26.5,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_pov_congelador_26s_16x9.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1S5yHvy5Lk6GBzqbOYK6pzqT21lqeadte&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1S5yHvy5Lk6GBzqbOYK6pzqT21lqeadte&export=download",
+   "ficha": "https://drive.google.com/file/d/1S5yHvy5Lk6GBzqbOYK6pzqT21lqeadte/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_razon01_8s_9x16",
+   "titulo": "Serie RAZÓN · 1",
+   "desc": "Diez carteles en diálogo: la objeción la pregunta un cliente y la responde la marca. Cada pieza cierra con el bloque de contacto.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "serie razón",
+    "objeciones",
+    "carteles",
+    "B2B"
+   ],
+   "poster": "posters/FRESAS_razon01_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1Vf0H9HQfeiAZjBMhLOXUA2LsafZHR_Fs&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1Vf0H9HQfeiAZjBMhLOXUA2LsafZHR_Fs&export=download",
+   "ficha": "https://drive.google.com/file/d/1Vf0H9HQfeiAZjBMhLOXUA2LsafZHR_Fs/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_razon02_8s_9x16",
+   "titulo": "Serie RAZÓN · 2",
+   "desc": "Diez carteles en diálogo: la objeción la pregunta un cliente y la responde la marca. Cada pieza cierra con el bloque de contacto.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "serie razón",
+    "objeciones",
+    "carteles",
+    "B2B"
+   ],
+   "poster": "posters/FRESAS_razon02_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1LRh63FWl8Hz1pUakNgrX9fkGuMdiasbP&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1LRh63FWl8Hz1pUakNgrX9fkGuMdiasbP&export=download",
+   "ficha": "https://drive.google.com/file/d/1LRh63FWl8Hz1pUakNgrX9fkGuMdiasbP/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_razon03_8s_9x16",
+   "titulo": "Serie RAZÓN · 3",
+   "desc": "Diez carteles en diálogo: la objeción la pregunta un cliente y la responde la marca. Cada pieza cierra con el bloque de contacto.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "serie razón",
+    "objeciones",
+    "carteles",
+    "B2B"
+   ],
+   "poster": "posters/FRESAS_razon03_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1IEuhVKTikHYnuEGQgOZda_MgqbkCAvlP&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1IEuhVKTikHYnuEGQgOZda_MgqbkCAvlP&export=download",
+   "ficha": "https://drive.google.com/file/d/1IEuhVKTikHYnuEGQgOZda_MgqbkCAvlP/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_razon04_8s_9x16",
+   "titulo": "Serie RAZÓN · 4",
+   "desc": "Diez carteles en diálogo: la objeción la pregunta un cliente y la responde la marca. Cada pieza cierra con el bloque de contacto.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 8.5,
+   "tags": [
+    "serie razón",
+    "objeciones",
+    "carteles",
+    "B2B"
+   ],
+   "poster": "posters/FRESAS_razon04_8s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=1JfvE2-ii5yNyskt2d9t_VoTTrb4oLhsk&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=1JfvE2-ii5yNyskt2d9t_VoTTrb4oLhsk&export=download",
+   "ficha": "https://drive.google.com/file/d/1JfvE2-ii5yNyskt2d9t_VoTTrb4oLhsk/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  },
+  {
+   "id": "FRESAS_spot_30s_9x16",
+   "titulo": "Spot de 30 s · 9:16",
+   "desc": "Del archivo del taller: 9:16, 29 segundos, sin recortes.",
+   "coleccion": "Archivo",
+   "formato": "9:16",
+   "segundos": 29.2,
+   "tags": [
+    "fresa congelada",
+    "archivo"
+   ],
+   "poster": "posters/FRESAS_spot_30s_9x16.jpg",
+   "stream": "https://drive.usercontent.google.com/download?id=13ZFPdnJRtq34ycVHzoYpPQavOqUwYM9O&export=download",
+   "descarga": "https://drive.usercontent.google.com/download?id=13ZFPdnJRtq34ycVHzoYpPQavOqUwYM9O&export=download",
+   "ficha": "https://drive.google.com/file/d/13ZFPdnJRtq34ycVHzoYpPQavOqUwYM9O/view",
+   "destacada": false,
+   "proyecto": "fresas"
+  }
+ ]
+}

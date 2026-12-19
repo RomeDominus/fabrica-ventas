@@ -18,14 +18,23 @@ motor/
 
 ## Uso
 
+### Tres niveles: la casa, sus proyectos y sus piezas
+
+```
+casa.json  ─┐
+proyectos.json ─┼─▶  portada (casa) → proyecto/<slug>/ → pieza/<slug>/
+piezas.json ─┘        WebSite+Organization  CollectionPage      VideoObject
+```
+
 ```bash
 cd /home/user
 
-python3 motor/galeria.py --config clientes/<c>/marca.json \
-                         --piezas clientes/<c>/piezas.json \
-                         --salida salidas/<c>/ --estricto
+python3 motor/galeria.py --config clientes/altura/casa.json \
+                         --proyectos clientes/altura/proyectos.json \
+                         --piezas clientes/altura/proyectos/fresas/piezas.json \
+                         --salida salidas/altura_motor --estricto
 
-python3 motor/aprende.py --sitio salidas/<c> --piezas clientes/<c>/piezas.json
+python3 motor/aprende.py --sitio salidas/altura_motor --piezas clientes/altura/proyectos/fresas/piezas.json
 python3 motor/tests/test_puertas.py          # las puertas se prueban rompiendo el sitio
 python3 motor/aprende.py --aprender "una lección nueva"
 ```
@@ -46,8 +55,8 @@ motor avisa y compila igual: sirve para migrar un cliente viejo, no para publica
 | Archivo | Qué es |
 |---|---|
 | `index.html` | la galería completa, autocontenida, con categorías y buscador |
-| `pieza/<slug>/index.html` | **una página por pieza**: vídeo, ficha, migas, `VideoObject` |
-| `categoria/<slug>/index.html` | **una página por colección**: `CollectionPage` + `ItemList` |
+| `pieza/<slug>/index.html` | **una página por pieza**: vídeo, ficha, migas, `VideoObject`, dos contactos |
+| `proyecto/<slug>/index.html` | **una página por proyecto**: `CollectionPage` + `ItemList` |
 | `assets/t/*.jpg` | miniaturas 360 px y 152 px que comparten todas las páginas |
 | `assets/og/*.jpg` | 900×473 para `og:image` y `video:thumbnail_loc` |
 | `robots.txt` | `Allow: /` + la línea del sitemap |
@@ -146,7 +155,7 @@ se puede controlar. Lección 37: los MP4 no se copian, se sirven.
 ✓ El índice coincide                  ✓ Sitemap con todas las piezas     ✓ Ningún dato se vuelve código
 ✓ Cada pieza tiene fuente de vídeo     ✓ Móvil sin desborde              ✓ Los textos son del cliente
 ✓ Cada pieza se puede descargar        ✓ Accesibilidad mínima            ✓ Una página por pieza
-✓ Cada pieza cuenta de qué trata       ✓ Sin llaves en el HTML           ✓ Categorías con página propia
+✓ Cada pieza cuenta de qué trata       ✓ Sin llaves en el HTML           ✓ La casa se navega por proyectos
 ✓ Etiquetas para buscar                ✓ El sitio pesa menos de 2,5 MB   ✓ Datos estructurados completos
 ✓ Títulos distintos                    ✓ Sin imágenes duplicadas         ✓ Versión y hash de entradas
 ✓ Duración medida · Pósters con contraste
@@ -156,6 +165,6 @@ Sale con código 1 si hay FALLA, para poder encadenar con `&&`. Un AVISO no bloq
 
 ## Estado de hoy
 
-Fresas de Costa Rica · 81 piezas · **89 páginas** (1 portada + 7 categorías + 81 piezas) ·
+ALTURA FILMS (casa) · 1 proyecto · 81 piezas · **83 páginas** (1 portada + 7 categorías + 81 piezas) ·
 `index.html` 1,65 MB en modo inline · 8,3 MB de salida total · **23 OK · 0 AVISO · 0 FALLA** ·
 42 lecciones · 2.227 líneas de código probadas por `tests/test_puertas.py`.

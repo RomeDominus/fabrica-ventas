@@ -1,0 +1,103 @@
+{
+ "checkpoint": "v4",
+ "fecha": "2026-12-19",
+ "archivos": 19,
+ "bytes": 360907,
+ "detalle": [
+  {
+   "ruta": "ARQUITECTURA.md",
+   "bytes": 27036,
+   "sha256": "6e734564cace6abaa140f1e34e80804e89b4dd655ca8e2babd6c38b99e048657"
+  },
+  {
+   "ruta": "README.md",
+   "bytes": 1624,
+   "sha256": "f7d2f03ee6b3913c502a7aec57783b193460b22e3451caeab03992b9aa009b0c"
+  },
+  {
+   "ruta": "SALIDAS.md",
+   "bytes": 1836,
+   "sha256": "d59463d6338c3a8db6ff58104f69bde373f7c8bf7cec8394409f11f2136b0fc7"
+  },
+  {
+   "ruta": "arquitectura.svg",
+   "bytes": 12109,
+   "sha256": "75bf7bd7c1824df8c13769ea48d8e5f67cd2cff1f3e8bd5d3d26cd4079ea626f"
+  },
+  {
+   "ruta": "clientes/README.md",
+   "bytes": 2536,
+   "sha256": "23889b7f15d535981bf544c1e63f882c7033808f865c1e102ca10f19db7fcccb"
+  },
+  {
+   "ruta": "clientes/_plantilla/marca.json",
+   "bytes": 2043,
+   "sha256": "497b53ec22b8256b8cb3f933e3ff58cf328e45480d75da2bd7d7627fa6afba51"
+  },
+  {
+   "ruta": "clientes/_plantilla/piezas.json",
+   "bytes": 675,
+   "sha256": "a0502e350922afcdf7079ebed5db4549df2e40662980b87b5c28e759bf8bf15c"
+  },
+  {
+   "ruta": "clientes/_plantilla/posters/ejemplo.jpg",
+   "bytes": 48251,
+   "sha256": "1d6d952cc04c445f7f5175a6d3c0056fa5d1235dc8f709c8d856787f5f3dce06"
+  },
+  {
+   "ruta": "clientes/altura/casa.json",
+   "bytes": 3477,
+   "sha256": "3cad6cff58d6772759b3869089bd6823b374f977c62573ca47c321b5d0dabffa"
+  },
+  {
+   "ruta": "clientes/altura/proyectos.json",
+   "bytes": 728,
+   "sha256": "3b7cd44f92c0491e0402910a299dd515193a9d783ffa62cfd878fcbd4d709baa"
+  },
+  {
+   "ruta": "clientes/altura/proyectos/fresas/piezas.json",
+   "bytes": 60052,
+   "sha256": "340485315c939d832a13fecd98b131c347d8a92f965b756c730a11fc9e6b0652"
+  },
+  {
+   "ruta": "motor/COMO_APRENDE.md",
+   "bytes": 5620,
+   "sha256": "d96ebc0d1990e1fbaa79e136c6c6ed990ecfc535af04fed84f09ce0c82f802e0"
+  },
+  {
+   "ruta": "motor/README.md",
+   "bytes": 8147,
+   "sha256": "43970c11d5a2ce2ff53a17696b44a3990ceddb1e73eec58fbcaf95871956a8ee"
+  },
+  {
+   "ruta": "motor/aprende.py",
+   "bytes": 22003,
+   "sha256": "4dc4359177bd344deb6ce6c423d5be7f612a0eafa9b3d1e12d4a9d0fc236f8ae"
+  },
+  {
+   "ruta": "motor/aprendizaje/historial.json",
+   "bytes": 50375,
+   "sha256": "24cb4c0eb0a5c8bec0a4f00ab8011c3fa706dda78b6cd060963aaa45352ccaa3"
+  },
+  {
+   "ruta": "motor/aprendizaje/reglas.json",
+   "bytes": 11235,
+   "sha256": "f02a0a9b1b221c066459058380d30f166dc3f54b501fcfae2d2bceb0edf90f1f"
+  },
+  {
+   "ruta": "motor/galeria.py",
+   "bytes": 46406,
+   "sha256": "dacc068bc75bd178c3a55785d9f49a7b786203512782e0880b743bb47a6921b4"
+  },
+  {
+   "ruta": "motor/plantilla.html",
+   "bytes": 43414,
+   "sha256": "a6112b7cf9faa5a91ccaaa9407e5e55f506a9636f3cf627fec2ad8f2e42b3e0a"
+  },
+  {
+   "ruta": "motor/tests/test_puertas.py",
+   "bytes": 13340,
+   "sha256": "6c463162c5ac1b25f10c115f1bdb139241ce9e36a8de258c4d7e4a51678d1129"
+  }
+ ]
+}

@@ -1867,6 +1867,510 @@
      "detalle": "motor 2.0.0 (2026-12-18) · 0c230d-a68592"
     }
    ]
+  },
+  {
+   "fecha": "2026-12-19 16:08",
+   "sitio": "/home/user/salidas/altura_motor",
+   "piezas": 81,
+   "kb": 1649,
+   "ok": 23,
+   "avisos": 0,
+   "fallas": 0,
+   "detalle": [
+    {
+     "regla": "tokens",
+     "estado": "OK",
+     "detalle": "sin tokens sueltos"
+    },
+    {
+     "regla": "indice",
+     "estado": "OK",
+     "detalle": "81 piezas en el índice"
+    },
+    {
+     "regla": "video",
+     "estado": "OK",
+     "detalle": "todas con fuente de vídeo"
+    },
+    {
+     "regla": "descarga",
+     "estado": "OK",
+     "detalle": "todas descargables"
+    },
+    {
+     "regla": "historia",
+     "estado": "OK",
+     "detalle": "cada pieza cuenta de qué trata"
+    },
+    {
+     "regla": "tags",
+     "estado": "OK",
+     "detalle": "etiquetas suficientes"
+    },
+    {
+     "regla": "titulos",
+     "estado": "OK",
+     "detalle": "sin piezas duplicadas"
+    },
+    {
+     "regla": "duracion",
+     "estado": "OK",
+     "detalle": "duraciones medidas, no copiadas del nombre"
+    },
+    {
+     "regla": "posters",
+     "estado": "OK",
+     "detalle": "todos los pósters tienen contraste"
+    },
+    {
+     "regla": "peso",
+     "estado": "OK",
+     "detalle": "1.65 MB"
+    },
+    {
+     "regla": "base64",
+     "estado": "OK",
+     "detalle": "87 imágenes incrustadas, sin duplicados"
+    },
+    {
+     "regla": "seo",
+     "estado": "OK",
+     "detalle": "canonical, OG, JSON-LD, robots y sitemap"
+    },
+    {
+     "regla": "sitemap",
+     "estado": "OK",
+     "detalle": "89 URLs resueltas (89 mínimas)"
+    },
+    {
+     "regla": "movil",
+     "estado": "OK",
+     "detalle": "móvil y anclas resueltos"
+    },
+    {
+     "regla": "accesible",
+     "estado": "OK",
+     "detalle": "teclado, dialog y motion resueltos"
+    },
+    {
+     "regla": "secretos",
+     "estado": "OK",
+     "detalle": "sin llaves ni rutas locales en el HTML"
+    },
+    {
+     "regla": "plantilla",
+     "estado": "OK",
+     "detalle": "todo el texto es del cliente"
+    },
+    {
+     "regla": "inyeccion",
+     "estado": "OK",
+     "detalle": "3 scripts, sin on*, sin javascript:, índice escapado"
+    },
+    {
+     "regla": "textos",
+     "estado": "OK",
+     "detalle": "todos los textos son del cliente"
+    },
+    {
+     "regla": "paginas",
+     "estado": "OK",
+     "detalle": "81 páginas de pieza con canonical"
+    },
+    {
+     "regla": "categorias",
+     "estado": "OK",
+     "detalle": "7 categorías con página propia"
+    },
+    {
+     "regla": "schema",
+     "estado": "OK",
+     "detalle": "WebSite, Organization, ItemList, VideoObject y migas"
+    },
+    {
+     "regla": "version",
+     "estado": "OK",
+     "detalle": "motor 2.0.0 (2026-12-18) · 0c230d-a68592"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-19 18:48",
+   "sitio": "/home/user/salidas/altura_motor",
+   "piezas": 81,
+   "kb": 1650,
+   "ok": 22,
+   "avisos": 1,
+   "fallas": 0,
+   "detalle": [
+    {
+     "regla": "tokens",
+     "estado": "OK",
+     "detalle": "sin tokens sueltos"
+    },
+    {
+     "regla": "indice",
+     "estado": "OK",
+     "detalle": "81 piezas en el índice"
+    },
+    {
+     "regla": "video",
+     "estado": "OK",
+     "detalle": "todas con fuente de vídeo"
+    },
+    {
+     "regla": "descarga",
+     "estado": "OK",
+     "detalle": "todas descargables"
+    },
+    {
+     "regla": "historia",
+     "estado": "OK",
+     "detalle": "cada pieza cuenta de qué trata"
+    },
+    {
+     "regla": "tags",
+     "estado": "OK",
+     "detalle": "etiquetas suficientes"
+    },
+    {
+     "regla": "titulos",
+     "estado": "OK",
+     "detalle": "sin piezas duplicadas"
+    },
+    {
+     "regla": "duracion",
+     "estado": "OK",
+     "detalle": "duraciones medidas, no copiadas del nombre"
+    },
+    {
+     "regla": "posters",
+     "estado": "OK",
+     "detalle": "todos los pósters tienen contraste"
+    },
+    {
+     "regla": "peso",
+     "estado": "OK",
+     "detalle": "1.65 MB"
+    },
+    {
+     "regla": "base64",
+     "estado": "OK",
+     "detalle": "87 imágenes incrustadas, sin duplicados"
+    },
+    {
+     "regla": "seo",
+     "estado": "OK",
+     "detalle": "canonical, OG, JSON-LD, robots y sitemap"
+    },
+    {
+     "regla": "sitemap",
+     "estado": "OK",
+     "detalle": "83 URLs resueltas (83 mínimas)"
+    },
+    {
+     "regla": "movil",
+     "estado": "OK",
+     "detalle": "móvil y anclas resueltos"
+    },
+    {
+     "regla": "accesible",
+     "estado": "OK",
+     "detalle": "teclado, dialog y motion resueltos"
+    },
+    {
+     "regla": "secretos",
+     "estado": "OK",
+     "detalle": "sin llaves ni rutas locales en el HTML"
+    },
+    {
+     "regla": "plantilla",
+     "estado": "OK",
+     "detalle": "todo el texto es del cliente"
+    },
+    {
+     "regla": "inyeccion",
+     "estado": "OK",
+     "detalle": "3 scripts, sin on*, sin javascript:, índice escapado"
+    },
+    {
+     "regla": "textos",
+     "estado": "OK",
+     "detalle": "todos los textos son del cliente"
+    },
+    {
+     "regla": "paginas",
+     "estado": "OK",
+     "detalle": "81 páginas de pieza con canonical"
+    },
+    {
+     "regla": "proyectos",
+     "estado": "OK",
+     "detalle": "1 proyecto(s) con página y enlace desde la portada"
+    },
+    {
+     "regla": "schema",
+     "estado": "OK",
+     "detalle": "WebSite, Organization, ItemList, VideoObject y migas"
+    },
+    {
+     "regla": "version",
+     "estado": "AVISO",
+     "detalle": "el informe no corresponde a este piezas.json (¿se compiló con otro?)"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-19 18:48",
+   "sitio": "/home/user/salidas/altura_motor",
+   "piezas": 81,
+   "kb": 1650,
+   "ok": 23,
+   "avisos": 0,
+   "fallas": 0,
+   "detalle": [
+    {
+     "regla": "tokens",
+     "estado": "OK",
+     "detalle": "sin tokens sueltos"
+    },
+    {
+     "regla": "indice",
+     "estado": "OK",
+     "detalle": "81 piezas en el índice"
+    },
+    {
+     "regla": "video",
+     "estado": "OK",
+     "detalle": "todas con fuente de vídeo"
+    },
+    {
+     "regla": "descarga",
+     "estado": "OK",
+     "detalle": "todas descargables"
+    },
+    {
+     "regla": "historia",
+     "estado": "OK",
+     "detalle": "cada pieza cuenta de qué trata"
+    },
+    {
+     "regla": "tags",
+     "estado": "OK",
+     "detalle": "etiquetas suficientes"
+    },
+    {
+     "regla": "titulos",
+     "estado": "OK",
+     "detalle": "sin piezas duplicadas"
+    },
+    {
+     "regla": "duracion",
+     "estado": "OK",
+     "detalle": "duraciones medidas, no copiadas del nombre"
+    },
+    {
+     "regla": "posters",
+     "estado": "OK",
+     "detalle": "todos los pósters tienen contraste"
+    },
+    {
+     "regla": "peso",
+     "estado": "OK",
+     "detalle": "1.65 MB"
+    },
+    {
+     "regla": "base64",
+     "estado": "OK",
+     "detalle": "87 imágenes incrustadas, sin duplicados"
+    },
+    {
+     "regla": "seo",
+     "estado": "OK",
+     "detalle": "canonical, OG, JSON-LD, robots y sitemap"
+    },
+    {
+     "regla": "sitemap",
+     "estado": "OK",
+     "detalle": "83 URLs resueltas (83 mínimas)"
+    },
+    {
+     "regla": "movil",
+     "estado": "OK",
+     "detalle": "móvil y anclas resueltos"
+    },
+    {
+     "regla": "accesible",
+     "estado": "OK",
+     "detalle": "teclado, dialog y motion resueltos"
+    },
+    {
+     "regla": "secretos",
+     "estado": "OK",
+     "detalle": "sin llaves ni rutas locales en el HTML"
+    },
+    {
+     "regla": "plantilla",
+     "estado": "OK",
+     "detalle": "todo el texto es del cliente"
+    },
+    {
+     "regla": "inyeccion",
+     "estado": "OK",
+     "detalle": "3 scripts, sin on*, sin javascript:, índice escapado"
+    },
+    {
+     "regla": "textos",
+     "estado": "OK",
+     "detalle": "todos los textos son del cliente"
+    },
+    {
+     "regla": "paginas",
+     "estado": "OK",
+     "detalle": "81 páginas de pieza con canonical"
+    },
+    {
+     "regla": "proyectos",
+     "estado": "OK",
+     "detalle": "1 proyecto(s) con página y enlace desde la portada"
+    },
+    {
+     "regla": "schema",
+     "estado": "OK",
+     "detalle": "WebSite, Organization, ItemList, VideoObject y migas"
+    },
+    {
+     "regla": "version",
+     "estado": "OK",
+     "detalle": "motor 2.0.0 (2026-12-18) · 3cad6c-e5cf43"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-19 18:49",
+   "sitio": "/home/user/salidas/altura_motor",
+   "piezas": 81,
+   "kb": 1651,
+   "ok": 23,
+   "avisos": 0,
+   "fallas": 0,
+   "detalle": [
+    {
+     "regla": "tokens",
+     "estado": "OK",
+     "detalle": "sin tokens sueltos"
+    },
+    {
+     "regla": "indice",
+     "estado": "OK",
+     "detalle": "81 piezas en el índice"
+    },
+    {
+     "regla": "video",
+     "estado": "OK",
+     "detalle": "todas con fuente de vídeo"
+    },
+    {
+     "regla": "descarga",
+     "estado": "OK",
+     "detalle": "todas descargables"
+    },
+    {
+     "regla": "historia",
+     "estado": "OK",
+     "detalle": "cada pieza cuenta de qué trata"
+    },
+    {
+     "regla": "tags",
+     "estado": "OK",
+     "detalle": "etiquetas suficientes"
+    },
+    {
+     "regla": "titulos",
+     "estado": "OK",
+     "detalle": "sin piezas duplicadas"
+    },
+    {
+     "regla": "duracion",
+     "estado": "OK",
+     "detalle": "duraciones medidas, no copiadas del nombre"
+    },
+    {
+     "regla": "posters",
+     "estado": "OK",
+     "detalle": "todos los pósters tienen contraste"
+    },
+    {
+     "regla": "peso",
+     "estado": "OK",
+     "detalle": "1.65 MB"
+    },
+    {
+     "regla": "base64",
+     "estado": "OK",
+     "detalle": "87 imágenes incrustadas, sin duplicados"
+    },
+    {
+     "regla": "seo",
+     "estado": "OK",
+     "detalle": "canonical, OG, JSON-LD, robots y sitemap"
+    },
+    {
+     "regla": "sitemap",
+     "estado": "OK",
+     "detalle": "83 URLs resueltas (83 mínimas)"
+    },
+    {
+     "regla": "movil",
+     "estado": "OK",
+     "detalle": "móvil y anclas resueltos"
+    },
+    {
+     "regla": "accesible",
+     "estado": "OK",
+     "detalle": "teclado, dialog y motion resueltos"
+    },
+    {
+     "regla": "secretos",
+     "estado": "OK",
+     "detalle": "sin llaves ni rutas locales en el HTML"
+    },
+    {
+     "regla": "plantilla",
+     "estado": "OK",
+     "detalle": "todo el texto es del cliente"
+    },
+    {
+     "regla": "inyeccion",
+     "estado": "OK",
+     "detalle": "3 scripts, sin on*, sin javascript:, índice escapado"
+    },
+    {
+     "regla": "textos",
+     "estado": "OK",
+     "detalle": "todos los textos son del cliente"
+    },
+    {
+     "regla": "paginas",
+     "estado": "OK",
+     "detalle": "81 páginas de pieza con canonical"
+    },
+    {
+     "regla": "proyectos",
+     "estado": "OK",
+     "detalle": "1 proyecto(s) con página y enlace desde la portada"
+    },
+    {
+     "regla": "schema",
+     "estado": "OK",
+     "detalle": "WebSite, Organization, ItemList, VideoObject y migas"
+    },
+    {
+     "regla": "version",
+     "estado": "OK",
+     "detalle": "motor 2.0.0 (2026-12-18) · 3cad6c-e5cf43"
+    }
+   ]
   }
  ]
 }

@@ -90,11 +90,23 @@ def piezas_sinteticas(n: int = 6) -> list:
     return items
 
 
+PROYECTOS = [
+    {"slug": "mesas", "nombre": "Mesas del río", "lugar": "Nicoya", "anio": 2026,
+     "resumen": "Mesas armadas con madera que bajó el río, medidas y cortadas una sola vez.",
+     "contacto": {"whatsapp_url": "https://wa.me/50688887777", "whatsapp_texto": "Pedidos · 8888 7777"}},
+    {"slug": "oficina", "nombre": "Oficina de altura", "lugar": "Liberia", "anio": 2026,
+     "resumen": "Escritorios y repisas para un segundo piso con ventanal al Pacífico.",
+     "contacto": {"whatsapp_url": "https://wa.me/50688887777", "whatsapp_texto": "Pedidos · 8888 7777"}},
+]
+PIEZAS = piezas_sinteticas()
+for i, x in enumerate(PIEZAS):
+    x["proyecto"] = "mesas" if i % 2 == 0 else "oficina"
+
 CFG = galeria.fundir(galeria.DEFECTOS, MARCA)
 CFG["__hash__"] = "aaaaaa-bbbbbb"
-PIEZAS = piezas_sinteticas()
+CFG["__proyectos__"] = PROYECTOS
 SITIO = os.path.join(BASE, "sitio")
-galeria.generar(CFG, [dict(x) for x in PIEZAS], SITIO, "inline")
+galeria.generar(CFG, [dict(x) for x in PIEZAS], SITIO, "inline", PROYECTOS)
 
 HTML = open(os.path.join(SITIO, "index.html"), encoding="utf-8").read()
 JSON_PIEZAS = os.path.join(BASE, "piezas.json")
@@ -193,9 +205,11 @@ puerta("textos", "informe con textos por defecto", ctx=dict(
 _sin_pagina = copia_sitio("t_paginas")
 shutil.rmtree(os.path.join(_sin_pagina, "pieza", os.listdir(os.path.join(_sin_pagina, "pieza"))[0]))
 puerta("paginas", "una página de pieza borrada", ctx=dict(CTX, sitio=_sin_pagina))
-_sin_cat = copia_sitio("t_cat")
-shutil.rmtree(os.path.join(_sin_cat, "categoria", os.listdir(os.path.join(_sin_cat, "categoria"))[0]))
-puerta("categorias", "una categoría borrada", ctx=dict(CTX, sitio=_sin_cat))
+_sin_proy = copia_sitio("t_proy")
+shutil.rmtree(os.path.join(_sin_proy, "proyecto", os.listdir(os.path.join(_sin_proy, "proyecto"))[0]))
+puerta("proyectos", "un proyecto borrado", ctx=dict(CTX, sitio=_sin_proy))
+puerta("proyectos", "pieza sin proyecto",
+       piezas=[dict(p, proyecto="") if i == 0 else p for i, p in enumerate(PIEZAS)])
 puerta("schema", "JSON-LD roto", html=HTML.replace('"@graph"', '"@graph",,'))
 puerta("version", "sin meta generator", html=HTML.replace('<meta name="generator"', '<meta name="x"'))
 
@@ -206,6 +220,7 @@ casos = [
     ("desc de 3 letras", [dict(PIEZAS[0], desc="abc")]),
     ("segundos en cero", [dict(PIEZAS[0], segundos=0)]),
     ("stream que no es https", [dict(PIEZAS[0], stream="javascript:alert(1)")]),
+    ("proyecto inexistente", [dict(PIEZAS[0], proyecto="fantasma")]),
     ("id repetido", [PIEZAS[0], dict(PIEZAS[0])]),
     ("póster que no existe", [dict(PIEZAS[0], poster="/tmp/na.jpg")]),
 ]

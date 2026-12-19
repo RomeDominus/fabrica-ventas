@@ -1,0 +1,333 @@
+{
+ "version": 3,
+ "actualizado": "2026-12-19",
+ "origen": "checkpoint_v1/CEREBRO_MAESTRO.md · las 37 lecciones del taller, clasificadas por quién las aplica",
+ "quien": {
+  "motor": "el motor lo aplica solo, sin que nadie se acuerde",
+  "auditor": "aprende.py lo verifica después de generar",
+  "humano": "es criterio de persona; ninguna máquina lo decide",
+  "video": "es del taller de vídeo: se guarda para cuando el motor haga vídeo"
+ },
+ "checks": {
+  "tokens": "ningún {{…}} sin reemplazar",
+  "indice": "__PIEZAS__ coincide con piezas.json",
+  "video": "cada pieza tiene fuente de vídeo",
+  "descarga": "cada pieza se puede descargar",
+  "historia": "cada pieza tiene descripción real",
+  "tags": "al menos dos etiquetas por pieza",
+  "titulos": "no hay dos piezas con el mismo título y formato",
+  "duracion": "la duración es medida, no copiada del nombre",
+  "posters": "contraste real del póster (desviación ≥ 20)",
+  "peso": "el HTML pesa menos de 2,5 MB",
+  "base64": "sin imágenes incrustadas repetidas",
+  "seo": "canonical, OG, JSON-LD, robots y sitemap",
+  "sitemap": "el sitemap lista todas las piezas",
+  "movil": "sin desborde horizontal ni anclas rotas",
+  "accesible": "teclado, dialog y prefers-reduced-motion",
+  "secretos": "sin llaves, ids ni rutas locales en el HTML",
+  "plantilla": "no queda texto del esqueleto en el sitio",
+  "inyeccion": "ningún dato del cliente se vuelve código",
+  "textos": "los textos son del cliente, no del motor",
+  "paginas": "una página por pieza con canonical",
+  "categorias": "cada colección tiene su página",
+  "schema": "WebSite, Organization, ItemList, VideoObject y migas",
+  "version": "versión del motor y hash de entradas"
+ },
+ "lecciones": [
+  {
+   "n": 1,
+   "titulo": "Los rótulos viven dentro de la zona segura",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Nada de texto más allá de x=760: la columna de botones de TikTok ocupa x≥780 desde y=840."
+  },
+  {
+   "n": 2,
+   "titulo": "El criterio se escribe antes que la pieza",
+   "quien": "humano",
+   "aplica": "humano",
+   "por_que": "Un QA que compara contra el plano equivocado hace que la pieza buena parezca mala."
+  },
+  {
+   "n": 3,
+   "titulo": "Verificar el alfabeto antes del titular",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "La plantilla declara UTF-8 y familia con reserva: el ₡ es el carácter más importante de la marca."
+  },
+  {
+   "n": 4,
+   "titulo": "Menos cajas, menos capas",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Una sola columna, sin adornos: la economía visual también es economía de máquina."
+  },
+  {
+   "n": 5,
+   "titulo": "El audio se mide, no se empuja",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "−14 LUFS integrado y pico ≤ −1: dos pasadas mal hechas dejaron la serie a −19,7."
+  },
+  {
+   "n": 6,
+   "titulo": "El ritmo se escribe con números",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Los subtítulos van en el fotograma de la EDL, no «un plano después»."
+  },
+  {
+   "n": 7,
+   "titulo": "Un plano quieto se lee como error",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Norma propia: ≥ 2 % de recorrido; con 1,95 % el plano de barra no se percibía como movimiento."
+  },
+  {
+   "n": 8,
+   "titulo": "Medir sin referencia válida es ruido",
+   "quien": "humano",
+   "aplica": "humano",
+   "por_que": "Los negros se comparan con el mismo plano sin gráficos, nunca con el cartel."
+  },
+  {
+   "n": 9,
+   "titulo": "El color del texto se elige por luminancia",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_posters mide el contraste real de cada póster en vez de confiar en la paleta."
+  },
+  {
+   "n": 10,
+   "titulo": "Si la pieza no cabe en el presupuesto, no existe",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_peso corta en 2,5 MB: el taller llegó a 233 MB y se perdieron 21 archivos."
+  },
+  {
+   "n": 11,
+   "titulo": "La caché de profundidad vive en /tmp",
+   "quien": "humano",
+   "aplica": "humano",
+   "por_que": "Lo descartable no se guarda en el taller ni entra al checkpoint."
+  },
+  {
+   "n": 12,
+   "titulo": "Si se borra el MP4, la pieza desaparece",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_video exige fuente de vídeo por pieza y archivar.py es el único que mueve un MP4."
+  },
+  {
+   "n": 13,
+   "titulo": "Los formatos de feed se montan, no se recortan",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Cada formato es su propio archivo y su propio póster; el máster no se recorta."
+  },
+  {
+   "n": 14,
+   "titulo": "Las puertas de calidad se escriben antes de publicar",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Ninguna salida se entrega sin pasar la auditoría completa."
+  },
+  {
+   "n": 15,
+   "titulo": "La música tiene que cubrir la pieza",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Una pista más corta que el vídeo deja el final en silencio."
+  },
+  {
+   "n": 16,
+   "titulo": "alimiter con level=true sube la señal",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Y el lazo de ganancia no se rinde: se itera hasta el objetivo."
+  },
+  {
+   "n": 17,
+   "titulo": "El contraste se mide, no se declara",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "Desviación de luminancia ≥ 20; los pósters planos se descartan (poster_util)."
+  },
+  {
+   "n": 18,
+   "titulo": "Una puerta que nunca ha fallado no es una puerta",
+   "quien": "humano",
+   "aplica": "humano",
+   "por_que": "Hay que provocar la falla a propósito para saber que la regla existe."
+  },
+  {
+   "n": 19,
+   "titulo": "Real-ESRGAN en CPU sirve para placas, no para vídeo",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Escalar un vídeo entero en CPU no cabe en el tiempo del taller."
+  },
+  {
+   "n": 20,
+   "titulo": "El bloque de contacto también se mide",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "El rectángulo del fondo no es el texto: se mide la franja donde caen las letras."
+  },
+  {
+   "n": 21,
+   "titulo": "El pico del auditor no es el pico del limitador",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Se mide con la misma herramienta que limita, o la cifra no significa nada."
+  },
+  {
+   "n": 22,
+   "titulo": "El rótulo se escribe para el hueco",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Legibilidad ≥ 4,5 % del alto y el contraste va sobre la tinta, no sobre la caja."
+  },
+  {
+   "n": 23,
+   "titulo": "Un vídeo que no dice cómo se pide está a medias",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Cada pieza lleva su ficha y su botón de pedido; el cierre es precio + WhatsApp."
+  },
+  {
+   "n": 24,
+   "titulo": "La media de la franja no es lo que hay detrás de las letras",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Se mide la zona exacta del glifo, no el promedio del plano."
+  },
+  {
+   "n": 25,
+   "titulo": "Los carteles no cerraban el lazo de sonido",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Quedaban 2,5 dB bajos porque el cierre musical no entraba en la medición."
+  },
+  {
+   "n": 26,
+   "titulo": "El formato se elige en el NOMBRE del archivo",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_indice compara el formato declarado con el nombre: si no coinciden, el auditor mide con la regla equivocada."
+  },
+  {
+   "n": 27,
+   "titulo": "Un recorte que no se aplicó es ruido",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Se verificó que el filtro entró; a 33 Mb/s el archivo creció sin motivo."
+  },
+  {
+   "n": 28,
+   "titulo": "Un rótulo vacío es un rótulo",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "El plano de apertura no se maqueta: si no hay texto, no hay caja."
+  },
+  {
+   "n": 29,
+   "titulo": "El mismo rótulo no vuelve a entrar",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "El segundo intento no repite un rótulo ya usado, y está bien."
+  },
+  {
+   "n": 30,
+   "titulo": "La zona segura del 9:16 no está centrada",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "El cuadro útil está desplazado; centrar el texto lo deja bajo la interfaz."
+  },
+  {
+   "n": 31,
+   "titulo": "El interletraje cuenta en la medición",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Medir el ancho sin tracking da cajas que se salen."
+  },
+  {
+   "n": 32,
+   "titulo": "Un cierre de marca no se estira",
+   "quien": "video",
+   "aplica": "video",
+   "por_que": "Se compone por formato; el mismo layout estirado se rompe."
+  },
+  {
+   "n": 33,
+   "titulo": "registrar.py --prune no es un catálogo",
+   "quien": "humano",
+   "aplica": "humano",
+   "por_que": "Podar el registro deja el índice, no la lista de piezas: el catálogo es piezas.json."
+  },
+  {
+   "n": 34,
+   "titulo": "Subir el cuerpo es decir menos",
+   "quien": "humano",
+   "aplica": "humano",
+   "por_que": "No se parte más el texto: se escribe menos."
+  },
+  {
+   "n": 35,
+   "titulo": "La tarjeta de archivo no sirve para Stories",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Destacadas y archivo se maquetan distinto; la misma tarjeta no aguanta los dos usos."
+  },
+  {
+   "n": 36,
+   "titulo": "La galería web: cuatro cosas que costaron tiempo",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Tokens sin reemplazar, __PIEZAS__ al final del body, el error escuchado en el <video> y el póster duplicado en base64: r_tokens, r_indice, r_video y r_base64 los vigilan."
+  },
+  {
+   "n": 37,
+   "titulo": "Los MP4 que no hacen falta copiar",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "El vídeo se sirve desde Drive con Range y CORS; copiarlo solo engorda la entrega."
+  },
+  {
+   "n": 38,
+   "fecha": "2026-12-18 17:20",
+   "titulo": "Una pieza en cinco formatos no son cinco piezas",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_titulos compara título Y formato; una coincidencia de duración no es sospechosa hasta que pasa del 30 % de las piezas."
+  },
+  {
+   "n": 39,
+   "titulo": "La plantilla no se publica",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_plantilla busca las marcas de agua del esqueleto (NOMBRE DE LA MARCA, ejemplo.cr, <ID>): nada de la plantilla puede llegar a un cliente."
+  },
+  {
+   "n": 40,
+   "titulo": "El dato se escapa en el borde, no se audita después",
+   "quien": "motor",
+   "aplica": "motor",
+   "por_que": "Todo lo que viene del cliente pasa por esc() antes de tocar el HTML. El 18-dic un título con comillas metió 6 onerror y las 17 puertas dijeron OK: auditar no sustituye a escapar."
+  },
+  {
+   "n": 41,
+   "titulo": "Un sitemap de almohadillas no se indexa",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "Cada pieza es una URL propia (/pieza/<slug>/) y el sitemap se comprueba contra el disco: una URL que apunta a 404 es peor que no tener sitemap."
+  },
+  {
+   "n": 42,
+   "titulo": "Una puerta con falso positivo bloquea sitios sanos",
+   "quien": "auditor",
+   "aplica": "auditor",
+   "por_que": "r_inyeccion marcaba como roto un título bien escapado porque buscaba substrings dentro de un atributo. Ahora recorre etiquetas respetando comillas."
+  }
+ ]
+}

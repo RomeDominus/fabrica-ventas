@@ -1,0 +1,20 @@
+{
+ "_leeme": "Un proyecto por objeto. slug = carpeta en proyectos/. Solo datos reales.",
+ "proyectos": [
+  {
+   "slug": "fresas",
+   "nombre": "Fresas de Costa Rica",
+   "cliente": "Fresas de Costa Rica",
+   "sector": "Fresas congeladas, pulpa y mermelada",
+   "lugar": "Poás de Alajuela",
+   "anio": 2026,
+   "resumen": "81 piezas rodadas y montadas en Poás de Alajuela: fresa congelada, pulpa y mermelada contadas para el que compra. Cinco formatos por pieza, del 9:16 al 16:9.",
+   "contacto": {
+    "whatsapp_url": "https://wa.me/50660651612",
+    "whatsapp_texto": "Pedidos · WhatsApp 6065 1612"
+   },
+   "portada": "proyectos/fresas/posters/FRESAS_d04_30s_9x16.jpg",
+   "piezas": "proyectos/fresas/piezas.json"
+  }
+ ]
+}
