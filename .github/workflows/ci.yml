@@ -1,49 +1,111 @@
 name: motor
 
-# Tres preguntas, tres trabajos: ¿compila?, ¿las puertas ven las roturas?, ¿se puede restaurar?
+# Cuatro preguntas, cuatro trabajos:
+#   1. ¿el sitio real compila y pasa las 24 puertas sin un solo aviso?
+#   2. ¿las puertas ven las roturas que decimos que ven?
+#   3. ¿el checkpoint restaura byte por byte?
+#   4. ¿un proyecto nuevo se puede dar de alta desde cero?
 on: [push, pull_request, workflow_dispatch]
 
+env:
+  PYTHON_VERSION: "3.13"
+
 jobs:
-  puertas:
-    name: 23 puertas ven 23 roturas
+  # ─────────────────────────────────────────────────────────────────────────────
+  sitio-real:
+    name: El sitio real compila · 24 OK · 0 AVISO · 0 FALLA
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install pillow
-      - name: Compilar y auditar el cliente sintético rompiendo una cosa por vez
+        with: { python-version: "3.13" }
+      - name: Dependencias exactas
+        run: pip install -r requirements.txt
+      - name: Compilar con --estricto
+        run: |
+          python3 motor/galeria.py \
+            --config clientes/altura/casa.json \
+            --proyectos clientes/altura/proyectos.json \
+            --piezas clientes/altura/proyectos/fresas/piezas.json \
+            --salida /tmp/sitio --estricto
+      - name: Auditar con cero tolerancia a avisos
+        run: |
+          set +e
+          python3 motor/aprende.py --sitio /tmp/sitio \
+            --piezas clientes/altura/proyectos/fresas/piezas.json | tee audit.txt
+          code=${PIPESTATUS[0]}
+          set -e
+          # el contrato: ni una FALLA ni un AVISO
+          if grep -qE "[1-9][0-9]* (AVISO|FALLA)" audit.txt; then
+            echo "::error::la auditoría trae avisos o fallas abiertas"; exit 1
+          fi
+          grep -q "0 AVISO" audit.txt
+          grep -q "0 FALLA" audit.txt
+          test "$code" -eq 0
+
+  puertas:
+    name: Las puertas ven las roturas (una por una)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - name: Romper a propósito y exigir que se note
         run: python3 motor/tests/test_puertas.py
       - name: Sintaxis de todo el motor
         run: python3 -m compileall -q motor
 
-  integridad:
-    name: El checkpoint restaura
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Cada archivo del checkpoint coincide con su sha256
-        working-directory: checkpoint_v3
-        run: sha256sum -c manifiesto_sha256.txt
-
-  cliente-nuevo:
-    name: Un cliente desde cero compila
+  visual:
+    name: Regresión visual (4 vistas · tolerancia 0,5 %)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install pillow
-      - name: Compilar la plantilla del cliente
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - run: python3 -m playwright install --with-deps chromium
+      - name: Comparar contra las baselines de motor/tests/baselines
+        run: python3 motor/tests/test_visual.py
+      - name: Guardar el mapa de calor si algo cambió
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: diff-visual, path: logs/diff_visual/, if-no-files-found: ignore }
+
+  integridad:
+    name: El checkpoint v5 restaura (22 archivos)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cada archivo coincide con su sha256
+        working-directory: checkpoint_v5
         run: |
-          python3 motor/galeria.py --config clientes/_plantilla/marca.json \
-                                   --piezas clientes/_plantilla/piezas.json \
-                                   --salida /tmp/sitio
-      - name: La auditoría del esqueleto falla SOLO por el texto de plantilla
+          sha256sum -c manifiesto_sha256.txt
+          test "$(grep -c . manifiesto_sha256.txt)" -eq 22
+          echo "22/22 archivos íntegros"
+
+  proyecto-nuevo:
+    name: Un proyecto se da de alta desde cero
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - name: alta nuevo + revisar sobre una casa temporal
         run: |
-          set +e
-          python3 motor/aprende.py --sitio /tmp/sitio --piezas clientes/_plantilla/piezas.json > salida.txt
           set -e
-          grep -q "Sin texto de plantilla" salida.txt
-          grep -q "0 FALLA" salida.txt && exit 1 || true
-          echo "ok: el esqueleto compila y la única falla es la que debe fallar"
+          TMP=$(mktemp -d)
+          cp -r clientes/altura "$TMP/casa"
+          # el proyecto sintético no debe traer piezas: así se prueba el «falta»
+          python3 motor/alta.py --casa "$TMP/casa" nuevo demo \
+            --nombre "Proyecto de prueba CI" --lugar "Liberia" --anio 2026 \
+            --whatsapp "50660651612" --resumen "Proyecto sintético para probar el alta en integración continua."
+          test -f "$TMP/casa/proyectos/demo/piezas.json"
+          grep -q '"demo"' "$TMP/casa/proyectos.json"
+          # revisar tiene que decir que falta la portada, no «listo»
+          set +e
+          python3 motor/alta.py --casa "$TMP/casa" revisar demo | tee rev.txt
+          set -e
+          grep -q "falta" rev.txt || { echo "::error::revisar no detectó datos faltantes"; exit 1; }
+          echo "ok: el alta crea el esqueleto y revisar dice qué falta"

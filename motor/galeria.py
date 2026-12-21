@@ -42,11 +42,28 @@ import unicodedata
 from datetime import date
 
 from PIL import Image, ImageStat
+from PIL import features as PIL_FEATURES
 
-VERSION = "motor 2.0.0 (2026-12-18)"
+# ── requisito duro desde 2.1.0: sin AVIF no hay sitio, porque las miniaturas dependen de él.
+# Falla al importar y no a mitad de la compilación: es preferible no arrancar a escribir 83 páginas
+# con el formato equivocado.
+if not PIL_FEATURES.check("avif"):
+    raise SystemExit(
+        "✗ Pillow no trae AVIF (Image.features.check('avif') == False).\n"
+        "  Instalá las dependencias exactas:  pip install -r requirements.txt\n"
+        "  Pillow 13.0.0 es la versión con la que se midió y se publicó este motor."
+    )
+
+VERSION = "motor 2.1.0 (2026-12-19)"
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+if AQUI not in sys.path:            # para que `import imagenes` funcione desde cualquier cwd
+    sys.path.insert(0, AQUI)
 PLANTILLA = os.path.join(AQUI, "plantilla.html")
+
+# las imágenes viven aparte: es la parte que más cambia (ver motor/imagenes.py)
+from imagenes import (escribir_avif, escribir_og, escribir_thumb,  # noqa: E402
+                       poster_util, thumb, thumb_avif)
 
 FMT_TXT = {"9x16": "9:16", "16x9": "16:9", "4x5": "4:5", "1x1": "1:1", "2x3": "2:3"}
 ANCHOS = {"9x16": 420, "16x9": 420, "4x5": 400, "1x1": 360, "2x3": 300}
@@ -197,63 +214,33 @@ def validar(cfg: dict, piezas: list[dict]) -> tuple:
     return errores, avisos
 
 
-# ═══════════════════════════════════════════════════════ imágenes
-def _jpeg(im: Image.Image, ancho: int, calidad: int) -> bytes:
-    if im.width > ancho:
-        im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
-    b = io.BytesIO()
-    im.convert("RGB").save(b, "JPEG", quality=calidad, optimize=True, progressive=True)
-    return b.getvalue()
+# ═══════════════════════════════════════════════════════ publicación de fotos
+def media(p: dict, *, ancho: int, alto: int, alt: str = "", clase: str = "",
+          prefijo: str = "", lazy: bool = True) -> str:
+    """Devuelve la etiqueta de imagen correcta según el modo de compilación.
+
+    · inline  → un solo `<img>` con el AVIF incrustado (sin peticiones, sin respaldo: en base64
+                no se pueden mandar dos formatos sin duplicar los bytes).
+    · archivos → `<picture>` con AVIF y JPEG de respaldo: el navegador moderno baja 35-41 % menos
+                y el viejo sigue viendo la foto.
+    La primera imagen del pliegue se marca `fetchpriority="high"` y no se carga en diferido,
+    porque diferir el LCP es la forma más fácil de arruinar la portada.
+    """
+    img = p.get("img") or ""
+    cls = f' class="{clase}"' if clase else ""
+    alt = esc(alt)                       # un título con comillas rompía el atributo: se escapa aquí,
+    if img.startswith("data:"):          # en el único punto donde se arma la etiqueta
+        return (f'<img{cls} src="{img}" alt="{alt}" loading="lazy" decoding="async" '
+                f'width="{ancho}" height="{alto}">')
+    avif = p.get("avif") or ""
+    jpg = p.get("jpg") or img
+    carga = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    fuente = f'<source type="image/avif" srcset="{prefijo}{avif}">' if avif else ""
+    return (f'<picture>{fuente}<img{cls} src="{prefijo}{jpg}" alt="{alt}"{carga} '
+            f'width="{ancho}" height="{alto}"></picture>')
 
 
-def thumb(ruta: str, ancho: int, calidad: int = 50) -> str:
-    """JPEG en base64. Se recorta a lo ancho pedido y se comprime."""
-    if not ruta or not os.path.exists(ruta):
-        return ""
-    return "data:image/jpeg;base64," + base64.b64encode(
-        _jpeg(Image.open(ruta), ancho, calidad)).decode()
-
-
-def escribir_thumb(ruta: str, destino: str, ancho: int, calidad: int) -> bool:
-    if not ruta or not os.path.exists(ruta):
-        return False
-    os.makedirs(os.path.dirname(destino), exist_ok=True)
-    with open(destino, "wb") as f:
-        f.write(_jpeg(Image.open(ruta), ancho, calidad))
-    return True
-
-
-def escribir_og(ruta: str, destino: str) -> bool:
-    """1200x630 recortado del centro (4:2,1): la medida que piden las redes al compartir."""
-    if not ruta or not os.path.exists(ruta):
-        return False
-    im = Image.open(ruta).convert("RGB")
-    objetivo = 1200 / 630        # la proporción sí es la de las redes; el tamaño, el que pesa menos
-    if im.width / im.height > objetivo:
-        alto = im.height
-        ancho = round(alto * objetivo)
-        caja = ((im.width - ancho) // 2, 0, (im.width + ancho) // 2, alto)
-    else:
-        ancho = im.width
-        alto = round(ancho / objetivo)
-        centro = int(im.height * 0.42)          # el rótulo suele vivir en el tercio alto
-        top = max(0, min(im.height - alto, centro - alto // 2))
-        caja = (0, top, ancho, top + alto)
-    im = im.crop(caja).resize((900, 473), Image.LANCZOS)
-    os.makedirs(os.path.dirname(destino), exist_ok=True)
-    b = io.BytesIO()
-    im.save(b, "JPEG", quality=68, optimize=True, progressive=True)
-    with open(destino, "wb") as f:
-        f.write(b.getvalue())
-    return True
-
-
-def poster_util(ruta: str, piso: float = 20.0) -> bool:
-    """Un poster plano (desviación < 20 sobre gris) es un rótulo que no se dibujó."""
-    if not ruta or not os.path.exists(ruta):
-        return False
-    im = Image.open(ruta).convert("L").resize((160, 160))
-    return ImageStat.Stat(im).stddev[0] >= piso
+# ═══════════════════════════════════════════════════════ imágenes → motor/imagenes.py
 
 
 # ═══════════════════════════════════════════════════════ piezas
@@ -290,7 +277,7 @@ def tarjeta(p: dict, i: int) -> str:
     return f"""<article class="card" data-fmt="{esc(p['fmt'])}" data-cola="{esc(p['cola'])}" data-buscar="{esc(buscar)}" data-idx="{i}" style="--i:{min(i, 12)}">
   <button class="card__hit" type="button" aria-label="Abrir {esc(p['titulo'])}">
     <span class="card__marco">
-      <img class="card__img" src="{p['img']}" alt="{esc(p['titulo'])} — pieza de {p['seg']:.0f} segundos en {esc(p['fmt_txt'])}" loading="lazy" decoding="async" width="{ancho}" height="{alto}">
+      {media(p, ancho=ancho, alto=alto, alt=f"{p['titulo']} — pieza de {p['seg']:.0f} segundos en {p['fmt_txt']}", clase="card__img", lazy=i > 0)}
       <span class="card__b"><span class="b b--fmt">{esc(p['fmt_txt'])}</span><span class="b">{p['seg']:.0f}&#8239;s</span></span>
       <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
     </span>
@@ -306,7 +293,7 @@ def tarjeta(p: dict, i: int) -> str:
 
 def tira(p: dict) -> str:
     return f"""<li class="ti"><button class="ti__hit" type="button" data-idx="{p['idx']}">
-  <img src="{p['img']}" alt="" loading="lazy" decoding="async" width="152" height="270">
+  {media(p, ancho=152, alto=270)}
   <span class="ti__t">{esc(p['titulo'])}</span><span class="ti__m">{esc(p['fmt_txt'])} · {p['seg']:.0f}&#8239;s</span>
 </button></li>"""
 
@@ -460,7 +447,7 @@ def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, proy: dict) -> str:
     video = (f'<video controls playsinline preload="none" poster="../../assets/t/{esc(p["slug"])}.jpg" '
              f'width="360" height="640"><source src="{esc(p["stream"])}" type="video/mp4"></video>'
              if p["stream"] else
-             f'<img src="../../assets/t/{esc(p["slug"])}.jpg" alt="{esc(p["titulo"])}" width="360" height="640">')
+             media(p, ancho=360, alto=640, alt=p["titulo"], prefijo="../../", lazy=False))
     botones = ""
     if pk.get("whatsapp_url"):
         botones += (f'<a class="btn" href="{esc(pk["whatsapp_url"])}" target="_blank" rel="noopener">'
@@ -517,7 +504,7 @@ def pagina_proyecto(cfg: dict, proy: dict, piezas: list[dict]) -> str:
             {"@type": "ListItem", "position": 2, "name": proy["nombre"], "item": url}]},
     ]}
     items = "".join(f"""<li><a href="../../pieza/{esc(p['slug'])}/">
-<img src="../../assets/t/{esc(p['slug'])}_mini.jpg" alt="{esc(p['titulo'])}" loading="lazy" width="152" height="270">
+<picture><source type="image/avif" srcset="../../assets/t/{esc(p['slug'])}_mini.avif"><img src="../../assets/t/{esc(p['slug'])}_mini.jpg" alt="{esc(p['titulo'])}" loading="lazy" width="152" height="270"></picture>
 {esc(p['titulo'])}<span>{esc(p['fmt_txt'])} · {p['seg']:.0f}&#8239;s</span></a></li>""" for p in piezas)
     chips = "".join(f'<li class="b">{esc(c)} · {n}</li>' for c, n in cols.items())
     pk = proy.get("contacto") or {}
@@ -558,7 +545,7 @@ def rejilla_proyectos(proyectos: list[dict], piezas: list[dict]) -> str:
             cols[x["cola"]] = cols.get(x["cola"], 0) + 1
         chips = "".join(f'<span class="tag">{esc(c)} {n}</span>' for c, n in list(cols.items())[:4])
         salida.append(f"""<a class="proy" href="proyecto/{esc(p['slug'])}/">
-  <span class="proy__marco"><img src="{img}" alt="{esc(p['nombre'])}" loading="lazy" decoding="async" width="360" height="270"></span>
+  <span class="proy__marco">{media({"img": "", "jpg": img, "avif": img[:-4] + ".avif"}, ancho=360, alto=270, alt=p['nombre'])}</span>
   <span class="proy__cuerpo">
     <span class="proy__meta">{esc(str(p.get('anio') or ''))}{' · ' if p.get('anio') else ''}{esc(p.get('lugar') or '')}</span>
     <span class="proy__t">{esc(p['nombre'])}</span>
@@ -718,11 +705,19 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
 
     # ── imágenes: siempre a disco (las usan las páginas hijas y el og:image) ──
     total_inline = 0
+    t_dir = os.path.join(salida, "assets/t")
     for p in piezas:
-        escribir_thumb(p["poster"], os.path.join(salida, "assets/t", p["slug"] + ".jpg"), 360, 50)
-        escribir_thumb(p["poster"], os.path.join(salida, "assets/t", p["slug"] + "_mini.jpg"), 152, 44)
+        # se escribe SIEMPRE en los dos formatos: la portada puede ir inline y las fichas no,
+        # y el respaldo JPEG es lo que hace que el `<picture>` sea seguro
+        escribir_thumb(p["poster"], os.path.join(t_dir, p["slug"] + ".jpg"), 360, 50)
+        escribir_avif(p["poster"], os.path.join(t_dir, p["slug"] + ".avif"), 360, 50)
+        escribir_thumb(p["poster"], os.path.join(t_dir, p["slug"] + "_mini.jpg"), 152, 44)
+        escribir_avif(p["poster"], os.path.join(t_dir, p["slug"] + "_mini.avif"), 152, 44)
         escribir_og(p["poster"], os.path.join(salida, "assets/og", p["slug"] + ".jpg"))
-        p["img"] = thumb(p["poster"], 360 if p["destacada"] else 152, 50 if p["destacada"] else 44)
+        p["jpg"] = f"assets/t/{p['slug']}.jpg"
+        p["avif"] = f"assets/t/{p['slug']}.avif"
+        # en inline se incrusta AVIF (un tercio menos de bytes, mismo píxel)
+        p["img"] = thumb_avif(p["poster"], 360 if p["destacada"] else 152, 50 if p["destacada"] else 44)
         total_inline += len(p["img"])
 
     modo = modo_imagenes
@@ -767,6 +762,8 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
             if not os.path.isabs(ruta):
                 ruta = os.path.join(pr.get("__raiz__", ""), ruta)
             escribir_og(ruta, os.path.join(salida, "assets/t", "proyecto-" + pr["slug"] + ".jpg"))
+            escribir_avif(os.path.join(salida, "assets/t", "proyecto-" + pr["slug"] + ".jpg"),
+                          os.path.join(salida, "assets/t", "proyecto-" + pr["slug"] + ".avif"), 360, 50)
         d = os.path.join(salida, "proyecto", pr["slug"])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:

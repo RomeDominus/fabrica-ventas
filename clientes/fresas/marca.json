@@ -1,0 +1,77 @@
+{
+ "marca": {
+  "nombre": "ALTURA FILMS",
+  "claim": "cine de origen",
+  "sector": "Fresas de Costa Rica",
+  "dominio": "alturafilms.cr",
+  "descripcion": "Galería de 81 piezas de vídeo rodadas en Poás de Alajuela: fresa congelada, pulpa y mermelada contadas para el que compra. Se ven, se reproducen y se descargan sin registro.",
+  "keywords": "fresa congelada Costa Rica, fresa de Poás, pulpa de fresa, mermelada de fresa, vídeos para redes, reels de fresa, proveedor de fresa, Alajuela, galería de vídeo, descarga libre",
+  "locale": "es-CR",
+  "locale_og": "es_CR",
+  "autor": "Fresas de Costa Rica"
+ },
+ "colores": {
+  "verde": "#173F30",
+  "fondo": "#0B1512",
+  "crema": "#FFFAF3",
+  "acento": "#F4D786",
+  "alerta": "#BD2D42",
+  "hueso": "#E9DECF",
+  "gris": "#9AA79F",
+  "linea": "rgba(244,215,134,.20)"
+ },
+ "lugar": {
+  "corto": "Poás · Costa Rica",
+  "largo": "Poás de Alajuela"
+ },
+ "contacto": {
+  "whatsapp_url": "https://wa.me/50660651612",
+  "whatsapp_texto": "Pedidos · WhatsApp 6065 1612",
+  "carpeta": "https://drive.google.com/drive/folders/1go093nIMe2b3dhvBCFtZiS0g6aCKq13r"
+ },
+ "textos": {
+  "kicker": "Fresas de Costa Rica · Poás de Alajuela",
+  "h1": "Cine de origen",
+  "h1em": "Galería de piezas",
+  "hero_p": "81 piezas rodadas y montadas en Poás de Alajuela: fresa congelada, pulpa y mermelada contadas para el que compra. Todas se pueden ver y descargar, sin registro y sin letra pequeña.",
+  "cta2": "Descargar los másters",
+  "pie_txt": "másters 1080p · −14 LUFS",
+  "manif_h2": "No vendemos fresa.<br><em>Mostramos el oficio.</em>",
+  "manif_p1": "Cada pieza de esta galería sale de un mismo sitio: los invernaderos de Poás, a mil doscientos metros, donde la fresa madura despacio. Se recoge temprano y se congela el mismo día. Eso es todo el secreto y es lo que las piezas cuentan, sin adornos y sin inventar clientes que no existen.",
+  "manif_p2": "Las historias están escritas para el que compra: la soda de la esquina, la cafetería que hace batidos de seis de la tarde, la heladería que necesita la misma fruta en marzo y en agosto. Precio base, tarifa plana por zona y factura electrónica: aquí nada se dice al oído.",
+  "ficha_pie": "Poás · cadena de frío sin romperse",
+  "ficha_alt": "Fotograma del campo de fresas en Poás, Costa Rica",
+  "gal_kicker": "La galería",
+  "gal_tit": "Selección del taller",
+  "gal_nota": "piezas · todas se pueden ver y descargar",
+  "vacio": "Ninguna pieza de la selección coincide. Probá con <em>fresa</em>, <em>pulpa</em> o <em>precio</em> — o mirá el <a href=\"#archivo\">archivo completo</a>.",
+  "aviso": "Los pósters son fotogramas reales de cada pieza. La duración, el formato y el loudness están medidos sobre el máster, no estimados. Los vídeos se reproducen aquí mismo y se descargan con un clic: sin registro y sin letra pequeña.",
+  "fmt_tit": "Un rodaje, cinco formatos",
+  "fmt_intro": "Nada se estira: cada proporción se compone aparte y se audita con su propia zona segura. Si un rótulo no cabe al cuerpo mínimo, se cambia el guion, no se encoge la letra.",
+  "arch_tit": "Archivo completo",
+  "arch_intro": "piezas más del taller, todas descargables. Se abren en el mismo visor.",
+  "pie_desc": "Fresa congelada, pulpa natural y mermelada con trozos. Del campo a su cocina, desde Poás de Alajuela.",
+  "pie_uso": [
+   "Dominio público: se pueden publicar y editar.",
+   "Descarga directa desde el visor o la carpeta.",
+   "Máster por formato: 9:16, 16:9, 4:5, 1:1 y 2:3."
+  ],
+  "legal": "Precios base + IVA · factura electrónica",
+  "btn_desc": "Descargar el máster",
+  "btn_ficha": "Ver la ficha en Drive",
+  "btn_pieza": "Ver esta pieza"
+ },
+ "hashtags": [
+  "#fresacongelada",
+  "#fresadelpoas",
+  "#pulpadeFresa",
+  "#mermelada",
+  "#costarica",
+  "#batidos",
+  "#reposteria",
+  "#sodas",
+  "#cafeterias",
+  "#heladerias"
+ ],
+ "ficha_img": "posters/FRESAS_d04_30s_9x16.jpg"
+}

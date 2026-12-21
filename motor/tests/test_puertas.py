@@ -157,7 +157,7 @@ if malas:
     fallos.append(f"el sitio sano no pasa: {malas}")
     print("  ✗ el sitio sano tiene fallas:", malas)
 else:
-    print("  ✓ las 23 puertas en verde sobre el sitio sano")
+    print(f"  ✓ las {len(aprende.CHECKS)} puertas en verde sobre el sitio sano")
 
 # ── una rotura por puerta ──
 print("\n  ROTURAS")
@@ -178,10 +178,12 @@ puerta("posters", "póster inexistente",
        piezas=[dict(p, poster="/tmp/no_existe_esta_foto.jpg") if i == 0 else p for i, p in enumerate(PIEZAS)])
 puerta("peso", "3 MB de relleno", esperado=AVISO,
        html=HTML + "<!--" + "x" * 3_000_000 + "-->")
+# la miniatura puede venir en JPEG o en AVIF: el test no debe casarse con el formato
+_desde = [i for i in (HTML.find("data:image/jpeg;base64,"), HTML.find("data:image/avif;base64,")) if i >= 0]
+IMG_DUP = HTML[min(_desde):min(_desde) + 900] if _desde else ""
+assert IMG_DUP, "no hay ninguna imagen incrustada que duplicar"
 puerta("base64", "misma imagen 5 veces", esperado=AVISO,
-       html=HTML.replace("</body>", "".join(
-           f'<img src="{HTML[HTML.find("data:image/jpeg;base64,"):HTML.find("data:image/jpeg;base64,") + 900]}">'
-           for _ in range(5)) + "</body>"))
+       html=HTML.replace("</body>", "".join(f'<img src="{IMG_DUP}">' for _ in range(5)) + "</body>"))
 puerta("seo", "sin canonical", html=HTML.replace('rel="canonical"', 'rel="x"'))
 puerta("sitemap", "URL con almohadilla",
        ctx={"sitio": BASE, "datos": BASE, "json": os.path.join(BASE, "piezas.json")},

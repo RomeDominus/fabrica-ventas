@@ -1,8 +1,0 @@
-# Secretos — nunca al repo
-.privado/
-.env
-.env.local
-*.log
-__pycache__/
-renders/
-models/

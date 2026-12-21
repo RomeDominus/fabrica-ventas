@@ -16,6 +16,12 @@ pósters. Este comando hace las dos mitades de ese trámite:
 imprime es la lista de datos que hay que pedir. Si dice «listo para compilar», compila.
 
 También sirve para cualquier proyecto ya cargado: `python3 motor/alta.py revisar fresas`.
+
+    # 3. ¿los enlaces de vídeo responden y a qué ancho de banda? (necesita red)
+    python3 motor/alta.py ancho fresas
+
+`ancho` pide un solo byte de cada `stream` (Range: bytes=0-0) y calcula los Mbps reales del
+máster. Un enlace muerto hoy se descubre de noche, con el cliente mirando la ficha.
 """
 from __future__ import annotations
 
@@ -24,6 +30,9 @@ import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -163,10 +172,108 @@ def revisar(args) -> None:
     for a in avisos:
         print("  ·", a)
 
+    pesadas, muertas, video_ok = ([], [], True)
+    if piezas and not args.sin_red:
+        pesadas, muertas, video_ok = _informe_video(piezas, args.tope, pr.get("nombre") or args.slug)
+
     if petados or not piezas or faltan:
         print(f"\n  ✗ faltan datos: {petados + len(faltan)} puntos. Esta es la lista que se le pide al proyecto.")
         sys.exit(1)
+    if muertas:
+        print(f"\n  ✗ {len(muertas)} enlace(s) de vídeo no responden: no se publica así.")
+        sys.exit(1)
+    if pesadas:
+        print(f"\n  ✓ datos completos · ! vídeo: {len(pesadas)} pieza(s) piden versión móvil antes de publicar")
+        return
     print("\n  ✓ listo para compilar y auditar")
+
+
+TOPE_MOVIL = 1.5      # Mbps: por encima de esto un 3G no arranca el vídeo
+
+
+def _mide_una(p: dict) -> dict:
+    """Peso y cabeceras de un máster sin descargarlo (regla de la casa: no se baja el vídeo).
+
+    Primero HEAD, que es lo barato y lo que exige la puerta 24. Si el CDN no devuelve
+    `content-length` o no anuncia `Accept-Ranges` en HEAD, se cae a `Range: bytes=0-0`:
+    cuesta un byte y el total viene en `content-range`.
+    """
+    url = str(p.get("stream") or "")
+    if not url:
+        return {"id": p.get("id", "?"), "error": "sin stream", "bytes": 0, "mbps": 0.0,
+                "rangos": False, "estado": 0, "seg": float(p.get("segundos") or 0)}
+    seg = max(float(p.get("segundos") or 0), 0.1)
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=25) as r:
+            total = int(r.headers.get("content-length") or 0)
+            rangos = "bytes" in (r.headers.get("accept-ranges") or "").lower()
+            estado = r.status
+        if not total or not rangos:
+            req = urllib.request.Request(url, headers={"Range": "bytes=0-0"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                cr = r.headers.get("content-range") or ""
+                total = int(cr.rsplit("/", 1)[1]) if "/" in cr else int(r.headers.get("content-length") or 0)
+                rangos = "bytes" in (r.headers.get("accept-ranges") or "bytes").lower()
+                estado = r.status
+        return {"id": p.get("id", "?"), "bytes": total, "seg": seg, "mbps": round(total * 8 / seg / 1e6, 2),
+                "rangos": rangos, "estado": estado, "error": ""}
+    except (urllib.error.URLError, urllib.error.HTTPError, OSError, ValueError) as e:
+        return {"id": p.get("id", "?"), "error": str(e)[:50], "bytes": 0, "mbps": 0.0,
+                "rangos": False, "estado": 0, "seg": seg}
+
+
+def _medir(piezas: list[dict]) -> list[dict]:
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        return list(ex.map(_mide_una, piezas))
+
+
+def _sin_movil(p: dict) -> bool:
+    """Una pieza no declara versión ligera: ni `stream_movil` ni HLS."""
+    return not str(p.get("stream_movil") or "").strip() and ".m3u8" not in str(p.get("stream") or "").lower()
+
+
+def _informe_video(piezas: list[dict], tope: float, titulo: str) -> tuple[list, list, bool]:
+    """Imprime el bloque de vídeo y devuelve (pesadas, muertas, todo_bien)."""
+    print(f"\n  VÍDEO · {titulo} · {len(piezas)} piezas · tope móvil {tope:g} Mbps")
+    if not piezas:
+        print("  · sin piezas: no hay nada que medir")
+        return [], [], True
+    med = _medir(piezas)
+    vivas = [m for m in med if m["bytes"] and not m["error"]]
+    muertas = [m for m in med if m["error"] or not m["bytes"]]
+    pesadas = [m for m, p in zip(med, piezas) if m in vivas and m["mbps"] > tope and _sin_movil(p)]
+    if vivas:
+        v = sorted(m["mbps"] for m in vivas)
+        tot = sum(m["bytes"] for m in vivas) / 1e6
+        seg = sum(m["seg"] for m in vivas) / 60
+        print(f"  responden {len(vivas)}/{len(med)} · {tot:.0f} MB · {seg:.1f} min · "
+              f"mín {v[0]:.2f} · mediana {v[len(v)//2]:.2f} · máx {v[-1]:.2f} Mbps")
+        if not all(m["rangos"] for m in vivas):
+            print("  ✗ alguna respuesta no anuncia Accept-Ranges (sin rangos el vídeo no se puede buscar)")
+    if pesadas:
+        print(f"  ! {len(pesadas)} de {len(vivas)} pasan de {tope:g} Mbps y no declaran versión móvil:")
+        for m in sorted(pesadas, key=lambda x: -x["mbps"]):
+            print(f"    · {m['id'][:34]:36} {m['seg']:5.1f}s {m['bytes']/1e6:6.2f} MB {m['mbps']:5.2f} Mbps")
+    if muertas:
+        print(f"  ✗ {len(muertas)} enlace(s) no responden:")
+        for m in muertas[:10]:
+            print(f"    · {m['id'][:34]:36} {m['error']}")
+    return pesadas, muertas, (not pesadas and not muertas)
+
+
+def ancho(args) -> None:
+    """Código HTTP, Accept-Ranges y bitrate real de cada pieza del catálogo."""
+    casa = ruta_casa(args.casa)
+    lista = leer(os.path.join(casa, "proyectos.json")).get("proyectos") or []
+    pr = next((p for p in lista if p.get("slug") == args.slug), None)
+    if not pr:
+        sys.exit(f"✗ no hay proyecto «{args.slug}» en proyectos.json")
+    piezas = leer(os.path.join(casa, pr.get("piezas") or f"proyectos/{args.slug}/piezas.json")).get("piezas") or []
+    print(f"\n  ANCHO DE BANDA · {pr.get('nombre') or args.slug}")
+    _pesadas, muertas, _ok = _informe_video(piezas, args.tope, pr.get("nombre") or args.slug)
+    if muertas:
+        sys.exit(1)
 
 
 def hoja(_args) -> None:
@@ -198,7 +305,15 @@ def main() -> None:
 
     r = sub.add_parser("revisar", help="dice qué datos faltan para publicar")
     r.add_argument("slug")
+    r.add_argument("--tope", type=float, default=TOPE_MOVIL, help="Mbps máximos para móvil (1.5)")
+    r.add_argument("--sin-red", dest="sin_red", action="store_true",
+                   help="no mide el vídeo (rápido y offline; deja la puerta 24 sin datos)")
     r.set_defaults(fn=revisar)
+
+    an = sub.add_parser("ancho", help="¿los enlaces de vídeo responden y a qué Mbps? (necesita red)")
+    an.add_argument("slug")
+    an.add_argument("--tope", type=float, default=TOPE_MOVIL, help="Mbps máximos para móvil (defecto 1.5)")
+    an.set_defaults(fn=ancho)
 
     h = sub.add_parser("hoja", help="imprime la hoja de datos que se le pide al proyecto")
     h.set_defaults(fn=hoja)

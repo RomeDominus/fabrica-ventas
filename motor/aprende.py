@@ -27,6 +27,9 @@ import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MEM = os.path.join(AQUI, "aprendizaje")
@@ -139,7 +142,7 @@ def r_peso(html, piezas, _):
 
 
 def r_base64(html, piezas, _):
-    imgs = re.findall(r'data:image/jpeg;base64,([A-Za-z0-9+/=]{200,})', html)
+    imgs = re.findall(r'data:image/(?:jpeg|avif);base64,([A-Za-z0-9+/=]{200,})', html)
     hashes = [hashlib.sha1(i.encode()).hexdigest() for i in imgs]
     repes = {h for h in hashes if hashes.count(h) > 3}
     if repes:
@@ -398,6 +401,85 @@ def r_version(html, piezas, ctx):
     return OK, m.group(1)
 
 
+TOPE_MOVIL = 1.5          # Mbps: por encima de esto un 3G real no arranca el vídeo
+
+
+def _mide_una(p: dict) -> dict:
+    """Peso y cabeceras de un máster sin descargarlo.
+
+    Se intenta HEAD (lo que pide el contrato). Drive y otros CDN a veces no devuelven
+    `content-length` en HEAD: ahí se cae a un GET con `Range: bytes=0-0`, que cuesta un byte
+    y trae el total en `content-range`.
+    """
+    url = str(p.get("stream") or "")
+    if not url:
+        return {"id": p.get("id", "?"), "error": "sin stream", "bytes": 0, "mbps": 0.0}
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=20) as r:
+            total = int(r.headers.get("content-length") or 0)
+            rangos = (r.headers.get("accept-ranges") or "").lower()
+            estado = r.status
+        if not total or not rangos:
+            req = urllib.request.Request(url, headers={"Range": "bytes=0-0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                cr = r.headers.get("content-range") or ""
+                total = int(cr.rsplit("/", 1)[1]) if "/" in cr else int(r.headers.get("content-length") or 0)
+                rangos = (r.headers.get("accept-ranges") or "bytes").lower()
+                estado = r.status
+        seg = max(float(p.get("segundos") or 0), 0.1)
+        return {"id": p.get("id", "?"), "bytes": total, "mbps": round(total * 8 / seg / 1e6, 2),
+                "rangos": "bytes" in rangos, "estado": estado, "error": ""}
+    except (urllib.error.URLError, urllib.error.HTTPError, OSError, ValueError) as e:
+        return {"id": p.get("id", "?"), "error": str(e)[:60], "bytes": 0, "mbps": 0.0}
+
+
+def _tiene_variante_movil(p: dict) -> bool:
+    """Declarar la variante es barato; no declararla es lo que se castiga."""
+    if str(p.get("stream_movil") or "").strip():
+        return True
+    return ".m3u8" in str(p.get("stream") or "").lower()
+
+
+def r_bitrate_movil(html, piezas, ctx):
+    """Puerta 24 · un vídeo que no arranca en 3G es un vídeo que no existe.
+
+    Se mide el peso real de cada máster y se calcula el bitrate (bytes × 8 / segundos).
+    FALLA si el enlace no responde o no anuncia `Accept-Ranges` (sin rangos no hay búsqueda
+    dentro del vídeo y muchos móviles ni empiezan). AVISO si pasa de `tope` Mbps y la pieza
+    no declara versión móvil (`stream_movil` o HLS `.m3u8`).
+
+    Se ejecuta solo con `--red`: la auditoría por defecto es offline y determinista, y en CI
+    no se puede depender de 81 peticiones a un CDN ajeno.
+    """
+    if not ctx.get("red"):
+        return OK, "no medida (offline): corré con --red para auditar el vídeo"
+    tope = float(ctx.get("tope") or TOPE_MOVIL)
+    med = ctx.get("medidas")
+    if med is None:                                  # una sola tanda de peticiones por corrida
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            med = list(ex.map(_mide_una, piezas))
+        ctx["medidas"] = med
+    muertas = [m for m in med if m["error"] or not m["bytes"]]
+    sin_rango = [m for m in med if not m["error"] and m["bytes"] and not m.get("rangos", True)]
+    pesadas = []
+    for m, p in zip(med, piezas):
+        if m["error"] or not m["bytes"]:
+            continue
+        if m["mbps"] > tope and not _tiene_variante_movil(p):
+            pesadas.append(m)
+    if muertas:
+        return FALLA, f"{len(muertas)} enlace(s) no responden: " + ", ".join(
+            f"{m['id']} ({m['error']})" for m in muertas[:4])
+    if sin_rango:
+        return FALLA, f"{len(sin_rango)} sin Accept-Ranges: " + ", ".join(m["id"] for m in sin_rango[:4])
+    if pesadas:
+        peor = sorted(pesadas, key=lambda m: -m["mbps"])[:3]
+        return AVISO, (f"{len(pesadas)} de {len(med)} piezas pasan de {tope:g} Mbps sin versión móvil "
+                       f"(peor: " + ", ".join(f"{m['id']} {m['mbps']:.2f}" for m in peor) + ")")
+    return OK, f"{len(med)} piezas bajo {tope:g} Mbps o con variante móvil declarada"
+
+
 CHECKS = [
     ("tokens", "No quedan tokens sin reemplazar", r_tokens),
     ("indice", "El índice de piezas existe y coincide", r_indice),
@@ -422,6 +504,7 @@ CHECKS = [
     ("proyectos", "La casa se navega por proyectos", r_proyectos),
     ("schema", "Datos estructurados completos", r_schema),
     ("version", "Versión y hash de entradas", r_version),
+    ("bitrate_movil", "Un vídeo que no arranca en 3G no existe", r_bitrate_movil),
 ]
 
 
@@ -454,6 +537,9 @@ def main() -> None:
     ap.add_argument("--sitio", help="carpeta con index.html")
     ap.add_argument("--piezas", help="JSON de piezas usado para generar")
     ap.add_argument("--aprender", help="texto de una lección nueva para la memoria")
+    ap.add_argument("--red", action="store_true",
+                    help="audita también el vídeo (puerta 24): mide enlaces y bitrate. Necesita red")
+    ap.add_argument("--tope", type=float, default=TOPE_MOVIL, help="Mbps máximos para móvil (1.5)")
     a = ap.parse_args()
 
     if a.aprender:
@@ -469,7 +555,7 @@ def main() -> None:
     crudas = cargar(a.piezas, [])
     piezas = crudas.get("piezas", []) if isinstance(crudas, dict) else crudas
     ctx = {"sitio": os.path.abspath(a.sitio), "datos": os.path.dirname(os.path.abspath(a.piezas)),
-           "json": os.path.abspath(a.piezas)}
+           "json": os.path.abspath(a.piezas), "red": a.red, "tope": a.tope, "medidas": None}
 
     print(f"\n  AUDITORÍA · {a.sitio}")
     print("  " + "─" * 66)
