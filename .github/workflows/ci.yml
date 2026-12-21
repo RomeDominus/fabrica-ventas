@@ -1,7 +1,8 @@
 name: motor
 
-# Cuatro preguntas, cuatro trabajos:
-#   1. ¿el sitio real compila y pasa las 24 puertas sin un solo aviso?
+# Cinco preguntas, cinco trabajos:
+#   1. ¿el sitio real compila y pasa las 27 puertas sin un solo aviso?
+#      (incluye la 25: la ficha reproduce o degrada al respaldo — necesita navegador)
 #   2. ¿las puertas ven las roturas que decimos que ven?
 #   3. ¿el checkpoint restaura byte por byte?
 #   4. ¿un proyecto nuevo se puede dar de alta desde cero?
@@ -13,7 +14,7 @@ env:
 jobs:
   # ─────────────────────────────────────────────────────────────────────────────
   sitio-real:
-    name: El sitio real compila · 24 OK · 0 AVISO · 0 FALLA
+    name: El sitio real compila · 27 OK · 0 AVISO · 0 FALLA
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +22,9 @@ jobs:
         with: { python-version: "3.13" }
       - name: Dependencias exactas
         run: pip install -r requirements.txt
+      # la puerta 25 enciende Chromium de verdad: sin navegador devuelve AVISO y el trabajo
+      # se cae por el contrato de cero avisos, así que el navegador es parte de la instalación
+      - run: python3 -m playwright install --with-deps chromium
       - name: Compilar con --estricto
         run: |
           python3 motor/galeria.py \
@@ -51,6 +55,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install -r requirements.txt
+      - run: python3 -m playwright install --with-deps chromium
       - name: Romper a propósito y exigir que se note
         run: python3 motor/tests/test_puertas.py
       - name: Sintaxis de todo el motor
