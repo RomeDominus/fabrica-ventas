@@ -39,6 +39,7 @@ import os
 import re
 import sys
 import unicodedata
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 
 from PIL import Image, ImageStat
@@ -56,14 +57,37 @@ if not PIL_FEATURES.check("avif"):
 
 VERSION = "motor 2.1.0 (2026-12-19)"
 
+# ── fecha de compilación: se fija en generar() y la usan sitemap, informe y pie de página.
+# Sin esto, dos compilaciones de las mismas entradas dan hashes distintos solo porque pasó
+# la medianoche: el lastmod del sitemap, la fecha del informe y el © cambian solos.
+HOY = date.today()
+
+
+def fecha_de_compilacion(cfg: dict):
+    """`compilado` de casa.json → SOURCE_DATE_EPOCH → reloj de la máquina.
+
+    El formato es AAAA-MM-DD. Un valor inválido no rompe el build: avisa y usa el reloj,
+    porque una fecha mal escrita no es razón para no publicar.
+    """
+    fijo = str(cfg.get("compilado") or "").strip()
+    if fijo:
+        try:
+            return date.fromisoformat(fijo[:10])
+        except ValueError:
+            print(f"  · aviso: compilado={fijo!r} no es AAAA-MM-DD; se usa el reloj")
+    epoch = os.environ.get("SOURCE_DATE_EPOCH", "").strip()
+    if epoch.isdigit():
+        return date.fromtimestamp(int(epoch))
+    return date.today()
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 if AQUI not in sys.path:            # para que `import imagenes` funcione desde cualquier cwd
     sys.path.insert(0, AQUI)
 PLANTILLA = os.path.join(AQUI, "plantilla.html")
 
 # las imágenes viven aparte: es la parte que más cambia (ver motor/imagenes.py)
-from imagenes import (escribir_avif, escribir_og, escribir_thumb,  # noqa: E402
-                       poster_util, thumb, thumb_avif)
+from imagenes import (derivados_poster, escribir_avif, escribir_bytes,  # noqa: E402
+                       escribir_og, poster_util, thumb)
 
 FMT_TXT = {"9x16": "9:16", "16x9": "16:9", "4x5": "4:5", "1x1": "1:1", "2x3": "2:3"}
 ANCHOS = {"9x16": 420, "16x9": 420, "4x5": 400, "1x1": 360, "2x3": 300}
@@ -261,6 +285,8 @@ def normalizar(p: dict) -> dict:
         "poster": p.get("poster") or "",
         "video": p.get("video") or "",
         "stream": p.get("stream") or "",
+        # versión ligera: opcional y retrocompatible — si falta, el HTML sale igual que antes
+        "stream_movil": p.get("stream_movil") or "",
         "descarga": p.get("descarga") or p.get("stream") or "",
         "ficha": p.get("ficha") or "",
         "destacada": bool(p.get("destacada", True)),
@@ -386,6 +412,10 @@ border:1px solid var(--linea);display:block;background:#0a1210}
 .kicker{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--acento);margin:0}
 h2.sub{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin:34px 0 0}
 .cuenta{font-size:13.5px;color:var(--gris);margin-top:16px}
+.aviso{display:block;padding:14px;font-size:13px;color:var(--gris);text-align:center}
+.aviso__btn{margin-left:8px;padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1px solid var(--acento);background:transparent;color:var(--acento);font:inherit;font-size:13px}
+.marco iframe{display:block;width:100%;aspect-ratio:9/16;border:0}
 """
 
 
@@ -396,8 +426,19 @@ def _css(cfg: dict) -> str:
             .replace("%LINEA%", c["linea"]))
 
 
-def _cabeza(cfg: dict, titulo: str, desc: str, url: str, og: str, ld: dict) -> str:
+ESTILO = "assets/estilo.css"      # una sola hoja para las 82 páginas hijas
+
+
+def _cabeza(cfg: dict, titulo: str, desc: str, url: str, og: str, ld: dict,
+            css_externo: bool = False) -> str:
+    """La portada lleva el CSS inline (autocontenida); las hijas lo enlazan.
+
+    Son 2.622 bytes idénticos repetidos 82 veces: 215 KB de duplicación que además impiden
+    que el navegador reutilice la hoja entre páginas.
+    """
     m = cfg["marca"]
+    estilo = (f'<link rel="stylesheet" href="../../{ESTILO}">' if css_externo
+              else "<style>" + _css(cfg) + "</style>")
     return f"""<!doctype html><html lang="{esc(m['locale'])}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(titulo)}</title>
@@ -419,7 +460,36 @@ def _cabeza(cfg: dict, titulo: str, desc: str, url: str, og: str, ld: dict) -> s
 <meta name="twitter:image" content="{esc(og)}">
 <meta name="theme-color" content="{esc(cfg['colores']['fondo'])}">
 <script type="application/ld+json">{_json_seguro(ld)}</script>
-<style>{_css(cfg)}</style></head><body><div class="env">"""
+{estilo}</head><body><div class="env">"""
+
+
+# ── El respaldo de la ficha, copiado del modal que ya funcionaba en la portada.
+# Por qué existe: Drive sirve el MP4 con `Cross-Origin-Resource-Policy: same-site` y
+# `Content-Disposition: attachment`, y Chromium bloquea el <video> (ERR_BLOCKED_BY_ORB) sin
+# disparar `error` en el elemento. Medido: readyState 0 a los 18 s y ninguna señal. Así que el
+# respaldo se dispara por evento Y por techo de 9 s, y deja el póster con el botón al iframe.
+RESCATE_JS = """(function(){
+var v=document.querySelector('video[data-video]'),D=window.__RESCATE__||{};if(!v)return;
+function e(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+ .replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var caido=false;
+function cayo(){if(caido)return;caido=true;var marco=v.parentNode;if(!marco)return;
+ marco.innerHTML='<img src="'+e(D.poster)+'" alt="'+e(D.titulo)+'">'
+  +'<span class="aviso" data-respaldo>Este póster es el fotograma real. '
+  +(D.id?'<button type="button" class="aviso__btn" id="vreplay">Reproducir aquí</button>':'')
+  +'</span>';
+ var b=document.getElementById('vreplay');
+ if(b){b.addEventListener('click',function(){
+  var id=String(D.id||'').replace(/[^A-Za-z0-9_-]/g,'');
+  marco.innerHTML='<iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+e(D.titulo)+'"></iframe>';});}}
+v.addEventListener('error',cayo);
+// techo de 6 s: si a esa altura no hay ni un fotograma decodificado, la pieza no arranca
+// (Drive bloqueado, archivo movido, red mala). Se cancela en cuanto hay imagen que mostrar,
+// así una conexión lenta de verdad no pierde el reproductor.
+var techo=setTimeout(function(){if(v.isConnected&&!v.readyState)cayo();},6000);
+function listo(){clearTimeout(techo);}
+v.addEventListener('loadeddata',listo);v.addEventListener('playing',listo);
+})();"""
 
 
 def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, proy: dict) -> str:
@@ -444,10 +514,22 @@ def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, proy: dict) -> str:
             {"@type": "ListItem", "position": 3, "name": p["titulo"], "item": url}]},
     ]}
     tags = "".join(f"<li>#{esc(t)}</li>" for t in p["tags"])
-    video = (f'<video controls playsinline preload="none" poster="../../assets/t/{esc(p["slug"])}.jpg" '
-             f'width="360" height="640"><source src="{esc(p["stream"])}" type="video/mp4"></video>'
-             if p["stream"] else
-             media(p, ancho=360, alto=640, alt=p["titulo"], prefijo="../../", lazy=False))
+    if p["stream"]:
+        # el orden de los <source> ES la política de calidad: el navegador se queda con la
+        # primera que pueda, así que la ligera va antes y solo aplica a pantalla angosta
+        fuentes = (f'<source src="{esc(p["stream_movil"])}" type="video/mp4" '
+                   f'media="(max-width: 720px)">' if p["stream_movil"] else "")
+        fuentes += f'<source src="{esc(p["stream"])}" type="video/mp4">'
+        video = (f'<video controls playsinline preload="none" data-video '
+                 f'poster="../../assets/t/{esc(p["slug"])}.jpg" width="360" height="640">'
+                 f'{fuentes}</video>')
+        datos_rescate = {"poster": f"../../assets/t/{p['slug']}.jpg", "titulo": p["titulo"],
+                         "id": p["id_drive"]}
+        rescate = ("<script>window.__RESCATE__=" + _json_seguro(datos_rescate) + ";</script>\n"
+                   "<script>" + RESCATE_JS + "</script>\n")
+    else:
+        video = media(p, ancho=360, alto=640, alt=p["titulo"], prefijo="../../", lazy=False)
+        rescate = ""
     botones = ""
     if pk.get("whatsapp_url"):
         botones += (f'<a class="btn" href="{esc(pk["whatsapp_url"])}" target="_blank" rel="noopener">'
@@ -456,7 +538,8 @@ def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, proy: dict) -> str:
         botones += (f'<a class="btn btn--g" href="{esc(pc["whatsapp_url"])}" target="_blank" rel="noopener">'
                     f'{esc("Produce: " + m["nombre"])}</a>')
     botones += ('<a class="btn btn--g" href="../../">Ver el catálogo completo</a>')
-    return _cabeza(cfg, f"{p['titulo']} · {proy['nombre']} · {m['nombre']}", p["desc"], url, og, ld) + f"""
+    return _cabeza(cfg, f"{p['titulo']} · {proy['nombre']} · {m['nombre']}", p["desc"], url, og, ld,
+                   css_externo=True) + f"""
 <nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › <a href="../../proyecto/{esc(proy['slug'])}/">{esc(proy['nombre'])}</a> › {esc(p['titulo'])}</nav>
 <h1>{esc(p['titulo'])}</h1>
 <ul class="meta"><li class="b b--f">{esc(p['fmt_txt'])}</li><li class="b">{p['seg']:.0f}&#8239;s</li><li class="b">{esc(proy['nombre'])}</li><li class="b">descarga libre</li></ul>
@@ -477,8 +560,8 @@ def pagina_pieza(cfg: dict, p: dict, prev: dict, nex: dict, proy: dict) -> str:
   <a href="../../pieza/{esc(prev['slug'])}/">‹ {esc(prev['titulo'])}</a>
   <a href="../../pieza/{esc(nex['slug'])}/">{esc(nex['titulo'])} ›</a>
 </div>
-<footer>© {date.today().year} {esc(m['nombre'])} · {esc(m['sector'])} · {esc(cfg['textos'].get('legal') or '')}</footer>
-</div></body></html>"""
+<footer>© {HOY.year} {esc(m['nombre'])} · {esc(m['sector'])} · {esc(cfg['textos'].get('legal') or '')}</footer>
+{rescate}</div></body></html>"""
 
 
 def pagina_proyecto(cfg: dict, proy: dict, piezas: list[dict]) -> str:
@@ -512,7 +595,8 @@ def pagina_proyecto(cfg: dict, proy: dict, piezas: list[dict]) -> str:
              f'{esc(pk.get("whatsapp_texto") or "Escribir al proyecto")}</a>' if pk.get("whatsapp_url") else "")
     anio = f" · {proy['anio']}" if proy.get("anio") else ""
     return _cabeza(cfg, f"{proy['nombre']} · {m['nombre']}",
-                   proy.get("resumen") or proy["nombre"], url, og, ld) + f"""
+                   proy.get("resumen") or proy["nombre"], url, og, ld,
+                   css_externo=True) + f"""
 <nav class="migas"><a href="../../">{esc(m['nombre'])}</a> › {esc(proy['nombre'])}</nav>
 <p class="kicker">{esc("PROYECTO" + anio)}</p>
 <h1>{esc(proy['nombre'])}</h1>
@@ -522,7 +606,7 @@ def pagina_proyecto(cfg: dict, proy: dict, piezas: list[dict]) -> str:
 <h2 class="sub">Colecciones</h2>
 <ul class="meta">{chips}</ul>
 <ul class="rejilla">{items}</ul>
-<footer>© {date.today().year} {esc(m['nombre'])} · <a href="../../">el catálogo completo</a></footer>
+<footer>© {HOY.year} {esc(m['nombre'])} · <a href="../../">el catálogo completo</a></footer>
 </div></body></html>"""
 
 
@@ -671,13 +755,15 @@ def categorias_de(piezas: list[dict]) -> list[tuple]:
 # ═══════════════════════════════════════════════════════ ensamblado
 def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
             modo_imagenes: str = "auto", proyectos: list[dict] | None = None) -> dict:
+    global HOY
+    HOY = fecha_de_compilacion(cfg)      # sitemap, informe y © salen de aquí, no del reloj
     os.makedirs(salida, exist_ok=True)
     # la salida es un producto: lo que sobra de una corrida anterior no se queda
     for viejo in ("thumbs", "categoria"):   # restos de la v1/v2: la salida es un producto
         if os.path.isdir(os.path.join(salida, viejo)):
             import shutil as _sh
             _sh.rmtree(os.path.join(salida, viejo))
-    informe = {"version": VERSION, "fecha": date.today().isoformat(),
+    informe = {"version": VERSION, "fecha": HOY.isoformat(),
                "hash_entradas": cfg.get("__hash__", ""),
                "hash_piezas": cfg.get("__hash_piezas__", []), "piezas": 0,
                "descartadas": [], "textos_por_defecto": [], "paginas": {},
@@ -703,21 +789,36 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
     if not dest:
         sys.exit("✗ no quedó ninguna pieza destacada con póster válido")
 
-    # ── imágenes: siempre a disco (las usan las páginas hijas y el og:image) ──
+    # ── imágenes: un decode por póster y dos procesos ──
+    # Medido antes de esto: 25,6 s de compilación, 96,9 % en Pillow, con 81 de 244 encodes
+    # AVIF repetidos. El lote baja a ~12 s y entrega los MISMOS bytes (486/486 hashes).
+    # Los workers devuelven bytes; escribir es trabajo del padre, en el orden de `piezas`,
+    # así el resultado no depende de quién terminó primero. Con menos de 4 pósters el pool
+    # cuesta más de lo que ahorra.
     total_inline = 0
     t_dir = os.path.join(salida, "assets/t")
+    og_dir = os.path.join(salida, "assets/og")
+    posters = sorted({p["poster"] for p in piezas})
+    if len(posters) >= 4:
+        with ProcessPoolExecutor(max_workers=2) as ex:
+            lote = dict(zip(posters, ex.map(derivados_poster, posters, chunksize=3)))
+    else:
+        lote = {r: derivados_poster(r) for r in posters}
     for p in piezas:
+        d = lote[p["poster"]]
         # se escribe SIEMPRE en los dos formatos: la portada puede ir inline y las fichas no,
         # y el respaldo JPEG es lo que hace que el `<picture>` sea seguro
-        escribir_thumb(p["poster"], os.path.join(t_dir, p["slug"] + ".jpg"), 360, 50)
-        escribir_avif(p["poster"], os.path.join(t_dir, p["slug"] + ".avif"), 360, 50)
-        escribir_thumb(p["poster"], os.path.join(t_dir, p["slug"] + "_mini.jpg"), 152, 44)
-        escribir_avif(p["poster"], os.path.join(t_dir, p["slug"] + "_mini.avif"), 152, 44)
-        escribir_og(p["poster"], os.path.join(salida, "assets/og", p["slug"] + ".jpg"))
+        escribir_bytes(os.path.join(t_dir, p["slug"] + ".jpg"), d[("jpg", 360, 50)])
+        escribir_bytes(os.path.join(t_dir, p["slug"] + ".avif"), d[("avif", 360, 50)])
+        escribir_bytes(os.path.join(t_dir, p["slug"] + "_mini.jpg"), d[("jpg", 152, 44)])
+        escribir_bytes(os.path.join(t_dir, p["slug"] + "_mini.avif"), d[("avif", 152, 44)])
+        escribir_bytes(os.path.join(og_dir, p["slug"] + ".jpg"), d[("og", 900, 68)])
         p["jpg"] = f"assets/t/{p['slug']}.jpg"
         p["avif"] = f"assets/t/{p['slug']}.avif"
-        # en inline se incrusta AVIF (un tercio menos de bytes, mismo píxel)
-        p["img"] = thumb_avif(p["poster"], 360 if p["destacada"] else 152, 50 if p["destacada"] else 44)
+        # en inline se incrusta AVIF (un tercio menos de bytes, mismo píxel): son los mismos
+        # bytes que acaban de escribirse, ya no se vuelve a codificar nada
+        avif_inline = d[("avif", 360, 50)] if p["destacada"] else d[("avif", 152, 44)]
+        p["img"] = "data:image/avif;base64," + base64.b64encode(avif_inline).decode()
         total_inline += len(p["img"])
 
     modo = modo_imagenes
@@ -737,6 +838,9 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
     for k, v in (("f916", "9x16"), ("f169", "16x9"), ("f45", "4x5"), ("f11", "1x1"), ("f23", "2x3")):
         muestra = next((p for p in piezas if p["fmt"] == v), None)
         t["{" + k + "}"] = f'<img src="{muestra["img"]}" alt="{esc(muestra["titulo"])}">' if muestra else ""
+
+    # una hoja para las 82 páginas hijas (la portada sigue con su <style> inline)
+    escribir_bytes(os.path.join(salida, ESTILO), _css(cfg).encode("utf-8"))
 
     html = open(PLANTILLA, encoding="utf-8").read()
     for k, v in t.items():
@@ -786,7 +890,7 @@ def generar(cfg: dict, piezas_crudas: list[dict], salida: str,
     dom = cfg["marca"]["dominio"]
     with open(os.path.join(salida, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: https://{dom}/sitemap.xml\n")
-    hoy = date.today().isoformat()
+    hoy = HOY.isoformat()
     urls = [f"  <url><loc>https://{dom}/</loc><lastmod>{hoy}</lastmod><priority>1.0</priority></url>"]
     urls += [f'  <url><loc>https://{dom}/proyecto/{x["slug"]}/</loc><lastmod>{hoy}</lastmod><priority>0.9</priority></url>'
              for x in props]

@@ -215,6 +215,32 @@ puerta("proyectos", "pieza sin proyecto",
 puerta("schema", "JSON-LD roto", html=HTML.replace('"@graph"', '"@graph",,'))
 puerta("version", "sin meta generator", html=HTML.replace('<meta name="generator"', '<meta name="x"'))
 
+# ── puertas 25 a 27: vídeo que degrada, variante móvil publicada y memoria sincronizada ──
+import re as _re
+
+# 26 · declarar la variante en el JSON y no publicarla en la ficha (el agujero que tenía la 24)
+puerta("calidades", "variante móvil declarada que el sitio no publica",
+       piezas=[dict(PIEZAS[0], stream_movil="https://ejemplo.test/GRIETA_movil_540p.mp4")]
+       + [p for p in PIEZAS[1:]])
+
+# 25 · la ficha sin el rescate del vídeo: Chromium bloquea Drive y no hay a dónde caer
+_sin_rescate = copia_sitio("t_rescate")
+_f0 = os.path.join(_sin_rescate, "pieza",
+                   sorted(os.listdir(os.path.join(_sin_rescate, "pieza")))[0], "index.html")
+_t = open(_f0, encoding="utf-8").read()
+_t2 = _re.sub(r"<script>window\.__RESCATE__.*?</script>", "", _t, flags=_re.S)
+_t2 = _re.sub(r"<script>\(function\(\)\{\s*var v=document\.querySelector\('video\[data-video\]'\).*?</script>",
+              "", _t2, flags=_re.S)
+assert len(_t2) < len(_t) - 500, "no se pudo quitar el rescate de la ficha de prueba"
+open(_f0, "w", encoding="utf-8").write(_t2)
+puerta("reproduce", "ficha sin el rescate del vídeo", ctx=dict(CTX, sitio=_sin_rescate))
+
+# 27 · reglas.json al que le falta una puerta
+_reglas_malas = os.path.join(BASE, "reglas_malas.json")
+json.dump({"checks": {k: v for k, v in json.load(open(aprende.REGLAS, encoding="utf-8"))["checks"].items()
+                      if k != "memoria"}}, open(_reglas_malas, "w"), ensure_ascii=False)
+puerta("memoria", "reglas.json sin la puerta memoria", ctx=dict(CTX, reglas=_reglas_malas))
+
 # ── el borde de entrada: el esquema rechaza lo que la salida no puede adivinar ──
 print("\n  ESQUEMA (--estricto)")
 casos = [

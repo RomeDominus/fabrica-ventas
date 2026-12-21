@@ -123,7 +123,10 @@ def r_posters(html, piezas, rutas):
     for p in piezas:
         r = p.get("poster") or ""
         if not os.path.isabs(r):
-            r = os.path.join(rutas.get("datos", ""), r)
+            # `__raiz__` lo pone la carga por archivo: cada pieza resuelve su póster contra
+            # su propia carpeta. Con dos proyectos en carpetas distintas, `datos` (la carpeta
+            # del primer JSON) daba FALLA falsa de póster ausente.
+            r = os.path.join(p.get("__raiz__") or rutas.get("datos", ""), r)
         if not os.path.exists(r):
             faltan.append(p["id"]); continue
         d = ImageStat.Stat(Image.open(r).convert("L").resize((160, 160))).stddev[0]
@@ -392,12 +395,14 @@ def r_version(html, piezas, ctx):
     f = os.path.join(ctx.get("sitio", ""), "_informe.json")
     if os.path.exists(f):
         inf = json.load(open(f, encoding="utf-8"))
-        datos = ctx.get("json", "")
-        # el hash del informe tiene que corresponder a los datos que se auditan
-        if datos and os.path.exists(datos) and inf.get("hash_piezas"):
-            h = hashlib.sha256(open(datos, "rb").read()).hexdigest()[:6]
-            if h not in inf["hash_piezas"]:
-                return AVISO, "el informe no corresponde a este piezas.json (¿se compiló con otro?)"
+        datos = ctx.get("jsons") or [ctx.get("json", "")]
+        # el hash del informe tiene que corresponder a TODOS los datos que se auditan
+        if inf.get("hash_piezas"):
+            for d in [x for x in datos if x and os.path.exists(x)]:
+                h = hashlib.sha256(open(d, "rb").read()).hexdigest()[:6]
+                if h not in inf["hash_piezas"]:
+                    return AVISO, ("el informe no corresponde a este piezas.json "
+                                   f"({os.path.basename(d)}: ¿se compiló con otro?)")
     return OK, m.group(1)
 
 
@@ -480,6 +485,97 @@ def r_bitrate_movil(html, piezas, ctx):
     return OK, f"{len(med)} piezas bajo {tope:g} Mbps o con variante móvil declarada"
 
 
+def _ficha_de(p: dict, sitio: str) -> str:
+    """Ruta de la ficha de una pieza, con la misma regla de slug que el motor."""
+    return os.path.join(sitio, "pieza", _slug(p.get("id") or p.get("titulo") or ""), "index.html")
+
+
+def r_reproduce(html, piezas, ctx):
+    """Puerta 25 · el vídeo de la ficha o su respaldo, probado con el navegador de verdad.
+
+    Por qué no basta con mirar el HTML: medido en este entorno, Drive sirve el MP4 con
+    `Cross-Origin-Resource-Policy: same-site` y `Content-Disposition: attachment`, y Chromium
+    bloquea el <video> con ERR_BLOCKED_BY_ORB **sin disparar error**: la ficha quedaba con el
+    póster y un play muerto, y las 24 puertas daban verde. Esta enciende el navegador, pulsa
+    play y exige una de dos cosas en 8 s: un fotograma decodificado (readyState ≥ 2) o el
+    respaldo visible en el DOM.
+    """
+    sitio = ctx.get("sitio", "")
+    p = next((x for x in piezas if str(x.get("stream") or "").strip()), None)
+    if not p:
+        return OK, "sin piezas con vídeo: no hay nada que probar"
+    ficha = _ficha_de(p, sitio)
+    if not os.path.exists(ficha):
+        return FALLA, f"no existe la ficha de {p.get('id')}"
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return AVISO, "sin Playwright no se puede comprobar el reproductor (pip install -r requirements.txt)"
+    try:
+        with sync_playwright() as pw:
+            nav = pw.chromium.launch()
+            try:
+                pg = nav.new_page()
+                # `load` se cuelga esperando el MP4 que el navegador va a bloquear: basta el DOM
+                pg.goto("file://" + ficha, wait_until="domcontentloaded", timeout=20_000)
+                pg.evaluate("() => { const v = document.querySelector('video');"
+                            " if (v) { v.play().catch(() => {}); } return 1; }")
+                for _ in range(32):                      # 32 × 250 ms = 8 s
+                    pg.wait_for_timeout(250)
+                    st = pg.evaluate("""() => { const v = document.querySelector('video');
+                        return {rs: v ? v.readyState : -1,
+                                respaldo: !!document.querySelector('[data-respaldo]')}; }""")
+                    if st["rs"] >= 2:
+                        return OK, f"{p.get('id')}: reproduce (readyState {st['rs']})"
+                    if st["respaldo"]:
+                        return OK, f"{p.get('id')}: no reproduce y degrada al respaldo en <8 s"
+                return FALLA, (f"{p.get('id')}: ni reprodujo ni apareció el respaldo en 8 s "
+                               "(¿se perdió el rescate del vídeo?)")
+            finally:
+                nav.close()
+    except Exception as e:                                # el navegador que no arranca no es FALLA del sitio
+        return AVISO, f"no se pudo abrir el navegador: {str(e)[:80]}"
+
+
+def r_calidades(html, piezas, ctx):
+    """Puerta 26 · la variante móvil declarada tiene que estar EN SU FICHA.
+
+    Sin esto, la puerta 24 se apaga declarando `stream_movil` aunque el constructor lo ignore:
+    medido, añadir el campo al JSON daba un sitio byte a byte idéntico.
+    """
+    sitio = ctx.get("sitio", "")
+    con = [p for p in piezas if str(p.get("stream_movil") or "").strip()]
+    if not con:
+        return OK, f"{len(piezas)} piezas sin variante móvil declarada"
+    faltan = []
+    for p in con:
+        f = _ficha_de(p, sitio)
+        cuerpo = open(f, encoding="utf-8").read() if os.path.exists(f) else ""
+        url = str(p["stream_movil"])
+        if url not in cuerpo and url.replace("&", "&amp;") not in cuerpo:
+            faltan.append(p.get("id", "?"))
+    if faltan:
+        return FALLA, "variante móvil declarada y no publicada: " + ", ".join(faltan[:4])
+    return OK, f"{len(con)} pieza(s) con variante móvil publicada en su ficha"
+
+
+def r_memoria(html, piezas, ctx):
+    """Puerta 27 · las reglas escritas y las reglas que se aplican son el mismo conjunto.
+
+    Ya pasó: `reglas.json` tenía 23 entradas y `CHECKS` 24 (sobraba `categorias`, faltaban
+    `proyectos` y `bitrate_movil`). Nadie lo vio porque nada comparaba las dos listas.
+    """
+    ruta = ctx.get("reglas") or REGLAS
+    mem = cargar(ruta, {})
+    docs = set(mem.get("checks") or {})
+    codigo = {c[0] for c in CHECKS}
+    faltan, sobran = sorted(codigo - docs), sorted(docs - codigo)
+    if faltan or sobran:
+        return FALLA, ("reglas.json desincronizado · falta " + (", ".join(faltan) or "—")
+                       + " · sobra " + (", ".join(sobran) or "—") + " (corré --sincronizar)")
+    return OK, f"{len(codigo)} puertas documentadas y aplicadas"
+
+
 CHECKS = [
     ("tokens", "No quedan tokens sin reemplazar", r_tokens),
     ("indice", "El índice de piezas existe y coincide", r_indice),
@@ -505,6 +601,9 @@ CHECKS = [
     ("schema", "Datos estructurados completos", r_schema),
     ("version", "Versión y hash de entradas", r_version),
     ("bitrate_movil", "Un vídeo que no arranca en 3G no existe", r_bitrate_movil),
+    ("reproduce", "El vídeo de la ficha reproduce o degrada al respaldo", r_reproduce),
+    ("calidades", "La variante móvil declarada se publica", r_calidades),
+    ("memoria", "Las reglas escritas son las reglas aplicadas", r_memoria),
 ]
 
 
@@ -532,16 +631,43 @@ def aprender(frase: str) -> None:
     print("  → si es una regla automática, agregala a CHECKS en aprende.py para que el motor la exija sola.")
 
 
+def sincronizar() -> None:
+    """Reescribe `reglas.json["checks"]` desde CHECKS: la lista escrita sale del código.
+
+    El sentido de la flecha importa: el código manda y el JSON es su espejo. Al revés
+    (editar el JSON y esperar que el motor obedezca) es cómo se llegó a 23 contra 24.
+    """
+    mem = cargar(REGLAS, {})
+    antes = dict(mem.get("checks") or {})
+    mem["checks"] = {c[0]: c[1] for c in CHECKS}
+    mem["actualizado"] = dt.date.today().isoformat()
+    guardar(REGLAS, mem)
+    nuevas = [k for k in mem["checks"] if k not in antes]
+    viejas = [k for k in antes if k not in mem["checks"]]
+    print(f"  ✓ reglas.json: {len(antes)} → {len(mem['checks'])} checks")
+    if nuevas:
+        print("    + " + ", ".join(nuevas))
+    if viejas:
+        print("    − " + ", ".join(viejas))
+    keep = [x for x in (mem.get("lecciones") or [])]
+    print(f"    {len(keep)} lecciones intactas (el JSON no pierde memoria al sincronizar)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Audita un sitio generado y alimenta la memoria del motor")
     ap.add_argument("--sitio", help="carpeta con index.html")
-    ap.add_argument("--piezas", help="JSON de piezas usado para generar")
+    ap.add_argument("--piezas", nargs="+", help="uno o más JSON de piezas usados para generar")
     ap.add_argument("--aprender", help="texto de una lección nueva para la memoria")
     ap.add_argument("--red", action="store_true",
                     help="audita también el vídeo (puerta 24): mide enlaces y bitrate. Necesita red")
     ap.add_argument("--tope", type=float, default=TOPE_MOVIL, help="Mbps máximos para móvil (1.5)")
+    ap.add_argument("--sincronizar", action="store_true",
+                    help="reescribe reglas.json['checks'] desde CHECKS y termina")
     a = ap.parse_args()
 
+    if a.sincronizar:
+        sincronizar()
+        return
     if a.aprender:
         aprender(a.aprender)
         return
@@ -552,10 +678,20 @@ def main() -> None:
     if not os.path.exists(idx):
         sys.exit(f"✗ no existe {idx}")
     html = open(idx, encoding="utf-8").read()
-    crudas = cargar(a.piezas, [])
-    piezas = crudas.get("piezas", []) if isinstance(crudas, dict) else crudas
-    ctx = {"sitio": os.path.abspath(a.sitio), "datos": os.path.dirname(os.path.abspath(a.piezas)),
-           "json": os.path.abspath(a.piezas), "red": a.red, "tope": a.tope, "medidas": None}
+    # un catálogo de varios proyectos son varios piezas.json: se unen y cada pieza recuerda
+    # de qué carpeta salió, porque el póster es relativo a SU archivo, no al primero
+    piezas, jsons = [], []
+    for ruta in a.piezas:
+        crudas = cargar(ruta, [])
+        lista = crudas.get("piezas", []) if isinstance(crudas, dict) else crudas
+        raiz = os.path.dirname(os.path.abspath(ruta))
+        jsons.append(os.path.abspath(ruta))
+        for p in lista:
+            q = dict(p)
+            q.setdefault("__raiz__", raiz)
+            piezas.append(q)
+    ctx = {"sitio": os.path.abspath(a.sitio), "datos": os.path.dirname(jsons[0]),
+           "json": jsons[0], "jsons": jsons, "red": a.red, "tope": a.tope, "medidas": None}
 
     print(f"\n  AUDITORÍA · {a.sitio}")
     print("  " + "─" * 66)
